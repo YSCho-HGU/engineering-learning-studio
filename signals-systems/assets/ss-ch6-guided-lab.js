@@ -90,6 +90,7 @@ function annotate(ctx){
 }
 const adapter={
  dom:{root:"ss6-guided-root",check:"ss6-guided-check",more:"ss6-control-more",host:".ss6-guided-embedded"},
+ isActive:()=>active==="periodic",
  controlKeys:["f","fs","ns"],
  controlLabels:{f:"f",fs:"fs",ns:"N"},
  controlWrap:key=>document.getElementById("wrap_"+key),
