@@ -168,7 +168,11 @@ for(const conf of configurations){
    }
    const h1=a.docHeight;await page.waitForTimeout(700);
    const h2=(await read(page)).docHeight;
-   console.log("GUIDED HEIGHT",conf.name,step+1,JSON.stringify({h1,h2,delta:h2-h1}));
+   const layout=await page.evaluate(()=>{
+    const selectors=["#content",".ss6-guided-embedded",".ss6-guided-embedded .controls",".ss6-guided-embedded .body-col",".ss6-guided-embedded .charts",".ss6-guided-embedded .figure","#plot0","#plot1","#ss6-guided-root","#ss6-guided-check",".ss6-standard-predict",".ss6-standard-followup"];
+    return Object.fromEntries(selectors.map(q=>[q,[...document.querySelectorAll(q)].map(el=>Math.round(el.getBoundingClientRect().height))]));
+   });
+   console.log("GUIDED HEIGHT",conf.name,step+1,JSON.stringify({h1,h2,delta:h2-h1,layout}));
    assert(Math.abs(h1-h2)<=5,"page height must stabilize: "+JSON.stringify({h1,h2,delta:h2-h1}));
    testResults.push({step:step+1,mode:e.mode,graph:top,docHeight:h2});
   }
