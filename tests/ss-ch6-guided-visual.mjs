@@ -37,7 +37,7 @@ async function read(page){
    overlays:document.querySelectorAll(".ss6-gl-svg-overlay").length,
    markers:document.querySelectorAll(".ss6-gl-focus-ring").length,
    guideInsideControls:!!document.querySelector(".controls #ss6-guided-root"),
-   checkAfterControls:!!document.querySelector(".controls .control-grid + #ss6-guided-check"),
+   checkAfterControls:!!document.querySelector(".controls .control-grid ~ #ss6-guided-check"),
    duplicateGuide:!!document.getElementById("ss6-guided-near-plots"),
    viewport:innerWidth,docWidth:document.documentElement.scrollWidth,
    docHeight:document.documentElement.scrollHeight};
