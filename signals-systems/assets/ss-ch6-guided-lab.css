@@ -69,3 +69,26 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic
 #ss6-control-more:empty{display:none}
 #ss6-control-more button{margin:5px 0 0;border:1px solid var(--els-border,#69756e);border-radius:7px;background:var(--els-surface-alt,#28362f);color:var(--els-ink,#fff);font:inherit;padding:6px 10px;min-height:34px;cursor:pointer}
 #ss6-control-more button:focus-visible{outline:2px solid var(--els-link,#178c84);outline-offset:2px}
+
+/* Chapter 6.1 reading hierarchy — one owner for each instruction.
+   Predict remains above the workbench; Guided Lab owns the interactive
+   task and its question; native plots retain titles and legends; the
+   existing derivation remains the optional mathematical explanation.
+   Free Exploration restores all existing contextual reading aids. */
+#content:has(.ss6-guided-embedded:not(.ss6-guided-free)) > .ss6-lab-intro,
+#content:has(.ss6-guided-embedded:not(.ss6-guided-free)) > .ss6-step-nav,
+#content:has(.ss6-guided-embedded:not(.ss6-guided-free)) .ss6-no-gate-note,
+.ss6-guided-embedded:not(.ss6-guided-free) .ss6-compact-instruction,
+.ss6-guided-embedded:not(.ss6-guided-free) .ss6-reading-cue,
+.ss6-guided-embedded:not(.ss6-guided-free) .periodic-reading-note,
+.ss6-guided-embedded:not(.ss6-guided-free) #frequency-learning-note,
+.ss6-guided-embedded:not(.ss6-guided-free) .figure > p:not(.ss6-gl-visual-note),
+.ss6-guided-embedded:not(.ss6-guided-free) .ss6-gl-visual-note,
+.ss6-guided-embedded:not(.ss6-guided-free) .body-col > .question,
+.ss6-guided-embedded:not(.ss6-guided-free) .ss6-interpretation-hint{
+ display:none!important;
+}
+/* Guided Lab uses a short action title. The native Change heading
+   otherwise repeats the same instruction immediately below it. */
+.ss6-guided-embedded:not(.ss6-guided-free) .ss6-native-controls h3{display:none}
+.ss6-guided-embedded:not(.ss6-guided-free) .ss6-native-controls .overlabel{margin:0 0 7px}
