@@ -1,4 +1,4 @@
-/* Production GitHub Pages verification (live PR evidence v2). Tests ONLY the integrated Studio URL. */
+/* Production GitHub Pages verification (live PR evidence v3). Tests ONLY the integrated Studio URL. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
@@ -20,11 +20,12 @@ try{
     const app=window.SSCh8AuthoredLessons;
     const model=window.SSContentModel;
     const native=await fetch('./assets/ss-ch8-native.js?live-qa=20261129',{cache:'no-store'}).then(r=>r.text());
-    return {scripts,lessons:app?.length,api:typeof model?.authored,hasNativeFix:native.includes('const PREDICT=[')&&native.includes('window.SSContentModel.authored')};
+    return {scripts,lessons:app?.length,api:typeof model?.authored,hasNativeFix:native.includes('const PREDICT=[')&&native.includes('window.SSContentModel.authored'),hasNavTranslation:native.includes('const namesKo=')&&native.includes('function localizeChrome()')};
    });
    assert.equal(loaded.lessons,8,'Live authored lesson data not deployed');
    assert.equal(loaded.api,'function','Live authored API not deployed');
    assert.ok(loaded.hasNativeFix,'Live Chapter 8 script remains stale');
+   assert.ok(loaded.hasNavTranslation,'Published Chapter 8 navigation script has not deployed latest localization');
    for(const lang of ['mixed','en','ko']){
     await page.evaluate(lang=>window.ELSLanguage.set(lang),lang);
     await page.waitForTimeout(140);
@@ -55,7 +56,7 @@ try{
       assert.ok(!/[가-힣]/u.test(result.sidebar+result.menu+result.stage),'English UI contains Korean');
      }
      if(lang==='ko'){
-      assert.ok(!/\b(?:LEARNING EXPERIMENTS|Inverse|Signals|Frequency Response|Sensor Smoothing|Two-Sided)\b/i.test(result.sidebar+result.menu),'Korean navigation contains untranslated English words');
+      assert.ok(!/\b(?:LEARNING EXPERIMENTS|Inverse|Signals|Frequency Response|Sensor Smoothing|Two-Sided)\b/i.test(result.sidebar+result.menu),'Korean navigation contains untranslated English words: '+JSON.stringify({sidebar:result.sidebar,menu:result.menu}));
      }
      assert.ok(result.scrollWidth<=result.viewport+6,'Horizontal viewport overflow');
      if(lab===2&&lang==='mixed')assert.ok(result.enText.includes('One algebraic expression')&&!/[가-힣]/u.test(result.enText),'Chapter 8.2 English is mixed or missing: '+JSON.stringify(result.enText.slice(0,180)));
