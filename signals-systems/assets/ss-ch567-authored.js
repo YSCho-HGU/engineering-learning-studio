@@ -1,4 +1,4 @@
-/* Authored whole-paragraph EN/KR content for Chapters 5–7. Plot engines unchanged. */
+/* Complete authored educational paragraphs in English and Korean. */
 (function(w){'use strict';w.SSCh567Authored=Object.freeze({
   "5": [
     {
@@ -224,6 +224,17 @@
         "The time axis is fixed so only the density of samples changes.",
         "Nyquist rate is 2fmax; Nyquist frequency is fₛ/2.",
         "At the Nyquist boundary, phase and amplitude can remain ambiguous."
+      ],
+      "stepsKo": [
+        "연속시간 t에서 정수 sample index n으로 변환합니다.",
+        "디지털 주파수는 Ω=2πf/fₛ rad/sample입니다.",
+        "신호가 fmax 아래로 대역 제한되어 있으면 복제 스펙트럼이 겹치지 않습니다.",
+        "이상적인 sinc interpolation은 대역제한 조건에서 연속신호를 복원합니다."
+      ],
+      "readingsKo": [
+        "시간축을 바꾸지 않아 sampling density만 달라지는 것을 직접 비교합니다.",
+        "Nyquist rate=2fmax; Nyquist frequency=fₛ/2입니다.",
+        "fₛ=2fmax에서는 경계 정현파의 위상·진폭 복원이 모호할 수 있습니다."
       ]
     },
     {
@@ -249,6 +260,17 @@
         "Replicas arise from convolving the signal spectrum with the impulse-train line spectrum.",
         "When sampling frequency changes, the spacing between replicas changes.",
         "An analog anti-alias filter removes unwanted high frequencies before the ADC."
+      ],
+      "stepsKo": [
+        "이상적 sampling을 impulse train의 곱셈으로 표현합니다.",
+        "ωₛ=2π/Tₛ이며 CTFS를 통해 유도할 수 있습니다.",
+        "시간영역의 곱은 주파수영역의 convolution에 대응합니다.",
+        "원본 스펙트럼이 kωₛ마다 반복되며 겹치지 않으면 이상적 복원이 가능합니다."
+      ],
+      "readingsKo": [
+        "주기적 impulse train의 line spectrum과 원신호 스펙트럼을 convolution하기 때문입니다.",
+        "샘플링률이 바뀌면 복제본 사이의 거리만 변합니다.",
+        "ADC 전에 고주파 성분을 제거해야 겹침을 예방할 수 있습니다."
       ]
     },
     {
@@ -274,6 +296,17 @@
         "Different analog curves can yield the same samples.",
         "An FFT cannot recover analog frequency information that sampling already destroyed.",
         "The same ambiguity can occur in audio, motor vibration, and image moiré."
+      ],
+      "stepsKo": [
+        "연속시간에서는 원래 주파수 f가 파형의 빠르기를 결정합니다.",
+        "표본화 후에는 정수 n에서의 위상만 남습니다.",
+        "2πmn은 정수 회전이므로 모든 표본이 같습니다.",
+        "실수 코사인은 Nyquist 범위 안의 주파수와 구별되지 않을 수 있습니다."
+      ],
+      "readingsKo": [
+        "연속 곡선은 다르지만 표본은 동일할 수 있습니다.",
+        "표본 수열에 원래 아날로그 주파수를 식별할 정보가 남지 않습니다.",
+        "오디오, 모터 진동, 영상 moiré 등에서 같은 원리가 발생합니다."
       ]
     },
     {
@@ -299,6 +332,17 @@
         "At sampling instants, shifted sinc functions are zero at other integer sample indices.",
         "Between samples, interpolation uses weighted contributions from many samples rather than joining dots with straight lines.",
         "Using only 101 samples approximates the infinite sum; edge errors may reflect truncation."
+      ],
+      "stepsKo": [
+        "이상적 LPF는 baseband를 선택하고 impulse-train sampling의 1/Tₛ 배율을 보상합니다.",
+        "정규화 sinc(x)=sin(πx)/(πx)를 사용합니다.",
+        "각 표본이 shifted sinc 함수를 만들고 모두 더해집니다.",
+        "대역제한과 fₛ>2fmax 등 이상적 가정 아래 무한합이 원신호를 복원합니다."
+      ],
+      "readingsKo": [
+        "sinc(k)=0 for nonzero integer k이므로 다른 표본의 기여가 사라집니다.",
+        "단순 직선 연결이 아니라 주변 모든 표본의 sinc 가중합입니다.",
+        "이 그래프는 101개 표본만 사용한 근사입니다. 가장자리 오차는 truncation 때문일 수 있습니다."
       ]
     },
     {
@@ -324,6 +368,17 @@
         "The sequence is analog filter, then ADC, then digital processing.",
         "The filter transition band must be planned relative to the ADC Nyquist frequency.",
         "A high-frequency vibration should not appear as a low-frequency sensor fault."
+      ],
+      "stepsKo": [
+        "ADC의 Nyquist frequency는 80 Hz입니다.",
+        "140 Hz 간섭은 20 Hz 저주파 간섭으로 나타납니다.",
+        "아날로그 anti-alias filter가 간섭의 크기를 줄입니다.",
+        "ADC 이후 디지털 필터는 이미 겹친 원래 성분을 식별하지 못합니다."
+      ],
+      "readingsKo": [
+        "아날로그 필터 → ADC → 디지털 필터의 순서가 중요합니다.",
+        "필터의 통과대역과 전이대역은 Nyquist frequency 아래에서 설계합니다.",
+        "기계 센서의 고주파 진동이 저주파 고장 성분처럼 보이는 오류를 막습니다."
       ]
     },
     {
@@ -349,6 +404,17 @@
         "Sampling affects time resolution; quantization affects amplitude resolution.",
         "Increasing bit depth decreases the spacing between amplitude levels.",
         "Real ADCs also exhibit thermal noise, jitter, nonlinearity, and saturation."
+      ],
+      "stepsKo": [
+        "시간축에서 언제 측정할지를 결정합니다.",
+        "이 예제는 입력 범위 [−1,1]에서 2ᴮ개 균일한 레벨을 사용합니다.",
+        "포화되지 않고 최근접 레벨로 반올림할 때의 오차 상한입니다.",
+        "이상적인 full-scale 정현파, 고해상도 균일 양자화 및 백색 양자화 잡음 가정에 따른 근사입니다. 현재 화면의 끝점 포함 양자화기와 유한 표본의 실측 SQNR은 다를 수 있습니다."
+      ],
+      "readingsKo": [
+        "Sampling은 시간 분해능, Quantization은 진폭 분해능과 관련됩니다.",
+        "비트 수를 늘리면 레벨 간격이 줄어듭니다.",
+        "실제 ADC에는 열잡음, 지터, 비선형성, 포화 등 다른 오차도 있습니다."
       ]
     },
     {
@@ -374,6 +440,17 @@
         "A stair-step DAC output differs from the original sine wave and includes spectral images.",
         "At a fixed time scale, increasing sampling rate makes each held step narrower.",
         "A physical analog reconstruction filter smooths the DAC output."
+      ],
+      "stepsKo": [
+        "DAC는 이산시간 표본을 전압·전류 출력으로 변환합니다.",
+        "각 값을 다음 샘플이 올 때까지 유지하여 계단형 파형을 만듭니다.",
+        "ZOH는 주파수에 따른 magnitude droop과 지연을 갖습니다.",
+        "ZOH에 의한 passband의 sinc droop과 지연을 정확히 보상하려면 equalization이 추가로 필요합니다. 이상적 sinc 보간은 impulse-sampled 신호에 대한 별도 모델입니다."
+      ],
+      "readingsKo": [
+        "계단형 출력은 원래 정현파와 다르며 고주파 image를 포함합니다.",
+        "샘플링률만 바꾸면 계단 폭이 달라집니다.",
+        "실제 DAC 뒤의 analog reconstruction filter가 계단 성분을 완화합니다."
       ]
     }
   ]
