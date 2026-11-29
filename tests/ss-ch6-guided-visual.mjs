@@ -29,6 +29,24 @@ async function checkSvgMarker(page,which,x,y){
   return {ok:!!match&&aligned,circles,aligned,delta:{x:b.left-a.left,y:b.top-a.top,w:b.width-a.width,h:b.height-a.height},canvas:{w:a.width,h:a.height},svg:{w:b.width,h:b.height}};
  },{which,x,y});
 }
+async function nativeGraphHealth(page){
+ return page.evaluate(()=>{
+  return ["plot0","plot1"].map(id=>{
+   const cv=document.getElementById(id);if(!cv)return {id,missing:true};
+   const g=cv.getContext("2d"),w=cv.width,h=cv.height;
+   const rgba=g.getImageData(0,0,w,h).data;
+   let nonGray=0,bright=0,unique=new Set(),opaque=0;
+   for(let i=0;i<rgba.length;i+=16){
+    const r=rgba[i],gg=rgba[i+1],b=rgba[i+2],a=rgba[i+3];
+    if(a>0)opaque++;
+    if(Math.max(r,gg,b)-Math.min(r,gg,b)>30)nonGray++;
+    if(Math.max(r,gg,b)>120)bright++;
+    unique.add((r>>4)+":"+ (gg>>4)+":"+(b>>4));
+   }
+   return {id,width:w,height:h,nonGray,bright,opaque,unique:unique.size};
+  });
+ });
+}
 const results=[];
 for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:390,dpr:2}]){
  const page=await browser.newPage({viewport:{width:variant.width,height:850},deviceScaleFactor:variant.dpr});
@@ -41,6 +59,9 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
   for(let step=0;step<4;step++){
    if(step>0){await page.locator("#ss6-guided-check [data-gl-next]").click();await page.waitForTimeout(600);}
    const a=await getGeometry(page);
+   const graphHealth=await nativeGraphHealth(page);
+   console.log("NATIVE CH6 GRAPH",variant.label,step+1,JSON.stringify(graphHealth));
+   assert(graphHealth.every(c=>c.opaque>500&&c.unique>3),"native waveforms and axes must be rendered");
    assert.equal(a.inspect.index,step,"guided index");
    const embedded=await page.evaluate(()=>{
      const panel=document.querySelector("#ss6-guided-root"),controls=document.querySelector(".controls"),old=document.querySelector("#ss6-guided-near-plots"),plots=document.querySelector(".charts");
