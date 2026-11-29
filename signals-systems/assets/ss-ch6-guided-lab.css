@@ -139,3 +139,27 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic
 #content #formula .katex{max-width:100%}
 #content .figure .legend{line-height:1.55}
 @media(max-width:700px){#content .axis-key{gap:5px 10px}#content #formula .katex-display{font-size:.94em}}
+
+/* Guided Lab 2.0: compact prediction and per-step checkpoint adjacent to native sliders.
+   All visibility remains scoped to Chapter 6.1; no chart/canvas dimensions change. */
+.ss6-guided-embedded .ss-gl2-prediction{margin:8px 0;padding:9px 10px;border:1px solid var(--els-border,#69756e);border-radius:8px}
+.ss6-guided-embedded .ss-gl2-prediction strong,
+.ss6-guided-embedded .ss-gl2-observe strong{font-size:13px;line-height:1.4}
+.ss6-guided-embedded .ss-gl2-prediction p,
+.ss6-guided-embedded .ss-gl2-observe p{margin:5px 0;font-size:12px;line-height:1.5}
+.ss6-guided-embedded .ss-gl2-prediction textarea{
+ display:block;width:100%;min-width:0;min-height:54px;max-height:115px;resize:vertical;
+ padding:7px;border-radius:7px;border:1px solid var(--els-border,#69756e);
+ background:var(--els-surface-alt,#eff3f2);color:var(--els-ink,#1b2730);
+ font:inherit;font-size:12px;line-height:1.4;box-sizing:border-box;
+}
+.ss6-guided-embedded .ss-gl2-observe{padding:8px 10px;background:var(--els-surface-alt,#eff3f2);border-left:3px solid var(--els-link,#178c84);border-radius:7px}
+.ss6-guided-embedded .ss-gl2-checkpoint{min-width:0;border:1px solid var(--els-border,#69756e);border-radius:8px;padding:8px 9px;margin:9px 0}
+.ss6-guided-embedded .ss-gl2-checkpoint legend{font-size:13px;font-weight:700;padding:0 3px}
+.ss6-guided-embedded .ss-gl2-option{display:flex;align-items:flex-start;gap:7px;padding:6px 3px;font-size:12px;line-height:1.45;cursor:pointer}
+.ss6-guided-embedded .ss-gl2-option input{flex:0 0 auto;margin-top:3px;accent-color:var(--els-link,#178c84)}
+.ss6-guided-embedded .ss-gl2-feedback{font-size:12px;font-weight:600;line-height:1.5;margin:7px 0}
+.ss6-guided-embedded .ss6-gl-answer p{font-size:12px;line-height:1.5;margin:5px 0}
+.ss6-guided-embedded .ss6-gl-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss6-guided-embedded .ss6-gl-actions button{min-height:35px;overflow-wrap:anywhere}
+@media(max-width:650px){.ss6-guided-embedded .ss-gl2-prediction textarea{min-height:45px}.ss6-guided-embedded .ss-gl2-option{font-size:12px}}
