@@ -41,7 +41,7 @@ function build(config,adapter){
     (correct?local("Correct. Compare the explanation with your graph.","정답입니다. 그래프와 해설을 연결해 보세요."):
       local("Review the graph and try again.","그래프를 다시 관찰하고 답을 확인해 보세요."))+'</p>':"";
   check.innerHTML=guided?
-   '<div class="ss-gl2-observe"><strong>'+local("3 Observe","3 관찰")+'</strong><p>'+htmlEscape(phrase(s.look))+'</p></div>'+
+   '<div class="ss-gl2-observe ss6-gl-target"><strong>'+local("3 Observe","3 관찰")+'</strong><p>'+htmlEscape(phrase(s.look))+'</p></div>'+
    '<fieldset class="ss-gl2-checkpoint"><legend>'+local("4 Check understanding","4 이해 확인")+'</legend>'+selection+'</fieldset>'+
    feedback+(revealed?'<div class="ss6-gl-answer" role="note"><strong>'+local("Explain","수식으로 설명")+'</strong><p>'+htmlEscape(phrase({en:s.en.answer,ko:s.ko.answer}))+'</p></div>':"")+
    '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Set example values","예제값 적용")+'</button><button type="button" data-gl-verify '+(!selected?"disabled":"")+'>'+local("Check choice","선택 확인")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide explanation","해설 닫기"):local("Show explanation","해설 보기"))+'</button><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===steps.length-1?local("Restart","처음부터"):local("Next","다음"))+'</button></div>':
