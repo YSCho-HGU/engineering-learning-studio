@@ -53,3 +53,23 @@ The migration lookup file is a historical audit and regression fixture, not a pl
 ## Remaining browser checks
 
 For each Chapter 1–8, run ENG / 한국어 / ENG + 한국어 with changing sliders and navigation. Check headings, graph titles, x/y axes, legends, dynamically generated plot annotations, hover hints, guided controls, and mobile layout, preserving the active lesson and numeric state. Review embedded math separately from translated natural language. Record actual browser QA before merging to `main`.
+
+## Educational-language review (2026-11-29)
+
+A second-pass review refined 50 translated entries across Chapters 1–8. The purpose is comprehension by second-year engineering students rather than word-for-word literalism.
+
+| Concept | Preferred Korean classroom usage | Teaching note |
+|---|---|---|
+| Continuous/discrete time | 연속시간(CT) / 이산시간(DT) | Use *표본 번호 n* for DT index, never suggest n is a physical time axis |
+| Convolution | 컨벌루션, 곱 항, 누적 합, 출력 인덱스 | Keep the selected product distinct from the final sum |
+| Fourier series | 고조파, 푸리에 계수 aₖ, 부분합 | Explain integer-multiple harmonic frequency rather than vague “harmonic relationship” |
+| Fourier transform | 크기 스펙트럼, 부호 있는 스펙트럼, 주파수 영점 | Never conflate signed real X(jω) and nonnegative |X(jω)| |
+| Laplace / Z transforms | 극점, 영점, 수렴영역(ROC), 인과성 | The rational expression alone need not identify a unique time signal |
+| Sampling | 표본화 주파수, 스펙트럼 반복, 앨리어싱 | Sampling is distinct from amplitude quantization |
+| Reconstruction | sinc 보간, 영차 홀드(ZOH) | A finite sinc sum approximates ideal reconstruction; do not claim it is exact |
+| Filtering and stability | 이동평균, 임펄스 응답, 절댓값 합, BIBO 안정성 | Relate plots to equations and state the tested condition |
+| Windowing | 직사각 윈도, 한 윈도(Hann) | Retain English Hann in parentheses to disambiguate the name |
+
+Prefer short axis and legend labels, with detailed explanations in the nearby learner guidance. Preserve Oppenheim notation and mathematical expressions in both languages. When the same formula is rendered in both modes, do not duplicate it in Mixed mode.
+
+This pass checks the migrated locale catalog, not every English/Korean sentence across supplementary Guided Lab modules. Browser-based visual and pedagogical QA remains required.
