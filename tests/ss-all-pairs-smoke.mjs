@@ -22,7 +22,7 @@ for(const item of pairs){
   if(value!==expected)throw Error('Direct pair mismatch: chapter '+item.chapter+' '+item.source+' '+mode);
   // Match the runtime pattern used by migrated chapter source:
   // an accessor resolves the current language when a chart or module reads it.
-  const model={get label(){return api.pair(item.en,item.ko)},samples};
+  const model={get label(){return window.SSContentModel.pair(item.en,item.ko)},samples};
   const localized=api.model(model);
   if(localized.label!==expected)throw Error('Double localization: chapter '+item.chapter+' '+item.source+' '+mode);
   if(localized.samples.join(',')!=='0.25,0.5,0.75')throw Error('Numeric state was changed');
