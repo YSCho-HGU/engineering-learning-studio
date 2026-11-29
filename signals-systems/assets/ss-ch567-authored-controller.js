@@ -85,6 +85,7 @@ function queue(){
 document.addEventListener('ss-advanced-live-update',e=>{if(Number(e.detail?.chapter)===ch)queue()});
 document.addEventListener('els-language-change',()=>queue());
 document.addEventListener('ss-ch7-experiment-change',()=>queue());
+document.addEventListener('ss-ch7-step-rendered',()=>queue());
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{queue();setTimeout(queue,100)});
 else queue();
 w.SSCh567AuthoredController=Object.freeze({chapter:ch,refresh:queue});
