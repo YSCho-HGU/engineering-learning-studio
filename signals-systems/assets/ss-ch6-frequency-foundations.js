@@ -169,7 +169,8 @@
       m.plots=cfg.plots.concat([[lang("이상적 복원 신호 · 주파수 비교","Ideal reconstruction · frequency comparison"),
         lang("표본에서 이상적 저역통과 복원으로 얻는 CT 파형","Continuous-time result of ideal baseband reconstruction")]]);
       m.metric=cfg.labels;
-      m.subtitle=cfg.subtitle;
+      // The authored module subtitle is an accessor; replace its value for this live 6.1 view.
+      Object.defineProperty(m,'subtitle',{value:cfg.subtitle,writable:true,configurable:true,enumerable:true});
       m.q=cfg.q; m.a=cfg.a;
     }
     originalRender();
