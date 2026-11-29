@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "chapter": 1,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 1,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "CT vs DT Signals",
+      "en": "CT vs DT Signals",
+      "ko": "연속시간과 이산시간 신호"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Continuous-Time vs Discrete-Time Signals",
+      "en": "Continuous-Time vs Discrete-Time Signals",
+      "ko": "연속시간 신호와 이산시간 신호"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare continuous-time x(t) with samples x[n]=x(nTs). Changing Ts changes sampling times, not the domain of x(t). / 연속시간 x(t)와 표본 x[n]=x(nTs)을 비교합니다. Ts를 바꾸면 표본 시각이 달라지지만 원래 x(t)의 정의역은 그대로입니다.",
+      "en": "Compare continuous-time x(t) with samples x[n]=x(nTs). Changing Ts changes sampling times, not the domain of x(t).",
+      "ko": "연속시간 x(t)와 표본 x[n]=x(nTs)을 비교합니다. Ts를 바꾸면 표본 시각이 달라지지만 원래 x(t)의 정의역은 그대로입니다."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "CT signal — x(t), all real t",
+      "en": "CT signal — x(t), all real t",
+      "ko": "연속시간 신호 — 모든 실수 t에서 정의된 x(t)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "DT sequence — x[n] at integer n",
+      "en": "DT sequence — x[n] at integer n",
+      "ko": "이산시간 수열 — 정수 n에서의 x[n]"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Step, Impulse & Ramp",
+      "en": "Step, Impulse & Ramp",
+      "ko": "계단·임펄스·램프 신호"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Elementary Signals · Step, Impulse, Ramp",
+      "en": "Elementary Signals · Step, Impulse, Ramp",
+      "ko": "기본 신호 · 계단, 임펄스, 램프"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Choose a step, ramp, pulse, or impulse. For a CT impulse approximation, compare height with total area as width changes. / 계단·램프·펄스·임펄스를 선택합니다. CT 임펄스 근사에서는 폭을 바꾸며 높이와 전체 면적을 함께 비교하세요.",
+      "en": "Choose a step, ramp, pulse, or impulse. For a CT impulse approximation, compare height with total area as width changes.",
+      "ko": "계단·램프·펄스·임펄스를 선택합니다. CT 임펄스 근사에서는 폭을 바꾸며 높이와 전체 면적을 함께 비교하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Time Shifting & Scaling",
+      "en": "Time Shifting & Scaling",
+      "ko": "시간 이동과 시간 축척"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Time Transformation Explorer",
+      "en": "Time Transformation Explorer",
+      "ko": "시간 변환 탐색"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Track the key points of y(t)=x(at+b). Solve t=(τ−b)/a to determine shift, reversal, and compression. / y(t)=x(at+b)의 주요 시점을 추적합니다. t=(τ−b)/a로 위치를 계산해 이동·반전·압축을 확인하세요.",
+      "en": "Track the key points of y(t)=x(at+b). Solve t=(τ−b)/a to determine shift, reversal, and compression.",
+      "ko": "y(t)=x(at+b)의 주요 시점을 추적합니다. t=(τ−b)/a로 위치를 계산해 이동·반전·압축을 확인하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Original x(t) and transformed y(t)",
+      "en": "Original x(t) and transformed y(t)",
+      "ko": "원래 신호 x(t)와 변환된 신호 y(t)"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "CT/DT Sinusoid Periods",
+      "en": "CT/DT Sinusoid Periods",
+      "ko": "연속·이산 정현파의 주기"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Sinusoids & DT Periodicity",
+      "en": "Sinusoids & DT Periodicity",
+      "ko": "정현파와 이산시간 주기성"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare CT and DT periodicity. CT nonzero-frequency sinusoids are periodic; a DT complex exponential needs rational Ω/(2π). / CT와 DT의 주기 조건을 비교합니다. CT의 0이 아닌 주파수 정현파는 주기적이고, DT 복소지수는 Ω/(2π)가 유리수여야 주기적입니다.",
+      "en": "Compare CT and DT periodicity. CT nonzero-frequency sinusoids are periodic; a DT complex exponential needs rational Ω/(2π).",
+      "ko": "CT와 DT의 주기 조건을 비교합니다. CT의 0이 아닌 주파수 정현파는 주기적이고, DT 복소지수는 Ω/(2π)가 유리수여야 주기적입니다."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "CT cosine — fundamental period T₀",
+      "en": "CT cosine — fundamental period T₀",
+      "ko": "연속시간 코사인 — 기본주기 T₀"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "DT complex exponential e^{j(Ωn+φ)} — Re and Im",
+      "en": "DT complex exponential e^{j(Ωn+φ)} — Re and Im",
+      "ko": "이산시간 복소지수 e^{j(Ωn+φ)} — 실수부와 허수부"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Energy & Average Power",
+      "en": "Energy & Average Power",
+      "ko": "에너지와 평균 전력"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Energy vs Average Power Analyzer",
+      "en": "Energy vs Average Power Analyzer",
+      "ko": "에너지와 평균 전력 분석"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare finite-window E(T) and P(T) as the observation interval grows. Distinguish energy signals from power signals. / 관찰 구간을 늘리며 E(T)와 P(T)를 비교합니다. 에너지 신호와 전력 신호의 무한시간 판정 기준을 구분하세요.",
+      "en": "Compare finite-window E(T) and P(T) as the observation interval grows. Distinguish energy signals from power signals.",
+      "ko": "관찰 구간을 늘리며 E(T)와 P(T)를 비교합니다. 에너지 신호와 전력 신호의 무한시간 판정 기준을 구분하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Signal x(t) — highlighted window [−T,T]",
+      "en": "Signal x(t) — highlighted window [−T,T]",
+      "ko": "신호 x(t) — 강조된 관측 구간 [−T,T]"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Accumulated energy E(R) as R grows",
+      "en": "Accumulated energy E(R) as R grows",
+      "ko": "관측 반경 R에 따른 누적 에너지 E(R)"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Linearity & Time Invariance",
+      "en": "Linearity & Time Invariance",
+      "ko": "선형성과 시간 불변성"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "System Properties · Definition Tester",
+      "en": "System Properties · Definition Tester",
+      "ko": "시스템 성질 · 정의 검증"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Test linearity and time invariance using two calculation paths. Judge each system property independently. / 두 계산 경로로 선형성과 시간 불변성을 검증합니다. 시스템 성질은 서로 독립적으로 판정하세요.",
+      "en": "Test linearity and time invariance using two calculation paths. Judge each system property independently.",
+      "ko": "두 계산 경로로 선형성과 시간 불변성을 검증합니다. 시스템 성질은 서로 독립적으로 판정하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Linearity test: two paths (must overlap for every input)",
+      "en": "Linearity test: two paths (must overlap for every input)",
+      "ko": "선형성 검사: 두 경로 비교(모든 입력에서 일치해야 함)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Time invariance: shift input vs shift output",
+      "en": "Time invariance: shift input vs shift output",
+      "ko": "시간 불변성: 입력 이동과 출력 이동 비교"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Even & Odd Signals",
+      "en": "Even & Odd Signals",
+      "ko": "짝신호와 홀신호"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Even & Odd Decomposition",
+      "en": "Even & Odd Decomposition",
+      "ko": "짝·홀 성분 분해"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Split x(t) into even and odd components. Check their symmetry and verify that they reconstruct x(t). / x(t)를 짝성분과 홀성분으로 분해합니다. 대칭성을 확인하고 두 성분의 합이 원래 신호인지 검산하세요.",
+      "en": "Split x(t) into even and odd components. Check their symmetry and verify that they reconstruct x(t).",
+      "ko": "x(t)를 짝성분과 홀성분으로 분해합니다. 대칭성을 확인하고 두 성분의 합이 원래 신호인지 검산하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Original x(t) vs time reversal x(−t)",
+      "en": "Original x(t) vs time reversal x(−t)",
+      "ko": "원래 신호 x(t)와 시간 반전 x(−t)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Even + Odd = Original",
+      "en": "Even + Odd = Original",
+      "ko": "짝성분 + 홀성분 = 원래 신호"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Signal Operations",
+      "en": "Signal Operations",
+      "ko": "신호 연산"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Signal Operations · Add, Multiply, Differentiate",
+      "en": "Signal Operations · Add, Multiply, Differentiate",
+      "ko": "신호 연산 · 덧셈, 곱셈, 미분"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare addition, multiplication, differentiation, and integration. Relate waveform changes to the operation and its units. / 덧셈·곱셈·미분·적분을 비교합니다. 파형 변화와 연산의 의미 및 단위를 함께 해석하세요.",
+      "en": "Compare addition, multiplication, differentiation, and integration. Relate waveform changes to the operation and its units.",
+      "ko": "덧셈·곱셈·미분·적분을 비교합니다. 파형 변화와 연산의 의미 및 단위를 함께 해석하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Input signals x(t) and h(t)",
+      "en": "Input signals x(t) and h(t)",
+      "ko": "입력 신호 x(t), h(t)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Output of selected operation",
+      "en": "Output of selected operation",
+      "ko": "선택한 연산의 출력"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Sensor-to-Digital Chain",
+      "en": "Sensor-to-Digital Chain",
+      "ko": "센서에서 디지털까지의 신호 처리"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Real-World Signal Explorer · Four Models",
+      "en": "Real-World Signal Explorer · Four Models",
+      "ko": "실제 신호 탐색 · 네 가지 모델"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Follow a physical signal through a sensor and ADC to samples x[n]. Compare sampling rate and noise using synthetic examples. / 물리적 신호가 센서와 ADC를 거쳐 x[n]이 되는 과정을 추적합니다. 합성 예제로 표본화율과 잡음의 영향을 확인하세요.",
+      "en": "Follow a physical signal through a sensor and ADC to samples x[n]. Compare sampling rate and noise using synthetic examples.",
+      "ko": "물리적 신호가 센서와 ADC를 거쳐 x[n]이 되는 과정을 추적합니다. 합성 예제로 표본화율과 잡음의 영향을 확인하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Analog signal (continuous-time model)",
+      "en": "Analog signal (continuous-time model)",
+      "ko": "아날로그 신호(연속시간 모델)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Digital samples x[n] (sample index n)",
+      "en": "Digital samples x[n] (sample index n)",
+      "ko": "디지털 표본 x[n](표본 인덱스 n)"
+    }
+  ]
+}
