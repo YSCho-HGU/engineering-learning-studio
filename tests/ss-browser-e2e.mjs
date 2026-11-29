@@ -93,6 +93,6 @@ await b.close();
 fs.writeFileSync('ss-browser-results.json',JSON.stringify({profiles,results,issues},null,2));
 console.log(JSON.stringify({pages:results.length,navigationChecks:results.reduce((s,x)=>s+x.passed,0),issues:issues.length,byType:issues.reduce((a,x)=>(a[x.type]=(a[x.type]||0)+1,a),{})},null,2));
 if(issues.length){
- console.log('Issue samples:\n'+JSON.stringify(issues.slice(0,20),null,2));
+ console.log('Issue samples:\n'+JSON.stringify(issues.slice(0,80),null,2));
  process.exitCode=1;
 }
