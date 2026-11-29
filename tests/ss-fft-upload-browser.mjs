@@ -138,13 +138,8 @@ try{
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
    assert(math?.total>=2&&math.errors===0&&math.missing===0,"FFT upload KaTeX error "+JSON.stringify(math));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Horizontal page overflow "+width);
-   if(width===1366){
-    await page.locator("#ss-presentation-toggle").click();
-    assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation mode missing");
-    await page.keyboard.press("Escape");
-    assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation Escape missing");
-   }
-   assert(errors.length===0,"JavaScript errors "+errors.join(";"));
+   // Presentation mode intentionally removed; preserve focus on lesson content.
+  if(width===1366)assert(await page.locator('#ss-presentation-toggle').count()===0,'Retired presentation toggle reappeared');   assert(errors.length===0,"JavaScript errors "+errors.join(";"));
    console.log("PASS real audio/sensor FFT",width,JSON.stringify({pure,audio}));
   }catch(e){failures.push(width+": "+String(e.message||e))}
   finally{await page.close()}
