@@ -39,9 +39,16 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
   await page.waitForFunction(()=>window.SS6GuidedLab?.inspect?.().values.fs===100&&document.querySelector("#plot0")?.width>300,{timeout:25000});
   await page.waitForTimeout(700);
   for(let step=0;step<4;step++){
-   if(step>0){await page.locator("#ss6-guided-near-plots [data-gl-near=next]").click();await page.waitForTimeout(600);}
+   if(step>0){await page.locator("#ss6-guided-root [data-gl-next]").click();await page.waitForTimeout(600);}
    const a=await getGeometry(page);
    assert.equal(a.inspect.index,step,"guided index");
+   const embedded=await page.evaluate(()=>{
+     const panel=document.querySelector("#ss6-guided-root"),controls=document.querySelector(".controls"),old=document.querySelector("#ss6-guided-near-plots"),plots=document.querySelector(".charts");
+     const pr=panel?.getBoundingClientRect(),cr=controls?.getBoundingClientRect(),gr=plots?.getBoundingClientRect();
+     return {inside:!!panel&&controls?.contains(panel),oldGuide:!!old,guideRight:pr?.right,controlsRight:cr?.right,plotsLeft:gr?.left,sliders:controls?.querySelectorAll("[data-ctrl]").length};
+   });
+   assert(embedded.inside&&!embedded.oldGuide,"guide must be embedded and duplicated guide removed: "+JSON.stringify(embedded));
+   assert(embedded.sliders>=2,"native controls remain beside guide");
    if(a.notes!==2){
      const diag=await page.evaluate(()=>{
        const c=document.getElementById("plot0"),g=window.SS6GuidedLab;
