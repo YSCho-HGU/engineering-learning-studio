@@ -24,6 +24,15 @@ const legacy=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-unpaired-author
 const legacySet=new Set(legacy.items.map(x=>JSON.stringify(x)));
 const unpairedRe=/\b(title|label|desc|subtitle|short|caption|tooltip)\s*:\s*'((?:\\.|[^'\\])*)'/g;
 const authoredRe=/\b(title|label|desc|subtitle|short|caption|tooltip)\s*:\s*\{\s*en:\s*'((?:\\.|[^'\\])*)'\s*,\s*ko:\s*'((?:\\.|[^'\\])*)'\s*\}/g;
+const mappedPairs=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-legacy-translation-pairs.json'),'utf8')).entries;
+const missingConvertedPairs=[];
+const invalidTranslationPairs=[];
+for(const pair of mappedPairs){
+ if(!pair.en?.trim()||!pair.ko?.trim()||/[가-힣]/.test(pair.en)||
+    (!/[가-힣]/.test(pair.ko)&&pair.en!==pair.ko)){
+  invalidTranslationPairs.push({chapter:pair.chapter,field:pair.field,source:pair.source});
+ }
+}
 const invalidAuthored=[];
 const scriptSyntaxErrors=[];
 const newUnpaired=[];
@@ -35,6 +44,10 @@ for(let ch=1;ch<=8;ch++){
  const html=fs.readFileSync(file,'utf8');
  if(!html.includes('SSContentModel')){console.error('Content model integration missing:',file);missing++;}
  current.push(...scan(html,ch));
+ for(const pair of mappedPairs.filter(x=>x.chapter===ch)){
+  const literal=`window.SSContentModel.pair(${JSON.stringify(pair.en)},${JSON.stringify(pair.ko)})`;
+  if(!html.includes(literal))missingConvertedPairs.push({chapter:ch,field:pair.field,source:pair.source});
+ }
  for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
   if(/\btype\s*=\s*['"](?:application\/json|module)/i.test(match[1])||!match[2].trim())continue;
   try{new vm.Script(match[2],{filename:file});}
@@ -52,14 +65,16 @@ for(let ch=1;ch<=8;ch++){
 }
 const novel=current.filter(x=>!allowed.has(JSON.stringify(x)));
 const known=current.filter(x=>allowed.has(JSON.stringify(x)));
-const report={chapters:8,known:known.length,newFindings:novel.length,missing,newUnpaired:newUnpaired.length,invalidAuthored:invalidAuthored.length,scriptSyntaxErrors:scriptSyntaxErrors.length,byChapter:Array.from({length:8},(_,i)=>({chapter:i+1,findings:current.filter(x=>x.chapter===i+1).length})),newItems:novel,newUnpairedItems:newUnpaired,invalidAuthoredItems:invalidAuthored,scriptErrors:scriptSyntaxErrors};
+const report={chapters:8,known:known.length,newFindings:novel.length,missing,newUnpaired:newUnpaired.length,invalidAuthored:invalidAuthored.length,scriptSyntaxErrors:scriptSyntaxErrors.length,missingConvertedPairs:missingConvertedPairs.length,invalidTranslationPairs:invalidTranslationPairs.length,byChapter:Array.from({length:8},(_,i)=>({chapter:i+1,findings:current.filter(x=>x.chapter===i+1).length})),newItems:novel,newUnpairedItems:newUnpaired,invalidAuthoredItems:invalidAuthored,scriptErrors:scriptSyntaxErrors,missingConvertedPairs,invalidTranslationPairs};
 if(process.argv.includes('--json'))console.log(JSON.stringify(report,null,2));
 else {
  console.log('S&S Chapters 1-8 UI language audit:',JSON.stringify(report.byChapter));
  console.log('Existing baseline:',known.length,'New regressions:',novel.length,'Structural failures:',missing);
  for(const x of newUnpaired)console.error(`NEW UNPAIRED chapter${x.chapter} ${x.field}: ${x.value}`);
+ for(const x of missingConvertedPairs)console.error(`MISSING PAIRED COPY chapter${x.chapter} ${x.field}: ${x.source}`);
+ for(const x of invalidTranslationPairs)console.error(`INVALID TRANSLATION chapter${x.chapter} ${x.field}: ${x.source}`);
  for(const x of scriptSyntaxErrors)console.error(`SCRIPT SYNTAX chapter${x.chapter}: ${x.error}`);
  for(const x of invalidAuthored)console.error(`INVALID LANGUAGE PAIR chapter${x.chapter} ${x.field}: ${x.en} / ${x.ko}`);
  for(const x of novel)console.error(`NEW chapter${x.chapter} [${x.kind}] ${x.text}`);
 }
-if(novel.length||missing||newUnpaired.length||invalidAuthored.length||scriptSyntaxErrors.length)process.exitCode=1;
+if(novel.length||missing||newUnpaired.length||invalidAuthored.length||scriptSyntaxErrors.length||missingConvertedPairs.length||invalidTranslationPairs.length)process.exitCode=1;
