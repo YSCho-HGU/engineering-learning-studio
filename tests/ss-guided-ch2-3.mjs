@@ -49,7 +49,7 @@ for(const device of [{name:"desktop",width:1366},{name:"mobile",width:390}]){
     assert.equal(observed.inspect?.id,plan.id,"correct section controller");
     assert.equal(observed.inspect.index,n);
     for(const [k,v] of Object.entries(plan.steps[n]))assert.equal(observed.inspect.values[k],v,"reference value "+k);
-    assert.deepEqual(observed.focused,[plan.focus[n]],"single active control");
+    assert.deepEqual(observed.focused,[plan.focus[n]],"single active control "+JSON.stringify(await page.evaluate(()=>({all:[...document.querySelectorAll(".ss-foundation-guided .control-grid .ctrl")].map(e=>({id:e.id,cls:e.className,input:e.querySelector("[data-key]")?.dataset.key})),root:document.querySelector("#ss6-guided-root")?.textContent.slice(0,120)}))));
     assert(observed.prediction&&observed.choices===3&&observed.ordered,"guided flow uses plots before checkpoint");
     assert(observed.plots.length>=plan.plots&&observed.plots.every(p=>p.width>190&&p.height>145&&p.colors>=4),"original canvases remain populated");
     assert(observed.overflow<=8,"no horizontal overflow "+observed.overflow);
