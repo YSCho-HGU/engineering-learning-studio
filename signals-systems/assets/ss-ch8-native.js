@@ -12,7 +12,7 @@ function updateProgress(){
  const num=$('ss8-progress-count'),mark=$('ss8-mark-reviewed');
  const mode=window.ELSLanguage?.get?.()||'mixed';
  const pick=(en,ko)=>mode==='en'?en:mode==='ko'?ko:en+' / '+ko;
- if(num)num.textContent=pick('My Lab Progress','내 학습 진행도')+' · '+saved.filter(x=>/^[1-8]:[1-9]\\d*$/.test(x)).length+'/'+TOTAL;
+ if(num)num.textContent=pick('My Lab Progress','내 학습 진행도')+' · '+saved.filter(x=>/^[1-8]:[1-9]\d*$/.test(x)).length+'/'+TOTAL;
  if(mark){mark.textContent=saved.includes(id)?pick('Undo reviewed','학습 확인 취소'):pick('Mark lab reviewed','학습 확인');mark.setAttribute('aria-pressed',String(saved.includes(id)))}
 }
 /* Predict is a learning introduction, not a fixed-length prompt.
