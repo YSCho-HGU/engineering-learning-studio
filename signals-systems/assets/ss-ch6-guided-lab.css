@@ -127,3 +127,15 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic
  .ss6-guided-embedded .axis-key{gap:4px 9px}
  .ss6-guided-embedded .legend-item{font-size:11px}
 }
+
+/* Chapter 6.2–6.6: mathematical labels use the same readable inline layout as 6.1. */
+#content .axis-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px}
+#content .axis-key .ss6-axis-group{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px;min-width:0;line-height:1.55}
+#content .axis-key .ss6-math-inline,
+#content .axis-key .ss6-math-inline .katex,
+#content .axis-key .ss6-math-inline math,
+#content .legend-item .ss6-math-inline{display:inline-block;vertical-align:baseline;white-space:nowrap;max-width:100%}
+#content #formula .katex-display{margin:0;overflow-x:auto;overflow-y:hidden;padding:3px 0}
+#content #formula .katex{max-width:100%}
+#content .figure .legend{line-height:1.55}
+@media(max-width:700px){#content .axis-key{gap:5px 10px}#content #formula .katex-display{font-size:.94em}}
