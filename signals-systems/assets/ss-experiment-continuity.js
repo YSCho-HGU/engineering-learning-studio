@@ -32,7 +32,7 @@ function currentControls(){
  }).map(input=>{
   const key=input.dataset.key||input.dataset.param;
   const parent=input.closest(".ctrl,.control")||input.parentElement;
-  const label=parent?.querySelector("label")?.textContent?.trim().replace(/\s+/g," ").slice(0,55)||key;
+  const label=(parent?.dataset.ssControlLabel||parent?.querySelector("label")?.textContent||key).trim().replace(/\s+/g," ").slice(0,55);
   const value=input.tagName==="SELECT"
    ?input.selectedOptions[0]?.textContent?.trim()||input.value
    :(parent.querySelector("output")?.textContent?.trim()||input.value);
