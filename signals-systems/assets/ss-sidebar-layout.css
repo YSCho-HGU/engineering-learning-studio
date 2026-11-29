@@ -150,7 +150,7 @@ html[data-ss-sidebar="collapsed"] body > #ss-sidebar-restore:not([hidden]){
  */
 @media(max-width:650px){
  html .ss-layout-root{
-  grid-template-columns:var(--ss-sidebar-closed) minmax(0,1fr)!important;
+  display:grid!important;grid-template-columns:var(--ss-sidebar-closed) minmax(0,1fr)!important;
   width:100%!important;min-width:0!important;max-width:100%!important;
  }
  html .ss-layout-root > .ss-layout-main,
