@@ -62,6 +62,7 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
    assert(a.canvases.every(c=>c.width>210&&c.height>140),"canvas usable: "+JSON.stringify(a));
    const w=a.canvases[0].width,h=a.canvases[0].height;
    const N=a.inspect.values.ns,f=a.inspect.values.f,fs=a.inspect.values.fs;
+   if(![N,f,fs,w,h].every(Number.isFinite)||N<=1)throw new Error("Invalid graph inputs "+JSON.stringify({N,f,fs,w,h,inspect:a.inspect}));
    if(step===0||step===1||step===3){
     const n=step===0?2:step===1?1:2;
     const x=77+n/(N-1)*(w-96);
