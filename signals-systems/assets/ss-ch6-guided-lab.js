@@ -3,44 +3,54 @@
 (function(){
 "use strict";
 const experiments=[
- {values:{fs:100,f:10,ns:24},
-  en:{title:"Start with the reference signal",do:"Use f = 10 Hz, fs = 100 Hz, N = 24. Identify the solid analog curve, dashed analog curve, and black sample stems.",ask:"Do both analog curves cross the same black sample dots?",answer:"Yes. The dashed cosine is fs - f = 90 Hz. At every integer n, both give cos(2πfn/fs), even though their continuous curves differ."},
-  ko:{title:"기준 신호부터 관찰하기",do:"f = 10 Hz, fs = 100 Hz, N = 24로 설정합니다. 실선·점선·검은색 샘플을 구분하세요.",ask:"서로 다른 두 연속 신호가 검은색 샘플 점을 모두 통과하나요?",answer:"그렇습니다. 점선은 fs - f = 90 Hz입니다. 연속 파형은 달라도 정수 n에서 두 코사인의 샘플은 동일합니다."},
-  look:{en:"Watch the TOP graph: teal and dashed red curves differ between samples, but both pass through the black dots.",ko:"위쪽 그래프: 청록색 실선과 빨간 점선은 샘플 사이에서 다르지만 검은 점을 모두 통과하는지 보세요."},
-  change:{en:"Reference: f 10 Hz, fs 100 Hz, N 24",ko:"기준: f 10 Hz, fs 100 Hz, N 24"}},
- {values:{fs:100,f:40,ns:24},
-  en:{title:"Change only the analog tone",do:"Keep fs = 100 Hz and N = 24; change f from 10 to 40 Hz. Compare the shape BETWEEN sample points.",ask:"Why can 40 Hz and 60 Hz still produce the same sampled cosine?",answer:"cos(2π(100 - 40)n/100) = cos(2πn - 2π40n/100) = cos(2π40n/100) for integer n. This is cosine alias ambiguity."},
-  ko:{title:"원 신호 주파수만 바꾸기",do:"fs = 100 Hz와 N = 24는 그대로 두고 f를 10에서 40 Hz로 바꿉니다. 샘플 점 사이의 파형을 비교하세요.",ask:"40 Hz와 60 Hz의 연속 신호가 같은 코사인 샘플을 만드는 이유는?",answer:"정수 n에서 cos(2π(100 - 40)n/100) = cos(2πn - 2π40n/100) = cos(2π40n/100)이기 때문입니다."},
-  look:{en:"Watch the TOP graph after f changes from 10 to 40 Hz. Compare the continuous curves and the shared black dots.",ko:"위쪽 그래프: f가 10 → 40 Hz로 바뀐 뒤 연속 파형은 달라도 검은 샘플 점이 여전히 겹치는지 보세요."},
-  change:{en:"Only f changes: 10 → 40 Hz",ko:"f만 변경: 10 → 40 Hz"}},
- {values:{fs:100,f:40,ns:12},
-  en:{title:"Change only the visible sample count",do:"Hold f = 40 Hz and fs = 100 Hz, then decrease N to 12. Compare the top graph and the finite-record DTFT below.",ask:"Did the sampling interval change? What actually changed in the lower spectrum?",answer:"Ts = 1/fs stays 10 ms. Only the observed record length decreases; the finite-record DTFT changes shape and resolution, not its 2π periodicity."},
-  ko:{title:"관측 샘플 수만 바꾸기",do:"f = 40 Hz, fs = 100 Hz를 유지하고 N을 12로 줄입니다. 위 그래프와 아래 유한 길이 DTFT를 비교하세요.",ask:"샘플 간격도 바뀌었나요? 아래 스펙트럼은 무엇 때문에 달라졌나요?",answer:"Ts = 1/fs = 10 ms로 동일합니다. 관측 길이 N이 감소하여 유한 길이 DTFT의 모양과 분해 특성이 바뀌지만 2π 주기성은 그대로입니다."},
-  look:{en:"Compare BOTH graphs: the top shows fewer dots; the bottom spectrum changes shape. Look at Ts separately.",ko:"두 그래프 비교: 위쪽 샘플 점은 줄고 아래 스펙트럼 모양은 변합니다. Ts는 그대로인지 확인하세요."},
-  change:{en:"Only N changes: 24 → 12",ko:"N만 변경: 24 → 12"}},
- {values:{fs:160,f:40,ns:24},
-  en:{title:"Connect the evidence to digital frequency",do:"Set fs = 160 Hz, f = 40 Hz, N = 24. Read Ω/π in the metric and compare repeated parts of the bottom spectrum.",ask:"What is Ω, and why is the DTFT unchanged when Ω is replaced by Ω + 2π?",answer:"Ω = 2πf/fs = π/2 rad/sample. For integer n, exp(-j(Ω+2π)n) = exp(-jΩn), so every DTFT term—and the full DTFT—is 2π-periodic."},
-  ko:{title:"관찰 결과를 디지털 주파수와 연결하기",do:"fs = 160 Hz, f = 40 Hz, N = 24로 설정합니다. Ω/π 지표와 아래 스펙트럼의 반복 구간을 비교하세요.",ask:"Ω는 얼마인가요? Ω를 Ω + 2π로 바꿔도 DTFT가 같은 이유는?",answer:"Ω = 2πf/fs = π/2 rad/sample입니다. n이 정수이므로 exp(-j(Ω+2π)n) = exp(-jΩn)이고 DTFT의 모든 항이 2π 주기로 반복됩니다."},
-  look:{en:"Read Ω/π = 0.5 in the metric, then find the same spectral pattern one full 2π interval apart in the BOTTOM graph.",ko:"지표에서 Ω/π = 0.5를 확인하고, 아래 그래프에서 2π 간격으로 반복되는 스펙트럼을 찾으세요."},
-  change:{en:"fs: 100 → 160 Hz; f 40 Hz, N 24",ko:"fs: 100 → 160 Hz, f 40 Hz 및 N 24"}}
+ {values:{mode:"frequency",fs:100,f:10,ns:24},
+  en:{title:"Reference: CT and DT",ask:"What changes when time t becomes sample index n?",answer:"Samples occur at t=n/fs. The CT waveform is continuous; the DT graph contains only integer-index samples."},
+  ko:{title:"기준 신호: CT와 DT",ask:"연속시간 t가 샘플 인덱스 n으로 바뀌면 무엇이 달라질까요?",answer:"샘플 시점은 t=n/fs입니다. CT 파형은 연속적이고, DT 그래프는 정수 인덱스의 샘플만 나타냅니다."},
+  change:{en:"Start: f = 10 Hz, fs = 100 Hz",ko:"기준: f = 10 Hz, fs = 100 Hz"},
+  look:{en:"Compare the 0–200 ms CT wave with the first 21 DT samples.",ko:"CT 0–200 ms 파형과 DT의 처음 21개 샘플을 비교하세요."}},
+ {values:{mode:"frequency",fs:100,f:20,ns:24},
+  en:{title:"Change the signal frequency",ask:"Does the CT signal oscillate faster? What changes in x[n]?",answer:"Doubling f at fixed fs doubles CT cycles per second and doubles F=f/fs in the sampled sequence."},
+  ko:{title:"신호 주파수 f 변경",ask:"CT 파형이 더 빠르게 진동하나요? x[n]은 어떻게 변하나요?",answer:"fs를 고정하고 f를 두 배로 하면 CT 진동수와 디지털 주파수 F=f/fs가 모두 두 배가 됩니다."},
+  change:{en:"Change f only: 10 → 20 Hz",ko:"f만 변경: 10 → 20 Hz"},
+  look:{en:"Compare CT cycles and DT sample values with Step 1.",ko:"1단계와 CT 진동 횟수 및 DT 샘플값을 비교하세요."}},
+ {values:{mode:"rate",fs:160,f:20,ns:24},
+  en:{title:"Change the sampling rate",ask:"Why does x(t) stay the same while x[n] changes?",answer:"The physical CT signal still has f=20 Hz. More samples per second reduce Ts and F=f/fs, changing the DT sequence."},
+  ko:{title:"샘플링 주파수 fs 변경",ask:"x(t)는 같은데 x[n]은 왜 달라질까요?",answer:"CT 신호는 여전히 f=20 Hz입니다. 샘플 간격 Ts가 줄어 샘플링 시점과 F=f/fs가 달라지기 때문입니다."},
+  change:{en:"Keep f=20 Hz; change fs: 100 → 160 Hz",ko:"f=20 Hz 유지, fs: 100 → 160 Hz"},
+  look:{en:"CT curve stays fixed; sample dots become denser.",ko:"CT 곡선은 그대로이고 샘플 점만 더 촘촘해집니다."}},
+ {values:{mode:"alias",fs:100,f:40,ns:24},
+  en:{title:"Discover aliasing",ask:"Why do analog 40 Hz and 60 Hz cosines share every sample?",answer:"At integer n, cos(2π(100−40)n/100)=cos(2π40n/100). DTFT also repeats every 2π."},
+  ko:{title:"Aliasing 발견",ask:"40 Hz와 60 Hz의 코사인 신호는 왜 모든 샘플이 같을까요?",answer:"정수 n에서 cos(2π(100−40)n/100)=cos(2π40n/100)이며, DTFT도 2π 주기로 반복됩니다."},
+  change:{en:"Compare 40 and 60 Hz at fs=100 Hz",ko:"fs=100 Hz에서 40 Hz와 60 Hz 비교"},
+  look:{en:"Look for shared black dots, then repeated DTFT peaks.",ko:"검은 샘플 점의 일치와 DTFT 스펙트럼 반복을 찾으세요."}}
 ];
 let index=0, mode="guided", revealed=false, listener=null;
 function local(en,ko){const v=window.SSContentModel?.mode?.()||"mixed";return v==="en"?en:v==="ko"?ko:en+" / "+ko;}
 function vals(){
  const native=(typeof state!=="undefined"&&state.periodic)||window.__dtftApp?.state?.periodic||{};
- return Object.fromEntries(["fs","f","ns"].map(k=>{
+ const keys=["mode","fs","f","ns"];
+ return Object.fromEntries(keys.map(k=>{
   const input=document.getElementById("ctrl_"+k);
-  const value=input?Number(input.value):Number(native[k]);
-  return [k,Number.isFinite(value)?value:NaN];
+  const raw=input?input.value:native[k];
+  const value=k==="mode"?String(raw||"frequency"):Number(raw);
+  return [k,value];
  }));
 }
-function matches(){const v=vals(),p=experiments[index].values;return Object.keys(p).every(k=>v[k]===p[k]);}
+function matches(){
+ const current=vals(),preset=experiments[index].values;
+ return Object.keys(preset).every(k=>current[k]===preset[k]);
+}
 function apply(){
- const p=experiments[index].values;
- for(const [k,v] of Object.entries(p)){
-  if(typeof state!=="undefined"&&state.periodic)state.periodic[k]=v;
-  const input=document.getElementById("ctrl_"+k);
-  if(input){input.value=String(v);input.dispatchEvent(new Event("input",{bubbles:true}));}
+ const preset=experiments[index].values;
+ if(typeof state!=="undefined"&&state.periodic){
+  Object.assign(state.periodic,preset);
+  // The native frequency foundation changes plot meanings when mode changes.
+  // Rebuild controls and plots once so the experiment and guide stay synchronized.
+  if(typeof renderModule==="function"){renderModule();return;}
+ }
+ for(const [key,value] of Object.entries(preset)){
+  const input=document.getElementById("ctrl_"+key);
+  if(input){input.value=String(value);input.dispatchEvent(new Event("input",{bubbles:true}));}
  }
  paint();
 }
@@ -55,14 +65,14 @@ function paint(){
  (guided?'<div class="ss6-gl-body"><div class="ss6-gl-progress" aria-label="'+local("Experiment steps","실습 단계")+'">'+experiments.map((_,i)=>'<button type="button" data-gl-step="'+i+'" aria-current="'+(i===index?"step":"false")+'" aria-label="'+local("Experiment ","실험 ")+(i+1)+'">'+(i+1)+'</button>').join("")+'</div><span class="ss6-gl-count">'+local("EXPERIMENT ","실험 ")+(index+1)+' / 4</span><h3>'+copy("title")+'</h3><p class="ss6-gl-change"><strong>'+local("Change","변경")+'</strong> · '+info("change")+'</p></div>':
  '<p class="ss6-gl-free">'+local("Use the sliders below and compare both graphs.","아래 슬라이더로 자유롭게 실험하고 두 그래프를 비교하세요.")+'</p>');
  if(check)check.innerHTML=guided?
- '<p class="ss6-gl-info"><span class="'+(correct?"ss6-gl-match":"ss6-gl-mismatch")+'">'+(correct?local("Values ready","실험값 준비됨"):local("Values changed","설정값 변경됨"))+'</span> · f = '+v.f+' Hz, fs = '+v.fs+' Hz, N = '+v.ns+'</p>'+
+ '<p class="ss6-gl-info"><span class="'+(correct?"ss6-gl-match":"ss6-gl-mismatch")+'">'+(correct?local("Ready","준비 완료"):local("Apply the step settings","단계 조건 적용 필요"))+'</span></p>'+
  '<p class="ss6-gl-target"><strong>'+local("Observe","관찰")+'</strong> · '+info("look")+'</p>'+
  '<p class="ss6-gl-question"><strong>'+local("Think","생각하기")+'</strong> · '+copy("ask")+'</p>'+
  (revealed?'<p class="ss6-gl-answer" role="status"><strong>'+local("Explanation","해설")+'</strong> · '+copy("answer")+'</p>':'')+
  '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Apply settings","조건 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide answer","해설 닫기"):local("Check answer","해설 보기"))+'</button><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===3?local("Restart","처음부터"):local("Next","다음"))+'</button></div>':'';
  document.querySelectorAll("#wrap_fs,#wrap_f,#wrap_ns").forEach(el=>el.classList.remove("ss6-gl-focus","ss6-gl-target-control"));
  document.querySelectorAll("#plot0,#plot1").forEach(el=>el.classList.toggle("ss6-gl-focus",guided));
- const keys=[[],["f"],["ns"],["fs","ns"]][index];
+ const keys=[["f","fs"],["f"],["fs"],["f","fs","ns"]][index];
  if(guided)keys.forEach(k=>document.getElementById("wrap_"+k)?.classList.add("ss6-gl-target-control"));
  document.querySelector(".ss6-guided-embedded")?.classList.toggle("ss6-guided-free",!guided);
  window.SS6GuidedLab?.refreshPlots?.();
