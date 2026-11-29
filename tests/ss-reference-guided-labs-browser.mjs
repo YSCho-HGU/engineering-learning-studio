@@ -10,7 +10,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(l=>localStorage.setItem('els-language',l),language);
   await page.goto(base+'/chapter'+ch+'.html',{waitUntil:'domcontentloaded'});
-  await page.locator('[data-nav]').nth(target).click();
+  await page.locator('[data-nav]').nth(target).evaluate(el=>el.click());
   await page.locator('[data-ss-ref-guide="predict"]').waitFor({timeout:12000});
   await page.locator('[data-ss-ref-guide="review"] input[type=radio]').first().waitFor();
   const cards=await page.locator('[data-ss-ref-guide]').count();
