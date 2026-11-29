@@ -4,11 +4,15 @@ on:
     paths:
       - 'signals-systems/chapter[1-8].html'
       - 'signals-systems/assets/ss-content-model.js'
+      - 'signals-systems/assets/ss-guided-learning-prompts.js'
+      - 'signals-systems/assets/ss-guided-lab-controller.js'
+      - 'signals-systems/assets/ss-ch567-authored.js'
       - 'tests/ss-ui-language-guard.mjs'
       - 'tests/ss-ui-language-baseline.json'
       - 'tests/ss-unpaired-authoring-baseline.json'
       - 'tests/ss-content-locale-smoke.mjs'
       - 'tests/ss-all-pairs-smoke.mjs'
+      - 'tests/ss-guided-education-check.mjs'
       - 'tests/ss-legacy-translation-pairs.json'
       - '.github/workflows/ss-ui-language-guard.yml'
   push:
@@ -34,3 +38,5 @@ jobs:
         run: node tests/ss-content-locale-smoke.mjs
       - name: Verify all 407 authored pairs in three modes
         run: node tests/ss-all-pairs-smoke.mjs
+      - name: Verify lesson-specific Guided Lab actions and observations
+        run: node tests/ss-guided-education-check.mjs
