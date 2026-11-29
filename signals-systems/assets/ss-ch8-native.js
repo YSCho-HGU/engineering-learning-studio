@@ -10,8 +10,10 @@ function stored(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return
 function updateProgress(){
  const saved=stored(),lab=active(),id='8:'+lab;
  const num=$('ss8-progress-count'),mark=$('ss8-mark-reviewed');
- if(num)num.textContent='My Lab Progress · '+saved.filter(x=>/^[1-8]:[1-9]\d*$/.test(x)).length+'/'+TOTAL;
- if(mark){mark.textContent=saved.includes(id)?'Undo reviewed · 확인 취소':'Mark lab reviewed · 학습 확인';mark.setAttribute('aria-pressed',String(saved.includes(id)))}
+ const mode=window.ELSLanguage?.get?.()||'mixed';
+ const pick=(en,ko)=>mode==='en'?en:mode==='ko'?ko:en+' / '+ko;
+ if(num)num.textContent=pick('My Lab Progress','내 학습 진행도')+' · '+saved.filter(x=>/^[1-8]:[1-9]\\d*$/.test(x)).length+'/'+TOTAL;
+ if(mark){mark.textContent=saved.includes(id)?pick('Undo reviewed','학습 확인 취소'):pick('Mark lab reviewed','학습 확인');mark.setAttribute('aria-pressed',String(saved.includes(id)))}
 }
 /* Predict is a learning introduction, not a fixed-length prompt.
    Keep Background and Prediction separate from the 2/3 experiment row. */
@@ -26,6 +28,35 @@ const PREDICT=[
  {en:"A digital sensor smoother uses y[n] = ay[n−1] + (1−a)x[n]. The delay y[n−1] represents the stored state from the previous sample. Changing a trades faster tracking for greater noise suppression. The simulated sensor signal changes level at n = 12.",ko:"디지털 센서 평활 필터는 y[n] = ay[n−1] + (1−a)x[n]을 사용합니다. y[n−1]은 직전 표본의 저장된 상태를 뜻합니다. a를 변경하면 변화 추적 속도와 잡음 억제 성능 사이의 관계를 확인할 수 있습니다. 모의 센서 신호는 n = 12에서 값이 변합니다.",qen:"Compare a = 0.9 with a = 0.3. Which one better suppresses high-frequency noise, and which one responds faster to the step?",qko:"a = 0.9와 a = 0.3을 비교하면 어느 쪽이 고주파 잡음을 더 억제하고, 어느 쪽이 계단 변화에 더 빠르게 반응할까요?"}
 ];
 
+function localizeChrome(){
+ const mode=window.ELSLanguage?.get?.()||'mixed';
+ const pick=(en,ko)=>mode==='en'?en:mode==='ko'?ko:en+' / '+ko;
+ const fields=[
+  ['.ss8-sidebar-title','LEARNING EXPERIMENTS','학습 주제'],
+  ['.ss8-chapter-lead .eyebrow','INTERACTIVE EXPERIMENT','대화형 실습'],
+  ['.ss8-key-label','KEY RELATION','핵심 관계식'],
+  ['.ss8-stage-observe .hint','Axes and units are labeled. ROC boundaries are excluded.','좌표축과 단위를 표시합니다. ROC 경계는 포함하지 않습니다.'],
+  ['.ss8-derivation .deriv-top .eyebrow','STEP-BY-STEP MATH','단계별 수식 유도'],
+  ['.ss8-derivation .deriv-top h3','Guided Derivation','수식 유도'],
+  ['.ss8-interpret .reading .eyebrow','GRAPH INTERPRETATION','그래프 해석'],
+  ['.ss8-interpret .reading h3','What does this graph mean?','이 그래프가 의미하는 것은?'],
+  ['.ss8-interpret #check > b','CHECK YOURSELF','이해도 확인'],
+  ['#check-toggle','Show / Hide answer','정답 보기 / 숨기기'],
+  ['#prev','Previous step','이전 단계'],
+  ['#next','Next step','다음 단계'],
+  ['#reset','Reset','초기화'],
+  ['.ss8-progress > small','Self-reported progress; not a grade','학습자가 표시한 진행도이며 성적이 아닙니다'],
+  ['.foot','Learning model; all calculations run in your browser.','교육용 모델이며 계산은 브라우저에서 실행됩니다.']
+ ];
+ for(const [selector,en,ko] of fields){
+  const node=document.querySelector(selector);
+  if(node)node.textContent=pick(en,ko);
+ }
+ const all=$('all');
+ if(all){const expanded=!!document.querySelector('#step-num')?.textContent?.includes('All');
+  all.textContent=pick(expanded?'Show one step':'Reveal all steps',expanded?'한 단계만 보기':'모든 단계 보기');
+ }
+}
 function refresh(){
  const lab=active();
  document.querySelectorAll('#nav [data-exp]').forEach((button,i)=>{
@@ -68,6 +99,7 @@ function refresh(){
   prompt.innerHTML=p?'<div class="ss8-predict-background"><strong>'+(mode==='en'?'Background':mode==='ko'?'학습 배경':'Background / 학습 배경')+'</strong>'+prose(p.en,p.ko)+(p.math?'<div class="ss8-latex" data-latex="'+esc(p.math)+'"></div>':'')+'</div><div class="ss8-predict-task"><strong>'+(mode==='en'?'Predict':mode==='ko'?'먼저 예측해 보세요':'Predict / 먼저 예측해 보세요')+'</strong>'+prose(p.qen,p.qko)+'</div>':'';
  }
  updateProgress();
+ localizeChrome();
  try{history.replaceState(null,'',location.pathname+location.search+'#lab='+lab)}catch(_){}
  document.dispatchEvent(new CustomEvent('ss-ch8-experiment-change',{detail:{lesson:lab}}));
 }
@@ -87,6 +119,7 @@ function setup(){
   window.ELSLanguage.subscribe(mode=>{document.documentElement.dataset.elsLanguage=mode;refresh()});
  }
  window.addEventListener('storage',e=>{if(e.key===KEY)updateProgress()});
+ document.addEventListener('ss-ch8-content-rendered',()=>queueMicrotask(localizeChrome));
  const initial=Number((location.hash.match(/lab=(\d+)/)||[])[1]);
  if(initial>=1&&initial<=8&&initial!==1)window.SSChapter8.openExperiment(initial);
  refresh();
