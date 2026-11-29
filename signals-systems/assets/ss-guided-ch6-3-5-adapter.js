@@ -23,8 +23,13 @@ for(const id of ["phase","filter"]){
   read,
   matches:preset=>Object.entries(preset).every(([k,v])=>state[id][k]===v),
   apply:preset=>{
-   Object.assign(state[id],preset);
-   if(active===id)renderModule();
+   if(active!==id)return;
+   for(const [key,value] of Object.entries(preset)){
+    const el=document.getElementById("ctrl_"+key);
+    if(!el)continue;
+    el.value=String(value);
+    el.dispatchEvent(new Event("input",{bubbles:true}));
+   }
   },
   annotate:()=>{}, // native plots provide grounded data; no fabricated pixel rings
   onPaint:()=>{} // native requestUpdate is already bound to actual sliders
