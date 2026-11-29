@@ -1,0 +1,8 @@
+/* Authored language copy – avoid nested paragraphs and mixed sentence fragments. */
+.ss-authored-predict-question{margin:12px 0;padding:12px 14px;border:1px solid var(--els-border,#aabac4);border-radius:9px;min-width:0;max-width:100%;background:var(--els-surface-alt,transparent)}
+[data-ss-authored]{display:block;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.7;color:inherit}
+[data-ss-authored]+[data-ss-authored]{margin-top:8px;padding-top:8px;border-top:1px solid var(--els-border,#aabac4)}
+.ss-authored-predict-question [data-ss-authored]{margin:0}
+.ss-authored-predict-question [data-ss-authored]+[data-ss-authored]{margin-top:9px}
+#intro [data-ss-authored],.heading > p [data-ss-authored]{line-height:1.75}
+@media(max-width:650px){.ss-authored-predict-question{padding:10px 12px}}
