@@ -26,11 +26,22 @@ const experiments=[
 ];
 let index=0, mode="guided", revealed=false, listener=null;
 function local(en,ko){const v=window.SSContentModel?.mode?.()||"mixed";return v==="en"?en:v==="ko"?ko:en+" / "+ko;}
-function vals(){return Object.fromEntries(["fs","f","ns"].map(k=>[k,Number(document.getElementById("ctrl_"+k)?.value)]));}
+function vals(){
+ const native=(typeof state!=="undefined"&&state.periodic)||window.__dtftApp?.state?.periodic||{};
+ return Object.fromEntries(["fs","f","ns"].map(k=>{
+  const input=document.getElementById("ctrl_"+k);
+  const value=input?Number(input.value):Number(native[k]);
+  return [k,Number.isFinite(value)?value:NaN];
+ }));
+}
 function matches(){const v=vals(),p=experiments[index].values;return Object.keys(p).every(k=>v[k]===p[k]);}
 function apply(){
  const p=experiments[index].values;
- for(const [k,v] of Object.entries(p)){const input=document.getElementById("ctrl_"+k);if(!input)continue;input.value=String(v);input.dispatchEvent(new Event("input",{bubbles:true}));}
+ for(const [k,v] of Object.entries(p)){
+  if(typeof state!=="undefined"&&state.periodic)state.periodic[k]=v;
+  const input=document.getElementById("ctrl_"+k);
+  if(input){input.value=String(v);input.dispatchEvent(new Event("input",{bubbles:true}));}
+ }
  paint();
 }
 function paint(){
