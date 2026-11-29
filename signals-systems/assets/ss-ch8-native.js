@@ -5,6 +5,7 @@ const KEY='els-ss-lab-progress-v1';
 const TOTAL=62;
 const $=id=>document.getElementById(id);
 const names=['Z-Transform & ROC','Right- vs Left-Sided Signals','Two-Sided ROC','Inverse Z: Partial Fractions','Poles & Frequency Response','FIR Zero Cancellation','BIBO Stability & ROC','IIR Sensor Smoothing'];
+const namesKo=['Z 변환과 ROC','오른쪽·왼쪽 수열','양쪽 수열과 ROC','부분분수 역 Z 변환','극점과 주파수 응답','FIR 영점 상쇄','BIBO 안정성과 ROC','IIR 센서 평활화'];
 function active(){return window.SSChapter8?.currentExperiment||1}
 function stored(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x.filter(v=>typeof v==='string'):[]}catch{return[]}}
 function updateProgress(){
@@ -75,6 +76,8 @@ function refresh(){
    title.appendChild(heading);if(topic)title.appendChild(topic);
    button.appendChild(title);
   }
+  const navLabel=button.querySelector('.ss8-lab-label strong');
+  if(navLabel){const langNow=window.ELSLanguage?.get?.()||'mixed';navLabel.textContent=langNow==='ko'?namesKo[i]:langNow==='en'?names[i]:names[i]+' / '+namesKo[i]}
  });
  const lang=window.ELSLanguage?.get?.()||'mixed';
  const stageTitles=[
