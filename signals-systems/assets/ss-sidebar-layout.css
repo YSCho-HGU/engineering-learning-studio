@@ -166,3 +166,24 @@ html[data-ss-sidebar="collapsed"] body > #ss-sidebar-restore:not([hidden]){
   box-shadow:8px 0 20px rgba(0,0,0,.16)!important;
  }
 }
+
+
+/* Mobile equation readability: never crop a long KaTeX/MathML line.
+ * Keep actual symbol size legible and let students horizontally swipe formula cards. */
+@media(max-width:650px){
+ html .ss-layout-root :is(.hero-callout,.formula,.ss-found-math,.deriv-math){
+  min-width:0!important;max-width:100%!important;
+ }
+ html .ss-layout-root :is(.hero-callout .formula,#formula,.deriv-math){
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;
+  touch-action:pan-x pan-y;
+  scrollbar-width:thin;
+ }
+ html .ss-layout-root .hero-callout{align-items:stretch!important}
+ html .ss-layout-root .hero-callout .formula{display:block!important;width:100%!important}
+ html .ss-layout-root .katex-display{
+  max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-width:thin;
+ }
+}
