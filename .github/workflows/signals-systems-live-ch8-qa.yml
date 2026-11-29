@@ -1,0 +1,36 @@
+name: Live Studio Chapter 8 language QA
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'signals-systems/tests/ss-live-ch8-language-e2e.mjs'
+      - '.github/workflows/signals-systems-live-ch8-qa.yml'
+concurrency:
+  group: ss-live-ch8-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  deployed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: signals-systems
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect actual deployed Chapter 8 in Chromium
+        run: npm run qa:live-ch8
+      - name: Upload live screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-ch8-language-evidence
+          path: signals-systems/qa-live-ch8-language/
+          retention-days: 14
+          if-no-files-found: ignore
