@@ -61,6 +61,7 @@ function paint(){
  document.querySelectorAll("#wrap_fs,#wrap_f,#wrap_ns,#plot0,#plot1").forEach(el=>el.classList.toggle("ss6-gl-focus",guided));
  paintNearGraphs();
  window.SS6GuidedLab?.refreshPlots?.();
+ requestAnimationFrame(()=>{if(document.getElementById("ss6-guided-root"))annotate(vals());});
 }
 
 function paintNearGraphs(){
