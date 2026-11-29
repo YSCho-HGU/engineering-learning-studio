@@ -7,6 +7,8 @@ on:
       - 'signals-systems/assets/ss-guided-lab-controller.js'
       - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
       - 'signals-systems/assets/ss-content-model.js'
+      - 'signals-systems/assets/ss-sidebar-layout.css'
+      - 'signals-systems/assets/ss-common-header.css'
       - 'tests/ss-browser-e2e.mjs'
       - 'tests/ss-visual-layout-audit.mjs'
       - '.github/workflows/ss-browser-e2e.yml'
