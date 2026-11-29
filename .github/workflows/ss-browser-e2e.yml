@@ -12,6 +12,7 @@ on:
       - 'tests/ss-browser-e2e.mjs'
       - 'tests/ss-reference-guided-labs-browser.mjs'
       - 'signals-systems/assets/ss-reference-guided-labs.js'
+      - 'signals-systems/assets/ss-transfer-verification.js'
       - 'tests/ss-visual-layout-audit.mjs'
       - '.github/workflows/ss-browser-e2e.yml'
   workflow_dispatch:
