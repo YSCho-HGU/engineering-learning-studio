@@ -79,3 +79,16 @@ html body canvas.ss6-gl-focus{outline:1px solid var(--els-border,#69756e);outlin
 @media(max-width:700px){
  .figure .ss6-gl-visual-note{font-size:11px;padding:5px 7px}
 }
+
+/* Stable SVG focus markers follow the canvas rect but do not modify Canvas data,
+   layout height, pointer interactions or the graph's device-pixel-ratio. */
+.figure:has(> .ss6-gl-svg-overlay){position:relative}
+.figure > .ss6-gl-svg-overlay{
+ position:absolute;
+ display:block;
+ overflow:visible;
+ pointer-events:none;
+ z-index:2;
+ max-width:none;
+ height:auto;
+}
