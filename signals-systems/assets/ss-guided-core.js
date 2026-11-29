@@ -10,6 +10,13 @@ const local=(en,ko)=>{
 function build(config,adapter){
  if(!config?.experiments?.length||!adapter)throw Error("Guided Lab configuration or adapter missing");
  const steps=config.experiments;
+ const dom={
+  root:adapter.dom?.root||"ss6-guided-root",
+  check:adapter.dom?.check||"ss6-guided-check",
+  host:adapter.dom?.host||".ss6-guided-embedded",
+  more:adapter.dom?.more||"ss6-control-more"
+ };
+ const byId=id=>document.getElementById(id);
  let index=0,mode="guided",expanded=false,revealed=false,selected="",verified=false,prediction="";
  let container=null,cleanup=null,renderToken=0;
  const selectedByStep=new Map();
@@ -17,8 +24,8 @@ function build(config,adapter){
  const phrase=p=>local(p?.en||"",p?.ko||"");
  const step=()=>steps[index];
  function paint(){
-  const root=document.getElementById("ss6-guided-root"),check=document.getElementById("ss6-guided-check");
-  const host=document.querySelector(".ss6-guided-embedded");
+  const root=byId(dom.root),check=byId(dom.check);
+  const host=document.querySelector(dom.host);
   if(!root||!check||!host)return;
   const guided=mode==="guided",s=step(),v=adapter.read(),matches=adapter.matches(s.values);
   host.classList.toggle("ss6-guided-free",!guided);
@@ -47,10 +54,10 @@ function build(config,adapter){
    '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Set example values","예제값 적용")+'</button><button type="button" data-gl-verify '+(!selected?"disabled":"")+'>'+local("Check choice","선택 확인")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide explanation","해설 닫기"):local("Show explanation","해설 보기"))+'</button><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===steps.length-1?local("Restart","처음부터"):local("Next","다음"))+'</button></div>':
    "";
   const focusKeys=s.focus||[];
-  for(const key of ["f","fs","ns"])document.getElementById("wrap_"+key)?.classList.toggle("ss6-gl-target-control",guided&&focusKeys.includes(key));
-  const more=document.getElementById("ss6-control-more");
+  for(const key of adapter.controlKeys||["f","fs","ns"])adapter.controlWrap?.(key)?.classList.toggle("ss6-gl-target-control",guided&&focusKeys.includes(key));
+  const more=byId(dom.more);
   if(more){
-   const rest=Object.entries({f:"f",fs:"fs",ns:"N"}).filter(([k])=>!focusKeys.includes(k)&&document.getElementById("ctrl_"+k));
+   const rest=Object.entries(adapter.controlLabels||{f:"f",fs:"fs",ns:"N"}).filter(([k])=>!focusKeys.includes(k)&&adapter.controlInput?.(k));
    more.innerHTML=guided&&rest.length?
     '<span>'+local("Other values","그 외 설정")+': '+rest.map(([k,label])=>label+" = "+htmlEscape(v[k])+(k==="ns"?"":" Hz")).join(" · ")+'</span> <button type="button" data-gl-more aria-expanded="'+expanded+'">'+(expanded?local("Hide extras","추가 변수 접기"):local("Show extras","추가 변수 펼치기"))+'</button>':"";
   }
@@ -65,7 +72,8 @@ function build(config,adapter){
   paint();
  }
  function handleClick(e){
-  const button=e.target.closest?.("#ss6-guided-root button,#ss6-guided-check button,#ss6-control-more button");
+  const button=e.target.closest?.("button");
+  if(button&&![byId(dom.root),byId(dom.check),byId(dom.more)].some(el=>el?.contains(button)))return;
   if(!button)return;
   if(button.hasAttribute("data-gl-mode")){mode=button.dataset.glMode;expanded=false;revealed=false;paint();}
   else if(button.hasAttribute("data-gl-more")){expanded=!expanded;paint();}
@@ -88,10 +96,10 @@ function build(config,adapter){
  }
  function handleInput(e){
   if(e.target?.matches?.("[data-gl-prediction]")){prediction=e.target.value;return;}
-  if(e.target?.matches?.("#ctrl_fs,#ctrl_f,#ctrl_ns"))paint();
+  if(adapter.isControlInput?.(e.target))paint();
  }
  function mount(){
-  if(!document.getElementById("ss6-guided-root"))return;
+  if(!byId(dom.root))return;
   if(!cleanup){
    document.addEventListener("click",handleClick);
    document.addEventListener("change",handleChange);
