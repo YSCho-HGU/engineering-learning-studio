@@ -51,7 +51,9 @@ let queued=false;
 function queue(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh()})}
 function start(){
  refresh();
- const body=document.querySelector('main')||document.body;
+ // Chapters 2-4 replace the entire app (including <main>) on navigation.
+ // Observe the stable body instead of an ephemeral main element.
+ const body=document.body;
  const observer=new MutationObserver(muts=>{
   if(muts.every(m=>[...m.addedNodes,...m.removedNodes].every(n=>n.nodeType===1&&n.matches?.('[data-ss-coach]'))))return;
   queue();
