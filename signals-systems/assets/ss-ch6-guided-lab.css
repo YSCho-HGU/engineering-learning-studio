@@ -28,3 +28,12 @@
 html body #wrap_fs.ss6-gl-focus,html body #wrap_f.ss6-gl-focus,html body #wrap_ns.ss6-gl-focus{outline:1px solid var(--els-link,#6dc8ac);outline-offset:3px;border-radius:6px}
 html body canvas.ss6-gl-focus{outline:1px solid var(--els-border,#69756e);outline-offset:2px}
 @media(max-width:700px){#ss6-guided-root{padding:12px}.ss6-gl-head{align-items:flex-start}.ss6-gl-modes{width:100%}.ss6-gl-modes button{flex:1}.ss6-gl-spacer{flex-basis:100%;height:0}.ss6-gl-actions button{flex:1 1 auto}}
+
+/* Student reading sequence: changed condition -> action -> graph target -> reasoning. */
+.ss6-gl-change,.ss6-gl-target{margin:9px 0;padding:10px 12px;border-radius:9px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+.ss6-gl-change{border:1px solid var(--els-border,#69756e);color:var(--els-ink,#f0f4f1)}
+.ss6-gl-target{border-left:3px solid var(--els-link,#6dc8ac);background:var(--els-surface-alt,#28362f)}
+.ss6-gl-foot{margin:9px 0 0;font-size:12px;line-height:1.5;color:var(--els-muted,#adbdb4)}
+.ss6-gl-info{line-height:1.6}
+#ss6-guided-root .ss6-gl-actions button{white-space:normal}
+@media(max-width:700px){.ss6-gl-change,.ss6-gl-target,.ss6-gl-instruction,.ss6-gl-question,.ss6-gl-answer{padding:9px 10px;margin:7px 0}.ss6-gl-foot{margin-top:10px}}
