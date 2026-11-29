@@ -17,7 +17,7 @@ let checked=0;
 for(const item of pairs){
  for(const mode of ['en','ko','mixed']){
   selected=mode;
-  const expected=mode==='en'?item.en:mode==='ko'?item.ko:item.en+' · '+item.ko;
+  const expected=mode==='en'?item.en:mode==='ko'?item.ko:(item.en===item.ko?item.en:item.en+' · '+item.ko);
   const value=api.pair(item.en,item.ko);
   if(value!==expected)throw Error('Direct pair mismatch: chapter '+item.chapter+' '+item.source+' '+mode);
   // Match the runtime pattern used by migrated chapter source:
