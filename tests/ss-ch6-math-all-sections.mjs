@@ -48,7 +48,9 @@ for(const config of [{name:"desktop",width:1366,dpr:1},{name:"mobile",width:390,
  try{
   await page.goto(base+"/signals-systems/chapter6.html",{waitUntil:"load",timeout:45000});
   for(const module of modules){
-   await page.locator('[data-nav="'+module+'"]').click();
+   // The original sidebar is deliberately collapsed on mobile; invoke the same
+   // registered navigation action without assuming the sidebar button is visible.
+   await page.evaluate(id=>document.querySelector('[data-nav="'+id+'"]')?.click(),module);
    await page.waitForTimeout(350);
    const initial=await inspect(page);
    assert(initial.graphCount>=(module==="phase"||module==="fft"?3:2),module+" graph count");
@@ -69,6 +71,8 @@ for(const config of [{name:"desktop",width:1366,dpr:1},{name:"mobile",width:390,
      await page.waitForTimeout(150);
      const cur=await inspect(page);
      assert(cur.formula.rendered&&!cur.formula.error&&!cur.formula.latex.includes("\\fr0."),kind+" formula "+JSON.stringify(cur.formula));
+     const expectedKind={impulse:"=1",shift:"e^{-j",exp:"\\frac1",rect:"\\frac{\\sin",sym:"\\frac{"};
+     assert(cur.formula.latex.includes(expectedKind[kind]),"formula must change with transform pair "+kind+" "+cur.formula.latex);
      steps.push({module,kind,latex:cur.formula.latex});
     }
     await page.locator("#ctrl_showphase").selectOption("phase");await page.waitForTimeout(150);
