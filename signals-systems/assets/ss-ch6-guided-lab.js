@@ -45,11 +45,30 @@ function paint(){
  '<div class="ss6-gl-info"><span>'+local("Now","현재")+' · f = '+v.f+' Hz · fs = '+v.fs+' Hz · N = '+v.ns+'</span><span class="'+(correct?"ss6-gl-match":"ss6-gl-mismatch")+'">'+(correct?local("Ready: values match","준비 완료: 설정 일치"):local("Values differ from this step","현재 단계의 조건과 다름"))+'</span></div>'+
  '<p class="ss6-gl-target"><strong>'+local("2 · Look here","2 · 여기 관찰")+'</strong> · '+info("look")+'</p><p class="ss6-gl-question"><strong>'+local("3 · Think first","3 · 먼저 생각하기")+'</strong> · '+copy("ask")+'</p>'+
  (revealed?'<p class="ss6-gl-answer" role="status"><strong>'+local("4 · Explanation","4 · 해설")+'</strong> · '+copy("answer")+'</p>':'')+
- '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Set experiment values","실험값 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide explanation","해설 닫기"):local("Check my thinking","생각 확인하기"))+'</button><span class="ss6-gl-spacer"></span><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===experiments.length-1?local("Start again","처음부터"):local("Next experiment","다음 실험"))+'</button></div><p class="ss6-gl-foot">'+local("Next automatically applies its values. The original Change–Observe graphs and Step 4 derivation remain below.","다음 실험을 누르면 값이 자동 적용됩니다. 기존 Change·Observe 그래프와 4번 수식 유도는 아래에 그대로 있습니다.")+'</p></div>':
+ '<div class="ss6-gl-actions"><button type="button" data-gl-see-graphs>'+local("See graphs below","아래 그래프 관찰")+'</button><button type="button" data-gl-apply>'+local("Set experiment values","실험값 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide explanation","해설 닫기"):local("Check my thinking","생각 확인하기"))+'</button><span class="ss6-gl-spacer"></span><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===experiments.length-1?local("Start again","처음부터"):local("Next experiment","다음 실험"))+'</button></div><p class="ss6-gl-foot">'+local("Next automatically applies its values. The original Change–Observe graphs and Step 4 derivation remain below.","다음 실험을 누르면 값이 자동 적용됩니다. 기존 Change·Observe 그래프와 4번 수식 유도는 아래에 그대로 있습니다.")+'</p></div>':
  '<p class="ss6-gl-free">'+local("Adjust any slider and compare the same original graphs. Returning to Guided Lab does not erase your settings until you apply an experiment.","기존 슬라이더를 자유롭게 조절하여 그래프를 비교하세요. 따라 하기로 돌아와도 실험값 적용 전까지 현재 설정은 유지됩니다.")+'</p>');
  document.querySelectorAll("#wrap_fs,#wrap_f,#wrap_ns,#plot0,#plot1").forEach(el=>el.classList.toggle("ss6-gl-focus",guided));
+ paintNearGraphs();
 }
 
+function paintNearGraphs(){
+ const near=document.getElementById("ss6-guided-near-plots");
+ if(!near)return;
+ const guided=mode==="guided",d=experiments[index],ok=matches();
+ near.hidden=!guided;
+ if(!guided){near.innerHTML="";return;}
+ const detail=local(d.look.en,d.look.ko);
+ near.innerHTML='<div class="ss6-gl-near-heading"><span class="ss6-gl-count">'+local("GUIDED LAB · STEP ","따라 하기 · 단계 ")+(index+1)+' / '+experiments.length+'</span><strong>'+local(d.en.title,d.ko.title)+'</strong></div>'+
+ '<p class="ss6-gl-near-observe"><strong>'+local("Observe now","지금 관찰할 내용")+'</strong> · '+detail+'</p>'+
+ '<p class="ss6-gl-near-status">'+(ok?local("Current values match this experiment.","현재 설정값이 이 실험과 일치합니다."):local("Values have changed. You can apply this experiment again.","설정값이 달라졌습니다. 실험값을 다시 적용할 수 있습니다."))+'</p>'+
+ '<div class="ss6-gl-near-actions"><button type="button" data-gl-near="guide">'+local("Full guide","전체 안내")+'</button><button type="button" data-gl-near="apply">'+local("Apply values","실험값 적용")+'</button><button type="button" data-gl-near="prev" '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-near="next">'+(index===experiments.length-1?local("Start again","처음부터"):local("Next","다음"))+'</button></div>';
+}
+function nearScroll(target){
+ const el=document.getElementById(target);
+ if(!el)return;
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+}
 function mount(){
  const root=document.getElementById("ss6-guided-root");
  if(!root)return;
@@ -63,9 +82,18 @@ document.addEventListener("click",e=>{
  if(b.hasAttribute("data-gl-mode")){mode=b.dataset.glMode;revealed=false;paint();}
  else if(b.hasAttribute("data-gl-step")){index=Number(b.dataset.glStep);revealed=false;apply();}
  else if(b.hasAttribute("data-gl-apply"))apply();
+ else if(b.hasAttribute("data-gl-see-graphs"))nearScroll("ss6-guided-near-plots");
  else if(b.hasAttribute("data-gl-reveal")){revealed=!revealed;paint();}
  else if(b.hasAttribute("data-gl-prev")){index=Math.max(0,index-1);revealed=false;apply();}
  else if(b.hasAttribute("data-gl-next")){index=(index+1)%experiments.length;revealed=false;apply();}
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest?.("#ss6-guided-near-plots button");if(!b)return;
+ const action=b.dataset.glNear;
+ if(action==="guide"){nearScroll("ss6-guided-root");return;}
+ if(action==="apply"){apply();return;}
+ if(action==="prev"){index=Math.max(0,index-1);revealed=false;apply();return;}
+ if(action==="next"){index=(index+1)%experiments.length;revealed=false;apply();}
 });
 document.addEventListener("els-language-change",()=>{if(document.getElementById("ss6-guided-root"))paint();});
 window.SS6GuidedLab={mount,inspect:()=>({mode,index,values:vals(),matches:matches()})};
