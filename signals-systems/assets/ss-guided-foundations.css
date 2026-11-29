@@ -1,0 +1,51 @@
+/* Shared Embedded Guided Lab 2.0 for Chapter 2 and 3.
+   Native plot sizes, coordinate systems and section navigation remain unchanged. */
+.ss-foundation-guided{min-width:0}
+.ss-foundation-guided .controls,.ss-foundation-guided .body-col{min-width:0}
+.ss-foundation-guided #ss6-guided-root{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line,#ccdce5);min-width:0}
+.ss-foundation-guided #ss6-guided-root *,.ss-foundation-guided #ss6-guided-check *{box-sizing:border-box}
+.ss-foundation-guided .ss6-gl-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ss-foundation-guided .ss6-gl-head strong{font-size:14px}
+.ss-foundation-guided .ss6-gl-modes{display:flex;gap:5px}
+.ss-foundation-guided #ss6-guided-root button,.ss-foundation-guided #ss6-guided-check button{border:1px solid var(--line,#ccdce5);border-radius:7px;background:var(--paper,#fff);color:var(--ink,#173046);font-size:12px;padding:6px 9px;min-height:34px;line-height:1.4;cursor:pointer}
+.ss-foundation-guided button[aria-pressed=true],.ss-foundation-guided button[aria-current=step]{border-color:var(--a,#0e8491)!important;box-shadow:inset 0 -2px var(--a,#0e8491)}
+.ss-foundation-guided button:disabled{opacity:.48;cursor:default}
+.ss-foundation-guided .ss6-gl-body{margin-top:7px}
+.ss-foundation-guided .ss6-gl-progress{display:flex;gap:5px;margin:0 0 5px}
+.ss-foundation-guided .ss6-gl-progress button{flex:1}
+.ss-foundation-guided .ss6-gl-count{font-size:11px;color:var(--a,#0e8491);font-weight:700}
+.ss-foundation-guided #ss6-guided-root h3{font-size:15px;margin:4px 0}
+.ss-foundation-guided .ss-gl2-prediction{padding:7px 9px;border:1px solid var(--line,#ccdce5);border-radius:8px;margin:7px 0}
+.ss-foundation-guided .ss-gl2-prediction strong,.ss-foundation-guided .ss-gl2-observe strong{font-size:13px}
+.ss-foundation-guided .ss-gl2-prediction p,.ss-foundation-guided .ss-gl2-observe p{font-size:12px;margin:4px 0;line-height:1.5}
+.ss-foundation-guided [data-gl-prediction]{width:100%;display:block;min-height:39px;max-height:72px;padding:7px;border:1px solid var(--line,#ccdce5);background:var(--paper,#fff);color:var(--ink,#173046);border-radius:6px;resize:vertical;font-size:12px}
+.ss-foundation-guided .ss6-gl-change{margin:7px 0 0;font-size:12px;line-height:1.5}
+.ss-foundation-guided .ctrl.ss6-gl-target-control{border:1px solid var(--a,#0e8491);border-radius:9px;background:var(--pale,#ebf5f6);padding:9px}
+.ss-foundation-guided:not(.ss6-guided-free):not(.ss6-show-all-controls) .control-grid .ctrl:not(.ss6-gl-target-control){display:none!important}
+.ss-foundation-guided:not(.ss6-guided-free) .controls>.overlabel,
+.ss-foundation-guided:not(.ss6-guided-free) .controls>h3,
+.ss-foundation-guided:not(.ss6-guided-free) .controls>.btnrow,
+.ss-foundation-guided:not(.ss6-guided-free) .controls>.notice,
+.ss-foundation-guided:not(.ss6-guided-free) .body-col>.question,
+.ss-foundation-guided:not(.ss6-guided-free) .hero-callout .hint{display:none!important}
+.ss-foundation-guided #ss6-control-more{font-size:12px;line-height:1.4;margin:6px 0;color:var(--sub,#526a7c)}
+.ss-foundation-guided #ss6-control-more:empty{display:none}
+.ss-foundation-guided #ss6-control-more button{margin-top:4px;min-height:34px;border:1px solid var(--line,#ccdce5);border-radius:7px;background:var(--paper,#fff);color:var(--ink,#173046);font-size:12px;padding:6px 9px}
+.ss-foundation-guided #ss6-guided-check{margin:12px 0;padding:10px 12px;border:1px solid var(--line,#ccdce5);border-radius:10px;background:var(--paper,#fff);min-width:0}
+.ss-foundation-guided #ss6-guided-check:empty{display:none}
+.ss-foundation-guided .ss-gl2-observe{border-left:3px solid var(--a,#0e8491);background:var(--pale,#ebf5f6);padding:7px 10px;border-radius:7px}
+.ss-foundation-guided .ss-gl2-checkpoint{border:1px solid var(--line,#ccdce5);padding:8px 10px;border-radius:8px;min-width:0;margin:9px 0}
+.ss-foundation-guided .ss-gl2-checkpoint legend{font-size:13px;font-weight:700}
+.ss-foundation-guided .ss-gl2-option{display:flex;gap:8px;align-items:flex-start;padding:6px 2px;line-height:1.5;font-size:12px;cursor:pointer}
+.ss-foundation-guided .ss-gl2-option input{margin-top:4px;flex-shrink:0}
+.ss-foundation-guided .ss-gl2-feedback{font-size:12px;line-height:1.5;font-weight:700}
+.ss-foundation-guided .ss6-gl-answer{padding:8px 10px;border-radius:8px;background:var(--pale,#ebf5f6);font-size:12px}
+.ss-foundation-guided .ss6-gl-answer p{margin:4px 0;line-height:1.55}
+.ss-foundation-guided .ss6-gl-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:9px}
+.ss-foundation-guided .ss6-gl-actions button{overflow-wrap:anywhere;min-width:0}
+.ss-foundation-guided .ss6-gl-free{margin:6px 0;font-size:12px}
+@media(max-width:760px){
+ .ss-foundation-guided #ss6-guided-check{padding:9px}
+ .ss-foundation-guided .ss6-gl-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ss-foundation-guided #ss6-guided-root h3{font-size:14px}
+}
