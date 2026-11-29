@@ -50,14 +50,16 @@ function paint(){
  const guided=mode==="guided",d=experiments[index],v=vals(),correct=matches();
  const copy=field=>local(d.en[field],d.ko[field]);
  const info=field=>local(d[field].en,d[field].ko);
+ const check=document.getElementById("ss6-guided-check");
  root.innerHTML='<div class="ss6-gl-head"><strong>'+local("Guided Lab","따라 하기")+'</strong><div class="ss6-gl-modes" role="group" aria-label="Learning mode"><button type="button" data-gl-mode="guided" aria-pressed="'+guided+'">'+local("Guided","가이드")+'</button><button type="button" data-gl-mode="free" aria-pressed="'+(!guided)+'">'+local("Explore","자유 실험")+'</button></div></div>'+
- (guided?'<div class="ss6-gl-body"><div class="ss6-gl-progress" aria-label="'+local("Experiment steps","실습 단계")+'">'+experiments.map((_,i)=>'<button type="button" data-gl-step="'+i+'" aria-current="'+(i===index?"step":"false")+'" aria-label="'+local("Experiment ","실험 ")+(i+1)+'">'+(i+1)+'</button>').join("")+'</div><span class="ss6-gl-count">'+local("EXPERIMENT ","실험 ")+(index+1)+' / 4</span><h3>'+copy("title")+'</h3>'+
- '<p class="ss6-gl-change"><strong>'+local("Change","변경")+'</strong> · '+info("change")+'</p><p class="ss6-gl-target"><strong>'+local("Observe","관찰")+'</strong> · '+info("look")+'</p>'+
+ (guided?'<div class="ss6-gl-body"><div class="ss6-gl-progress" aria-label="'+local("Experiment steps","실습 단계")+'">'+experiments.map((_,i)=>'<button type="button" data-gl-step="'+i+'" aria-current="'+(i===index?"step":"false")+'" aria-label="'+local("Experiment ","실험 ")+(i+1)+'">'+(i+1)+'</button>').join("")+'</div><span class="ss6-gl-count">'+local("EXPERIMENT ","실험 ")+(index+1)+' / 4</span><h3>'+copy("title")+'</h3><p class="ss6-gl-change"><strong>'+local("Change","변경")+'</strong> · '+info("change")+'</p></div>':
+ '<p class="ss6-gl-free">'+local("Use the sliders below and compare both graphs.","아래 슬라이더로 자유롭게 실험하고 두 그래프를 비교하세요.")+'</p>');
+ if(check)check.innerHTML=guided?
  '<p class="ss6-gl-info"><span class="'+(correct?"ss6-gl-match":"ss6-gl-mismatch")+'">'+(correct?local("Values ready","실험값 준비됨"):local("Values changed","설정값 변경됨"))+'</span> · f = '+v.f+' Hz, fs = '+v.fs+' Hz, N = '+v.ns+'</p>'+
+ '<p class="ss6-gl-target"><strong>'+local("Observe","관찰")+'</strong> · '+info("look")+'</p>'+
  '<p class="ss6-gl-question"><strong>'+local("Think","생각하기")+'</strong> · '+copy("ask")+'</p>'+
  (revealed?'<p class="ss6-gl-answer" role="status"><strong>'+local("Explanation","해설")+'</strong> · '+copy("answer")+'</p>':'')+
- '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Apply settings","조건 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide answer","해설 닫기"):local("Check answer","해설 보기"))+'</button><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===3?local("Restart","처음부터"):local("Next","다음"))+'</button></div></div>':
- '<p class="ss6-gl-free">'+local("Use the sliders below and compare both graphs. Guided steps can be resumed at any time.","아래 슬라이더로 자유롭게 실험하고 두 그래프를 비교하세요. 언제든 가이드로 돌아올 수 있습니다.")+'</p>');
+ '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Apply settings","조건 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide answer","해설 닫기"):local("Check answer","해설 보기"))+'</button><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===3?local("Restart","처음부터"):local("Next","다음"))+'</button></div>':'';
  document.querySelectorAll("#wrap_fs,#wrap_f,#wrap_ns").forEach(el=>el.classList.remove("ss6-gl-focus","ss6-gl-target-control"));
  document.querySelectorAll("#plot0,#plot1").forEach(el=>el.classList.toggle("ss6-gl-focus",guided));
  const keys=[[],["f"],["ns"],["fs","ns"]][index];
@@ -158,7 +160,7 @@ function mount(){
  requestAnimationFrame(()=>{if(document.getElementById("ss6-guided-root"))annotate(vals());});
 }
 document.addEventListener("click",e=>{
- const b=e.target.closest?.("#ss6-guided-root button");if(!b)return;
+ const b=e.target.closest?.("#ss6-guided-root button,#ss6-guided-check button");if(!b)return;
  if(b.hasAttribute("data-gl-mode")){mode=b.dataset.glMode;revealed=false;paint();}
  else if(b.hasAttribute("data-gl-step")){index=Number(b.dataset.glStep);revealed=false;apply();}
  else if(b.hasAttribute("data-gl-apply"))apply();
