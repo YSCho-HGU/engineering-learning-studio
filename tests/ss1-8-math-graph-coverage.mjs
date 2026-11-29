@@ -50,6 +50,7 @@ for(const variant of variants){
       typeset:axisMath.filter(e=>!!e.querySelector(".katex")).length,
       badMath:brokenMath.length,badAxes:axisIssues,
       rawMath:summary?.rawCount??null,reportedFailures:summary?.failures?.slice(0,5)||[],
+      rawDom:summary?.rawCount?[...surface.querySelectorAll("strong")].filter(e=>/\\\\omega/.test(e.textContent)).slice(0,4).map(e=>({html:e.outerHTML.slice(0,1400),parent:e.parentElement?.outerHTML.slice(0,2000)})):[],
       xOverflow,missingNativeAxes:axisMath.some(e=>!e.querySelector(".katex")),
       activeTitle:(surface.querySelector("h2")?.textContent||"").trim().slice(0,90)};
     });
