@@ -16,7 +16,7 @@ Files:
 Each scenario has a learning goal and a native configuration:
 1. **Predict:** one question, optional personal observation note.
 2. **Change:** one prioritized real slider (additional existing controls may be disclosed), and optional example-setting button.
-3. **Observe:** one short direction next to the existing graphs.
+3. **Observe:** students view and manipulate the original graphs before reaching the checkpoint; one short observation direction is retained with the checkpoint.
 4. **Check:** one three-choice checkpoint with feedback and optionally revealed explanation. The original chapter derivation remains available.
 
 A new step applies its reference settings so students can reproduce expected plots. The student can then adjust the native controls; the engine does not own numerical signals or create duplicate sliders.
@@ -83,3 +83,28 @@ For each section, author the configuration first, then a lightweight adapter ref
 **Instructional distinction:** 6.3 demonstrates that changing delay adds linear phase without changing magnitude, whereas changing pulse width changes spectral magnitude. 6.5 compares filter length M, tone-dependent gain, group delay, and the effect of assumed zero prehistory at startup. Do not teach that attenuation at every high frequency changes monotonically as M increases.
 
 When extending to additional chapters, ensure the focus controls and their options exist in the native DOM, and test only currently visible plots/controls. In Guided mode auxiliary controls are intentionally collapsed, while Free Exploration retains the native controls.
+
+## Final student-facing UI standard — 2026-11-29
+
+The three pilot sections were compared by the number of concepts a student must coordinate, not by forcing the same numerical model everywhere.
+
+| Pilot | Learning mode | Primary native controls | Essential evidence | Common misconception |
+| --- | --- | --- | --- | --- |
+| 6.1 Digital Frequency | Concept discovery | signal frequency `f`, sampling frequency `fs` | CT waveform versus DT samples | believing a continuous curve and its sampled sequence are the same representation |
+| 6.3 Time Shift & Phase | Mathematical relationship | delay `n0`, pulse width `M` | delayed stems, unchanged magnitude and linear phase difference | assuming equal magnitude spectra mean identical temporal signals |
+| 6.5 Digital Filtering | Engineering tradeoff | moving-average length `M`, startup mode | input/output traces, gains at useful/noise frequencies, group delay | assuming longer averages suppress every high frequency monotonically |
+
+**Required DOM and visual reading order (including mobile):**
+
+1. **Predict + Change:** a single prediction question with optional one-line answer, one concise change instruction, and only the currently relevant real native controls. A Guided/Explore toggle and experiment 1–4 tabs remain at the top.
+2. **Observe:** use the native charts in their existing responsive layout. Do not duplicate graphs or add more instructional graph cards.
+3. **Checkpoint:** after the charts in DOM (never before the graphs on mobile), show one concise observation direction, three answer choices, feedback and optional explanation.
+4. **Explain:** original metrics and collapsible mathematical derivations remain available after the checkpoint.
+
+**Reduce duplications:** Hide the native Change overlabel, redundant Reset/Play buttons, and repeated observe-bridge text only while Guided is active. The native buttons and all controls must return in Free Exploration. Avoid another full-size explanation card or duplicating graph captions. Preserve the native section plots, titles, legends, control identifiers and formula renderer.
+
+**Text and units:** Use short, student-facing action verbs (“Predict”, “Change”, “Observe”, “Check”), small controls, and fixed parameters in compact mathematical shorthand. Do not append `Hz` to every numeric value: sample count, delay, filter length and startup state have different units. In Mixed mode, English remains before Korean.
+
+**Test requirements:** Both `tests/ss-ch6-guided-visual.mjs` and `tests/ss-ch6-guided-reuse.mjs` assert the DOM reading order. They also verify original graphs, focused native controls, checkpoint feedback, Free Exploration recovery, absence of horizontal overflow and document-height stability at desktop 1366px and mobile 390px. `tests/ss-ch6-math-all-sections.mjs` continues verifying other Chapter 6 experiments.
+
+This is an **implementation and automated UI review**, not proof of improved student learning outcomes. A student usability pilot should separately measure number of completed steps, errors in Checkpoints, whether students can explain the corresponding formula, and the amount of scrolling required to compare controls and evidence.
