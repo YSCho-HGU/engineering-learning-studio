@@ -102,7 +102,7 @@ function build(config,adapter){
   paint();
  }
  const api={
-  mount,refresh:paint,inspect:()=>({mode,index,values:adapter.read(),matches:adapter.matches(step().values),
+  mount,refresh:paint,annotate:(values)=>adapter.annotate?.({mode,index,values}),inspect:()=>({mode,index,values:adapter.read(),matches:adapter.matches(step().values),
    checkpoint:{choice:selected,checked:verified,correct:selected===step().checkpoint.correct},
    prediction,version:"2.0",id:config.id}),
   get mode(){return mode}
