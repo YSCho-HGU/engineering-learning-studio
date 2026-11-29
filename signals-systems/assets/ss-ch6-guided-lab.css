@@ -1,94 +1,42 @@
-/* Chapter 6.1 Guided Lab pilot: scoped above the existing 1-2-3-4 experiment. */
-#ss6-guided-root{min-width:0;margin:14px 0 18px;padding:15px 17px;border:1px solid var(--els-border,#69756e);border-radius:13px;background:var(--els-surface,#202925);color:var(--els-ink,#f0f4f1);font:inherit}
+/* Chapter 6.1 Embedded Guided Lab: one compact instructional layer inside Change. */
+.ss6-guided-embedded{grid-template-columns:minmax(310px,375px) minmax(0,1fr)}
+.ss6-guided-embedded .controls{min-width:0;position:static;padding:15px}
+.ss6-guided-embedded .body-col{min-width:0}
+#ss6-guided-root{min-width:0;border-bottom:1px solid var(--els-border,#69756e);padding:0 0 11px;margin:0 0 13px;color:var(--els-ink,#1b2730);font:inherit}
 #ss6-guided-root *{box-sizing:border-box}
-.ss6-gl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ss6-gl-head strong{font-size:16px;line-height:1.5}
-.ss6-gl-head p{margin:3px 0 0;color:var(--els-muted,#adbdb4);font-size:13px}
-.ss6-gl-modes{display:flex;gap:5px;flex-wrap:wrap}
-#ss6-guided-root button{border:1px solid var(--els-border,#69756e);border-radius:8px;background:var(--els-surface-alt,#28362f);color:var(--els-ink,#f0f4f1);font-size:13px;font-weight:650;padding:7px 11px;min-height:36px;cursor:pointer}
-#ss6-guided-root button:hover:not(:disabled){border-color:var(--els-link,#6dc8ac)}
+.ss6-gl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ss6-gl-head strong{font-size:15px;line-height:1.4}
+.ss6-gl-modes{display:flex;gap:4px}
+#ss6-guided-root button{min-height:34px;border:1px solid var(--els-border,#69756e);border-radius:7px;padding:5px 9px;background:var(--els-surface-alt,#eff3f2);color:var(--els-ink,#1b2730);font-size:12px;line-height:1.35;font-weight:650;cursor:pointer}
 #ss6-guided-root button:focus-visible{outline:3px solid var(--els-focus,#e8c775);outline-offset:2px}
 #ss6-guided-root button:disabled{opacity:.45;cursor:default}
-.ss6-gl-modes button[aria-pressed=true],#ss6-guided-root [data-gl-apply]{border-color:var(--els-link,#6dc8ac);background:var(--els-surface-alt,#28362f)}
-.ss6-gl-body{border-top:1px solid var(--els-border,#69756e);padding-top:13px;margin-top:12px}
-.ss6-gl-progress{display:flex;gap:6px;margin-bottom:10px}
-.ss6-gl-progress button{flex:1 1 0;min-width:0;min-height:32px;padding:4px 7px}
-.ss6-gl-progress button[aria-current=step]{border-color:var(--els-link,#6dc8ac);box-shadow:inset 0 -3px var(--els-link,#6dc8ac)}
-.ss6-gl-count{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--els-link,#6dc8ac)}
-#ss6-guided-root h3{font-size:17px;line-height:1.45;margin:3px 0 8px}
-.ss6-gl-instruction,.ss6-gl-question,.ss6-gl-answer{margin:9px 0;padding:10px 12px;line-height:1.6;font-size:14px;border-radius:9px}
-.ss6-gl-instruction{background:var(--els-surface-alt,#28362f);border-left:3px solid var(--els-link,#6dc8ac)}
+#ss6-guided-root button:hover:not(:disabled){border-color:var(--els-link,#178c84)}
+.ss6-gl-modes button[aria-pressed=true],#ss6-guided-root button[data-gl-apply],#ss6-guided-root button[aria-current=step]{border-color:var(--els-link,#178c84);box-shadow:inset 0 -2px var(--els-link,#178c84)}
+.ss6-gl-body{margin-top:10px}
+.ss6-gl-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.ss6-gl-progress button{padding:4px;min-width:0;min-height:31px}
+.ss6-gl-count{font-size:11px;font-weight:750;letter-spacing:.02em;color:var(--els-link,#178c84)}
+#ss6-guided-root h3{font-size:16px;line-height:1.38;margin:3px 0 8px}
+.ss6-gl-change,.ss6-gl-target,.ss6-gl-question,.ss6-gl-answer{font-size:13px;line-height:1.55;margin:7px 0;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
+.ss6-gl-change,.ss6-gl-target{background:var(--els-surface-alt,#eff3f2);border-left:3px solid var(--els-link,#178c84)}
 .ss6-gl-question{border:1px solid var(--els-border,#69756e)}
-.ss6-gl-answer{background:var(--els-surface-alt,#28362f)}
-.ss6-gl-info{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:12px;color:var(--els-muted,#adbdb4)}
-.ss6-gl-match{color:var(--els-link,#6dc8ac)}.ss6-gl-mismatch{color:var(--els-ink,#f0f4f1);font-weight:700}
-.ss6-gl-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.ss6-gl-spacer{flex:1 1 10px}
-.ss6-gl-free{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--els-muted,#adbdb4)}
-html body #wrap_fs.ss6-gl-focus,html body #wrap_f.ss6-gl-focus,html body #wrap_ns.ss6-gl-focus{outline:1px solid var(--els-link,#6dc8ac);outline-offset:3px;border-radius:6px}
-html body canvas.ss6-gl-focus{outline:1px solid var(--els-border,#69756e);outline-offset:2px}
-@media(max-width:700px){#ss6-guided-root{padding:12px}.ss6-gl-head{align-items:flex-start}.ss6-gl-modes{width:100%}.ss6-gl-modes button{flex:1}.ss6-gl-spacer{flex-basis:100%;height:0}.ss6-gl-actions button{flex:1 1 auto}}
-
-/* Student reading sequence: changed condition -> action -> graph target -> reasoning. */
-.ss6-gl-change,.ss6-gl-target{margin:9px 0;padding:10px 12px;border-radius:9px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
-.ss6-gl-change{border:1px solid var(--els-border,#69756e);color:var(--els-ink,#f0f4f1)}
-.ss6-gl-target{border-left:3px solid var(--els-link,#6dc8ac);background:var(--els-surface-alt,#28362f)}
-.ss6-gl-foot{margin:9px 0 0;font-size:12px;line-height:1.5;color:var(--els-muted,#adbdb4)}
-.ss6-gl-info{line-height:1.6}
-#ss6-guided-root .ss6-gl-actions button{white-space:normal}
-@media(max-width:700px){.ss6-gl-change,.ss6-gl-target,.ss6-gl-instruction,.ss6-gl-question,.ss6-gl-answer{padding:9px 10px;margin:7px 0}.ss6-gl-foot{margin-top:10px}}
-
-/* Compact synchronized guide placed immediately above existing 2/3 observation graphs.
-   Not sticky: prevents covering charts on small viewports and avoids layout feedback loops. */
-#ss6-guided-near-plots{min-width:0;max-width:100%;padding:10px 13px;margin:0 0 10px;border:1px solid var(--els-border,#69756e);border-left:3px solid var(--els-link,#6dc8ac);border-radius:10px;background:var(--els-surface-alt,#28362f);color:var(--els-ink,#f0f4f1)}
-#ss6-guided-near-plots[hidden]{display:none!important}
-.ss6-gl-near-heading{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:center;line-height:1.4}
-.ss6-gl-near-heading strong{font-size:14px;font-weight:750}
-.ss6-gl-near-observe{font-size:14px;line-height:1.6;margin:7px 0 5px;overflow-wrap:anywhere}
-.ss6-gl-near-status{font-size:12px;line-height:1.5;color:var(--els-muted,#adbdb4);margin:0 0 8px}
-.ss6-gl-near-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-#ss6-guided-near-plots button{font:inherit;font-size:12px;font-weight:650;line-height:1.4;min-height:34px;padding:5px 10px;border:1px solid var(--els-border,#69756e);border-radius:7px;background:var(--els-surface,#202925);color:var(--els-ink,#f0f4f1);cursor:pointer}
-#ss6-guided-near-plots button:hover:not(:disabled),#ss6-guided-near-plots button:focus-visible{border-color:var(--els-link,#6dc8ac)}
-#ss6-guided-near-plots button:focus-visible{outline:3px solid var(--els-focus,#e8c775);outline-offset:2px}
-#ss6-guided-near-plots button:disabled{opacity:.45;cursor:default}
-#ss6-guided-root,#ss6-guided-near-plots{scroll-margin-top:74px}
-@media(max-width:700px){
- #ss6-guided-near-plots{padding:10px;margin-bottom:9px}
- .ss6-gl-near-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #ss6-guided-near-plots button{min-width:0;min-height:39px}
- .ss6-gl-near-observe{font-size:13px}
-}
-
-/* The plotted focus rings use the native canvas coordinate system. These captions
-   identify their intended meaning without altering canvas dimensions or plot layout. */
-.figure .ss6-gl-visual-note{
- display:block;
- width:fit-content;
- max-width:100%;
- margin:7px 0 2px;
- padding:5px 9px;
- border:1px solid var(--els-border,#69756e);
- border-left:3px solid var(--els-link,#6dc8ac);
- border-radius:7px;
- background:var(--els-surface-alt,#28362f);
- color:var(--els-ink,#f0f4f1);
- font-size:12px;
- line-height:1.5;
- overflow-wrap:anywhere;
-}
-@media(max-width:700px){
- .figure .ss6-gl-visual-note{font-size:11px;padding:5px 7px}
-}
-
-/* Stable SVG focus markers follow the canvas rect but do not modify Canvas data,
-   layout height, pointer interactions or the graph's device-pixel-ratio. */
+.ss6-gl-answer{background:var(--els-surface-alt,#eff3f2)}
+.ss6-gl-info{font-size:12px;line-height:1.5;color:var(--els-muted,#526a7c);margin:7px 0}
+.ss6-gl-match{color:var(--els-link,#178c84);font-weight:700}
+.ss6-gl-mismatch{color:var(--els-ink,#1b2730);font-weight:700}
+.ss6-gl-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+.ss6-gl-actions button{min-width:0;white-space:normal}
+.ss6-gl-free{font-size:13px;line-height:1.5;color:var(--els-muted,#526a7c);margin:9px 0 0}
+.ss6-guided-embedded .ss6-native-controls .overlabel{font-size:11px}
+.ss6-guided-embedded .ss6-native-controls h3{font-size:15px;line-height:1.4;margin:3px 0 10px}
+.ss6-guided-embedded .ctrl{margin-bottom:12px}
+.ss6-guided-embedded .ctrl.ss6-gl-target-control{border:1px solid var(--els-link,#178c84);background:var(--els-surface-alt,#eff3f2);border-radius:9px;padding:8px;margin:0 0 11px}
+.ss6-guided-embedded .ctrl.ss6-gl-target-control label{font-weight:800}
+.ss6-guided-embedded canvas.ss6-gl-focus{outline:1px solid var(--els-border,#69756e);outline-offset:2px}
+.ss6-guided-embedded .controls .notice{margin:8px 0 0}
+.ss6-guided-embedded #ss6-guided-root{scroll-margin-top:74px}
+.figure .ss6-gl-visual-note{display:block;width:fit-content;max-width:100%;margin:7px 0 2px;padding:5px 9px;border:1px solid var(--els-border,#69756e);border-left:3px solid var(--els-link,#178c84);border-radius:7px;background:var(--els-surface-alt,#eff3f2);color:var(--els-ink,#1b2730);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .figure:has(> .ss6-gl-svg-overlay){position:relative}
-.figure > .ss6-gl-svg-overlay{
- position:absolute;
- display:block;
- overflow:visible;
- pointer-events:none;
- z-index:2;
- max-width:none;
- height:auto;
-}
+.figure>.ss6-gl-svg-overlay{position:absolute;display:block;overflow:visible;pointer-events:none;z-index:2;max-width:none;height:auto}
+@media(max-width:1050px){.ss6-guided-embedded{grid-template-columns:minmax(0,1fr)}.ss6-guided-embedded .controls{position:static}.ss6-guided-embedded .control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ss6-guided-embedded .ctrl{min-width:0}}
+@media(max-width:650px){.ss6-guided-embedded .controls{padding:12px}.ss6-guided-embedded .control-grid{grid-template-columns:minmax(0,1fr)}.ss6-guided-embedded .ss6-gl-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.figure .ss6-gl-visual-note{font-size:11px;padding:5px 7px}}
