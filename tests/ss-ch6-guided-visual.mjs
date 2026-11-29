@@ -35,6 +35,7 @@ async function read(page){
   return {inspect:window.SS6GuidedLab?.inspect?.(),
    plotHealth,notes:document.querySelectorAll(".ss6-gl-visual-note").length,
    overlays:document.querySelectorAll(".ss6-gl-svg-overlay").length,
+   markers:document.querySelectorAll(".ss6-gl-focus-ring").length,
    guideInsideControls:!!document.querySelector(".controls #ss6-guided-root"),
    checkAfterControls:!!document.querySelector(".controls .control-grid + #ss6-guided-check"),
    duplicateGuide:!!document.getElementById("ss6-guided-near-plots"),
@@ -44,15 +45,20 @@ async function read(page){
 }
 async function checkCircle(page,which,x,y){
  return page.evaluate(({which,x,y})=>{
-  const canvas=document.getElementById(which),svg=canvas?.closest(".figure")?.querySelector(".ss6-gl-svg-overlay");
-  if(!svg)return {ok:false,reason:"SVG missing"};
-  const circles=[...svg.querySelectorAll('circle[stroke="#ffcb59"]')].map(c=>({x:Number(c.getAttribute("cx")),y:Number(c.getAttribute("cy"))}));
-  const found=circles.some(c=>Math.hypot(x-c.x,y-c.y)<1.6);
-  const a=canvas.getBoundingClientRect(),b=svg.getBoundingClientRect();
-  const offset={x:b.x-a.x,y:b.y-a.y,w:b.width-a.width,h:b.height-a.height};
-  return {ok:found&&Math.abs(offset.x)<=4&&Math.abs(offset.y)<=5,circles,offset};
+  const canvas=document.getElementById(which),fig=canvas?.closest(".figure");
+  if(!canvas||!fig)return {ok:false,reason:"missing plot figure"};
+  const cr=canvas.getBoundingClientRect();
+  const rings=[...fig.querySelectorAll(".ss6-gl-focus-ring")].map(el=>{
+   const r=el.getBoundingClientRect();return {x:r.left+r.width/2-cr.left,y:r.top+r.height/2-cr.top,
+    bg:getComputedStyle(el).backgroundColor};
+  });
+  const match=rings.some(r=>Math.hypot(r.x-x,r.y-y)<4);
+  const mid=document.elementFromPoint(cr.left+cr.width/2,cr.top+cr.height/2);
+  const nativeVisible=!!mid&&(mid===canvas||canvas.contains(mid)||!!mid.closest?.(".ss6-gl-focus-ring")||!!mid.closest?.(".ss6-gl-focus"));
+  return {ok:match&&nativeVisible,rings,midTag:mid?.tagName,midClass:mid?.className};
  },{which,x,y});
 }
+
 for(const conf of configurations){
  const page=await browser.newPage({viewport:{width:conf.width,height:850},deviceScaleFactor:conf.dpr});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
@@ -71,8 +77,23 @@ for(const conf of configurations){
    for(const [k,value] of Object.entries(e))assert.equal(v[k],value,"step "+step+" "+k);
    assert(a.docWidth<=conf.width+8,"horizontal overflow: "+a.docWidth);
    assert.equal(a.notes,2,"graph captions");
-   assert.equal(a.overlays,2,"graph SVG layers");
+   assert.equal(a.overlays,0,"no full-surface SVG layers may cover graphs");
+   assert(a.markers>=4,"highlight marker-only overlay");
    assert(a.plotHealth.every(h=>h.opaque>500&&h.tones>5&&h.nonGray>100),"native graph must contain waveform and axes "+JSON.stringify(a.plotHealth));
+   const ctrl=await page.evaluate(()=>{
+     const visible=id=>{const el=document.getElementById(id);return !!el&&getComputedStyle(el).display!=="none"&&el.getBoundingClientRect().height>0;};
+     return {f:visible("wrap_f"),fs:visible("wrap_fs"),n:visible("wrap_ns"),mode:visible("wrap_mode")};
+   });
+   assert(ctrl.f===([true,true,false,true][step]),"focused f visibility: "+JSON.stringify(ctrl));
+   assert(ctrl.fs===([false,false,true,false][step]),"focused fs visibility: "+JSON.stringify(ctrl));
+   assert(!ctrl.mode,"native learning selector hidden during Guided Lab");
+   if(step===0){
+     await page.locator("#ss6-control-more [data-gl-more]").click();
+     assert(await page.locator("#wrap_fs").isVisible(),"secondary sampling frequency expands");
+     await page.locator("#ss6-control-more [data-gl-more]").click();
+     assert(!(await page.locator("#wrap_fs").isVisible()),"secondary sampling frequency collapses");
+   }
+   await page.screenshot({path:"qa/ch6-guided-visual/"+conf.name+"-step"+(step+1)+".png",fullPage:false,animations:"disabled"});
    const top=a.plotHealth[0],bottom=a.plotHealth[1],p=step===3?24:21;
    const X=(n,min,max,w)=>77+(n-min)/(max-min)*(w-96);
    const Y=(value,h)=>25+(1.15-value)/2.3*(h-81);
@@ -103,7 +124,8 @@ for(const conf of configurations){
   await page.waitForTimeout(350);
   const free=await read(page);
   assert.equal(free.notes,0,"free mode removes captions");
-  assert.equal(free.overlays,0,"free mode removes overlays");
+  assert.equal(free.overlays,0,"free mode retains no SVG overlays");
+  assert.equal(free.markers,0,"free mode removes focus markers");
   assert(await page.locator("#wrap_mode").isVisible(),"native mode selector available in free mode");
   await page.screenshot({path:"qa/ch6-guided-visual/"+conf.name+".png",fullPage:true,animations:"disabled"});
   assert.equal(errors.length,0,"JavaScript errors "+JSON.stringify(errors));
