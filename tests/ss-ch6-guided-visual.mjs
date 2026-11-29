@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+import {mkdirSync,writeFileSync} from "node:fs";
+const base=process.env.SS_TEST_BASE||"http://127.0.0.1:8765";
+mkdirSync("qa/ch6-guided-visual",{recursive:true});
+const browser=await chromium.launch({headless:true});
+const report=[];
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function getGeometry(page){
+ return page.evaluate(()=>{
+  const canvases=[...document.querySelectorAll("#plot0,#plot1")];
+  return {docWidth:document.documentElement.scrollWidth,viewport:innerWidth,
+   documentHeight:document.documentElement.scrollHeight,
+   canvases:canvases.map(c=>({width:c.getBoundingClientRect().width,height:c.getBoundingClientRect().height,
+    intrinsicWidth:c.width,intrinsicHeight:c.height})),
+   notes:document.querySelectorAll(".ss6-gl-visual-note").length,
+   inspect:window.SS6GuidedLab?.inspect?.()||null};
+ });
+}
+async function hasYellowRing(page,x,y,which){
+ return page.evaluate(({x,y,which})=>{
+  const c=document.getElementById(which),d=c.getContext("2d");
+  const rect=c.getBoundingClientRect(),sx=c.width/rect.width,sy=c.height/rect.height;
+  const xx=Math.round(x*sx),yy=Math.round(y*sy),r=17;
+  let hits=0;
+  for(let px=Math.max(0,xx-r);px<Math.min(c.width,xx+r);px++){
+   for(let py=Math.max(0,yy-r);py<Math.min(c.height,yy+r);py++){
+    const [R,G,B,A]=d.getImageData(px,py,1,1).data;
+    if(A>150&&R>230&&G>160&&B>55&&B<160&&R>G)hits++;
+   }
+  }
+  return hits;
+ },{x,y,which});
+}
+const results=[];
+for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:390,dpr:2}]){
+ const page=await browser.newPage({viewport:{width:variant.width,height:850},deviceScaleFactor:variant.dpr});
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ try{
+  const response=await page.goto(base+"/signals-systems/chapter6.html",{waitUntil:"load",timeout:45000});
+  assert(response?.ok(),"HTML must load");
+  await page.waitForFunction(()=>window.SS6GuidedLab?.inspect?.().values.fs===100&&document.querySelector("#plot0")?.width>300,{timeout:25000});
+  await page.waitForTimeout(700);
+  for(let step=0;step<4;step++){
+   if(step>0){await page.locator("#ss6-guided-near-plots [data-gl-near=next]").click();await page.waitForTimeout(600);}
+   const a=await getGeometry(page);
+   assert.equal(a.inspect.index,step,"guided index");
+   assert.equal(a.notes,2,"both plot focus notes present");
+   assert(a.docWidth<=variant.width+8,"no horizontal overflow: "+JSON.stringify(a));
+   assert(a.canvases.every(c=>c.width>210&&c.height>140),"canvas usable: "+JSON.stringify(a));
+   const w=a.canvases[0].width,h=a.canvases[0].height;
+   const N=a.inspect.values.ns,f=a.inspect.values.f,fs=a.inspect.values.fs;
+   if(step===0||step===1||step===3){
+    const n=step===0?2:step===1?1:2;
+    const x=77+n/(N-1)*(w-96);
+    const y=25+(1.15-Math.cos(2*Math.PI*f*n/fs))/2.3*(h-81);
+    const hits=await hasYellowRing(page,x,y,"plot0");
+    assert(hits>10,"highlight should overlay plotted sample: "+variant.label+" step "+step+" hits "+hits);
+   }
+   if(step===3){
+    const X=77+(-1.5+2)/4*(a.canvases[1].width-96);
+    const y=await page.evaluate(()=>{
+      const N=24,f=40,fs=160,om=-1.5*Math.PI;
+      let re=0,im=0;
+      for(let n=0;n<N;n++){const x=Math.cos(2*Math.PI*f*n/fs),a=om*n;re+=x*Math.cos(a);im-=x*Math.sin(a);}
+      return 25+(1.08-Math.hypot(re,im)/N)/1.08*(document.getElementById("plot1").getBoundingClientRect().height-81);
+    });
+    assert((await hasYellowRing(page,X,y,"plot1"))>10,"periodic DTFT peak highlight missing");
+   }
+   await pause(800);
+   const b=await getGeometry(page);
+   assert(Math.abs(a.documentHeight-b.documentHeight)<=5,"document height grows without interaction");
+   results.push({variant:variant.label,step:step+1,w:a.canvases[0].width,h:a.canvases[0].height,notes:a.notes,docHeight:b.documentHeight});
+  }
+  await page.locator("#ss6-guided-root [data-gl-mode=free]").click();
+  await page.waitForTimeout(400);
+  assert.equal((await getGeometry(page)).notes,0,"free exploration must remove captions");
+  await page.screenshot({path:"qa/ch6-guided-visual/"+variant.label+".png",fullPage:true,animations:"disabled"});
+  assert.equal(errors.length,0,"runtime errors: "+errors.join("; "));
+  report.push({variant:variant.label,passed:true,results:results.filter(x=>x.variant===variant.label)});
+ }catch(e){
+  report.push({variant:variant.label,passed:false,error:String(e),errors});
+  await page.screenshot({path:"qa/ch6-guided-visual/"+variant.label+"-failure.png",fullPage:true}).catch(()=>{});
+ }finally{await page.close();}
+}
+await browser.close();
+writeFileSync("qa/ch6-guided-visual/report.json",JSON.stringify(report,null,2));
+console.log(JSON.stringify(report,null,2));
+if(report.some(r=>!r.passed))process.exitCode=1;
