@@ -69,7 +69,7 @@ async function inspect(ch,profile,mode){
  if(errors.length)issues.push({chapter:ch,profile:profile.name,mode,type:'pageerror',detail:errors.slice(0,4)});
  let visited=1,passed=0;
  if(mode==='mixed'&&profile.name==='desktop'){
-   const stepNext=page.locator('#next-step,#nextStep,#next').first();
+   const stepNext=await page.locator('#nextStep').count()?page.locator('#nextStep'):await page.locator('#next-step').count()?page.locator('#next-step'):page.locator('#next');
    if(await stepNext.count()&&await stepNext.isVisible()&&!await stepNext.isDisabled()){
      const status=page.locator('#step-num,#step-number,.progress-badge').first();
      const before=await status.textContent().catch(()=>null);
