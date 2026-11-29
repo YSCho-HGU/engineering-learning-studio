@@ -339,8 +339,8 @@
         {xy:sampleByTime,color:C.ink,type:"stem",radius:3.4}
       ]});
     setLegend(0,[
-      {color:C.teal,kind:"line",label:"CT signal x(t) = cos(2πft), f = "+f+" Hz"},
-      {color:C.ink,kind:"stem",label:totalInWindow+" sampling instants over 200 ms; T_s = "+clean(Ts*1000,2)+" ms"}
+      {color:C.teal,kind:"line",prefix:"CT signal",math:String.raw`x(t)=\\cos(2\\pi ft)`,suffix:"f = "+f+" Hz"},
+      {color:C.ink,kind:"stem",prefix:totalInWindow+" samples / 200 ms;",math:"T_s",suffix:"= "+clean(Ts*1000,2)+" ms"}
     ]);
     drawChart("plot1",{
       xmin:0,xmax:N-1,ymin:-1.15,ymax:1.15,
@@ -348,7 +348,7 @@
       xticks:6,series:[{xy:samples,color:C.ink,type:"stem",radius:4.0}]
     });
     setLegend(1,[
-      {color:C.ink,kind:"stem",label:"First 21 samples x[n], n = 0…20 (fixed index axis)"}
+      {color:C.ink,kind:"stem",prefix:"First 21 samples",math:"x[n]",suffix:"n = 0…20"}
     ]);
     var F=f/fs,Omega=TAU*F,N0=fs/gcd(fs,f);
     renderFrequencyMath(s);
