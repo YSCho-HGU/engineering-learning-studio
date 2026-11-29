@@ -19,38 +19,14 @@ function buildLinks(nav){
   link.textContent='Chapter '+number+' · '+name;
   fragment.appendChild(link);
  });
- const applications=document.createElement('a');
- applications.href='./applications.html';applications.dataset.ssView='applications';
- applications.textContent='Applications · Signals / Systems / FFT / Integration';
- fragment.appendChild(applications);
  nav.replaceChildren(fragment);
  nav.dataset.ssLinksBuilt='true';
-}
-function normalizeTitleLabel(title){
- if(!title||title.querySelector('.ss-common-chapter-label'))return;
- const texts=Array.from(title.childNodes).filter(n=>n.nodeType===3&&n.textContent.trim());
- if(!texts.length)return;
- const label=document.createElement('span');
- label.className='ss-common-chapter-label';
- label.textContent=texts.map(n=>n.textContent.trim()).join(' ');
- title.insertBefore(label,texts[0]);
- texts.forEach(n=>n.remove());
 }
 function init(){
  const header=document.querySelector('.ss-common-header');
  if(!header)return;
- // Always return to the integrated portal from S&S, including its original
- // standalone GitHub Pages site; do not alter header layout or language state.
- const studioLink=header.querySelector('.ss-common-home');
- if(studioLink){
-  studioLink.href=location.hostname.endsWith('.github.io')?
-   'https://yscho-hgu.github.io/engineering-learning-studio/':
-   new URL('../',location.href).href;
-  studioLink.setAttribute('aria-label','Studio Home');
- }
  const menu=header.querySelector('.ss-common-menu');
  const title=header.querySelector('.ss-common-title');
- normalizeTitleLabel(title);
  const links=header.querySelector('.ss-common-links');
  if(!menu||!title||!links)return;
  buildLinks(links);
@@ -58,19 +34,30 @@ function init(){
  const chapterMatch=location.pathname.match(/chapter([1-8])\.html$/);
  const chapterNumber=chapterMatch?Number(chapterMatch[1]):0;
  if(chapterNumber){
-  // The four controls are authored in chapter HTML. Only attach behavior here:
-  // never delete, recreate, re-parent, or replace navigation nodes at runtime.
-  const arrows=header.querySelector(':scope > nav.ss-four-navigation');
-  const controls=Array.from(arrows?.querySelectorAll(':scope > .ss-chapter-arrow')||[]);
-  if(controls.length!==4){
-    console.error('[ELS header] Expected four static navigation controls for chapter',chapterNumber);
-  } else {
-   const [prevChapter,prevSection,nextSection,nextChapter]=controls;
-   prevChapter.href='./chapter'+Math.max(1,chapterNumber-1)+'.html';
-   if(chapterNumber===1){prevChapter.removeAttribute('href');prevChapter.setAttribute('aria-disabled','true')}
-   nextChapter.href=chapterNumber===8?'./applications.html':'./chapter'+(chapterNumber+1)+'.html';
-   prevSection.dataset.ssSectionDirection='-1';
-   nextSection.dataset.ssSectionDirection='1';
+  const existing=header.querySelector('.ss-chapter-arrows');
+  if(existing)existing.remove();
+  const arrows=document.createElement('nav');
+  arrows.className='ss-chapter-arrows ss-four-navigation';
+  arrows.setAttribute('aria-label','Chapter and section navigation');
+  const make=(kind,direction,glyph,label)=>{
+   const el=document.createElement(kind==='chapter'?'a':'button');
+   el.className='ss-chapter-arrow ss-nav-'+kind;
+   el.textContent=glyph;el.title=label;el.setAttribute('aria-label',label);
+   if(kind==='section'){el.type='button';el.dataset.ssSectionDirection=String(direction);}
+   else{
+    const target=chapterNumber+direction;
+    if(target<1||target>8){el.setAttribute('aria-disabled','true');el.removeAttribute('href');}
+    else el.href='./chapter'+target+'.html';
+   }
+   arrows.append(el);return el;
+  };
+  make('chapter',-1,'⇤','Previous chapter');
+  const prevSection=make('section',-1,'←','Previous section');
+  const nextSection=make('section',1,'→','Next section');
+  make('chapter',1,'⇥','Next chapter');
+  const actions=header.querySelector('.ss-common-actions');
+  if(actions)header.insertBefore(arrows,actions);else header.append(arrows);
+
   // Each chapter owns its section buttons, but the public sidebar contract is shared.
   // Never count hidden or disabled navigation buttons as sections.
   const findNav=()=>{
@@ -83,10 +70,10 @@ function init(){
    if(!nav)return [];
    return Array.from(nav.querySelectorAll('button')).filter(b=>
     !b.disabled && !b.hidden && b.getAttribute('aria-hidden')!=='true' &&
-    !b.closest('[hidden],[aria-hidden="true"]'));
+    !!b.getClientRects().length && !b.closest('[hidden],[aria-hidden="true"]'));
   };
   const currentIndex=items=>{
-   let i=items.findIndex(b=>b.matches('.active,.on,.selected,.current,[aria-current="page"],[aria-current="step"],[aria-current="true"],[aria-pressed="true"]'));
+   let i=items.findIndex(b=>b.matches('.active,.on,.selected,[aria-current="page"],[aria-current="true"],[aria-pressed="true"]'));
    return i>=0?i:(items.length?0:-1);
   };
   const refresh=()=>{
@@ -126,7 +113,6 @@ function init(){
   window.addEventListener('ss:sidebar-resized',refresh);
   window.addEventListener('pageshow',()=>{observe();refresh();});
   refresh();
-  }
  }
  // Synchronize all chapter language pickers using the shared language preference.
  const languageLabel=header.querySelector('.ss-common-language');
@@ -156,7 +142,7 @@ function init(){
  function sync(){
   const ch=Number((path.match(/chapter([1-8])\.html$/)||[])[1])||Number((location.hash.match(/^#chapter=(\d+)/)||[])[1])||0;
   const onOverview=/index\.html$|\/$/.test(path);
-  const view=/applications(?:-[a-z0-9-]+)?\.html$/.test(path)?'applications':onOverview?(location.hash==='#map'?'map':'overview'):null;
+  const view=onOverview?(location.hash==='#map'?'map':'overview'):null;
   for(const link of links.querySelectorAll('a')){
    const n=Number(link.dataset.ssChapter||0);
    const active=link.dataset.ssView?link.dataset.ssView===view:!!ch&&n===ch;
