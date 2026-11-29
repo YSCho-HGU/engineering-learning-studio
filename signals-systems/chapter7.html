@@ -287,7 +287,7 @@ html[data-theme="dark"] .ss-hover-tip :is(.ss-hover-coord,.ss-hover-line,.ss-hov
 <div class="brand"><h2>Sampling Visual Lab</h2></div>
 <div class="ss7-sidebar-title">LEARNING EXPERIMENTS / 학습 주제</div>
 <nav id="ss7-lesson-nav" aria-label="Chapter 7 experiments"></nav>
-<section class="ss7-progress" id="ss7-progress"><strong id="ss7-progress-count">My Lab Progress</strong><button type="button" id="ss7-mark-reviewed">Mark lab reviewed · 학습 확인</button><small>Self-reported study · 채점 결과 아님</small></section>
+<section class="ss7-progress" id="ss7-progress"><strong id="ss7-progress-count">My Lab Progress</strong><button type="button" id="ss7-mark-reviewed">Mark lab reviewed</button><small>Self-reported study · 채점 결과 아님</small></section>
 </aside>
 <div class="ss7-workspace ss-layout-main">
 <main>
@@ -389,4 +389,21 @@ const EXPERIMENTS=[
 ];
 
 </script><link rel="stylesheet" href="./assets/ss-sidebar-layout.css?v=20261129-mobile2">
-<link rel="stylesheet" href="./assets/ss-ch567-authored.css?v=20261129b"><script src="./assets/ss-ch567-authored.js?v=20261129b"></script><script src="./assets/ss-ch567-authored-controller.js?v=20261129b"></script></body></html>
+<link rel="stylesheet" href="./assets/ss-ch567-authored.css?v=20261129b"><script src="./assets/ss-ch567-authored.js?v=20261129b"></script><script src="./assets/ss-ch567-authored-controller.js?v=20261129b"></script>
+<script>
+/* Accessible auxiliary-button localization; no navigation or simulation reset. */
+(function(){
+  const buttonId="ss7-mark-reviewed";
+  const english="Mark lab reviewed";
+  const korean="학습 확인";
+  function refresh(){
+    const el=document.getElementById(buttonId);
+    if(el&&window.SSContentModel)el.textContent=window.SSContentModel.pair(english,korean);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);
+  else refresh();
+  window.addEventListener('els-language-change',refresh);
+  window.addEventListener('storage',event=>{if(event.key==='els-language')refresh()});
+})();
+</script>
+</body></html>
