@@ -139,6 +139,7 @@ function content234(){
  const experiment=root.querySelector('.experiment'),controls=experiment?.querySelector('.controls'),body=experiment?.querySelector('.body-col');
  if(!experiment||!controls||!body)return;
  const group=document.createElement('section');group.className='ss-found-four-step';
+ if(experiment.querySelector('#ss6-guided-root'))group.classList.add('ss-foundation-guided','ss6-guided-embedded');
  const pred=document.createElement('section');pred.className='ss-found-predict';pred.append(stageHeading(1,'Predict · Background and your expectation'));const intro=document.createElement('p');intro.className='ss-found-intro';pred.append(intro);
  const pair=document.createElement('div');pair.className='ss-found-23';
  const change=document.createElement('section');change.className='ss-found-controls';change.append(stageHeading(2,'Change · Adjust one parameter'),controls);
