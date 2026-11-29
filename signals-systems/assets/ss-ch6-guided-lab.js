@@ -5,24 +5,24 @@
 const experiments=[
  {values:{fs:100,f:10,ns:24},
   en:{title:"Start with the reference signal",do:"Use f = 10 Hz, fs = 100 Hz, N = 24. Identify the solid analog curve, dashed analog curve, and black sample stems.",ask:"Do both analog curves cross the same black sample dots?",answer:"Yes. The dashed cosine is fs - f = 90 Hz. At every integer n, both give cos(2πfn/fs), even though their continuous curves differ."},
-  ko:{title:"기준 신호부터 관찰하기",do:"f = 10 Hz, fs = 100 Hz, N = 24로 설정합니다. 실선·점선·검은색 샘플을 구분하세요.",ask:"서로 다른 두 연속 신호가 검은색 샘플 점을 모두 통과하나요?",answer:"그렇습니다. 점선은 fs - f = 90 Hz입니다. 연속 파형은 달라도 정수 n에서 두 코사인의 샘플은 동일합니다."}},
+  ko:{title:"기준 신호부터 관찰하기",do:"f = 10 Hz, fs = 100 Hz, N = 24로 설정합니다. 실선·점선·검은색 샘플을 구분하세요.",ask:"서로 다른 두 연속 신호가 검은색 샘플 점을 모두 통과하나요?",answer:"그렇습니다. 점선은 fs - f = 90 Hz입니다. 연속 파형은 달라도 정수 n에서 두 코사인의 샘플은 동일합니다."},
   look:{en:"Watch the TOP graph: teal and dashed red curves differ between samples, but both pass through the black dots.",ko:"위쪽 그래프: 청록색 실선과 빨간 점선은 샘플 사이에서 다르지만 검은 점을 모두 통과하는지 보세요."},
-  change:{en:"Reference: f 10 Hz, fs 100 Hz, N 24",ko:"기준: f 10 Hz, fs 100 Hz, N 24"},
+  change:{en:"Reference: f 10 Hz, fs 100 Hz, N 24",ko:"기준: f 10 Hz, fs 100 Hz, N 24"}},
  {values:{fs:100,f:40,ns:24},
   en:{title:"Change only the analog tone",do:"Keep fs = 100 Hz and N = 24; change f from 10 to 40 Hz. Compare the shape BETWEEN sample points.",ask:"Why can 40 Hz and 60 Hz still produce the same sampled cosine?",answer:"cos(2π(100 - 40)n/100) = cos(2πn - 2π40n/100) = cos(2π40n/100) for integer n. This is cosine alias ambiguity."},
-  ko:{title:"원 신호 주파수만 바꾸기",do:"fs = 100 Hz와 N = 24는 그대로 두고 f를 10에서 40 Hz로 바꿉니다. 샘플 점 사이의 파형을 비교하세요.",ask:"40 Hz와 60 Hz의 연속 신호가 같은 코사인 샘플을 만드는 이유는?",answer:"정수 n에서 cos(2π(100 - 40)n/100) = cos(2πn - 2π40n/100) = cos(2π40n/100)이기 때문입니다."}},
+  ko:{title:"원 신호 주파수만 바꾸기",do:"fs = 100 Hz와 N = 24는 그대로 두고 f를 10에서 40 Hz로 바꿉니다. 샘플 점 사이의 파형을 비교하세요.",ask:"40 Hz와 60 Hz의 연속 신호가 같은 코사인 샘플을 만드는 이유는?",answer:"정수 n에서 cos(2π(100 - 40)n/100) = cos(2πn - 2π40n/100) = cos(2π40n/100)이기 때문입니다."},
   look:{en:"Watch the TOP graph after f changes from 10 to 40 Hz. Compare the continuous curves and the shared black dots.",ko:"위쪽 그래프: f가 10 → 40 Hz로 바뀐 뒤 연속 파형은 달라도 검은 샘플 점이 여전히 겹치는지 보세요."},
-  change:{en:"Only f changes: 10 → 40 Hz",ko:"f만 변경: 10 → 40 Hz"},
+  change:{en:"Only f changes: 10 → 40 Hz",ko:"f만 변경: 10 → 40 Hz"}},
  {values:{fs:100,f:40,ns:12},
   en:{title:"Change only the visible sample count",do:"Hold f = 40 Hz and fs = 100 Hz, then decrease N to 12. Compare the top graph and the finite-record DTFT below.",ask:"Did the sampling interval change? What actually changed in the lower spectrum?",answer:"Ts = 1/fs stays 10 ms. Only the observed record length decreases; the finite-record DTFT changes shape and resolution, not its 2π periodicity."},
-  ko:{title:"관측 샘플 수만 바꾸기",do:"f = 40 Hz, fs = 100 Hz를 유지하고 N을 12로 줄입니다. 위 그래프와 아래 유한 길이 DTFT를 비교하세요.",ask:"샘플 간격도 바뀌었나요? 아래 스펙트럼은 무엇 때문에 달라졌나요?",answer:"Ts = 1/fs = 10 ms로 동일합니다. 관측 길이 N이 감소하여 유한 길이 DTFT의 모양과 분해 특성이 바뀌지만 2π 주기성은 그대로입니다."}},
+  ko:{title:"관측 샘플 수만 바꾸기",do:"f = 40 Hz, fs = 100 Hz를 유지하고 N을 12로 줄입니다. 위 그래프와 아래 유한 길이 DTFT를 비교하세요.",ask:"샘플 간격도 바뀌었나요? 아래 스펙트럼은 무엇 때문에 달라졌나요?",answer:"Ts = 1/fs = 10 ms로 동일합니다. 관측 길이 N이 감소하여 유한 길이 DTFT의 모양과 분해 특성이 바뀌지만 2π 주기성은 그대로입니다."},
   look:{en:"Compare BOTH graphs: the top shows fewer dots; the bottom spectrum changes shape. Look at Ts separately.",ko:"두 그래프 비교: 위쪽 샘플 점은 줄고 아래 스펙트럼 모양은 변합니다. Ts는 그대로인지 확인하세요."},
-  change:{en:"Only N changes: 24 → 12",ko:"N만 변경: 24 → 12"},
+  change:{en:"Only N changes: 24 → 12",ko:"N만 변경: 24 → 12"}},
  {values:{fs:160,f:40,ns:24},
   en:{title:"Connect the evidence to digital frequency",do:"Set fs = 160 Hz, f = 40 Hz, N = 24. Read Ω/π in the metric and compare repeated parts of the bottom spectrum.",ask:"What is Ω, and why is the DTFT unchanged when Ω is replaced by Ω + 2π?",answer:"Ω = 2πf/fs = π/2 rad/sample. For integer n, exp(-j(Ω+2π)n) = exp(-jΩn), so every DTFT term—and the full DTFT—is 2π-periodic."},
-  ko:{title:"관찰 결과를 디지털 주파수와 연결하기",do:"fs = 160 Hz, f = 40 Hz, N = 24로 설정합니다. Ω/π 지표와 아래 스펙트럼의 반복 구간을 비교하세요.",ask:"Ω는 얼마인가요? Ω를 Ω + 2π로 바꿔도 DTFT가 같은 이유는?",answer:"Ω = 2πf/fs = π/2 rad/sample입니다. n이 정수이므로 exp(-j(Ω+2π)n) = exp(-jΩn)이고 DTFT의 모든 항이 2π 주기로 반복됩니다."}},
+  ko:{title:"관찰 결과를 디지털 주파수와 연결하기",do:"fs = 160 Hz, f = 40 Hz, N = 24로 설정합니다. Ω/π 지표와 아래 스펙트럼의 반복 구간을 비교하세요.",ask:"Ω는 얼마인가요? Ω를 Ω + 2π로 바꿔도 DTFT가 같은 이유는?",answer:"Ω = 2πf/fs = π/2 rad/sample입니다. n이 정수이므로 exp(-j(Ω+2π)n) = exp(-jΩn)이고 DTFT의 모든 항이 2π 주기로 반복됩니다."},
   look:{en:"Read Ω/π = 0.5 in the metric, then find the same spectral pattern one full 2π interval apart in the BOTTOM graph.",ko:"지표에서 Ω/π = 0.5를 확인하고, 아래 그래프에서 2π 간격으로 반복되는 스펙트럼을 찾으세요."},
-  change:{en:"fs: 100 → 160 Hz; f 40 Hz, N 24",ko:"fs: 100 → 160 Hz, f 40 Hz 및 N 24"}
+  change:{en:"fs: 100 → 160 Hz; f 40 Hz, N 24",ko:"fs: 100 → 160 Hz, f 40 Hz 및 N 24"}}
 ];
 let index=0, mode="guided", revealed=false, listener=null;
 function local(en,ko){const v=window.SSContentModel?.mode?.()||"mixed";return v==="en"?en:v==="ko"?ko:en+" / "+ko;}
