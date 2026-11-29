@@ -7,6 +7,9 @@ on:
       - 'signals-systems/assets/ss-ch6-guided-lab.*'
       - 'signals-systems/assets/ss-guided-core.js'
       - 'signals-systems/assets/ss-guided-ch6-1-config.js'
+      - 'signals-systems/assets/ss-guided-ch6-3-5-config.js'
+      - 'signals-systems/assets/ss-guided-ch6-3-5-adapter.js'
+      - 'tests/ss-ch6-guided-reuse.mjs'
       - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
       - 'signals-systems/assets/ss-ch6-math.js'
       - 'signals-systems/assets/ss-ch6-learning-flow.js'
@@ -39,6 +42,8 @@ jobs:
           curl -fsS http://127.0.0.1:8765/index.html -o /dev/null
       - name: Check focus rings and mobile geometry
         run: node tests/ss-ch6-guided-visual.mjs
+      - name: Verify Guided Lab 2.0 reuse in 6.3 and 6.5
+        run: node tests/ss-ch6-guided-reuse.mjs
       - name: Check equations, legends and axes in sections 6.2-6.6
         run: node tests/ss-ch6-math-all-sections.mjs
       - name: Upload browser screenshots
@@ -49,5 +54,6 @@ jobs:
           path: |
             qa/ch6-guided-visual/
             qa/ch6-math-audit/
+            qa/ch6-guided-reuse/
           if-no-files-found: ignore
           retention-days: 14
