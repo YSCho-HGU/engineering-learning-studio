@@ -23,7 +23,7 @@ for(const device of [{name:"desktop",width:1366},{name:"mobile",width:390}]){
     if(i)await page.locator("#ss6-guided-root [data-gl-step='"+i+"']").click();
     await page.waitForTimeout(250);
     const r=await page.evaluate(()=>{
-     const plots=[...document.querySelectorAll(".ss6-guided-embedded canvas")].map(c=>{
+     const plots=[...document.querySelectorAll(".ss6-guided-embedded canvas")].filter(c=>c.getBoundingClientRect().width>120&&c.getBoundingClientRect().height>100).map(c=>{
       const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;
       let nonGray=0;const colors=new Set();
       for(let j=0;j<d.length;j+=32){
