@@ -100,13 +100,8 @@ try{
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
    expect(math?.total>=2&&math.errors===0&&math.missing===0,"KaTeX error "+JSON.stringify(math));
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Document overflow "+width);
-   if(width===1366){
-    await page.locator("#ss-presentation-toggle").click();
-    expect(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation Mode missing");
-    await page.keyboard.press("Escape");
-    expect(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation Escape failed");
-   }
-   expect(errors.length===0,"JS page errors "+errors.join("; "));
+   // Presentation mode intentionally removed; preserve focus on lesson content.
+  if(width===1366)expect(await page.locator('#ss-presentation-toggle').count()===0,'Retired presentation toggle reappeared');   expect(errors.length===0,"JS page errors "+errors.join("; "));
    await page.screenshot({path:"tests/screenshots/sound-fingerprint-"+width+".png",fullPage:true});
    console.log("PASS SOUND FINGERPRINT",width+"px",JSON.stringify(arithmetic));
   }catch(e){problems.push(width+": "+(e.stack||e.message||e))}
