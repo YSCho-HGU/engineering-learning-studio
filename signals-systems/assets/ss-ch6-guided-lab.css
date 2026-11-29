@@ -36,8 +36,12 @@
 .ss6-guided-embedded .controls .notice{margin:8px 0 0}
 .ss6-guided-embedded #ss6-guided-root{scroll-margin-top:74px}
 .figure .ss6-gl-visual-note{display:block;width:fit-content;max-width:100%;margin:7px 0 2px;padding:5px 9px;border:1px solid var(--els-border,#69756e);border-left:3px solid var(--els-link,#178c84);border-radius:7px;background:var(--els-surface-alt,#eff3f2);color:var(--els-ink,#1b2730);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.figure:has(> .ss6-gl-svg-overlay){position:relative}
-.figure>.ss6-gl-svg-overlay{position:absolute;display:block;overflow:visible;pointer-events:none;z-index:2;max-width:none;height:auto}
+.ss6-guided-embedded .figure{position:relative}
+.ss6-guided-embedded .figure>.ss6-gl-focus-ring{
+ position:absolute;box-sizing:border-box;width:17px;height:17px;transform:translate(-50%,-50%);
+ border:3px solid #ffcb59;border-radius:50%;box-shadow:0 0 0 2px #151e25;
+ background:transparent!important;pointer-events:none;z-index:3;
+}
 @media(max-width:1050px){.ss6-guided-embedded{grid-template-columns:minmax(0,1fr)}.ss6-guided-embedded .controls{position:static}.ss6-guided-embedded .control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ss6-guided-embedded .ctrl{min-width:0}}
 @media(max-width:650px){.ss6-guided-embedded .controls{padding:12px}.ss6-guided-embedded .control-grid{grid-template-columns:minmax(0,1fr)}.ss6-guided-embedded .ss6-gl-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.figure .ss6-gl-visual-note{font-size:11px;padding:5px 7px}}
 
@@ -56,3 +60,12 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic
  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;
 }
 html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic"] .figure.wide{grid-column:1/-1!important}
+
+/* Guided control prioritization. Keep the actual input elements attached and
+   their events intact; reveal other controls only when requested. */
+.ss6-guided-embedded:not(.ss6-guided-free):not(.ss6-show-all-controls) .control-grid .ctrl:not(.ss6-gl-target-control){display:none!important}
+.ss6-guided-embedded:not(.ss6-guided-free) #wrap_mode{display:none!important}
+#ss6-control-more{margin:4px 0 10px;font-size:12px;line-height:1.5;color:var(--els-muted,#97aaba)}
+#ss6-control-more:empty{display:none}
+#ss6-control-more button{margin:5px 0 0;border:1px solid var(--els-border,#69756e);border-radius:7px;background:var(--els-surface-alt,#28362f);color:var(--els-ink,#fff);font:inherit;padding:6px 10px;min-height:34px;cursor:pointer}
+#ss6-control-more button:focus-visible{outline:2px solid var(--els-link,#178c84);outline-offset:2px}
