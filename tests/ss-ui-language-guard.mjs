@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 function scan(src,ch){
  const out=[];
- const add=(kind,value)=>{const t=value.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();if(t.length<2||t.length>240)return;const ko=/[가-힣]/.test(t),en=/[A-Za-z]/.test(t);if(!ko)return;if(!(en||/[·/|]/u.test(t)))return;out.push({chapter:ch,kind,text:t})};
+ const add=(kind,value)=>{const t=value.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();if(t.length<2||t.length>240)return;const ko=/[가-힣]/.test(t),en=/[A-Za-z]/.test(t);if(!ko||t.includes('SSContentModel.pair('))return;if(!(en||/[·/|]/u.test(t)))return;out.push({chapter:ch,kind,text:t})};
  const patterns=[
  ["graph-property",/\b(?:plotTitle|graphTitle|axisTitle|xLabel|yLabel|xlabel|ylabel|legendTitle|legendLabel|chartTitle|traceLabel|graphLabel)\s*:\s*(['"`])((?:\\.|(?!\1)[^\\]){1,240}?)\1/g],
  ["ui-property",/\b(?:label|title|short|buttonText|caption|tooltip|ariaLabel)\s*:\s*(['"`])((?:\\.|(?!\1)[^\\]){1,240}?)\1/g],
@@ -19,6 +19,12 @@ function scan(src,ch){
 }
 const baseline=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-ui-language-baseline.json'),'utf8'));
 const allowed=new Set(baseline.findings.map(x=>JSON.stringify(x)));
+const legacy=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-unpaired-authoring-baseline.json'),'utf8'));
+const legacySet=new Set(legacy.items.map(x=>JSON.stringify(x)));
+const unpairedRe=/\\b(title|label|desc|subtitle|short|caption|tooltip)\\s*:\\s*'((?:\\\\.|[^'\\\\])*)'/g;
+const authoredRe=/\\b(title|label|desc|subtitle|short|caption|tooltip)\\s*:\\s*\\{\\s*en:\\s*'((?:\\\\.|[^'\\\\])*)'\\s*,\\s*ko:\\s*'((?:\\\\.|[^'\\\\])*)'\\s*\\}/g;
+const invalidAuthored=[];
+const newUnpaired=[];
 const current=[];
 let missing=0;
 for(let ch=1;ch<=8;ch++){
@@ -27,14 +33,25 @@ for(let ch=1;ch<=8;ch++){
  const html=fs.readFileSync(file,'utf8');
  if(!html.includes('SSContentModel')){console.error('Content model integration missing:',file);missing++;}
  current.push(...scan(html,ch));
+ for(const m of html.matchAll(unpairedRe)){
+  const candidate={chapter:ch,field:m[1],value:m[2]};
+  if(candidate.value.trim()&&!legacySet.has(JSON.stringify(candidate)))newUnpaired.push(candidate);
+ }
+ for(const m of html.matchAll(authoredRe)){
+  if(!m[2].trim()||!m[3].trim()||/[가-힣]/.test(m[2])||!/[가-힣]/.test(m[3])){
+   invalidAuthored.push({chapter:ch,field:m[1],en:m[2],ko:m[3]});
+  }
+ }
 }
 const novel=current.filter(x=>!allowed.has(JSON.stringify(x)));
 const known=current.filter(x=>allowed.has(JSON.stringify(x)));
-const report={chapters:8,known:known.length,newFindings:novel.length,missing,byChapter:Array.from({length:8},(_,i)=>({chapter:i+1,findings:current.filter(x=>x.chapter===i+1).length})),newItems:novel};
+const report={chapters:8,known:known.length,newFindings:novel.length,missing,newUnpaired:newUnpaired.length,invalidAuthored:invalidAuthored.length,byChapter:Array.from({length:8},(_,i)=>({chapter:i+1,findings:current.filter(x=>x.chapter===i+1).length})),newItems:novel,newUnpairedItems:newUnpaired,invalidAuthoredItems:invalidAuthored};
 if(process.argv.includes('--json'))console.log(JSON.stringify(report,null,2));
 else {
  console.log('S&S Chapters 1-8 UI language audit:',JSON.stringify(report.byChapter));
  console.log('Existing baseline:',known.length,'New regressions:',novel.length,'Structural failures:',missing);
+ for(const x of newUnpaired)console.error(`NEW UNPAIRED chapter${x.chapter} ${x.field}: ${x.value}`);
+ for(const x of invalidAuthored)console.error(`INVALID LANGUAGE PAIR chapter${x.chapter} ${x.field}: ${x.en} / ${x.ko}`);
  for(const x of novel)console.error(`NEW chapter${x.chapter} [${x.kind}] ${x.text}`);
 }
-if(novel.length||missing)process.exitCode=1;
+if(novel.length||missing||newUnpaired.length||invalidAuthored.length)process.exitCode=1;
