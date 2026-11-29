@@ -223,7 +223,7 @@ function ssAxisKey(id,xlabel,ylabel,x0,x1,y0,y1){
 </aside>
 <main class="main ss-ch1-workspace ss-layout-main">
   <div class="ss-ch1-workspace-top"><span class="breadcrumb">CHAPTER 01 / INTERACTIVE CONCEPTS</span><button id="report" type="button">✎ 오류 제보</button></div>
-  <div class="grid"><section class="card"><div class="eyebrow" id="section">1.1 · SIGNALS</div><h2 id="title">Chapter 1 Visual Lab</h2><p class="desc" id="desc"></p><div class="formula" id="formula"></div><div id="extra"></div><div class="controls" id="controls"></div><div id="plots"></div><div class="metrics" id="metrics"></div><div class="notice" id="insight"></div></section><aside class="card"><div class="eyebrow">GUIDED EXPLANATION · 단계별 이해</div><h3 id="guide-title">Predict → Change → Observe → Explain</h3><div class="stepbox"><div class="stepbar"><span class="stepnum" id="step-number">Step 1 / 4</span><span class="tag" id="step-name">Predict</span></div><div class="steptext" id="step-text"></div><div class="actions"><button id="prev-step">← Previous</button><button class="primary" id="next-step">Next →</button><button id="play-step">▶ Play</button><button id="all-step">Show All</button></div><div class="progress"><div id="step-progress"></div></div></div><div class="quiz"><div class="eyebrow">CHECK YOURSELF · 스스로 확인</div><h3 id="quiz-title">Think before revealing the answer</h3><p id="question"></p><button id="show-answer">Show answer / 해설 보기</button><div class="answer" id="answer"></div></div><div class="bridge" id="bridge"></div></aside></div><footer class="footer"><span>Chapter 1 · Signals &amp; Systems · Interactive Visual Lab</span><span>Illustrations are synthetic educational models, not measured datasets.</span></footer></main></div>
+  <div class="grid"><section class="card"><div class="eyebrow" id="section">1.1 · SIGNALS</div><h2 id="title">Chapter 1 Visual Lab</h2><p class="desc" id="desc"></p><div class="formula" id="formula"></div><div id="extra"></div><div class="controls" id="controls"></div><div id="plots"></div><div class="metrics" id="metrics"></div><div class="notice" id="insight"></div></section><aside class="card"><div class="eyebrow">GUIDED EXPLANATION · 단계별 이해</div><h3 id="guide-title">Predict → Change → Observe → Explain</h3><div class="stepbox"><div class="stepbar"><span class="stepnum" id="step-number">Step 1 / 4</span><span class="tag" id="step-name">Predict</span></div><div class="steptext" id="step-text"></div><div class="actions"><button id="prev-step">← Previous</button><button class="primary" id="next-step">Next →</button><button id="play-step">▶ Play</button><button id="all-step">Show All</button></div><div class="progress"><div id="step-progress"></div></div></div><div class="quiz"><div class="eyebrow">CHECK YOURSELF · 스스로 확인</div><h3 id="quiz-title">Think before revealing the answer</h3><p id="question"></p><button id="show-answer">Show answer</button><div class="answer" id="answer"></div></div><div class="bridge" id="bridge"></div></aside></div><footer class="footer"><span>Chapter 1 · Signals &amp; Systems · Interactive Visual Lab</span><span>Illustrations are synthetic educational models, not measured datasets.</span></footer></main></div>
 <script>
 'use strict';
 const PI=Math.PI,TAU=2*PI;
@@ -295,4 +295,21 @@ $('nav').addEventListener('click',()=>requestAnimationFrame(syncChapterOneLangua
 </script>
 <script>window.addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.type!=='ss-set-theme')return;try{if(typeof draw==='function')draw();}catch(err){console.warn('Plot recolor failed',err)}});</script>
 
+
+<script>
+/* Accessible auxiliary-button localization; no navigation or simulation reset. */
+(function(){
+  const buttonId="show-answer";
+  const english="Show answer";
+  const korean="해설 보기";
+  function refresh(){
+    const el=document.getElementById(buttonId);
+    if(el&&window.SSContentModel)el.textContent=window.SSContentModel.pair(english,korean);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);
+  else refresh();
+  window.addEventListener('els-language-change',refresh);
+  window.addEventListener('storage',event=>{if(event.key==='els-language')refresh()});
+})();
+</script>
 </body></html>
