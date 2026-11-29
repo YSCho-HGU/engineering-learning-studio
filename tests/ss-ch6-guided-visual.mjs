@@ -99,9 +99,11 @@ for(const conf of configurations){
    const Y=(value,h)=>25+(1.15-value)/2.3*(h-81);
    const n=2,val=Math.cos(2*Math.PI*e.f*n/e.fs);
    const x=step===3?X(n,0,p-1,top.width):X(n/e.fs*1000,0,200,top.width);
+   await page.locator("#plot0").scrollIntoViewIfNeeded();
    const topMark=await checkCircle(page,"plot0",x,Y(val,top.height));
    assert(topMark.ok,"top focus must match native axis "+JSON.stringify({step,topMark}));
    if(step<3){
+    await page.locator("#plot1").scrollIntoViewIfNeeded();
     const dtMark=await checkCircle(page,"plot1",X(n,0,20,bottom.width),Y(val,bottom.height));
     assert(dtMark.ok,"DT focus must match index axis "+JSON.stringify({step,dtMark}));
    }
