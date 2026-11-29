@@ -117,6 +117,11 @@ function annotate(values){
   svg.style.top=(cr.top-fr.top)+"px";
   svg.style.width=w+"px";
   svg.style.height=h+"px";
+  // Account for the figure border and browser-specific positioned-child offsets.
+  // This calibrates the SVG origin against the *actual* canvas box.
+  const overlayRect=svg.getBoundingClientRect();
+  svg.style.left=(cr.left-fr.left+cr.left-overlayRect.left)+"px";
+  svg.style.top=(cr.top-fr.top+cr.top-overlayRect.top)+"px";
   const margin={l:77,r:19,t:25,b:56},W=w-96,H=h-81;
   const X=(v,min,max)=>margin.l+(v-min)/(max-min)*W;
   const Y=(v,min,max)=>margin.t+(max-v)/(max-min)*H;
