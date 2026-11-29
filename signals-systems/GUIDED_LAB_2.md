@@ -2,7 +2,7 @@
 
 ## Pilot and compatibility
 
-Chapter 6.1 is the first adopter. The native `state.periodic`, `renderModule()`, canvas renderer, axis calculations, ResizeObserver, language and theme selectors remain the only sources of truth for the experiment. Guided Lab 2.0 is a thin instructional controller.
+Chapter 6.1 is the first adopter, followed by Chapter 6.3 (Time Shift & Phase) and Chapter 6.5 (Digital Filtering). The native `state.periodic`, `renderModule()`, canvas renderer, axis calculations, ResizeObserver, language and theme selectors remain the only sources of truth for the experiment. Guided Lab 2.0 is a thin instructional controller.
 
 Files:
 - `assets/ss-guided-core.js` — reusable state/interaction model (Predict → Change → Observe → Check).
@@ -70,3 +70,16 @@ Configuration schema per step:
 ## Expansion to Chapters 1–8
 
 For each section, author the configuration first, then a lightweight adapter referencing its existing real controls and plot model. Prefer data-coordinate focus APIs; avoid duplicating graph renderers and avoid hard-coded pixel margins. Keep section layouts and bilingual/theme infrastructure independent from the shared controller. A chapter does not become an adopter until its checkpoint content and regression tests are complete.
+
+## Validated reuse in Chapter 6.3 and 6.5
+
+- `assets/ss-guided-ch6-3-5-config.js`: four learning scenarios each for delay/phase and moving-average filtering. Each includes bilingual prediction, a single focus control, a real plot observation, and a three-choice checkpoint.
+- `assets/ss-guided-ch6-3-5-adapter.js`: binds the shared engine to native `state.phase` and `state.filter`. Values are applied through the original `input` event handlers, without new input elements or a second canvas renderer.
+- `window.SS6GuidedRegistry`: maps `periodic`, `phase`, and `filter` to their corresponding controller. Every adapter supplies `isActive` so inactive sections cannot intercept current section events.
+- The reference experiment values are initialized when a section first mounts. Returning to a section preserves its existing controller state rather than repeatedly resetting it.
+- `tests/ss-ch6-guided-reuse.mjs`: validates four scenarios per section, the corresponding native control values, prediction/choice feedback, Canvas visibility, free exploration, and document-height stability on desktop and mobile.
+- The existing `tests/ss-ch6-guided-visual.mjs` and `tests/ss-ch6-math-all-sections.mjs` continue to run in the same workflow.
+
+**Instructional distinction:** 6.3 demonstrates that changing delay adds linear phase without changing magnitude, whereas changing pulse width changes spectral magnitude. 6.5 compares filter length M, tone-dependent gain, group delay, and the effect of assumed zero prehistory at startup. Do not teach that attenuation at every high frequency changes monotonically as M increases.
+
+When extending to additional chapters, ensure the focus controls and their options exist in the native DOM, and test only currently visible plots/controls. In Guided mode auxiliary controls are intentionally collapsed, while Free Exploration retains the native controls.
