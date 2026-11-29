@@ -1435,6 +1435,405 @@
       "source": "finite numerical sum",
       "en": "finite numerical sum",
       "ko": "유한 수치 합"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Why Laplace? Complex Frequency",
+      "en": "Why Laplace? Complex Frequency",
+      "ko": "라플라스 변환의 필요성: 복소 주파수"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "가중 인자 e^(−σt)가 적분의 수렴 여부를 어떻게 바꾸는지 확인합니다. (교재 §5.1)",
+      "en": "Examine how the weighting factor e^(−σt) changes convergence of the integral (Section 5.1).",
+      "ko": "가중 인자 e^(−σt)가 적분의 수렴 여부를 어떻게 바꾸는지 확인합니다. (교재 §5.1)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "σ > 0 (converges)",
+      "en": "σ > 0 (converges)",
+      "ko": "σ > 0(수렴)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "σ = 0",
+      "en": "σ = 0",
+      "ko": "σ = 0"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "σ < 0",
+      "en": "σ < 0",
+      "ko": "σ < 0"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "ROC & Signal Direction",
+      "en": "ROC & Signal Direction",
+      "ko": "수렴영역과 신호의 방향"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "같은 유리함수라도 ROC가 달라지면 시간 신호의 방향과 모양이 달라집니다. (교재 §§5.2, 5.4)",
+      "en": "Even with the same rational expression, the time-domain sidedness changes with the ROC (Sections 5.2, 5.4).",
+      "ko": "같은 유리함수라도 ROC가 달라지면 시간 신호의 방향과 모양이 달라집니다. (교재 §§5.2, 5.4)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Right-sided / causal",
+      "en": "Right-sided / causal",
+      "ko": "우측 신호 / 인과적"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Left-sided",
+      "en": "Left-sided",
+      "ko": "좌측 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Laplace Transform Pairs",
+      "en": "Laplace Transform Pairs",
+      "ko": "라플라스 변환 쌍"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "정의·적분구간·극점·ROC를 함께 관찰합니다. (교재 §5.3)",
+      "en": "Compare the transform definition, integration interval, poles, and ROC (Section 5.3).",
+      "ko": "정의·적분구간·극점·ROC를 함께 관찰합니다. (교재 §5.3)"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Laplace Transform Properties",
+      "en": "Laplace Transform Properties",
+      "ko": "라플라스 변환 성질"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "시간 지연과 지수 가중치를 구별합니다. 하나는 ROC를 유지하고, 다른 하나는 pole과 ROC를 이동시킵니다. (교재 §5.5)",
+      "en": "Distinguish time delay from exponential weighting: one preserves the ROC while the other shifts poles and the ROC (Section 5.5).",
+      "ko": "시간 지연과 지수 가중치를 구별합니다. 하나는 ROC를 유지하고, 다른 하나는 pole과 ROC를 이동시킵니다. (교재 §5.5)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Delay 1 s",
+      "en": "Delay 1 s",
+      "ko": "1초 지연"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pole shift left",
+      "en": "Pole shift left",
+      "ko": "극점 왼쪽 이동"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pole shift right",
+      "en": "Pole shift right",
+      "ko": "극점 오른쪽 이동"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Inverse Laplace & ROC",
+      "en": "Inverse Laplace & ROC",
+      "ko": "역라플라스 변환과 ROC"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "부분분수 결과를 ROC와 결합하면 한 대수식에서 세 가지 시간 신호가 나타납니다. (교재 §§5.4, 5.6)",
+      "en": "Combining partial fractions with the ROC gives three distinct time signals from the same rational expression (Sections 5.4, 5.6).",
+      "ko": "부분분수 결과를 ROC와 결합하면 한 대수식에서 세 가지 시간 신호가 나타납니다. (교재 §§5.4, 5.6)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Right-sided",
+      "en": "Right-sided",
+      "ko": "우측 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Two-sided",
+      "en": "Two-sided",
+      "ko": "양측 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Poles, Zeros & Stability",
+      "en": "Poles, Zeros & Stability",
+      "ko": "극점·영점과 안정성"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "Pole과 zero를 움직여 인과 LTI 시스템의 임펄스 응답과 BIBO 안정성을 판단합니다. (교재 §5.7)",
+      "en": "Move poles and zeros to assess the impulse response and BIBO stability of a causal LTI system (Section 5.7).",
+      "ko": "Pole과 zero를 움직여 인과 LTI 시스템의 임펄스 응답과 BIBO 안정성을 판단합니다. (교재 §5.7)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Stable",
+      "en": "Stable",
+      "ko": "안정"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Unstable",
+      "en": "Unstable",
+      "ko": "불안정"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pole cancellation",
+      "en": "Pole cancellation",
+      "ko": "극점-영점 상쇄"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "First-Order RC Response",
+      "en": "First-Order RC Response",
+      "ko": "1차 RC 응답"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "한 개의 pole로 충전 속도, 63.2% 시간, 차단 주파수 및 위상을 예측합니다. (교재 §§5.8, 5.10, 5.11)",
+      "en": "Use a single pole to predict charging speed, the 63.2% time constant, cutoff frequency, and phase (Sections 5.8, 5.10, 5.11).",
+      "ko": "한 개의 pole로 충전 속도, 63.2% 시간, 차단 주파수 및 위상을 예측합니다. (교재 §§5.8, 5.10, 5.11)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Fast RC",
+      "en": "Fast RC",
+      "ko": "빠른 RC"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Slow RC",
+      "en": "Slow RC",
+      "ko": "느린 RC"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pulse input",
+      "en": "Pulse input",
+      "ko": "펄스 입력"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Second-Order System Response",
+      "en": "Second-Order System Response",
+      "ko": "2차 시스템 응답"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "ζ와 ωₙ을 조절하여 under/critical/over damping을 비교합니다. (교재 §§5.9, 5.11)",
+      "en": "Adjust ζ and ωₙ to compare underdamped, critically damped, and overdamped responses (Sections 5.9, 5.11).",
+      "ko": "ζ와 ωₙ을 조절하여 under/critical/over damping을 비교합니다. (교재 §§5.9, 5.11)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Underdamped ζ=0.25",
+      "en": "Underdamped ζ=0.25",
+      "ko": "부족감쇠 ζ=0.25"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Critical ζ=1",
+      "en": "Critical ζ=1",
+      "ko": "임계감쇠 ζ=1"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Overdamped ζ=1.5",
+      "en": "Overdamped ζ=1.5",
+      "ko": "과대감쇠 ζ=1.5"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "weighted u(t)",
+      "en": "weighted u(t)",
+      "ko": "가중된 u(t)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "finite T integral",
+      "en": "finite T integral",
+      "ko": "유한 구간 T 적분"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "limit 1/σ when σ>0",
+      "en": "limit 1/σ when σ>0",
+      "ko": "σ>0일 때의 극한 1/σ"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "ROC",
+      "en": "ROC",
+      "ko": "수렴영역(ROC)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "pole ×",
+      "en": "pole ×",
+      "ko": "극점 ×"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "poles ×",
+      "en": "poles ×",
+      "ko": "극점들 ×"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "original x(t)",
+      "en": "original x(t)",
+      "ko": "원래 신호 x(t)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "transformed signal",
+      "en": "transformed signal",
+      "ko": "변환된 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "resulting ROC",
+      "en": "resulting ROC",
+      "ko": "변환 후 ROC"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "original/new pole ×",
+      "en": "original/new pole ×",
+      "ko": "원래 극점과 새 극점 ×"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Causal impulse response",
+      "en": "Causal impulse response",
+      "ko": "인과적 임펄스 응답"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "zero ○",
+      "en": "zero ○",
+      "ko": "영점 ○"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "input",
+      "en": "input",
+      "ko": "입력"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "output",
+      "en": "output",
+      "ko": "출력"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "t=τ",
+      "en": "t=τ",
+      "ko": "t=τ"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "magnitude",
+      "en": "magnitude",
+      "ko": "크기"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "−3 dB cutoff",
+      "en": "−3 dB cutoff",
+      "ko": "−3 dB 차단 주파수"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "output y(t)",
+      "en": "output y(t)",
+      "ko": "출력 y(t)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "final value 1",
+      "en": "final value 1",
+      "ko": "최종값 1"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "causal ROC",
+      "en": "causal ROC",
+      "ko": "인과적 ROC"
     }
   ]
 }
