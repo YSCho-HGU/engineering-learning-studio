@@ -83,8 +83,8 @@ function mount(){
  const signature=chapter+'|'+(w.SSContentModel?.mode?.()||'mixed');
  if(review.dataset.signature!==signature){review.innerHTML=markup;review.dataset.signature=signature;
   const selected=answers.get(chapter);
-  if(selected!==undefined){const input=review.querySelector('input[value="'+selected+'"]');if(input)input.checked=true;}
-  review.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{
+  if(selected!==undefined){const input=review.querySelector('input[name="ss-ref-'+chapter+'"][value="'+selected+'"]');if(input)input.checked=true;}
+  review.querySelectorAll('input[name="ss-ref-'+chapter+'"]') .forEach(input=>input.addEventListener('change',()=>{
    const choice=Number(input.value);answers.set(chapter,choice);showFeedback(review,choice);
   }));
   if(selected!==undefined)showFeedback(review,selected);
