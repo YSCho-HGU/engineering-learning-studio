@@ -20,7 +20,7 @@
       "field": "short",
       "source": "CT vs DT Signals",
       "en": "CT vs DT Signals",
-      "ko": "연속시간과 이산시간 신호"
+      "ko": "연속시간(CT)과 이산시간(DT) 신호"
     },
     {
       "chapter": 1,
@@ -55,7 +55,7 @@
       "field": "short",
       "source": "Step, Impulse & Ramp",
       "en": "Step, Impulse & Ramp",
-      "ko": "계단·임펄스·램프 신호"
+      "ko": "단위계단·임펄스·램프"
     },
     {
       "chapter": 1,
@@ -83,7 +83,7 @@
       "field": "title",
       "source": "Time Transformation Explorer",
       "en": "Time Transformation Explorer",
-      "ko": "시간 변환 탐색"
+      "ko": "시간 이동·반전·축척 탐색"
     },
     {
       "chapter": 1,
@@ -146,7 +146,7 @@
       "field": "title",
       "source": "Energy vs Average Power Analyzer",
       "en": "Energy vs Average Power Analyzer",
-      "ko": "에너지와 평균 전력 분석"
+      "ko": "신호의 에너지와 평균 전력 비교"
     },
     {
       "chapter": 1,
@@ -167,7 +167,7 @@
       "field": "title",
       "source": "Accumulated energy E(R) as R grows",
       "en": "Accumulated energy E(R) as R grows",
-      "ko": "관측 반경 R에 따른 누적 에너지 E(R)"
+      "ko": "관측 구간을 넓힐 때의 누적 에너지 E(R)"
     },
     {
       "chapter": 1,
@@ -195,7 +195,7 @@
       "field": "title",
       "source": "Linearity test: two paths (must overlap for every input)",
       "en": "Linearity test: two paths (must overlap for every input)",
-      "ko": "선형성 검사: 두 경로 비교(모든 입력에서 일치해야 함)"
+      "ko": "선형성 검사: 두 계산 경로의 결과 비교"
     },
     {
       "chapter": 1,
@@ -307,7 +307,7 @@
       "field": "title",
       "source": "Digital samples x[n] (sample index n)",
       "en": "Digital samples x[n] (sample index n)",
-      "ko": "디지털 표본 x[n](표본 인덱스 n)"
+      "ko": "이산시간 표본 x[n](표본 번호 n)"
     },
     {
       "chapter": 2,
@@ -398,7 +398,7 @@
       "field": "label",
       "source": "original h[k] reference",
       "en": "original h[k] reference",
-      "ko": "원래 h[k](참조)"
+      "ko": "원래 임펄스 응답 h[k](비교 기준)"
     },
     {
       "chapter": 2,
@@ -412,7 +412,7 @@
       "field": "label",
       "source": "products already added",
       "en": "products already added",
-      "ko": "이미 더한 곱 항"
+      "ko": "지금까지 합산한 곱 항"
     },
     {
       "chapter": 2,
@@ -440,7 +440,7 @@
       "field": "label",
       "source": "running sum at selected n",
       "en": "running sum at selected n",
-      "ko": "선택한 n에서의 누적 합"
+      "ko": "선택한 출력 인덱스 n에서의 누적 합"
     },
     {
       "chapter": 2,
@@ -461,7 +461,7 @@
       "field": "short",
       "source": "Convolution Output Support",
       "en": "Convolution Output Support",
-      "ko": "컨벌루션 출력 범위"
+      "ko": "컨벌루션 출력의 가능한 인덱스 범위"
     },
     {
       "chapter": 2,
@@ -538,14 +538,14 @@
       "field": "label",
       "source": "integration upper limit ξ",
       "en": "integration upper limit ξ",
-      "ko": "적분 상한 ξ"
+      "ko": "현재 적분 위치 ξ"
     },
     {
       "chapter": 2,
       "field": "label",
       "source": "partial integral at selected t",
       "en": "partial integral at selected t",
-      "ko": "선택한 t에서의 부분 적분"
+      "ko": "선택한 t에서 ξ까지의 누적 적분"
     },
     {
       "chapter": 2,
@@ -664,7 +664,7 @@
       "field": "short",
       "source": "Moving-Average Sensor Filter",
       "en": "Moving-Average Sensor Filter",
-      "ko": "이동평균 센서 필터"
+      "ko": "센서 신호용 이동평균 필터"
     },
     {
       "chapter": 2,
@@ -776,7 +776,7 @@
       "field": "label",
       "source": "partial absolute sum",
       "en": "partial absolute sum",
-      "ko": "절댓값의 부분합"
+      "ko": "임펄스 응답 절댓값의 누적 합"
     },
     {
       "chapter": 2,
@@ -804,7 +804,7 @@
       "field": "short",
       "source": "Harmonically Related Sinusoids",
       "en": "Harmonically Related Sinusoids",
-      "ko": "조화 관계에 있는 정현파"
+      "ko": "정수배 주파수를 가진 정현파"
     },
     {
       "chapter": 3,
@@ -867,7 +867,7 @@
       "field": "label",
       "source": "Displayed harmonic range K",
       "en": "Displayed harmonic range K",
-      "ko": "화면에 표시할 조화 범위 K"
+      "ko": "표시할 고조파 인덱스 범위 K"
     },
     {
       "chapter": 3,
@@ -1091,7 +1091,7 @@
       "field": "short",
       "source": "Convergence at Jumps",
       "en": "Convergence at Jumps",
-      "ko": "불연속점에서의 급수 수렴"
+      "ko": "불연속점에서 푸리에 부분합의 수렴"
     },
     {
       "chapter": 3,
@@ -1133,7 +1133,7 @@
       "field": "short",
       "source": "From Fourier Series to CTFT",
       "en": "From Fourier Series to CTFT",
-      "ko": "푸리에 급수에서 CTFT로"
+      "ko": "푸리에 급수에서 연속시간 푸리에 변환으로"
     },
     {
       "chapter": 4,
@@ -1161,7 +1161,7 @@
       "field": "label",
       "source": "T aₖ (scaled FS)",
       "en": "T aₖ (scaled FS)",
-      "ko": "T aₖ(크기를 조정한 푸리에 급수 계수)"
+      "ko": "T aₖ(CTFT 비교용 크기 조정 계수)"
     },
     {
       "chapter": 4,
@@ -1273,7 +1273,7 @@
       "field": "short",
       "source": "Signed Spectrum vs Magnitude",
       "en": "Signed Spectrum vs Magnitude",
-      "ko": "부호 있는 스펙트럼과 크기"
+      "ko": "부호 있는 스펙트럼과 크기 스펙트럼"
     },
     {
       "chapter": 4,
@@ -1392,7 +1392,7 @@
       "field": "short",
       "source": "Numerical CTFT Approximation",
       "en": "Numerical CTFT Approximation",
-      "ko": "수치적 CTFT 근사"
+      "ko": "표본 합을 이용한 CTFT 수치 근사"
     },
     {
       "chapter": 4,
@@ -1455,7 +1455,7 @@
       "field": "title",
       "source": "Why Laplace? Complex Frequency",
       "en": "Why Laplace? Complex Frequency",
-      "ko": "라플라스 변환의 필요성: 복소 주파수"
+      "ko": "라플라스 변환: 왜 복소 주파수가 필요한가?"
     },
     {
       "chapter": 5,
@@ -1504,7 +1504,7 @@
       "field": "label",
       "source": "Right-sided / causal",
       "en": "Right-sided / causal",
-      "ko": "우측 신호 / 인과적"
+      "ko": "우측 신호(인과적)"
     },
     {
       "chapter": 5,
@@ -1665,7 +1665,7 @@
       "field": "title",
       "source": "Second-Order System Response",
       "en": "Second-Order System Response",
-      "ko": "2차 시스템 응답"
+      "ko": "2차 시스템의 감쇠 특성과 응답"
     },
     {
       "chapter": 5,
@@ -1707,7 +1707,7 @@
       "field": "label",
       "source": "finite T integral",
       "en": "finite T integral",
-      "ko": "유한 구간 T 적분"
+      "ko": "0부터 T까지 계산한 적분값"
     },
     {
       "chapter": 5,
@@ -1763,7 +1763,7 @@
       "field": "label",
       "source": "original/new pole ×",
       "en": "original/new pole ×",
-      "ko": "원래 극점과 새 극점 ×"
+      "ko": "변환 전·후의 극점 ×"
     },
     {
       "chapter": 5,
@@ -2001,7 +2001,7 @@
       "field": "label",
       "source": "Finite-record DTFT (dense curve)",
       "en": "Finite-record DTFT (dense curve)",
-      "ko": "유한 길이 DTFT(촘촘한 곡선)"
+      "ko": "유한 관측 구간의 DTFT(연속 주파수 곡선)"
     },
     {
       "chapter": 6,
@@ -2113,7 +2113,7 @@
       "field": "short",
       "source": "Spectral replicas",
       "en": "Spectral replicas",
-      "ko": "스펙트럼 복제"
+      "ko": "표본화에 따른 스펙트럼 반복"
     },
     {
       "chapter": 7,
@@ -2176,7 +2176,7 @@
       "field": "short",
       "source": "Sinc reconstruction",
       "en": "Sinc reconstruction",
-      "ko": "sinc를 이용한 이상적 복원"
+      "ko": "sinc 보간을 이용한 신호 복원"
     },
     {
       "chapter": 7,
@@ -2225,7 +2225,7 @@
       "field": "short",
       "source": "Anti-alias filter",
       "en": "Anti-alias filter",
-      "ko": "앨리어싱 방지 필터"
+      "ko": "표본화 전 앨리어싱 방지 필터"
     },
     {
       "chapter": 7,
@@ -2239,7 +2239,7 @@
       "field": "label",
       "source": "Interference rejection (%)",
       "en": "Interference rejection (%)",
-      "ko": "간섭 성분 제거율 (%)"
+      "ko": "간섭 성분 감쇠율 (%)"
     },
     {
       "chapter": 7,
@@ -2316,7 +2316,7 @@
       "field": "short",
       "source": "DAC / ZOH",
       "en": "DAC / ZOH",
-      "ko": "DAC / 영차 홀드(ZOH)"
+      "ko": "DAC와 영차 홀드(ZOH)"
     },
     {
       "chapter": 7,
@@ -2386,7 +2386,7 @@
       "field": "short",
       "source": "Why Z?",
       "en": "Why Z?",
-      "ko": "Z 변환이 필요한 이유"
+      "ko": "왜 Z 변환이 필요한가?"
     },
     {
       "chapter": 8,
@@ -2428,7 +2428,7 @@
       "field": "short",
       "source": "Right / Left inverse",
       "en": "Right / Left inverse",
-      "ko": "우측/좌측 역변환"
+      "ko": "동일한 Z 변환식과 우측·좌측 수열"
     },
     {
       "chapter": 8,
@@ -2701,7 +2701,7 @@
       "field": "short",
       "source": "BIBO test",
       "en": "BIBO test",
-      "ko": "BIBO 안정성 검사"
+      "ko": "임펄스 응답 절댓값 합으로 BIBO 안정성 검사"
     },
     {
       "chapter": 8,
@@ -2722,7 +2722,7 @@
       "field": "label",
       "source": "Support direction",
       "en": "Support direction",
-      "ko": "수열의 방향"
+      "ko": "수열이 존재하는 시간 방향"
     },
     {
       "chapter": 8,
@@ -2813,7 +2813,7 @@
       "field": "label",
       "source": "Underlying signal",
       "en": "Underlying signal",
-      "ko": "실제 기반 신호"
+      "ko": "잡음이 없는 실제 신호"
     },
     {
       "chapter": 8,
@@ -2827,7 +2827,7 @@
       "field": "label",
       "source": "Noise-free filtered step",
       "en": "Noise-free filtered step",
-      "ko": "잡음 없는 필터 계단 응답"
+      "ko": "잡음이 없는 입력에 대한 필터 계단 응답"
     },
     {
       "chapter": 8,
