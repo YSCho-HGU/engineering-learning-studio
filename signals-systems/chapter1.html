@@ -262,11 +262,11 @@ const ch1Localize=value=>window.SSContentModel.text(value);
 const ch1LocalizeMarkup=value=>window.SSContentModel.html(value);
 function renderSteps(){const e=EXPS[active-1],v=states[active],steps=e.steps(v);$('step-number').textContent=all?'All steps':'Step '+(step+1)+' / 4';$('step-name').textContent=all?'Summary':['Predict','Change','Observe','Explain'][step];$('step-text').innerHTML=all?steps.map((x,i)=>`<p><b>${i+1}.</b> ${ch1LocalizeMarkup(x)}</p>`).join(''):ch1LocalizeMarkup(steps[step]);$('step-progress').style.width=(all?100:25*(step+1))+'%';$('prev-step').disabled=step===0||all;$('next-step').disabled=step===3||all;$('all-step').textContent=all?'Show One':'Show All'}
 function draw(){const e=EXPS[active-1],v=states[active];lastModel=e.compute(v);$('plots').innerHTML=lastModel.plots.map((p,i)=>`<div class="plotbox"><h3>${p.title}</h3><canvas id="plot-${i}" role="img" aria-label="${p.title}"></canvas><div class="legend">${p.series.map(s=>`<span style="--c:${ssTraceColor(s.color)}">${s.name}</span>`).join('')}</div></div>`).join('');lastModel.plots.forEach((p,i)=>plot($('plot-'+i),p));$('metrics').innerHTML=lastModel.metrics.map(m=>`<div class="metric"><b>${m.k}</b><strong>${m.v}</strong></div>`).join('');$('insight').textContent=ch1Localize(lastModel.insight);renderSteps()}
-function render(){const e=EXPS[active-1],v=states[active];$('nav').innerHTML=EXPS.map(x=>`<button type="button" data-exp="${x.id}" class="${x.id===active?'active':''}" ${x.id===active?'aria-current="page"':''}><span class="num">${String(x.id).padStart(2,'0')}</span><span class="tabname">${x.short}</span></button>`).join('');$('section').textContent=e.section;$('title').textContent=e.title;$('desc').textContent=ch1Localize(e.desc);$('formula').innerHTML=e.formula;$('extra').innerHTML=active===9?'<div class="flowline"><span>Microphone / Sensor<br>CT physical quantity</span><em>→</em><span>Amplifier<br>CT voltage</span><em>→</em><span>Sampler / ADC<br>CT → DT</span><em>→</em><span>Digital filter<br>DT sequence</span></div>':'';$('controls').innerHTML=e.controls.map(c=>controlHtml(c,v[c[0]])).join('');$('question').textContent=ch1Localize(e.question);$('answer').textContent=ch1Localize(e.answer);$('answer').classList.remove('visible');$('show-answer').textContent='Show answer / 해설 보기';$('bridge').textContent=ch1Localize(e.bridge);step=0;all=false;draw();}
+function render(){const e=EXPS[active-1],v=states[active];$('nav').innerHTML=EXPS.map(x=>`<button type="button" data-exp="${x.id}" class="${x.id===active?'active':''}" ${x.id===active?'aria-current="page"':''}><span class="num">${String(x.id).padStart(2,'0')}</span><span class="tabname">${x.short}</span></button>`).join('');$('section').textContent=e.section;$('title').textContent=e.title;$('desc').textContent=ch1Localize(e.desc);$('formula').innerHTML=e.formula;$('extra').innerHTML=active===9?'<div class="flowline"><span>Microphone / Sensor<br>CT physical quantity</span><em>→</em><span>Amplifier<br>CT voltage</span><em>→</em><span>Sampler / ADC<br>CT → DT</span><em>→</em><span>Digital filter<br>DT sequence</span></div>':'';$('controls').innerHTML=e.controls.map(c=>controlHtml(c,v[c[0]])).join('');$('question').textContent=ch1Localize(e.question);$('answer').textContent=ch1Localize(e.answer);$('answer').classList.remove('visible');$('show-answer').textContent=window.SSContentModel.pair('Show answer','해설 보기');$('bridge').textContent=ch1Localize(e.bridge);step=0;all=false;draw();}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;stop();active=Number(b.dataset.exp);render()});
 $('controls').addEventListener('input',e=>{const key=e.target.dataset.key;if(!key)return;const val=e.target.type==='range'?Number(e.target.value):e.target.value;states[active][key]=val;const out=$('out-'+key);if(out)out.textContent=fmt(Number(val),3);draw()});
 $('prev-step').addEventListener('click',()=>{stop();step=Math.max(0,step-1);all=false;renderSteps()});$('next-step').addEventListener('click',()=>{stop();step=Math.min(3,step+1);all=false;renderSteps()});$('all-step').addEventListener('click',()=>{stop();all=!all;renderSteps()});$('play-step').addEventListener('click',()=>{if(timer){stop();return}all=false;step=0;renderSteps();$('play-step').textContent='❚❚ Pause';timer=setInterval(()=>{if(step>=3){stop();return}step++;renderSteps()},2000)});
-$('show-answer').addEventListener('click',()=>{const open=$('answer').classList.toggle('visible');$('show-answer').textContent=open?'Hide answer':'Show answer / 해설 보기'});
+$('show-answer').addEventListener('click',()=>{const open=$('answer').classList.toggle('visible');$('show-answer').textContent=open?window.SSContentModel.pair('Hide answer','해설 숨기기'):window.SSContentModel.pair('Show answer','해설 보기')});
 $('report').addEventListener('click',()=>{const e=EXPS[active-1];const vals=states[active];const title=encodeURIComponent(`[Chapter 1 / ${e.short}] 오류 제보`);const body=encodeURIComponent(`Chapter 1 / Experiment ${active}: ${e.title}\nParameters: ${JSON.stringify(vals)}\n\nIssue / 문제점:\n\nExpected / 기대 결과:\n\nReproduction / 재현 방법:\n\n(Do not include personal information.)`);const url=`https://github.com/YSCho-HGU/signals-systems-visual-lab/issues/new?title=${title}&body=${body}`;window.open(url,'_blank','noopener,noreferrer')});
 window.addEventListener('resize',()=>{if(lastModel)lastModel.plots.forEach((p,i)=>{const canvas=$('plot-'+i);if(canvas)plot(canvas,p)})});
 
@@ -276,6 +276,17 @@ render();
 // controls, slider values, or the current guide step.
 function syncChapterOneLanguage(){
  const exp=EXPS[active-1];if(!exp)return;
+ $('title').textContent=exp.title;
+ document.querySelectorAll('#nav [data-exp]').forEach(button=>{
+   const item=EXPS[Number(button.dataset.exp)-1];
+   const label=button.querySelector('.tabname');
+   if(item&&label)label.textContent=item.short;
+ });
+ if(lastModel)draw();
+ $('show-answer').textContent=window.SSContentModel.pair(
+   $('answer').classList.contains('visible')?'Hide answer':'Show answer',
+   $('answer').classList.contains('visible')?'해설 숨기기':'해설 보기'
+ );
  $('desc').textContent=ch1Localize(exp.desc);
  $('question').textContent=ch1Localize(exp.question);
  $('answer').textContent=ch1Localize(exp.answer);
