@@ -37,7 +37,7 @@ async function read(page){
    overlays:document.querySelectorAll(".ss6-gl-svg-overlay").length,
    markers:document.querySelectorAll(".ss6-gl-focus-ring").length,
    guideInsideControls:!!document.querySelector(".controls #ss6-guided-root"),
-   checkAfterControls:!!document.querySelector(".controls .control-grid ~ #ss6-guided-check"),
+   checkpointAfterPlots:(()=>{const chart=document.querySelector(".ss6-guided-embedded .charts"),check=document.getElementById("ss6-guided-check");return !!chart&&!!check&&!!(chart.compareDocumentPosition(check)&Node.DOCUMENT_POSITION_FOLLOWING)&&!check.closest(".controls");})(),
    duplicateGuide:!!document.getElementById("ss6-guided-near-plots"),
    viewport:innerWidth,docWidth:document.documentElement.scrollWidth,
    docHeight:document.documentElement.scrollHeight};
@@ -68,7 +68,7 @@ for(const conf of configurations){
   await page.waitForFunction(()=>window.SS6GuidedLab?.inspect?.()&&document.querySelector("#plot0")?.width>200);
   await page.waitForTimeout(700);
   const initial=await read(page);
-  assert(initial.guideInsideControls&&initial.checkAfterControls&&!initial.duplicateGuide,"embedded guide structure");
+  assert(initial.guideInsideControls&&initial.checkpointAfterPlots&&!initial.duplicateGuide,"predict/change before plots, checkpoint after plots");
   const testResults=[];
   for(let step=0;step<4;step++){
    if(step>0){await page.locator("#ss6-guided-check [data-gl-next]").click();await page.waitForTimeout(600);}
