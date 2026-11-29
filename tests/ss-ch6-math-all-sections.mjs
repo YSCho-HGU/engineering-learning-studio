@@ -79,7 +79,7 @@ for(const config of [{name:"desktop",width:1366,dpr:1},{name:"mobile",width:390,
     const phase=await inspect(page);
     assert(phase.axes.some(a=>a.text.includes("phase")), "phase axis switches");
    }else{
-    const first=page.locator('#content .controls [data-ctrl][type="range"]').first();
+    const first=page.locator('#content .controls [data-ctrl][type="range"]:visible').first();
     if(await first.count()){
       const before=await first.inputValue();
       const max=await first.getAttribute("max");
