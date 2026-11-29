@@ -77,6 +77,27 @@ for(const conf of configurations){
    for(const [k,value] of Object.entries(e))assert.equal(v[k],value,"step "+step+" "+k);
    assert(a.docWidth<=conf.width+8,"horizontal overflow: "+a.docWidth);
    assert.equal(a.notes,2,"graph captions");
+   const mathCheck=await page.evaluate(()=>{
+     const items=[...document.querySelectorAll(".ss6-guided-embedded .figure .legend-item")];
+     const ax=[...document.querySelectorAll(".ss6-guided-embedded .axis-key")];
+     const ct=items.find(e=>e.textContent.includes("CT signal"));
+     const dt=items.find(e=>e.textContent.includes("First 21 samples"));
+     return {
+       ctMath:!!ct?.querySelector(".ss6-math-inline math,.ss6-math-inline .katex"),
+       dtMath:!!dt?.querySelector(".ss6-math-inline math,.ss6-math-inline .katex"),
+       axisMath:ax.filter(e=>e.querySelector(".ss6-math-inline math,.ss6-math-inline .katex")).length,
+       badCt:ct?.textContent.includes("\\\\cos")||ct?.textContent.includes("cos(2 π"),
+       ctText:ct?.textContent.slice(0,130),
+       dtText:dt?.textContent.slice(0,130),
+       mathErrors:[...document.querySelectorAll("[data-math-error]")].map(e=>e.dataset.mathError),
+       hoverHintVisible:[...document.querySelectorAll(".ss6-guided-embedded .ss-hover-hint")].some(e=>getComputedStyle(e).display!=="none")
+     };
+   });
+   if(step<3){
+     assert(mathCheck.ctMath&&mathCheck.dtMath&&mathCheck.axisMath>=2,"CT and DT math rendered "+JSON.stringify(mathCheck));
+     assert(!mathCheck.badCt&&!mathCheck.hoverHintVisible&&mathCheck.mathErrors.length===0,"math legibility "+JSON.stringify(mathCheck));
+   }
+
    const reading=await page.evaluate(()=>{
      const displayed=selector=>{
        const el=document.querySelector(selector);
