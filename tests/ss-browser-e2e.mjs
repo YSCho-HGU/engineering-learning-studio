@@ -12,7 +12,7 @@ const selectors={
   2:{controls:'#labControls',plots:'.charts',nav:'[data-nav]'},
   3:{controls:'#labControls',plots:'.charts',nav:'[data-nav]'},
   4:{controls:'#labControls',plots:'.charts',nav:'[data-nav]'},
-  5:{controls:'.controlgrid',plots:'.ss5-observe .plots',nav:'[data-lab]'},
+  5:{controls:'.controlgrid',plots:'.plots',nav:'[data-lab]'},
   6:{controls:'.controls .control-grid',plots:'.charts',nav:'[data-nav]'},
   7:{controls:'#controls',plots:'#plots',nav:'#ss7-lesson-nav button'},
   8:{controls:'#controls',plots:'#plots',nav:'#nav button'}
