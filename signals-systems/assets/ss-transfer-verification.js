@@ -79,7 +79,7 @@ css.textContent='.ss-transfer-plot{border:1px solid var(--els-border,#aaa);borde
 document.head.appendChild(css);
 let pending=false;
 function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;refresh()})}
-function init(){document.body.addEventListener('change',e=>{if(e.target?.name==='ss-transfer-'+ch)queue()},true);new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.('.ss-ref-transfer,[data-ss-ref-guide]')||n.querySelector?.('.ss-ref-transfer'))))queue()}).observe(document.body,{subtree:true,childList:true});w.addEventListener('els-language-change',queue);refresh()}
+function init(){document.body.addEventListener('change',e=>{if(e.target?.name==='ss-transfer-'+ch)queue()},true);new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.('.ss-ref-transfer,[data-ss-ref-guide]')||n.querySelector?.('.ss-ref-transfer')))))queue()}).observe(document.body,{subtree:true,childList:true});w.addEventListener('els-language-change',queue);refresh()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 w.SSTransferVerification=Object.freeze({chapter:ch,refresh:queue});
 })(window);
