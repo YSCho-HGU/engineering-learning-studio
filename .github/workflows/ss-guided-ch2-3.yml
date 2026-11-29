@@ -1,0 +1,45 @@
+name: Guided Lab 2.0 — Chapter 2 and 3
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'signals-systems/chapter2.html'
+      - 'signals-systems/chapter3.html'
+      - 'signals-systems/assets/ss-guided-ch2-3-*'
+      - 'signals-systems/assets/ss-guided-foundations.css'
+      - 'signals-systems/assets/ss-guided-core.js'
+      - 'tests/ss-guided-ch2-3.mjs'
+      - '.github/workflows/ss-guided-ch2-3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guided-visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Serve repository
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/guided-http.log" 2>&1 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8765/signals-systems/chapter2.html -o /dev/null && break
+            sleep 1
+          done
+      - name: Verify Chapters 2 and 3 Guided Lab 2.0
+        run: node tests/ss-guided-ch2-3.mjs
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guided-ch2-3-evidence
+          path: qa/guided-ch2-3/
+          if-no-files-found: ignore
+          retention-days: 14
