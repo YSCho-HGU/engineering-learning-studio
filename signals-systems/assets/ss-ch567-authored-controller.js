@@ -29,6 +29,16 @@ function index(){
 function update(){
  const i=index();if(i<0||!D[ch]?.[i])return;
  const item=D[ch][i];
+ if(ch===5||ch===6){
+  const descriptions=item.derivation||[];
+  document.querySelectorAll('#derivationPanel .deriv-step').forEach((el,j)=>{
+   const part=descriptions[j];
+   if(!part)return;
+   const head=el.querySelector('.deriv-top strong');
+   if(head)head.textContent=localized(part.head.en,part.head.ko);
+   put(el.querySelector('p'),part.body);
+  });
+ }
  if(ch===5){
   put($('.heading > p'),item.background);
   put($('.quiz > p'),item.question);
@@ -86,6 +96,7 @@ document.addEventListener('ss-advanced-live-update',e=>{if(Number(e.detail?.chap
 document.addEventListener('els-language-change',()=>queue());
 document.addEventListener('ss-ch7-experiment-change',()=>queue());
 document.addEventListener('ss-ch7-step-rendered',()=>queue());
+document.addEventListener('ss-guided-derivation-updated',e=>{if(Number(e.detail?.chapter)===ch)queue()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{queue();setTimeout(queue,100)});
 else queue();
 w.SSCh567AuthoredController=Object.freeze({chapter:ch,refresh:queue});
