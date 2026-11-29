@@ -1,4 +1,4 @@
-/* Complete authored educational paragraphs in English and Korean. */
+/* Whole-paragraph authored EN/KR lesson copy, mathematics and graphs remain native. */
 (function(w){'use strict';w.SSCh567Authored=Object.freeze({
   "5": [
     {
@@ -13,7 +13,49 @@
       "answer": {
         "en": "No. At σ=0 and ω=0 the integral of 1 over t≥0 diverges. For u(t), the ROC of X(s)=1/s is Re(s)>0.",
         "ko": "아닙니다. σ=0, ω=0에서 t≥0에 대한 1의 적분은 발산합니다. u(t)의 X(s)=1/s에서 ROC는 Re(s)>0입니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Start from the bilateral integral",
+            "ko": "양방향 적분에서 시작하기"
+          },
+          "body": {
+            "en": "Inspect how complex frequency weights the original signal.",
+            "ko": "복소 주파수가 원래 신호에 적용하는 가중을 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Identify the time support",
+            "ko": "시간영역 지지 구간 확인"
+          },
+          "body": {
+            "en": "Reduce the integral to the interval in which the signal is nonzero.",
+            "ko": "신호가 0이 아닌 구간으로 적분 범위를 줄이세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Inspect the current weighting",
+            "ko": "현재 가중 인자 관찰"
+          },
+          "body": {
+            "en": "Compare the weighted waveform with the accumulated integral at the selected real frequency.",
+            "ko": "현재 실수 주파수에서 가중 파형과 누적 적분을 비교하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Derive the ROC",
+            "ko": "ROC 유도하기"
+          },
+          "body": {
+            "en": "Only a convergent infinite integral defines the transform at that point.",
+            "ko": "무한 구간의 적분이 수렴하는 점에서만 변환이 정의됩니다."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -27,7 +69,49 @@
       "answer": {
         "en": "No. An exterior ROC gives a right-sided exponential; an interior ROC gives a left-sided exponential.",
         "ko": "아닙니다. 바깥쪽 ROC는 오른쪽 지수신호, 안쪽 ROC는 왼쪽 지수신호를 나타냅니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Find the pole",
+            "ko": "극점 찾기"
+          },
+          "body": {
+            "en": "Locate the denominator zero on the s-plane.",
+            "ko": "s-평면에서 분모가 0인 위치를 찾으세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Choose time direction",
+            "ko": "시간방향 선택하기"
+          },
+          "body": {
+            "en": "The right-sided and left-sided signals have different time supports.",
+            "ko": "오른쪽 신호와 왼쪽 신호는 시간영역 지지 구간이 다릅니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Check convergence",
+            "ko": "수렴 조건 검사"
+          },
+          "body": {
+            "en": "Determine which side of the pole makes the exponential integral converge.",
+            "ko": "극점의 어느 쪽에서 지수 적분이 수렴하는지 판단하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "State transform and ROC",
+            "ko": "변환식과 ROC 함께 쓰기"
+          },
+          "body": {
+            "en": "The algebraic transform without its ROC does not identify a unique signal.",
+            "ko": "ROC가 없는 대수적 변환식만으로는 신호가 유일하게 결정되지 않습니다."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -41,7 +125,49 @@
       "answer": {
         "en": "The ROC tells us where the integral converges and helps determine the time-domain signal.",
         "ko": "ROC는 변환 적분의 수렴 영역을 나타내며 시간 신호를 결정하는 데 필요합니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Identify the signal",
+            "ko": "신호 구분하기"
+          },
+          "body": {
+            "en": "Read the support and amplitude of the selected elementary signal.",
+            "ko": "선택한 기본 신호의 지지 구간과 진폭을 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Apply the definition",
+            "ko": "정의식 적용하기"
+          },
+          "body": {
+            "en": "Insert the signal into the bilateral Laplace transform.",
+            "ko": "신호를 양방향 라플라스 변환 정의식에 대입하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Evaluate the integral",
+            "ko": "적분 계산하기"
+          },
+          "body": {
+            "en": "Simplify the integral or impulse contribution without dropping convergence conditions.",
+            "ko": "수렴 조건을 유지하면서 적분이나 임펄스 항을 계산하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Check poles and ROC",
+            "ko": "극점과 ROC 확인하기"
+          },
+          "body": {
+            "en": "Relate the resulting expression to its poles and convergence region.",
+            "ko": "얻어진 변환식의 극점과 수렴영역을 연결하세요."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -55,7 +181,49 @@
       "answer": {
         "en": "A time delay multiplies the transform by e^(−st₀), within the applicable ROC.",
         "ko": "시간 지연은 해당 ROC에서 변환식에 e^(−st₀)를 곱합니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Select the property",
+            "ko": "변환 성질 선택하기"
+          },
+          "body": {
+            "en": "Identify whether the operation is a shift, weighting, or another transformation.",
+            "ko": "연산이 이동인지 가중인지 또는 다른 변환인지 구분하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Apply the algebraic rule",
+            "ko": "대수적 성질 적용하기"
+          },
+          "body": {
+            "en": "Compute how the operation changes the transform expression.",
+            "ko": "해당 연산이 변환식에 주는 변화를 계산하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Check the ROC",
+            "ko": "ROC의 변화 확인하기"
+          },
+          "body": {
+            "en": "A transformation may shift the convergence boundary or leave it unchanged.",
+            "ko": "변환 성질에 따라 ROC 경계가 이동하거나 유지될 수 있습니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Compare both domains",
+            "ko": "두 영역 비교하기"
+          },
+          "body": {
+            "en": "Confirm the time-domain observation agrees with the s-plane expression.",
+            "ko": "시간영역 관찰이 s-평면 변환식과 일치하는지 확인하세요."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -69,7 +237,49 @@
       "answer": {
         "en": "Each ROC selects different causal or anti-causal terms in the partial-fraction expansion.",
         "ko": "각 ROC가 부분분수항의 오른쪽 또는 왼쪽 시간방향을 다르게 결정하기 때문입니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Locate the poles",
+            "ko": "극점 식별하기"
+          },
+          "body": {
+            "en": "Factor the transform expression and identify each pole.",
+            "ko": "변환식을 인수분해하여 각 극점을 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Choose the ROC",
+            "ko": "ROC 선택하기"
+          },
+          "body": {
+            "en": "Decide which time-sided inverse belongs to each partial-fraction term.",
+            "ko": "각 부분분수항에 해당하는 시간방향을 ROC로 결정하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Recover components",
+            "ko": "성분별 역변환하기"
+          },
+          "body": {
+            "en": "Apply the inverse transform to each component with its selected time support.",
+            "ko": "각 성분을 선택한 시간 지지 구간에 맞춰 역변환하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Compare time signals",
+            "ko": "시간 신호 비교하기"
+          },
+          "body": {
+            "en": "The same rational expression can produce different signals when the ROC changes.",
+            "ko": "ROC가 달라지면 같은 유리식도 다른 시간 신호를 나타냅니다."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -83,7 +293,49 @@
       "answer": {
         "en": "For a proper rational causal transfer function with no unstable pole-zero cancellation, all poles must lie strictly in the left half-plane.",
         "ko": "불안정한 극점·영점 상쇄가 없는 적절한 유리형 인과 시스템에서는 모든 극점이 엄격히 좌반평면에 있어야 합니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Locate poles and zeros",
+            "ko": "극점과 영점 표시하기"
+          },
+          "body": {
+            "en": "Identify poles and zeros of the system transfer function.",
+            "ko": "시스템 전달함수의 극점과 영점을 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Determine the causal ROC",
+            "ko": "인과적 ROC 판단하기"
+          },
+          "body": {
+            "en": "For a causal rational system, the ROC lies to the right of the rightmost pole.",
+            "ko": "인과적 유리형 시스템의 ROC는 가장 오른쪽 극점의 오른편에 위치합니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Test the frequency axis",
+            "ko": "주파수축 포함 여부 확인하기"
+          },
+          "body": {
+            "en": "The Fourier frequency axis must lie in the ROC for a convergent frequency response.",
+            "ko": "수렴하는 주파수 응답을 위해 허수축이 ROC에 포함되어야 합니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Conclude stability",
+            "ko": "안정성 결론 내리기"
+          },
+          "body": {
+            "en": "Use the ROC and impulse-response convergence to decide BIBO stability.",
+            "ko": "ROC와 임펄스 응답의 수렴 조건으로 BIBO 안정성을 판단하세요."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -97,7 +349,49 @@
       "answer": {
         "en": "The response becomes slower; the pole moves toward the origin on the negative real axis.",
         "ko": "응답이 느려지고 극점은 음의 실수축에서 원점 쪽으로 이동합니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Start with the circuit model",
+            "ko": "회로 모델 확인하기"
+          },
+          "body": {
+            "en": "Identify the first-order time constant from the RC elements.",
+            "ko": "RC 소자값으로 1차 시정수를 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Derive the transfer function",
+            "ko": "전달함수 유도하기"
+          },
+          "body": {
+            "en": "Transform the circuit equation with the specified initial condition.",
+            "ko": "주어진 초기조건에서 회로 방정식을 변환하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Find the transient response",
+            "ko": "과도 응답 구하기"
+          },
+          "body": {
+            "en": "The pole governs the exponential decay or rise of the step response.",
+            "ko": "극점은 계단 응답의 지수적 증가 또는 감쇠를 결정합니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Interpret the time constant",
+            "ko": "시정수 해석하기"
+          },
+          "body": {
+            "en": "A larger time constant produces a slower response.",
+            "ko": "시정수가 커질수록 응답이 느려집니다."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -111,7 +405,49 @@
       "answer": {
         "en": "Stronger damping generally reduces overshoot; the exact settling behavior also depends on natural frequency.",
         "ko": "감쇠가 강해지면 일반적으로 오버슈트가 감소하며, 정착 특성은 고유진동수에도 영향을 받습니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Set the system parameters",
+            "ko": "시스템 매개변수 설정하기"
+          },
+          "body": {
+            "en": "Identify the natural frequency and damping ratio.",
+            "ko": "고유진동수와 감쇠비를 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Compute the poles",
+            "ko": "극점 계산하기"
+          },
+          "body": {
+            "en": "Use the characteristic equation to locate the two poles.",
+            "ko": "특성방정식으로 두 극점의 위치를 계산하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Predict the response",
+            "ko": "응답 예측하기"
+          },
+          "body": {
+            "en": "Pole locations indicate oscillatory and damping behavior.",
+            "ko": "극점 위치를 통해 진동과 감쇠 특성을 예측하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Check time-domain behavior",
+            "ko": "시간영역 응답 검증하기"
+          },
+          "body": {
+            "en": "Compare overshoot, settling, and oscillation with the calculated poles.",
+            "ko": "계산된 극점과 오버슈트·정착·진동 특성을 연결하세요."
+          }
+        }
+      ]
     }
   ],
   "6": [
@@ -127,7 +463,49 @@
       "answer": {
         "en": "For integer n, e^(j(Ω+2π)n)=e^(jΩn)e^(j2πn)=e^(jΩn).",
         "ko": "정수 n에 대해 e^(j2πn)=1이므로 두 복소지수는 같습니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Sample the analog waveform",
+            "ko": "아날로그 파형 표본화하기"
+          },
+          "body": {
+            "en": "Keep continuous-time frequency separate from the integer sample index.",
+            "ko": "연속시간 주파수와 정수 표본 인덱스를 구분하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Calculate digital frequency",
+            "ko": "디지털 주파수 계산하기"
+          },
+          "body": {
+            "en": "Use Ω=2πf/fₛ and keep units in rad/sample.",
+            "ko": "Ω=2πf/fₛ를 사용하고 단위를 rad/sample로 표시하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Apply integer periodicity",
+            "ko": "정수 인덱스 주기성 적용하기"
+          },
+          "body": {
+            "en": "Adding 2π to digital frequency does not change complex exponentials at integer n.",
+            "ko": "디지털 주파수에 2π를 더해도 정수 n에서의 복소지수는 변하지 않습니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Compare ambiguous samples",
+            "ko": "구분할 수 없는 표본 비교하기"
+          },
+          "body": {
+            "en": "Different analog frequencies can yield identical sampled cosine sequences.",
+            "ko": "서로 다른 아날로그 주파수가 같은 코사인 표본 수열을 만들 수 있습니다."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -141,7 +519,49 @@
       "answer": {
         "en": "At Ω=0 the exponential factor equals 1, so X(e^(j0))=Σx[n]. An average additionally divides by the sample count.",
         "ko": "Ω=0에서는 지수 인자가 1이므로 X(e^(j0))=Σx[n]입니다. 평균을 구하려면 표본 개수로 한 번 더 나누어야 합니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Choose the sequence",
+            "ko": "수열 선택하기"
+          },
+          "body": {
+            "en": "Identify the support and symmetry of the selected discrete-time signal.",
+            "ko": "선택한 이산시간 신호의 지지 구간과 대칭성을 살펴보세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Insert the DTFT definition",
+            "ko": "DTFT 정의식 대입하기"
+          },
+          "body": {
+            "en": "Write the sum over all nonzero sequence values.",
+            "ko": "0이 아닌 수열 항에 대해 DTFT 합을 구성하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Evaluate the sum",
+            "ko": "합 계산하기"
+          },
+          "body": {
+            "en": "Apply a finite sum or convergent geometric series as appropriate.",
+            "ko": "유한합 또는 수렴하는 등비급수를 상황에 맞게 적용하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Interpret magnitude and phase",
+            "ko": "크기와 위상 해석하기"
+          },
+          "body": {
+            "en": "Connect the resulting spectrum to the time-domain sequence.",
+            "ko": "계산한 스펙트럼을 시간영역 수열과 연결하세요."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -155,7 +575,49 @@
       "answer": {
         "en": "Yes. Time shift preserves magnitude but changes phase, so phase carries time alignment information.",
         "ko": "그렇습니다. 시간 이동은 크기를 보존하지만 위상을 바꾸므로 시간 위치 정보는 위상에 포함됩니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Describe the time shift",
+            "ko": "시간 이동 표시하기"
+          },
+          "body": {
+            "en": "Mark the original and delayed samples on the same index axis.",
+            "ko": "원래 표본과 지연된 표본을 같은 인덱스축에 표시하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Apply the shift property",
+            "ko": "이동 성질 적용하기"
+          },
+          "body": {
+            "en": "A delay multiplies the DTFT by a complex exponential.",
+            "ko": "지연은 DTFT에 복소 지수 인자를 곱합니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Compare magnitude",
+            "ko": "크기 비교하기"
+          },
+          "body": {
+            "en": "The magnitude is unchanged because the multiplier has unit magnitude.",
+            "ko": "곱해지는 인자의 크기가 1이므로 크기 스펙트럼은 유지됩니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Calculate phase difference",
+            "ko": "위상 차이 계산하기"
+          },
+          "body": {
+            "en": "The phase difference changes linearly with frequency.",
+            "ko": "위상 차이는 주파수에 대해 선형으로 변합니다."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -169,7 +631,49 @@
       "answer": {
         "en": "At Ω=π, the four phasors are +1, −1, +1, −1, and their sum is zero.",
         "ko": "Ω=π에서 네 페이저가 +1, −1, +1, −1이므로 합이 0입니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Identify tap phasors",
+            "ko": "탭별 페이저 찾기"
+          },
+          "body": {
+            "en": "Each delayed tap contributes one rotating complex vector.",
+            "ko": "각 지연 탭은 하나의 회전 복소 벡터로 기여합니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Add complex vectors",
+            "ko": "복소 벡터 합산하기"
+          },
+          "body": {
+            "en": "Sum the phasors for the selected digital frequency.",
+            "ko": "선택한 디지털 주파수에서 페이저들을 더하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Find cancellation frequencies",
+            "ko": "상쇄 주파수 찾기"
+          },
+          "body": {
+            "en": "The response reaches zero when the vectors cancel.",
+            "ko": "벡터의 합이 0일 때 주파수 응답도 0이 됩니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Relate to the filter response",
+            "ko": "필터 응답 연결하기"
+          },
+          "body": {
+            "en": "Connect the phasor result with the plotted moving-average response.",
+            "ko": "페이저 합을 이동평균 주파수 응답 그래프와 연결하세요."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -183,7 +687,49 @@
       "answer": {
         "en": "A longer average can suppress rapid variations more strongly, but it may increase delay and blur faster changes.",
         "ko": "더 긴 이동평균은 빠른 변화를 더 억제할 수 있지만 지연과 빠른 변화의 왜곡이 커질 수 있습니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Inspect the input components",
+            "ko": "입력 성분 관찰하기"
+          },
+          "body": {
+            "en": "Distinguish useful signal frequency from unwanted interference.",
+            "ko": "유효 신호 주파수와 간섭 주파수를 구분하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Apply moving average",
+            "ko": "이동평균 적용하기"
+          },
+          "body": {
+            "en": "Average successive samples using the selected number of taps.",
+            "ko": "선택한 탭 수만큼 연속 표본을 평균하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Compare spectra",
+            "ko": "스펙트럼 비교하기"
+          },
+          "body": {
+            "en": "Check which frequency components the filter suppresses.",
+            "ko": "필터가 어떤 주파수 성분을 억제하는지 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Consider response delay",
+            "ko": "응답 지연 고려하기"
+          },
+          "body": {
+            "en": "A longer average often increases smoothing and response delay.",
+            "ko": "더 긴 이동평균은 평활화와 응답 지연을 증가시킬 수 있습니다."
+          }
+        }
+      ]
     },
     {
       "background": {
@@ -197,7 +743,49 @@
       "answer": {
         "en": "Zero padding increases frequency-grid density but does not eliminate leakage. Windowing changes the leakage pattern.",
         "ko": "영점 채우기는 주파수 격자를 촘촘하게 하지만 누설을 제거하지는 않습니다. 윈도는 누설의 형태를 바꿉니다."
-      }
+      },
+      "derivation": [
+        {
+          "head": {
+            "en": "Inspect a finite record",
+            "ko": "유한 관측 구간 확인하기"
+          },
+          "body": {
+            "en": "Identify the observation length and DFT frequency spacing.",
+            "ko": "관측 길이와 DFT 주파수 간격을 확인하세요."
+          }
+        },
+        {
+          "head": {
+            "en": "Compare on-bin and off-bin tones",
+            "ko": "bin 정렬 여부 비교하기"
+          },
+          "body": {
+            "en": "A tone not aligned with a DFT bin spreads energy across frequency bins.",
+            "ko": "DFT bin에 정렬되지 않은 정현파는 에너지가 여러 bin에 퍼집니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Apply a window",
+            "ko": "윈도 적용하기"
+          },
+          "body": {
+            "en": "Windowing changes the spectral leakage pattern and main-lobe width.",
+            "ko": "윈도 적용은 누설 형태와 주엽 폭을 바꿉니다."
+          }
+        },
+        {
+          "head": {
+            "en": "Distinguish zero padding",
+            "ko": "영점 채우기 구분하기"
+          },
+          "body": {
+            "en": "Zero padding interpolates the sampled spectrum but does not eliminate leakage.",
+            "ko": "영점 채우기는 스펙트럼을 더 촘촘히 표시하지만 누설을 제거하지 않습니다."
+          }
+        }
+      ]
     }
   ],
   "7": [
