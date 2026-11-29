@@ -64,6 +64,7 @@
  // Translate an explicitly authored English/Korean pair without inspecting the DOM.
  function pair(en,ko,m=mode(),long=false){
   const english=String(en??''),koreanText=String(ko??'');
+  if(english===koreanText)return english;
   if(m==='en')return english||text(koreanText,'en');
   if(m==='ko')return koreanText||text(english,'ko');
   if(!english)return koreanText;
