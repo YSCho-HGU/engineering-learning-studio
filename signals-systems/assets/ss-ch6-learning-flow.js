@@ -52,9 +52,14 @@ function typesetInlineMath(root){
    +".ss6-top-question p,.ss6-top-question .answer,.ss6-compact-instruction,#ss6-reading-cue,"
    +".periodic-reading-note,#insight,.ss6-live-explanation p,"
    +".ss6-lesson-purpose,.deriv-step p,.reading-note p,.ss6-interpretation .metric .detail,"
-   +".ss6-interpretation .metric .k,.ss6-guide-details .guide-check");
- var rx=/X\(e\^\{jΩ\}\)|Y\(e\^\{jΩ\}\)|H\(e\^\{jΩ\}\)|x\[n\+N₀\]|x_w\[n\]|x\[n\]|y\[n\]|x\(t\)|f_s\/f|f\/f_s|T_s|f_s|fₛ|Tₛ|N₀|n₀|Δf|Ω|π|(?<![A-Za-z])(?:F|M|N|L|f|n)(?![A-Za-z])/g;
- var mapping={"X(e^{jΩ})":String.raw`X(e^{j\Omega})`,
+   +".ss6-interpretation .metric .k,.ss6-guide-details .guide-check,"
+   +".heading > p,.figure > p,.question > p,.question .answer,.learning p,.metric .detail,.metric .k");
+ var rx=/\|X\(e\^\{jΩ\}\)\||\|H\(e\^\{jΩ\}\)\||Ω\/π|X\(e\^\{jΩ\}\)|Y\(e\^\{jΩ\}\)|H\(e\^\{jΩ\}\)|x\[n\+N₀\]|xw\[n\]|x_w\[n\]|x\[n\]|y\[n\]|x\(t\)|f_s\/f|f\/f_s|T_s|f_s|fₛ|Tₛ|N₀|n₀|Δf|Ω|π|(?<![A-Za-z])(?:F|M|N|L|f|n)(?![A-Za-z])/g;
+ var mapping={"|X(e^{jΩ})|":String.raw`\left|X(e^{j\Omega})\right|`,
+  "|H(e^{jΩ})|":String.raw`\left|H(e^{j\Omega})\right|`,
+  "Ω/π":String.raw`\Omega/\pi`,
+  "xw[n]":String.raw`x_w[n]`,
+  "X(e^{jΩ})":String.raw`X(e^{j\Omega})`,
   "Y(e^{jΩ})":String.raw`Y(e^{j\Omega})`,
   "H(e^{jΩ})":String.raw`H(e^{j\Omega})`,
   "x[n+N₀]":String.raw`x[n+N_0]`,
