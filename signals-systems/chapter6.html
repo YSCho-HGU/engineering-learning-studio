@@ -509,6 +509,7 @@ function revealGuide(moduleId,state,guideFactory){
  };
  guideView.previous[moduleId]=n;
  rp.innerHTML=window.SSContentModel.html(`<div class="overlabel">READ THE GRAPHS / 그래프 해석</div><h3>What changed, and why? / 무엇이 왜 바뀌었을까요?</h3><div class="reading-grid">${d.graphs.map((v,i)=>`<div class="reading-note"><span class="plot-number">GRAPH ${String(i+1).padStart(2,'0')}</span><strong>${v.title}</strong><p>${window.SSContentModel.mode()==='ko'?'':rawGuide.graphs[i].en}</p><p class="ko-explain">${window.SSContentModel.mode()==='en'?'':rawGuide.graphs[i].ko}</p></div>`).join('')}</div><p class="guide-check"><strong>Interpretation checkpoint / 해석 점검:</strong> ${d.check}</p>`);
+ document.dispatchEvent(new CustomEvent('ss-guided-derivation-updated',{detail:{chapter:6}}));
 }
 
 // Chapter 6: DTFT/DFT/FFT derivations and frequency-domain interpretation.
