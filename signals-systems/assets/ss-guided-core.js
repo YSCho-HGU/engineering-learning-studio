@@ -18,7 +18,7 @@ function build(config,adapter){
  };
  const byId=id=>document.getElementById(id);
  let index=0,mode="guided",expanded=false,revealed=false,selected="",verified=false,prediction="";
- let container=null,cleanup=null,renderToken=0;
+ let container=null,cleanup=null,renderToken=0,initialized=false;
  const selectedByStep=new Map();
  const htmlEscape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const phrase=p=>local(p?.en||"",p?.ko||"");
@@ -105,6 +105,7 @@ function build(config,adapter){
  function mount(){
   if(adapter.isActive&&!adapter.isActive())return;
   if(!byId(dom.root))return;
+  if(!initialized){initialized=true;if(!adapter.matches(steps[0].values))adapter.apply(steps[0].values);}
   if(!cleanup){
    document.addEventListener("click",handleClick);
    document.addEventListener("change",handleChange);
