@@ -1,4 +1,4 @@
-/* Authored whole-paragraph EN/KR content; simulation and plots are untouched. */
+/* Authored whole-paragraph EN/KR content for Chapters 5–7. Plot engines unchanged. */
 (function(w){'use strict';w.SSCh567Authored=Object.freeze({
   "5": [
     {
@@ -213,7 +213,18 @@
       "answer": {
         "en": "No. For ideal recovery of a signal with maximum frequency 30 Hz, the sampling rate must exceed 60 Hz.",
         "ko": "아닙니다. 최대 주파수가 30 Hz인 신호의 이상적 복원을 위해서는 샘플링률이 60 Hz보다 커야 합니다."
-      }
+      },
+      "stepsEn": [
+        "Uniform samples are taken at t=nTₛ with Tₛ=1/fₛ.",
+        "Substitute the sample instants into the continuous-time cosine. Its digital frequency is Ω=2πf/fₛ rad/sample.",
+        "When the original signal is bandlimited and the replicas do not overlap, an ideal reconstruction is possible.",
+        "Under ideal assumptions, all shifted sinc functions sum to the original continuous-time waveform."
+      ],
+      "readingsEn": [
+        "The time axis is fixed so only the density of samples changes.",
+        "Nyquist rate is 2fmax; Nyquist frequency is fₛ/2.",
+        "At the Nyquist boundary, phase and amplitude can remain ambiguous."
+      ]
     },
     {
       "background": {
@@ -227,7 +238,18 @@
       "answer": {
         "en": "The replicas overlap, causing aliasing that cannot be uniquely undone from the samples alone.",
         "ko": "복제 스펙트럼이 겹치면서 표본만으로는 유일하게 되돌릴 수 없는 앨리어싱이 발생합니다."
-      }
+      },
+      "stepsEn": [
+        "Model ideal sampling as multiplication by a periodic impulse train.",
+        "The train has a line spectrum spaced by the sampling angular frequency ωₛ=2π/Tₛ.",
+        "Multiplication in time becomes convolution in frequency.",
+        "Copies of the original spectrum appear at multiples of ωₛ; they must not overlap for ideal recovery."
+      ],
+      "readingsEn": [
+        "Replicas arise from convolving the signal spectrum with the impulse-train line spectrum.",
+        "When sampling frequency changes, the spacing between replicas changes.",
+        "An analog anti-alias filter removes unwanted high frequencies before the ADC."
+      ]
     },
     {
       "background": {
@@ -241,7 +263,18 @@
       "answer": {
         "en": "Their sample phases differ by integer multiples of 2π (and cosine is even), so their sample values are identical.",
         "ko": "표본 위상의 차이가 2π의 정수배이고 코사인은 짝함수이므로 표본값이 동일합니다."
-      }
+      },
+      "stepsEn": [
+        "Start from a continuous-time cosine with frequency f.",
+        "Sampling keeps only the phase at integer sample indices.",
+        "Adding an integer multiple of fₛ changes the sample phase by 2π times an integer, which leaves the samples unchanged.",
+        "For a real cosine, the apparent frequency can fold into the Nyquist interval."
+      ],
+      "readingsEn": [
+        "Different analog curves can yield the same samples.",
+        "An FFT cannot recover analog frequency information that sampling already destroyed.",
+        "The same ambiguity can occur in audio, motor vibration, and image moiré."
+      ]
     },
     {
       "background": {
@@ -255,7 +288,18 @@
       "answer": {
         "en": "Nonoverlapping spectral replicas permit an ideal low-pass filter to isolate the original spectrum.",
         "ko": "겹치지 않은 복제 스펙트럼에서 이상적 저역통과 필터가 원래 스펙트럼만 추출할 수 있기 때문입니다."
-      }
+      },
+      "stepsEn": [
+        "Choose an ideal low-pass reconstruction filter that extracts the original baseband and compensates for sampling amplitude scaling.",
+        "The corresponding impulse response has the shape of a normalized sinc function.",
+        "Every sample contributes a shifted sinc pulse; add all contributions.",
+        "The infinite sinc interpolation sum recovers the original waveform under ideal bandlimited sampling assumptions."
+      ],
+      "readingsEn": [
+        "At sampling instants, shifted sinc functions are zero at other integer sample indices.",
+        "Between samples, interpolation uses weighted contributions from many samples rather than joining dots with straight lines.",
+        "Using only 101 samples approximates the infinite sum; edge errors may reflect truncation."
+      ]
     },
     {
       "background": {
@@ -269,7 +313,18 @@
       "answer": {
         "en": "Once unwanted frequencies have aliased into the sampled band, digital filtering cannot generally identify their original analog frequencies.",
         "ko": "원하지 않는 고주파 성분이 표본 대역에 접혀 들어오면 디지털 필터만으로 원래 아날로그 주파수를 일반적으로 구분할 수 없기 때문입니다."
-      }
+      },
+      "stepsEn": [
+        "Identify the wanted 25 Hz signal and unwanted 140 Hz interference; the ADC Nyquist frequency is 80 Hz.",
+        "Without filtering, 140 Hz interference aliases to 20 Hz after sampling at 160 Hz.",
+        "An analog filter suppresses unwanted frequencies before the ADC.",
+        "After sampling, digital processing cannot generally distinguish two analog frequencies that have folded to the same sample sequence."
+      ],
+      "readingsEn": [
+        "The sequence is analog filter, then ADC, then digital processing.",
+        "The filter transition band must be planned relative to the ADC Nyquist frequency.",
+        "A high-frequency vibration should not appear as a low-frequency sensor fault."
+      ]
     },
     {
       "background": {
@@ -283,7 +338,18 @@
       "answer": {
         "en": "Amplitude resolution improves and quantization error usually decreases, while the sample times remain unchanged.",
         "ko": "진폭 분해능이 향상되고 일반적으로 양자화 오차가 줄어들지만 표본 시각은 그대로 유지됩니다."
-      }
+      },
+      "stepsEn": [
+        "Sampling selects when to measure the analog signal.",
+        "Quantization maps each sampled amplitude to one of a finite number of levels.",
+        "Nearest-level rounding has an error bound of half a step when the signal does not saturate.",
+        "The familiar ideal SQNR formula assumes a full-scale sinusoid and ideal quantization noise; finite simulation values can differ."
+      ],
+      "readingsEn": [
+        "Sampling affects time resolution; quantization affects amplitude resolution.",
+        "Increasing bit depth decreases the spacing between amplitude levels.",
+        "Real ADCs also exhibit thermal noise, jitter, nonlinearity, and saturation."
+      ]
     },
     {
       "background": {
@@ -297,7 +363,18 @@
       "answer": {
         "en": "It holds each sample constant for one sampling interval rather than using an ideal sinc reconstruction kernel.",
         "ko": "각 표본을 한 샘플링 구간 동안 일정하게 유지하기 때문이며, 이상적인 sinc 복원 커널을 사용하지 않습니다."
-      }
+      },
+      "stepsEn": [
+        "The DAC converts digital sample values into a physical output.",
+        "A zero-order hold keeps each value constant until the next sample arrives.",
+        "The hold has a frequency-dependent sinc-shaped attenuation and a delay.",
+        "A reconstruction filter removes images, but exact sinc interpolation also requires compensation for ZOH passband droop and delay."
+      ],
+      "readingsEn": [
+        "A stair-step DAC output differs from the original sine wave and includes spectral images.",
+        "At a fixed time scale, increasing sampling rate makes each held step narrower.",
+        "A physical analog reconstruction filter smooths the DAC output."
+      ]
     }
   ]
 });})(window);
