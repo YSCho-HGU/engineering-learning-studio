@@ -45,7 +45,13 @@ function renderGuide(id,s,pane){
 }
 function renderHero(id,s){
  const el=document.getElementById('formula');
- if(el&&hero[id])w.ELSLabUI.renderMath(el,hero[id],{fallbackHTML:el.innerHTML});
+ if(!el||!hero[id])return;
+ // In 6.2, keep the headline synchronized with the chosen signal rather
+ // than repeating the generic DTFT definition for all five transform pairs.
+ const choice={impulse:2,shift:2,exp:3,rect:2,sym:3};
+ const steps=id==='pairs'?models(id,s):null;
+ const tex=steps?steps[choice[s.kind]??3]:hero[id];
+ w.ELSLabUI.renderMath(el,tex,{display:true,fallbackHTML:el.innerHTML});
 }
 w.ELSChapterSixMath=Object.freeze({models:models,hero:hero,renderGuide:renderGuide,renderHero:renderHero});
 })(window);
