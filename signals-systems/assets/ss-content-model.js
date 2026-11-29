@@ -114,6 +114,15 @@
   if(Object.getPrototypeOf(value)!==Object.prototype)return value;
   const out={};
   for(const [key,part] of Object.entries(value)){
+   // Translated accessor fields already selected their locale when read.
+   // Re-running heuristic localization can corrupt technical labels such as
+   // "DAC / ZOH" or mixed text containing a middle dot.
+   const descriptor=Object.getOwnPropertyDescriptor(value,key);
+   if(descriptor&&typeof descriptor.get==='function'&&
+      /SSContentModel\\.pair/.test(Function.prototype.toString.call(descriptor.get))){
+    out[key]=part;
+    continue;
+   }
    if(key==='id'||key==='key'||key==='type'||key==='unit'||key==='defaults'||key==='set'||key==='state'||key==='value'||key==='kind'||key==='color'||key==='class'||key==='formula'||key==='math'||key==='svg'||key==='params'||key==='questionKo'){
     out[key]=part;
    }else if(key==='options'&&Array.isArray(part)){
