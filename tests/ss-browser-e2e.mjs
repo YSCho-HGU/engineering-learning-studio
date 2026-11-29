@@ -20,11 +20,13 @@ const selectors={
 async function inspect(ch,profile,mode){
  const page=await b.newPage({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:1});
  const errors=[];
+ // Keep this test deterministic even when external CDN resources are slow or blocked.
+ await page.route('**/*',route=>{const url=route.request().url();if(url.startsWith(BASE)||url.startsWith('data:'))route.continue();else route.abort()});
  page.on('pageerror',e=>errors.push(String(e.message).slice(0,250)));
  await page.addInitScript(mode=>{localStorage.setItem('els-language',mode)},mode);
  const url=`${BASE}/signals-systems/chapter${ch}.html`;
  let response;
- try{response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000})}
+ try{response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:12000})}
  catch(e){issues.push({chapter:ch,profile:profile.name,mode,type:'navigation',detail:String(e)});await page.close();return}
  await page.waitForTimeout(1000);
  const spec=selectors[ch];
