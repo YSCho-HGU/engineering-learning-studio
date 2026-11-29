@@ -166,7 +166,7 @@ for(const conf of configurations){
     const dtMark=await checkCircle(page,"plot1",X(n,0,20,bottom.width),Y(val,bottom.height));
     assert(dtMark.ok,"DT focus must match index axis "+JSON.stringify({step,dtMark}));
    }
-   const h1=a.docHeight;await page.waitForTimeout(700);
+   await page.waitForTimeout(250);const h1=(await read(page)).docHeight;await page.waitForTimeout(700);
    const h2=(await read(page)).docHeight;
    const layout=await page.evaluate(()=>{
     const selectors=["#content",".ss6-guided-embedded",".ss6-guided-embedded .controls",".ss6-guided-embedded .body-col",".ss6-guided-embedded .charts",".ss6-guided-embedded .figure","#plot0","#plot1","#ss6-guided-root","#ss6-guided-check",".ss6-standard-predict",".ss6-standard-followup"];
