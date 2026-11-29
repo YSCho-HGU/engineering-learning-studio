@@ -1,0 +1,45 @@
+name: SS Chapters 1-8 math and graph QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'signals-systems/chapter[1-8].html'
+      - 'signals-systems/assets/ss-graph-math.js'
+      - 'signals-systems/assets/ss-graph-math.css'
+      - 'signals-systems/assets/ss-formula-standard.css'
+      - 'signals-systems/assets/ss-ch6-learning-flow.js'
+      - 'tests/ss1-8-math-graph-coverage.mjs'
+      - '.github/workflows/ss-all-chapters-math-graph.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chapter-math-graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser dependencies
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Serve static Studio
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/ss-qa-http.log" 2>&1 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8765/signals-systems/chapter6.html -o /dev/null && break
+            sleep 1
+          done
+      - name: Audit all chapter lab views in Chromium
+        run: node tests/ss1-8-math-graph-coverage.mjs
+      - name: Upload audit results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss-ch1-8-math-graph-audit
+          path: qa/ss1-8-math-graph/
+          retention-days: 14
+          if-no-files-found: ignore
