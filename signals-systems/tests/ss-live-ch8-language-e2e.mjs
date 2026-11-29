@@ -1,4 +1,4 @@
-/* Production GitHub Pages verification (live PR evidence). Tests ONLY the integrated Studio URL. */
+/* Production GitHub Pages verification (live PR evidence v2). Tests ONLY the integrated Studio URL. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
@@ -40,6 +40,9 @@ try{
       koText:[...document.querySelectorAll('#ss8-predict-question p[lang=ko]')].map(x=>x.innerText).join(' '),
       introEn:document.querySelectorAll('#intro [data-ss-authored=en]').length,
       introKo:document.querySelectorAll('#intro [data-ss-authored=ko]').length,
+      sidebar:document.querySelector('.ss8-sidebar-title')?.textContent||'',
+      menu:document.querySelector('#nav .active .ss8-lab-label strong')?.textContent||'',
+      stage:document.querySelector('.ss8-stage-predict .ss8-stage-head > span:last-child')?.textContent||'',
       viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
      }));
      assert.equal(result.lab,lab,'Selected lesson was reset');
@@ -48,8 +51,14 @@ try{
      assert.equal(result.introEn>0,lang!=='ko','Introduction language mismatch');
      assert.equal(result.introKo>0,lang!=='en','Introduction Korean mismatch');
      assert.ok(!/[가-힣]/u.test(result.enText),'English paragraph contains Korean');
+     if(lang==='en'){
+      assert.ok(!/[가-힣]/u.test(result.sidebar+result.menu+result.stage),'English UI contains Korean');
+     }
+     if(lang==='ko'){
+      assert.ok(!/\b(?:LEARNING EXPERIMENTS|Inverse|Signals|Frequency Response|Sensor Smoothing|Two-Sided)\b/i.test(result.sidebar+result.menu),'Korean navigation contains untranslated English words');
+     }
      assert.ok(result.scrollWidth<=result.viewport+6,'Horizontal viewport overflow');
-     if(lab===2&&lang==='mixed')assert.ok(result.enText.includes('One algebraic expression for H(z)'),'Live Chapter 8.2 uses stale mixed fragments');
+     if(lab===2&&lang==='mixed')assert.ok(result.enText.includes('One algebraic expression')&&!/[가-힣]/u.test(result.enText),'Chapter 8.2 English is mixed or missing: '+JSON.stringify(result.enText.slice(0,180)));
      if(lab===2)await page.screenshot({path:out+'/chapter8-2-'+lang+'-'+width+'.png',fullPage:true});
      passed.push({width,lang,lab});
     }
