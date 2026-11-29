@@ -462,7 +462,7 @@ function ss6RenderInlineMath(node,tex){
  node.classList.add('ss6-math-inline');
  const fallback=node.textContent;
  if(window.ELSLabUI?.renderMath){
-  try{window.ELSLabUI.renderMath(node,tex,{display:false,fallbackHTML:fallback});return}catch(e){}
+  try{if(window.ELSLabUI.renderMath(node,tex,{display:false,fallbackHTML:fallback}))return}catch(e){}
  }
  if(window.katex?.render){
   try{window.katex.render(tex,node,{displayMode:false,throwOnError:false});return}catch(e){}
@@ -470,6 +470,7 @@ function ss6RenderInlineMath(node,tex){
  // Explicit MathML fallback for the Chapter 6.1 notation used in graphs.
  const m={
   'x[n]':'<mi>x</mi><mo>[</mo><mi>n</mi><mo>]</mo>',
+  't':'<mi>t</mi>', 'n':'<mi>n</mi>',
   'x(t)':'<mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo>',
   'T_s':'<msub><mi>T</mi><mi>s</mi></msub>',
   'x(t)=\\cos(2\\pi ft)':'<mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo>)</mo>'
