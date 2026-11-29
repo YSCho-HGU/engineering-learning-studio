@@ -12,9 +12,9 @@ const entries=[
  ['Accumulated energy E(R)','E(R)'],
  ['h(t) (1/s)','h(t)\\;(\\mathrm{s}^{-1})'],
  ['xₜ(t)','x_T(t)'],['x(nΔt)','x(n\\Delta t)'],
- ['xw[n]','x_w[n]'],['x_w[n]','x_w[n]'],['X[k]','X[k]'],['Sₘ(t)','S_m(t)'],
+ ['xw[n]','x_w[n]'],['Sₘ(t)','S_m(t)'],
  ['|aₖ|','|a_k|'],['aₖ (signed)','a_k\\;(\\text{signed})'],
- ['|X_N|/N','\\frac{|X_N|}{N}'],['|X(e^{jΩ})|/N','\\frac{|X(e^{j\\Omega})|}{N}'],['|X|','|X|'],['|X|, |Y|','|X|,\\ |Y|'],
+ ['|X_N|/N','\\frac{|X_N|}{N}'],['|X|','|X|'],['|X|, |Y|','|X|,\\ |Y|'],
  ['2|X| / Σw','\\frac{2|X|}{\\sum_n w[n]}'],
  ['S_K = Σ|h[k]|','S_K=\\sum_k|h[k]|'],
  ['X(jω)','X(j\\omega)'],
@@ -29,7 +29,7 @@ const entries=[
  ['y(t) / partial area','y(t)\\;/\\;\\text{partial area}'],
  ['Δphase (rad)','\\Delta\\phi\\;(\\mathrm{rad})'],
  ['additional phase (rad)','\\Delta\\phi\\;(\\mathrm{rad})'],
- ['Ω/π','\\Omega/\\pi'],['digital frequency Ω/π','\\Omega/\\pi'],['F (cycles/sample)','F\\;(\\mathrm{cycles/sample})'],['T_s (ms)','T_s\\;(\\mathrm{ms})'],
+ ['Ω/π','\\Omega/\\pi'],['digital frequency Ω/π','\\Omega/\\pi'],
  ['ω (rad/s)','\\omega\\;(\\mathrm{rad/s})'],
  ['angular frequency ω (rad/s)','\\omega\\;(\\mathrm{rad/s})'],
  ['Ω (rad/sample)','\\Omega\\;(\\mathrm{rad/sample})'],
@@ -55,17 +55,7 @@ const entries=[
  ['Sample index n','n'],['f (Hz)','f\\;(\\mathrm{Hz})'],
  ['frequency (Hz)','f\\;(\\mathrm{Hz})'],
  ['step response','\\text{Step response}'],
- ['phase difference (rad)','\\Delta\\phi\\;(\\mathrm{rad})'],
- ['sample index n (full record)','n\\;(\\text{full record})'],
- ['time (seconds)','t\\;(\\mathrm{s})'],
- ['normalized amplitude (dB)','\\text{Normalized amplitude }(\\mathrm{dB})'],
- ['xw[n]','x_w[n]'],
- ['X(e^{jΩ})','X(e^{j\\Omega})'],
- ['|H(e^{jΩ})|','|H(e^{j\\Omega})|'],
- ['fₛ','f_s'],['fₛ/2','\\frac{f_s}{2}'],
- ['f₀','f_0'],['Δf','\\Delta f'],
- ['ω₀','\\omega_0'],['Ω','\\Omega'],['π','\\pi'],
-  ['n','n'],['k','k'],['M (terms)','M\\;(\\text{terms})']
+ ['n','n'],['k','k'],['M (terms)','M\\;(\\text{terms})']
 ];
 const mapping=new Map(entries);
 const latexFor=value=>mapping.get(String(value||'').trim())||null;
@@ -83,8 +73,7 @@ function fitInside(node,chartBox,minFont=11){
  if(!node.isConnected||chartBox.width<50||chartBox.height<50)return;
  const side=node.dataset.ssAxis;
  const maxExtent=side==='y'?chartBox.height-16:chartBox.width-16;
- const configured=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ss-plot-axis-size'));
- const base=Number.isFinite(configured)?Math.max(12,Math.min(19,configured)):16;
+ const base=side==='y'?16:16;
  node.style.fontSize=base+'px';
  let b=node.getBoundingClientRect();
  let loops=0;
@@ -152,52 +141,10 @@ function enhanceSvg(){
   });
  });
 }
-/* Mathematical typography for chart titles, legends and axis-range notes.
- * Never modify the Canvas/SVG data or geometry. */
-const legendContainer='.plot-card .plot-title,.plot-card .axis-key,.plot-card .legend,.figure .sub,.figure .axis-key,.figure .legend,.plotbox .axis-key,.plotbox .legend,.ss-al-legend,.ss-sys-legend';
-const legendSkip='script,style,code,pre,svg,canvas,input,button,textarea,select,option,math,.katex,.ss-graph-caption-math,.ss-detail-inline-math,.ss5-prose-math,.ss7-prose-math,.ss8-prose-math,[data-ss-math],[data-latex],[contenteditable]';
-const captionTokens=entries.filter(([raw])=>raw.length>2&&(raw.includes('(')||raw.includes('[')||/[ΩωπΣ∑Δτₛ₀₁₂ₖ]/u.test(raw)))
- .sort((a,b)=>b[0].length-a[0].length);
-function typesetCaptionText(){
- if(!ready())return;
- const main=document.querySelector('main');if(!main)return;
- const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode(node){
-  const parent=node.parentElement;
-  if(!parent||!node.nodeValue?.trim()||parent.closest(legendSkip)||!parent.closest(legendContainer))
-   return NodeFilter.FILTER_REJECT;
-  return captionTokens.some(([token])=>node.nodeValue.includes(token))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
- }});
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- for(const node of nodes){
-  if(!node.isConnected)continue;
-  const source=node.nodeValue,ranges=[];
-  for(const [raw,latex] of captionTokens){
-   let cursor=0,at;
-   while((at=source.indexOf(raw,cursor))!==-1){
-    ranges.push({start:at,end:at+raw.length,raw,latex});cursor=at+raw.length;
-   }
-  }
-  ranges.sort((a,b)=>a.start-b.start||(b.end-b.start)-(a.end-a.start));
-  const selected=[];let end=0;
-  for(const item of ranges)if(item.start>=end){selected.push(item);end=item.end;}
-  if(!selected.length)continue;
-  const fragment=document.createDocumentFragment();let cursor=0;
-  for(const item of selected){
-   if(item.start>cursor)fragment.append(document.createTextNode(source.slice(cursor,item.start)));
-   const span=document.createElement('span');span.className='ss-graph-caption-math';
-   span.dataset.ssOriginal=item.raw;
-   if(typeset(span,item.latex))fragment.append(span);
-   else fragment.append(document.createTextNode(item.raw));
-   cursor=item.end;
-  }
-  if(cursor<source.length)fragment.append(document.createTextNode(source.slice(cursor)));
-  node.replaceWith(fragment);
- }
-}
 let queued=false;
 function enhanceAll(){
  if(queued)return;queued=true;
- requestAnimationFrame(()=>{queued=false;enhanceSvg();typesetCaptionText();if(ready()){for(const row of pendingCanvas.values())renderCanvas(row.ref,row.side,row.value,row.position)}});
+ requestAnimationFrame(()=>{queued=false;enhanceSvg();if(ready()){for(const row of pendingCanvas.values())renderCanvas(row.ref,row.side,row.value,row.position)}});
 }
 function resize(){
  for(const node of canvasSpans){if(node.isConnected)alignCanvas(node);else canvasSpans.delete(node)}
@@ -205,7 +152,7 @@ function resize(){
 }
 function init(){new MutationObserver(enhanceAll).observe(document.body,{subtree:true,childList:true});enhanceAll();window.addEventListener('resize',resize,{passive:true});
  requestAnimationFrame(()=>{if(ready())window.dispatchEvent(new Event('resize'))});}
-window.SSGraphMath=Object.freeze({latexFor,renderCanvas,enhanceAll,typesetCaptionText});
+window.SSGraphMath=Object.freeze({latexFor,renderCanvas,enhanceAll});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  window.addEventListener('load',enhanceAll,{once:true});
 })();
