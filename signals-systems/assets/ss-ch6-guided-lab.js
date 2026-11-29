@@ -81,90 +81,78 @@ function nearScroll(target){
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
  el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
 }
-/* Draw focus rings in the same CSS-pixel plot coordinates as chapter6 drawChart().
-   No canvas width/height changes, new ResizeObserver, animation loop, or plot-data edits. */
+/* SVG focus overlay: independent of Canvas repaints and intrinsic dimensions.
+   Geometry uses the same native plot margins and sampled values, then anchors to
+   the actual canvas rectangle. Absolute SVG layers never enter normal layout. */
 function annotate(values){
- const top=document.getElementById("plot0"),bottom=document.getElementById("plot1");
- if(!top||!bottom)return;
+ const canvases=[document.getElementById("plot0"),document.getElementById("plot1")];
+ if(canvases.some(c=>!c))return;
  const guided=mode==="guided",N=Number(values.ns),fs=Number(values.fs),f=Number(values.f);
- const descriptions=[
-  ["Matching sample dots","같은 샘플 점"],
-  ["Between-sample curves","샘플 사이 파형"],
-  ["Visible N samples","관측 샘플 N개"],
-  ["Spectrum repeats after 2π","2π 간격의 스펙트럼 반복"]
+ if(![N,fs,f].every(Number.isFinite)||N<2||fs<=0)return;
+ const notes=[
+  [["Matching sampled values","같은 샘플 점"],["Finite-record DTFT","유한 길이 DTFT"]],
+  [["Between-sample curves","샘플 사이 파형"],["Spectrum is 2π-periodic","2π 주기 스펙트럼"]],
+  [["N visible samples","관측 샘플 N개"],["Finite-record spectrum","유한 길이 스펙트럼"]],
+  [["Equally spaced samples","일정한 샘플 간격"],["2π repetition","2π 반복"]]
  ];
- for(const [i,canvas] of [top,bottom].entries()){
-  const fig=canvas.closest(".figure"),old=fig?.querySelector(".ss6-gl-visual-note");
+ const NS="http://www.w3.org/2000/svg";
+ const make=(tag,attrs,parent)=>{
+  const e=document.createElementNS(NS,tag);
+  Object.entries(attrs).forEach(([key,value])=>e.setAttribute(key,String(value)));
+  parent.appendChild(e);return e;
+ };
+ for(const [plot,canvas] of canvases.entries()){
+  const fig=canvas.closest(".figure");
+  if(!fig)continue;
+  fig.querySelector(".ss6-gl-svg-overlay")?.remove();
+  const old=fig.querySelector(".ss6-gl-visual-note");
   if(!guided){old?.remove();continue;}
   let note=old;
-  if(!note&&fig){note=document.createElement("p");note.className="ss6-gl-visual-note";note.setAttribute("role","note");(fig.querySelector(".legend")||canvas).insertAdjacentElement("afterend",note);}
-  if(note){
-   const msg=index===0?(i===0?descriptions[0]:["Finite-record DTFT","유한 길이 DTFT"]):
-    index===1?(i===0?descriptions[1]:["Same 2π-periodic spectrum","2π 주기 스펙트럼"]):
-    index===2?(i===0?descriptions[2]:["N changes spectral shape","N에 따른 스펙트럼 변화"]):
-    (i===0?["Digital samples stay equally spaced","샘플 간격 유지"]:descriptions[3]);
-   note.textContent=local("Focus: "+msg[0],"관찰 지점: "+msg[1]);
+  if(!note){note=document.createElement("p");note.className="ss6-gl-visual-note";note.setAttribute("role","note");(fig.querySelector(".legend")||canvas).insertAdjacentElement("afterend",note);}
+  note.textContent=local("Focus: "+notes[index][plot][0],"관찰 지점: "+notes[index][plot][1]);
+  const cr=canvas.getBoundingClientRect(),fr=fig.getBoundingClientRect(),w=cr.width,h=cr.height;
+  if(w<200||h<150)continue;
+  const svg=make("svg",{class:"ss6-gl-svg-overlay",viewBox:"0 0 "+w+" "+h,"aria-hidden":"true"},fig);
+  svg.style.left=(cr.left-fr.left)+"px";
+  svg.style.top=(cr.top-fr.top)+"px";
+  svg.style.width=w+"px";
+  svg.style.height=h+"px";
+  const margin={l:77,r:19,t:25,b:56},W=w-96,H=h-81;
+  const X=(v,min,max)=>margin.l+(v-min)/(max-min)*W;
+  const Y=(v,min,max)=>margin.t+(max-v)/(max-min)*H;
+  const ring=(x,y,r=10)=>{
+   if(!Number.isFinite(x)||!Number.isFinite(y))return;
+   make("circle",{cx:x,cy:y,r,fill:"none",stroke:"rgba(16,25,30,.95)","stroke-width":6},svg);
+   make("circle",{cx:x,cy:y,r,fill:"none",stroke:"#ffcb59","stroke-width":3},svg);
+  };
+  const sample=n=>Math.cos(2*Math.PI*f*n/fs);
+  if(plot===0){
+   const dot=n=>ring(X(n,0,N-1),Y(sample(n),-1.15,1.15),10);
+   if(index===0)[2,5,8].filter(n=>n<N).forEach(dot);
+   if(index===1){
+    const x0=X(.18,0,N-1),x1=X(.82,0,N-1);
+    make("rect",{x:x0,y:margin.t,width:Math.max(2,x1-x0),height:H,fill:"rgba(250,186,64,.12)",stroke:"#dfa329","stroke-width":2,"stroke-dasharray":"5 4"},svg);
+    [1,2,3].filter(n=>n<N).forEach(dot);
+   }
+   if(index===2){
+    const x0=X(0,0,N-1),x1=X(N-1,0,N-1),y=margin.t+7;
+    make("line",{x1:x0,y1:y,x2:x1,y2:y,stroke:"#ffcb59","stroke-width":3},svg);
+    for(const x of [x0,x1])make("line",{x1:x,y1:y-7,x2:x,y2:y+7,stroke:"#ffcb59","stroke-width":3},svg);
+    [0,Math.floor((N-1)/2),N-1].forEach(dot);
+   }
+   if(index===3)[0,2,4].filter(n=>n<N).forEach(dot);
+  }else if(index===2||index===3){
+   const magnitude=q=>{
+    let re=0,im=0;
+    for(let n=0;n<N;n++){const v=sample(n),theta=Math.PI*q*n;re+=v*Math.cos(theta);im-=v*Math.sin(theta);}
+    return Math.hypot(re,im)/N;
+   };
+   const targets=index===2?[-2*f/fs,2*f/fs]:[-1.5,.5];
+   targets.forEach(q=>ring(X(q,-2,2),Y(magnitude(q),0,1.08),11));
   }
  }
- if(!guided)return;
- const dpr=Math.min(window.devicePixelRatio||1,2);
- const render=(cv,fn)=>{
-  const rect=cv.getBoundingClientRect(),w=Math.max(200,rect.width),h=Math.max(200,rect.height);
-  if(!w||!h)return;
-  const ctx=cv.getContext("2d");if(!ctx)return;
-  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);
-  const pad={l:77,r:19,t:25,b:56},W=w-pad.l-pad.r,H=h-pad.t-pad.b;
-  if(W<=0||H<=0){ctx.restore();return;}
-  const X=(v,min,max)=>pad.l+(v-min)/(max-min)*W;
-  const Y=(v,min,max)=>pad.t+(max-v)/(max-min)*H;
-  const ring=(x,y,r=8)=>{
-   if(!Number.isFinite(x)||!Number.isFinite(y))return;
-   ctx.beginPath();ctx.arc(x,y,r+2,0,2*Math.PI);
-   ctx.strokeStyle="rgba(18,30,37,.9)";ctx.lineWidth=5;ctx.stroke();
-   ctx.beginPath();ctx.arc(x,y,r+2,0,2*Math.PI);
-   ctx.strokeStyle="#ffcb59";ctx.lineWidth=3;ctx.stroke();
-  };
-  const band=(x0,x1)=>{
-   ctx.fillStyle="rgba(250,186,64,.10)";
-   ctx.fillRect(x0,pad.t,Math.max(2,x1-x0),H);
-   ctx.save();ctx.setLineDash([5,4]);ctx.lineWidth=2;ctx.strokeStyle="#dfa329";
-   ctx.strokeRect(x0+1,pad.t+1,Math.max(2,x1-x0)-2,H-2);ctx.restore();
-  };
-  const segment=(x0,x1,y)=>{
-   ctx.strokeStyle="rgba(18,30,37,.92)";ctx.lineWidth=5;
-   ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
-   ctx.strokeStyle="#ffcb59";ctx.lineWidth=3;
-   ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);
-   ctx.moveTo(x0,y-6);ctx.lineTo(x0,y+6);ctx.moveTo(x1,y-6);ctx.lineTo(x1,y+6);ctx.stroke();
-  };
-  fn({X,Y,ring,band,segment,pad,W,H});
-  ctx.restore();
- };
- const sample=(n)=>Math.cos(2*Math.PI*f*n/fs);
- const spectral=(omegaPi)=>{
-  let re=0,im=0;
-  for(let n=0;n<N;n++){const x=sample(n),a=Math.PI*omegaPi*n;re+=x*Math.cos(a);im-=x*Math.sin(a);}
-  return Math.hypot(re,im)/N;
- };
- render(top,({X,Y,ring,band,segment,pad})=>{
-  const pt=n=>ring(X(n,0,N-1),Y(sample(n),-1.15,1.15),7);
-  if(index===0){[2,5,8].filter(n=>n<N).forEach(pt);}
-  if(index===1){
-   band(X(0.18,0,N-1),X(0.82,0,N-1));
-   [1,2,3].forEach(pt);
-  }
-  if(index===2){
-   segment(X(0,0,N-1),X(N-1,0,N-1),pad.t+7);
-   [0,Math.floor((N-1)/2),N-1].forEach(pt);
-  }
-  if(index===3){[0,2,4].forEach(pt);}
- });
- render(bottom,({X,Y,ring,band})=>{
-  const mark=omegaPi=>ring(X(omegaPi,-2,2),Y(spectral(omegaPi),0,1.08),9);
-  if(index===2){mark(-2*f/fs);mark(2*f/fs);}
-  if(index===3){mark(-1.5);mark(.5);}
- });
 }
+
 function mount(){
  const root=document.getElementById("ss6-guided-root");
  if(!root)return;
