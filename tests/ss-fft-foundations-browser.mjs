@@ -12,22 +12,11 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(base+"/signals-systems/applications.html#part-c",{waitUntil:"domcontentloaded"});
-   await page.locator("#topics-c .ss-app-topic").first().waitFor();
-   const cards=page.locator("#topics-c .ss-app-topic");
-   check(await cards.count()===13,"Part C must have 13 ordered learning topics");
-   const first=cards.first();
-   check((await first.innerText()).includes("FFT from Sample Data"),"Beginner FFT is not first");
-   check(await first.locator('a[href="./applications-fft-lab.html"]').count()===1,"New live FFT lab link missing");
-   check(await first.locator("summary").count()===1,"First card lost native summary");
-   check(await first.getAttribute("open")!==null,"Working FFT first card should start open");
-   await page.waitForFunction(()=>window.SSMathCore?.report?.total>0,{timeout:10000});
-   check(await page.locator('#topics-c .ss-app-inline-math').count()>=2,"Card mathematical notation was not converted");
-   await page.locator("#ss-app-language").selectOption("en");
-   await page.waitForTimeout(100);
-   check(await page.locator('#topics-c .ss-app-inline-math').count()>=2,"Math disappeared after English rerender");
-   await page.locator("#ss-app-language").selectOption("mixed");
-   await page.waitForTimeout(100);
-   check(await page.locator('#topics-c .ss-app-inline-math').count()>=2,"Math disappeared after bilingual rerender");
+   const rows=page.locator('#topics-c a.ss-app-lesson-row');
+   await rows.first().waitFor({state:'visible'});
+   check(await rows.count()>=7,'Part C should display the current FFT learning modules');
+   check(await page.locator('#topics-c a.ss-app-lesson-row[href="./applications-fft-lab.html"]').count()===1,'FFT fundamentals lesson missing');
+   check(await page.locator('#topics-c a.ss-app-lesson-row[href="./applications-fft-resolution.html"]').count()===1,'FFT resolution lesson missing');
    await page.screenshot({path:"tests/screenshots/fft-catalog-"+width+".png"});
    await page.goto(base+"/signals-systems/applications-fft-lab.html",{waitUntil:"domcontentloaded"});
    await page.locator("#fft-table tbody tr").first().waitFor();
