@@ -308,6 +308,482 @@
       "source": "Digital samples x[n] (sample index n)",
       "en": "Digital samples x[n] (sample index n)",
       "ko": "디지털 표본 x[n](표본 인덱스 n)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Impulse Response & LTI",
+      "en": "Impulse Response & LTI",
+      "ko": "임펄스 응답과 LTI"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Select input index k and identify its contribution x[k]h[n−k] to the total convolution output. / 입력 인덱스 k를 선택해 전체 컨벌루션 출력에 더해지는 기여분 x[k]h[n−k]를 확인하세요.",
+      "en": "Select input index k and identify its contribution x[k]h[n−k] to the total convolution output.",
+      "ko": "입력 인덱스 k를 선택해 전체 컨벌루션 출력에 더해지는 기여분 x[k]h[n−k]를 확인하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x[n]",
+      "en": "x[n]",
+      "ko": "x[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h[n]",
+      "en": "h[n]",
+      "ko": "h[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "total y[n]",
+      "en": "total y[n]",
+      "ko": "전체 출력 y[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "selected x[k]h[n−k]",
+      "en": "selected x[k]h[n−k]",
+      "ko": "선택한 x[k]h[n−k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "convolution output",
+      "en": "convolution output",
+      "ko": "컨벌루션 출력"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Discrete Convolution: 4 Steps",
+      "en": "Discrete Convolution: 4 Steps",
+      "ko": "이산 컨벌루션의 네 단계"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Fix output index n; flip and shift h[n−k], then multiply and sum over k. / 출력 인덱스 n을 고정하고 h[n−k]를 반전·이동한 후 k에 대해 곱하고 합하세요.",
+      "en": "Fix output index n; flip and shift h[n−k], then multiply and sum over k.",
+      "ko": "출력 인덱스 n을 고정하고 h[n−k]를 반전·이동한 후 k에 대해 곱하고 합하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x[k] fixed",
+      "en": "x[k] fixed",
+      "ko": "고정된 x[k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "original h[k] reference",
+      "en": "original h[k] reference",
+      "ko": "원래 h[k](참조)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "current k=",
+      "en": "current k=",
+      "ko": "현재 k="
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "products already added",
+      "en": "products already added",
+      "ko": "이미 더한 곱 항"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "next product (not yet added)",
+      "en": "next product (not yet added)",
+      "ko": "다음 곱 항(아직 더하지 않음)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x[k]h[n−k]",
+      "en": "x[k]h[n−k]",
+      "ko": "x[k]h[n−k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "final y[n] (reference)",
+      "en": "final y[n] (reference)",
+      "ko": "최종 y[n](참조)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "running sum at selected n",
+      "en": "running sum at selected n",
+      "ko": "선택한 n에서의 누적 합"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "y[n]",
+      "en": "y[n]",
+      "ko": "y[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "selected n",
+      "en": "selected n",
+      "ko": "선택한 n"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Convolution Output Support",
+      "en": "Convolution Output Support",
+      "ko": "컨벌루션 출력 범위"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Predict the earliest and latest possible output indices from the two finite input ranges. / 두 유한 신호의 시작과 끝 인덱스를 이용해 가능한 출력 인덱스 범위를 먼저 예측하세요.",
+      "en": "Predict the earliest and latest possible output indices from the two finite input ranges.",
+      "ko": "두 유한 신호의 시작과 끝 인덱스를 이용해 가능한 출력 인덱스 범위를 먼저 예측하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "start ",
+      "en": "start ",
+      "ko": "시작 "
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "end ",
+      "en": "end ",
+      "ko": "끝 "
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Continuous Convolution: Overlap",
+      "en": "Continuous Convolution: Overlap",
+      "ko": "연속시간 컨벌루션: 겹침"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Shift one rectangular pulse and compare overlap area with the CT convolution output. / 한 사각 펄스를 이동시키며 두 펄스의 겹침 면적과 CT 컨벌루션 출력을 비교하세요.",
+      "en": "Shift one rectangular pulse and compare overlap area with the CT convolution output.",
+      "ko": "한 사각 펄스를 이동시키며 두 펄스의 겹침 면적과 CT 컨벌루션 출력을 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x(τ) fixed",
+      "en": "x(τ) fixed",
+      "ko": "고정된 x(τ)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "original h(τ) reference",
+      "en": "original h(τ) reference",
+      "ko": "원래 h(τ)(참조)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "image of τ=0",
+      "en": "image of τ=0",
+      "ko": "τ=0의 위치"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "image of τ=B",
+      "en": "image of τ=B",
+      "ko": "τ=B의 위치"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "complete x(τ)h(t−τ)",
+      "en": "complete x(τ)h(t−τ)",
+      "ko": "전체 곱 x(τ)h(t−τ)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "integration upper limit ξ",
+      "en": "integration upper limit ξ",
+      "ko": "적분 상한 ξ"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "partial integral at selected t",
+      "en": "partial integral at selected t",
+      "ko": "선택한 t에서의 부분 적분"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "selected t",
+      "en": "selected t",
+      "ko": "선택한 t"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Convolution of Exponentials",
+      "en": "Convolution of Exponentials",
+      "ko": "지수함수의 컨벌루션"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Compare the changing integration interval with the convolution of two causal exponentials. / 두 인과적 지수 신호의 겹치는 적분 구간과 컨벌루션 결과를 함께 살펴보세요.",
+      "en": "Compare the changing integration interval with the convolution of two causal exponentials.",
+      "ko": "두 인과적 지수 신호의 겹치는 적분 구간과 컨벌루션 결과를 함께 살펴보세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x(t)",
+      "en": "x(t)",
+      "ko": "x(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h(t)",
+      "en": "h(t)",
+      "ko": "h(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x(τ)h(t−τ)",
+      "en": "x(τ)h(t−τ)",
+      "ko": "x(τ)h(t−τ)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "y(t)",
+      "en": "y(t)",
+      "ko": "y(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "RC Low-Pass Pulse Response",
+      "en": "RC Low-Pass Pulse Response",
+      "ko": "RC 저역통과 펄스 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Apply a finite pulse to an RC low-pass system. Compare charging, discharge and the time constant τ. / 유한 펄스를 RC 저역통과 시스템에 입력하고 충전·방전 및 시정수 τ의 효과를 비교하세요.",
+      "en": "Apply a finite pulse to an RC low-pass system. Compare charging, discharge and the time constant τ.",
+      "ko": "유한 펄스를 RC 저역통과 시스템에 입력하고 충전·방전 및 시정수 τ의 효과를 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "pulse ends T",
+      "en": "pulse ends T",
+      "ko": "펄스 종료 시각 T"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "input x(t)",
+      "en": "input x(t)",
+      "ko": "입력 x(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "output y(t)",
+      "en": "output y(t)",
+      "ko": "출력 y(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "impulse response",
+      "en": "impulse response",
+      "ko": "임펄스 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "t=τ",
+      "en": "t=τ",
+      "ko": "t=τ"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "unit-step response",
+      "en": "unit-step response",
+      "ko": "단위계단 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "finite-pulse response",
+      "en": "finite-pulse response",
+      "ko": "유한 펄스 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Moving-Average Sensor Filter",
+      "en": "Moving-Average Sensor Filter",
+      "ko": "이동평균 센서 필터"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Increase moving-average length M and compare noise suppression with response delay. / 이동평균 길이 M을 늘려 잡음 감소와 응답 지연의 상충 관계를 비교하세요.",
+      "en": "Increase moving-average length M and compare noise suppression with response delay.",
+      "ko": "이동평균 길이 M을 늘려 잡음 감소와 응답 지연의 상충 관계를 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "sensor x[n]",
+      "en": "sensor x[n]",
+      "ko": "센서 x[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "smoothed y[n]",
+      "en": "smoothed y[n]",
+      "ko": "평활화한 y[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "moving-average taps",
+      "en": "moving-average taps",
+      "ko": "이동평균 탭"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "step response",
+      "en": "step response",
+      "ko": "계단 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "steady state begins",
+      "en": "steady state begins",
+      "ko": "정상 상태 시작"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Cascade & Parallel LTI",
+      "en": "Cascade & Parallel LTI",
+      "ko": "LTI 시스템의 직렬·병렬 연결"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Connect two LTI systems in cascade or parallel. Compare the two-stage output with one equivalent response. / 두 LTI 시스템을 직렬·병렬로 연결하고 단계별 출력과 등가 시스템의 출력을 비교하세요.",
+      "en": "Connect two LTI systems in cascade or parallel. Compare the two-stage output with one equivalent response.",
+      "ko": "두 LTI 시스템을 직렬·병렬로 연결하고 단계별 출력과 등가 시스템의 출력을 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h₁[k]",
+      "en": "h₁[k]",
+      "ko": "h₁[k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h₂[k]",
+      "en": "h₂[k]",
+      "ko": "h₂[k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "equivalent h_eq",
+      "en": "equivalent h_eq",
+      "ko": "등가 임펄스 응답 h_eq"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "stage-by-stage",
+      "en": "stage-by-stage",
+      "ko": "단계별 계산"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "equivalent system",
+      "en": "equivalent system",
+      "ko": "등가 시스템"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Causality & BIBO Stability",
+      "en": "Causality & BIBO Stability",
+      "ko": "인과성과 BIBO 안정성"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Check causality from h[n] at negative indices and BIBO stability from Σ|h[n]|. / 음의 인덱스에서 h[n]이 0인지로 인과성을, Σ|h[n]|의 수렴으로 BIBO 안정성을 판단하세요.",
+      "en": "Check causality from h[n] at negative indices and BIBO stability from Σ|h[n]|.",
+      "ko": "음의 인덱스에서 h[n]이 0인지로 인과성을, Σ|h[n]|의 수렴으로 BIBO 안정성을 판단하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "partial absolute sum",
+      "en": "partial absolute sum",
+      "ko": "절댓값의 부분합"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "output for x[n]=u[n]",
+      "en": "output for x[n]=u[n]",
+      "ko": "x[n]=u[n]에 대한 출력"
     }
   ]
 }
