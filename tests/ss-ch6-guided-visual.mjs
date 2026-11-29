@@ -23,8 +23,9 @@ async function hasYellowRing(page,x,y,which){
   const rect=c.getBoundingClientRect(),sx=c.width/rect.width,sy=c.height/rect.height;
   const xx=Math.round(x*sx),yy=Math.round(y*sy),r=Math.ceil(17*Math.max(sx,sy));
   const left=Math.max(0,xx-r),top=Math.max(0,yy-r);
-  const width=Math.max(1,Math.min(c.width,xx+r)-left),height=Math.max(1,Math.min(c.height,yy+r)-top);
-  const pixels=d.getImageData(left,top,width,height).data;
+  const width=Math.trunc(Math.max(1,Math.min(c.width,xx+r)-left)),height=Math.trunc(Math.max(1,Math.min(c.height,yy+r)-top));
+  if(![left,top,width,height].every(Number.isFinite))throw new Error("Non-finite pixel rectangle "+JSON.stringify({x,y,which,sx,sy,left,top,width,height}));
+  const pixels=d.getImageData(Math.trunc(left),Math.trunc(top),width,height).data;
   let hits=0;
   for(let i=0;i<pixels.length;i+=4){
    const R=pixels[i],G=pixels[i+1],B=pixels[i+2],A=pixels[i+3];
