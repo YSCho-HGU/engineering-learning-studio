@@ -164,6 +164,9 @@ function mount(){
  // Hook its existing redraw function and request the initial focus overlay.
  if(typeof requestUpdate==="function")window.SS6GuidedLab.refreshPlots=requestUpdate;
  paint();
+ // The initial native render can complete before the Guided Lab script loads.
+ // Schedule one visual annotation after the native requestAnimationFrame redraw.
+ requestAnimationFrame(()=>{if(document.getElementById("ss6-guided-root"))annotate(vals());});
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest?.("#ss6-guided-root button");if(!b)return;
