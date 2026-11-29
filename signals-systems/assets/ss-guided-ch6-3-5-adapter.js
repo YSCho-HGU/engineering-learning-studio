@@ -10,13 +10,15 @@ for(const id of ["phase","filter"]){
  if(!config)continue;
  const specs=MODULES.find(m=>m.id===id)?.controls||[];
  const keys=specs.map(s=>s.key);
- const labels=Object.fromEntries(specs.map(s=>[s.key,s.name]));
+ const labels=id==="phase"?{m:"M",n0:"n₀"}:{m:"M",fu:"fᵤ",fn:"fₙ",an:"Aₙ",startup:"Interval"};
+ const units=id==="phase"?{n0:" samples"}:{fu:" Hz",fn:" Hz"};
  const read=()=>({...state[id]});
  const adapter={
   dom:{root:"ss6-guided-root",check:"ss6-guided-check",more:"ss6-control-more",host:".ss6-guided-embedded"},
   isActive:()=>active===id,
   controlKeys:keys,
   controlLabels:labels,
+  controlUnits:units,
   controlWrap:key=>document.getElementById("wrap_"+key),
   controlInput:key=>document.getElementById("ctrl_"+key),
   isControlInput:el=>active===id&&keys.includes(el?.dataset?.ctrl),
