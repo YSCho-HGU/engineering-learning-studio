@@ -6,6 +6,8 @@ on:
       - 'signals-systems/chapter[1-8].html'
       - 'signals-systems/assets/ss-graph-math.js'
       - 'signals-systems/assets/ss-graph-math.css'
+      - 'signals-systems/assets/ss-experiment-continuity.js'
+      - 'signals-systems/assets/ss-chapters-math-audit.js'
       - 'signals-systems/assets/ss-formula-standard.css'
       - 'signals-systems/assets/ss-ch6-learning-flow.js'
       - 'tests/ss1-8-math-graph-coverage.mjs'
