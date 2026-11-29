@@ -1,11 +1,13 @@
-name: Chapter 6.1 Guided Lab visual accuracy
+name: Chapter 6 all-section visual and math QA
 on:
   push:
     branches: [main]
     paths:
       - 'signals-systems/chapter6.html'
       - 'signals-systems/assets/ss-ch6-guided-lab.*'
+      - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
       - 'tests/ss-ch6-guided-visual.mjs'
+      - 'tests/ss-ch6-math-all-sections.mjs'
       - '.github/workflows/ss-ch6-guided-visual.yml'
   workflow_dispatch:
 permissions:
@@ -33,11 +35,15 @@ jobs:
           curl -fsS http://127.0.0.1:8765/index.html -o /dev/null
       - name: Check focus rings and mobile geometry
         run: node tests/ss-ch6-guided-visual.mjs
+      - name: Check equations, legends and axes in sections 6.2-6.6
+        run: node tests/ss-ch6-math-all-sections.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: chapter6-guided-visual
-          path: qa/ch6-guided-visual/
+          path: |
+            qa/ch6-guided-visual/
+            qa/ch6-math-audit/
           if-no-files-found: ignore
           retention-days: 14
