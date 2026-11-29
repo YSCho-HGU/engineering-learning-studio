@@ -1834,6 +1834,202 @@
       "source": "causal ROC",
       "en": "causal ROC",
       "ko": "인과적 ROC"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 6,
+      "field": "desc",
+      "source": "\\ud559\\uc0dd\\uc6a9 \\uc2e4\\uc2b5 \\u00b7 \\uc124\\uce58 \\ubd88\\ud544\\uc694 \\u00b7 \\ubaa8\\ub4e0 \\uacc4\\uc0b0\\uc740 \\ube0c\\ub77c\\uc6b0\\uc800\\uc5d0\\uc11c \\uc2e4\\ud589\\ub429\\ub2c8\\ub2e4.",
+      "en": "Student lab · no installation · all calculations run in the browser.",
+      "ko": "학생용 실습 · 설치 불필요 · 모든 계산은 브라우저에서 실행됩니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "01",
+      "en": "01",
+      "ko": "01"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "Digital Frequency & 2π Periodicity",
+      "en": "Digital Frequency & 2π Periodicity",
+      "ko": "디지털 주파수와 2π 주기성"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "Begin with Ω=2πf/fₛ and integer sample index n. Predict why Ω and Ω+2π describe the same DT sequence, then use the sampled analog cosines as supporting evidence. Chapter 7 examines the physical aliasing consequence.",
+      "en": "Begin with Ω=2πf/fₛ and integer sample index n. Predict why Ω and Ω+2π describe the same DT sequence, then use the sampled analog cosines as supporting evidence. Chapter 7 examines the physical aliasing consequence.",
+      "ko": "Ω=2πf/fₛ와 정수 표본 인덱스 n으로 시작합니다. Ω와 Ω+2π가 동일한 이산시간 수열을 표현하는 이유를 예측한 뒤, 아날로그 코사인 표본을 보조 자료로 비교하세요."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "02",
+      "en": "02",
+      "ko": "02"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "DTFT Transform Pairs",
+      "en": "DTFT Transform Pairs",
+      "ko": "DTFT 변환 쌍"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "\\uc815\\uc758\\uc5d0\\uc11c \\ucd9c\\ubc1c\\ud558\\uc5ec \\uae30\\ubcf8 \\uc2e0\\ud638\\uc758 \\uc2dc\\uac04 \\ubaa8\\uc591\\uacfc \\uc8fc\\ud30c\\uc218 \\uc2a4\\ud399\\ud2b8\\ub7fc \\uc0ac\\uc774\\uc758 \\uad00\\uacc4\\ub97c \\ube44\\uad50\\ud569\\ub2c8\\ub2e4.",
+      "en": "Starting from the definition, compare the time-domain shapes and frequency spectra of basic signals.",
+      "ko": "정의에서 출발하여 기본 신호의 시간 모양과 주파수 스펙트럼 사이의 관계를 비교합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "03",
+      "en": "03",
+      "ko": "03"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "DTFT Time Shift & Phase",
+      "en": "DTFT Time Shift & Phase",
+      "ko": "DTFT 시간 이동과 위상"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "\\uc2dc\\uac04 \\uc9c0\\uc5f0\\uc774 \\uc6d0\\ub798 \\uc2a4\\ud399\\ud2b8\\ub7fc\\uc758 \\ud06c\\uae30\\ub294 \\ubcf4\\uc874\\ud558\\uba74\\uc11c \\uc704\\uc0c1\\uc5d0\\ub294 \\uc120\\ud615\\uc801 \\ubcc0\\ud654\\ub97c \\uc8fc\\ub294 \\uac83\\uc744 \\ud655\\uc778\\ud569\\ub2c8\\ub2e4.",
+      "en": "Time delay preserves the magnitude spectrum but adds a frequency-dependent phase shift.",
+      "ko": "시간 지연이 원래 스펙트럼의 크기는 보존하면서 위상에는 선형적 변화를 주는 것을 확인합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "04",
+      "en": "04",
+      "ko": "04"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "Phasor Summation",
+      "en": "Phasor Summation",
+      "ko": "페이저 합성"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "\\uc774\\ub3d9\\ud3c9\\uade0\\uc758 M\\uac1c \\ud0ed\\uc774 \\ubcf5\\uc18c\\ud3c9\\uba74\\uc5d0\\uc11c \\ud569\\uc131\\ub418\\ub294 \\ubc29\\ubc95\\uc744 \\ubcf4\\uba74, \\uc5b4\\ub5a4 \\uc8fc\\ud30c\\uc218\\uac00 \\uc0c1\\uc1c4\\ub418\\ub294\\uc9c0 \\uc9c1\\uad00\\uc801\\uc73c\\ub85c \\uc54c \\uc218 \\uc788\\uc2b5\\ub2c8\\ub2e4.",
+      "en": "Observe how M moving-average taps add as vectors in the complex plane to reveal the filter's frequency response.",
+      "ko": "이동평균의 M개 탭이 복소평면에서 합성되는 방법을 보면, 어떤 주파수가 상쇄되는지 직관적으로 알 수 있습니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "05",
+      "en": "05",
+      "ko": "05"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "Digital Filtering & Response",
+      "en": "Digital Filtering & Response",
+      "ko": "디지털 필터링과 응답"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "100 Hz\\ub85c \\uc0d8\\ud50c\\ub9c1\\ud55c 2 Hz \\uc720\\ud6a8 \\uc131\\ubd84\\uacfc 45 Hz \\uac04\\uc12d \\uc131\\ubd84\\uc744 \\uc774\\ub3d9\\ud3c9\\uade0\\uc73c\\ub85c \\ucc98\\ub9ac\\ud558\\uace0, \\uac10\\uc1e0\\ub7c9\\uacfc \\uc9c0\\uc5f0\\uc744 \\uc608\\uce21\\ud569\\ub2c8\\ub2e4.",
+      "en": "Sample a 2 Hz desired signal and a 45 Hz interference at 100 Hz, then compare moving-average noise attenuation with signal distortion.",
+      "ko": "100 Hz로 샘플링한 2 Hz 유효 성분과 45 Hz 간섭 성분을 이동평균으로 처리하고, 감쇠량과 지연을 예측합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "06",
+      "en": "06",
+      "ko": "06"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "DFT, FFT & Spectral Leakage",
+      "en": "DFT, FFT & Spectral Leakage",
+      "ko": "DFT·FFT와 스펙트럼 누설"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "정수 주기와 비정수 주기 관측을 비교하고, Hann window와 zero padding이 스펙트럼에 주는 영향을 확인합니다.",
+      "en": "Compare integer-period and noninteger-period observations, then examine the effects of a Hann window and zero padding on the spectrum.",
+      "ko": "정수 주기와 비정수 주기 관측을 비교하고, Hann window와 zero padding이 스펙트럼에 주는 영향을 확인합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "±π boundaries (spectrum repeats every 2π)",
+      "en": "±π boundaries (spectrum repeats every 2π)",
+      "ko": "±π 경계(스펙트럼은 2π마다 반복)"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Observed real cosine × window",
+      "en": "Observed real cosine × window",
+      "ko": "관측한 실수 코사인 × 윈도"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Finite-record DTFT (dense curve)",
+      "en": "Finite-record DTFT (dense curve)",
+      "ko": "유한 길이 DTFT(촘촘한 곡선)"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Actual tone f",
+      "en": "Actual tone f",
+      "ko": "실제 정현파 주파수 f"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Rectangular",
+      "en": "Rectangular",
+      "ko": "직사각 윈도"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Hann",
+      "en": "Hann",
+      "ko": "한 윈도"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Tone frequency",
+      "en": "Tone frequency",
+      "ko": "정현파 주파수"
     }
   ]
 }
