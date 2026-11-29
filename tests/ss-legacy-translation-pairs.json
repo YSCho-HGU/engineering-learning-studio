@@ -2030,6 +2030,342 @@
       "source": "Tone frequency",
       "en": "Tone frequency",
       "ko": "정현파 주파수"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Sampling theorem",
+      "en": "Sampling theorem",
+      "ko": "표본화 정리"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "같은 아날로그 정현파를 서로 다른 sampling rate로 관찰합니다. 시간축은 항상 0–0.20 s로 고정합니다.",
+      "en": "Observe the same analog sinusoid at different sampling rates. Keep the time axis fixed at 0–0.20 s.",
+      "ko": "같은 아날로그 정현파를 서로 다른 sampling rate로 관찰합니다. 시간축은 항상 0–0.20 s로 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Analog tone f (Hz)",
+      "en": "Analog tone f (Hz)",
+      "ko": "아날로그 정현파 주파수 f (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Sampling fₛ (Hz)",
+      "en": "Sampling fₛ (Hz)",
+      "ko": "표본화 주파수 fₛ (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.20 s · analog waveform and samples",
+      "en": "Fixed 0–0.20 s · analog waveform and samples",
+      "ko": "고정된 0–0.20 s 구간 · 아날로그 파형과 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Original analog cosine",
+      "en": "Original analog cosine",
+      "ko": "원래 아날로그 코사인"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Samples at t=n/fₛ",
+      "en": "Samples at t=n/fₛ",
+      "ko": "t=n/fₛ에서의 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Discrete-time sequence x[n] = cos(2π(f/fₛ)n)",
+      "en": "Discrete-time sequence x[n] = cos(2π(f/fₛ)n)",
+      "ko": "이산시간 수열 x[n] = cos(2π(f/fₛ)n)"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "x[n] at integer n",
+      "en": "x[n] at integer n",
+      "ko": "정수 n에서의 x[n]"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Spectral replicas",
+      "en": "Spectral replicas",
+      "ko": "스펙트럼 복제"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "시간 샘플링이 주파수축에서 스펙트럼의 반복을 만드는 이유를 관찰합니다. 주파수축은 −500~500 Hz로 고정합니다.",
+      "en": "Observe how sampling in time creates periodic spectral replicas along the frequency axis, fixed at −500 to 500 Hz.",
+      "ko": "시간 샘플링이 주파수축에서 스펙트럼의 반복을 만드는 이유를 관찰합니다. 주파수축은 −500~500 Hz로 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Signal band B (Hz)",
+      "en": "Signal band B (Hz)",
+      "ko": "신호 대역폭 B (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed frequency axis · replicas spaced by fₛ",
+      "en": "Fixed frequency axis · replicas spaced by fₛ",
+      "ko": "고정 주파수축 · fₛ 간격의 스펙트럼 복제"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Overlapped sampled spectrum",
+      "en": "Overlapped sampled spectrum",
+      "ko": "겹쳐진 표본화 스펙트럼"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Aliasing",
+      "en": "Aliasing",
+      "ko": "앨리어싱"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "아날로그 원래 파형과 alias 파형이 다르지만 표본 지점에서는 일치하는 현상을 관찰합니다. 시간축은 고정합니다.",
+      "en": "Observe different analog and aliased waveforms that agree at every sampling instant, using a fixed time axis.",
+      "ko": "아날로그 원래 파형과 alias 파형이 다르지만 표본 지점에서는 일치하는 현상을 관찰합니다. 시간축은 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.15 s · original and aliased cosine",
+      "en": "Fixed 0–0.15 s · original and aliased cosine",
+      "ko": "고정된 0–0.15 s 구간 · 원 신호와 앨리어싱 코사인"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Identical sample values",
+      "en": "Identical sample values",
+      "ko": "일치하는 표본값"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Sinc reconstruction",
+      "en": "Sinc reconstruction",
+      "ko": "sinc를 이용한 이상적 복원"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "유한 개의 표본을 이용한 sinc 보간 근사를 확인합니다. 표본 수가 유한하므로 가장자리에서 작은 오차가 남을 수 있습니다.",
+      "en": "Examine finite-sample sinc interpolation. A finite record can leave small errors near the boundaries.",
+      "ko": "유한 개의 표본을 이용한 sinc 보간 근사를 확인합니다. 표본 수가 유한하므로 가장자리에서 작은 오차가 남을 수 있습니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Tone f (Hz)",
+      "en": "Tone f (Hz)",
+      "ko": "정현파 주파수 f (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed −0.12…0.12 s · ideal sinc kernel, finite-sum approximation",
+      "en": "Fixed −0.12…0.12 s · ideal sinc kernel, finite-sum approximation",
+      "ko": "고정된 −0.12…0.12 s 구간 · 이상적 sinc 커널과 유한합 근사"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Original CT signal",
+      "en": "Original CT signal",
+      "ko": "원래 연속시간 신호"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Finite sinc sum (101 samples)",
+      "en": "Finite sinc sum (101 samples)",
+      "ko": "유한 sinc 합(표본 101개)"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Available samples",
+      "en": "Available samples",
+      "ko": "사용 가능한 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Anti-alias filter",
+      "en": "Anti-alias filter",
+      "ko": "앨리어싱 방지 필터"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "원하는 25 Hz 성분과 140 Hz 간섭 성분을 fₛ=160 Hz로 샘플링합니다. 간섭을 ADC 전에 감쇠시키는 효과를 확인합니다.",
+      "en": "Sample a desired 25 Hz tone together with 140 Hz interference at fₛ=160 Hz. Observe why the interference must be attenuated before the ADC.",
+      "ko": "원하는 25 Hz 성분과 140 Hz 간섭 성분을 fₛ=160 Hz로 샘플링합니다. 간섭을 ADC 전에 감쇠시키는 효과를 확인합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Interference rejection (%)",
+      "en": "Interference rejection (%)",
+      "ko": "간섭 성분 제거율 (%)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.15 s · filtered analog input and ADC samples",
+      "en": "Fixed 0–0.15 s · filtered analog input and ADC samples",
+      "ko": "고정된 0–0.15 s 구간 · 필터링된 아날로그 입력과 ADC 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Desired 25 Hz",
+      "en": "Desired 25 Hz",
+      "ko": "원하는 25 Hz 성분"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "After analog anti-alias filter",
+      "en": "After analog anti-alias filter",
+      "ko": "아날로그 앨리어싱 방지 필터 통과 후"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "ADC samples",
+      "en": "ADC samples",
+      "ko": "ADC 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Quantization",
+      "en": "Quantization",
+      "ko": "양자화"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "시간 표본화와 진폭 양자화는 별개입니다. 동일한 샘플링률에서 bit depth만 변경하여 양자화 오차를 확인합니다.",
+      "en": "Time sampling and amplitude quantization are distinct. Hold the sampling rate fixed and vary only the bit depth to inspect quantization error.",
+      "ko": "시간 표본화와 진폭 양자화는 별개입니다. 동일한 샘플링률에서 bit depth만 변경하여 양자화 오차를 확인합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "ADC bits",
+      "en": "ADC bits",
+      "ko": "ADC 비트 수"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.10 s · analog waveform vs quantized samples",
+      "en": "Fixed 0–0.10 s · analog waveform vs quantized samples",
+      "ko": "고정된 0–0.10 s 구간 · 아날로그 파형과 양자화 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Analog input",
+      "en": "Analog input",
+      "ko": "아날로그 입력"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Ideal sampled values",
+      "en": "Ideal sampled values",
+      "ko": "이상적인 표본값"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "DAC / ZOH",
+      "en": "DAC / ZOH",
+      "ko": "DAC / 영차 홀드(ZOH)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "7.7 · Zero-Order Hold vs Ideal Reconstruction",
+      "en": "7.7 · Zero-Order Hold vs Ideal Reconstruction",
+      "ko": "7.7 · 영차 홀드와 이상적 복원"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "실제 DAC의 계단형 출력(ZOH)과 이상적 sinc 복원을 비교합니다. 시간축을 0–0.25 s로 고정합니다.",
+      "en": "Compare the staircase output of a practical DAC (ZOH) with ideal sinc reconstruction. Fix the time axis at 0–0.25 s.",
+      "ko": "실제 DAC의 계단형 출력(ZOH)과 이상적 sinc 복원을 비교합니다. 시간축을 0–0.25 s로 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "DAC sample rate (Hz)",
+      "en": "DAC sample rate (Hz)",
+      "ko": "DAC 표본화 주파수 (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.25 s · original / ZOH / sinc approximation",
+      "en": "Fixed 0–0.25 s · original / ZOH / sinc approximation",
+      "ko": "고정된 0–0.25 s 구간 · 원 신호 / ZOH / sinc 근사"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Original",
+      "en": "Original",
+      "ko": "원래 신호"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "DAC ZOH staircase",
+      "en": "DAC ZOH staircase",
+      "ko": "DAC의 ZOH 계단형 파형"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Finite sinc approximation",
+      "en": "Finite sinc approximation",
+      "ko": "유한 sinc 근사"
     }
   ]
 }
