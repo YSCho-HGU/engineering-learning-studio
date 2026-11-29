@@ -46,7 +46,17 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
    if(step>0){await page.locator("#ss6-guided-near-plots [data-gl-near=next]").click();await page.waitForTimeout(600);}
    const a=await getGeometry(page);
    assert.equal(a.inspect.index,step,"guided index");
-   assert.equal(a.notes,2,"both plot focus notes present");
+   if(a.notes!==2){
+     const diag=await page.evaluate(()=>{
+       const c=document.getElementById("plot0"),g=window.SS6GuidedLab;
+       const before={mode:g?.inspect?.().mode,hasAnnotate:typeof g?.annotate,hasRefresh:typeof g?.refreshPlots,figClass:c?.closest(".figure")?.className,plotCount:document.querySelectorAll(".figure").length,root:!!document.getElementById("ss6-guided-root")};
+       try{g?.annotate?.(g?.inspect?.().values);}catch(e){before.annotateError=String(e);}
+       before.afterNotes=document.querySelectorAll(".ss6-gl-visual-note").length;
+       return before;
+     });
+     console.log("CH6 DIAGNOSTIC",variant.label,JSON.stringify(diag));
+   }
+   assert.equal((await getGeometry(page)).notes,2,"both plot focus notes present");
    assert(a.docWidth<=variant.width+8,"no horizontal overflow: "+JSON.stringify(a));
    assert(a.canvases.every(c=>c.width>210&&c.height>140),"canvas usable: "+JSON.stringify(a));
    const w=a.canvases[0].width,h=a.canvases[0].height;
