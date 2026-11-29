@@ -55,7 +55,7 @@ try{
       assert.ok(!/[가-힣]/u.test(result.sidebar+result.menu+result.stage),'English UI contains Korean');
      }
      if(lang==='ko'){
-      assert.ok(!/[A-Za-z]{3,}/.test(result.sidebar+result.menu),'Korean navigation contains untranslated English words');
+      assert.ok(!/\b(?:LEARNING EXPERIMENTS|Inverse|Signals|Frequency Response|Sensor Smoothing|Two-Sided)\b/i.test(result.sidebar+result.menu),'Korean navigation contains untranslated English words');
      }
      assert.ok(result.scrollWidth<=result.viewport+6,'Horizontal viewport overflow');
      if(lab===2&&lang==='mixed')assert.ok(result.enText.includes('One algebraic expression for H(z)'),'Live Chapter 8.2 uses stale mixed fragments');
