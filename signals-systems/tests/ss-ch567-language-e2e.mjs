@@ -55,6 +55,30 @@ try{
       assert.equal(f.en>0,lang!=='ko','Chapter 7 step/reading language mismatch');
       assert.equal(f.ko>0,lang!=='en','Chapter 7 step/reading language mismatch');
      }
+     if(ch===5||ch===6){
+      const derivation=await page.evaluate(()=>[...document.querySelectorAll('#derivationPanel .deriv-step')].map(el=>({
+       en:el.querySelectorAll('p [data-ss-authored=en]').length,
+       ko:el.querySelectorAll('p [data-ss-authored=ko]').length,
+       math:el.querySelector('.deriv-math')?.textContent?.length||0,
+       english:[...el.querySelectorAll('p [data-ss-authored=en]')].map(x=>x.textContent).join('')
+      })));
+      assert.ok(derivation.length>0,'Missing guided derivation steps');
+      for(const v of derivation){
+       assert.equal(v.en>0,lang!=='ko','Guided explanation English mismatch');
+       assert.equal(v.ko>0,lang!=='en','Guided explanation Korean mismatch');
+       assert.ok(!/[가-힣]/.test(v.english),'Guided English explanation contains Korean');
+       assert.ok(v.math>2,'Guided mathematical equation disappeared');
+      }
+      if(idx===1){
+       await page.locator('#nextStep').evaluate(el=>el.click());
+       await page.waitForFunction(lang=>{
+        const rows=document.querySelectorAll('#derivationPanel .deriv-step');
+        const newest=rows[rows.length-1];
+        if(rows.length<2||!newest)return false;
+        return newest.querySelectorAll('p [data-ss-authored]').length===(lang==='mixed'?2:1);
+       },lang,{timeout:5000});
+      }
+     }
      assert.ok(d.scroll<=d.viewport+6,'Viewport overflow');
      if(ch===7&&idx===1){
       await page.locator('#next').evaluate(el=>el.click());
