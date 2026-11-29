@@ -44,6 +44,12 @@ for(const device of [{name:"desktop",width:1366},{name:"mobile",width:390}]){
     assert(r.plots.length>=plan.plots&&r.plots.every(x=>x.w>=190&&x.h>=145&&x.colors>4&&x.nonGray>25),"native charts "+JSON.stringify(r.plots));
     assert(r.overflow<=8,"no x overflow");
     assert(r.checkpoint===3&&r.prediction,"prediction and checkpoint");
+    const order=await page.evaluate(()=>{
+      const chart=document.querySelector(".ss6-guided-embedded .charts"),check=document.getElementById("ss6-guided-check");
+      return !!chart&&!!check&&!!(chart.compareDocumentPosition(check)&Node.DOCUMENT_POSITION_FOLLOWING)&&!check.closest(".controls");
+    });
+    assert(order,"native plots precede checkpoint in DOM/mobile reading order");
+    assert.equal(await page.locator(".ss6-guided-embedded .controls>.btnrow:visible").count(),0,"duplicate reset/play buttons hidden in Guided mode");
     if(i===0){
      await page.locator("[data-gl-prediction]").fill("I expect the displayed spectrum to respond.");
      await page.locator("[data-gl-choice]").nth(1).check();
@@ -65,6 +71,7 @@ for(const device of [{name:"desktop",width:1366},{name:"mobile",width:390}]){
    }
    await page.locator("[data-gl-mode=free]").click();
    assert(await page.locator("#wrap_m").isVisible(),"free restores native controls");
+   assert(await page.locator(".ss6-guided-embedded .controls>.btnrow").isVisible(),"native reset/play returns in Free Exploration");
    assert.equal((await page.evaluate(()=>window.SS6GuidedLab.inspect().mode)),"free");
    await page.screenshot({path:"qa/ch6-guided-reuse/"+device.name+"-"+plan.module+".png",animations:"disabled"});
    report.push({device:device.name,module:plan.module,passed:true,steps});
