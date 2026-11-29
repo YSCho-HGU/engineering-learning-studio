@@ -39,12 +39,23 @@ async function inspect(ch,profile,mode){
     try{
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
       if(!ctx)return false;
-      const w=canvas.width,h=canvas.height,colors=new Set();
-      for(let y=0;y<6;y++)for(let x=0;x<8;x++){
-        const v=ctx.getImageData(Math.floor((x+.5)*w/8),Math.floor((y+.5)*h/6),1,1).data;
-        colors.add([...v].join(','));
+      const w=canvas.width,h=canvas.height;
+      if(w<2||h<2)return false;
+      // Sample the entire raster rather than a sparse 8x6 grid:
+      // thin signals and axes can fall between sparse checkpoints.
+      const data=ctx.getImageData(0,0,w,h).data;
+      const colors=new Set();
+      const stride=Math.max(1,Math.floor(Math.min(w,h)/160));
+      for(let y=0;y<h;y+=stride){
+        for(let x=0;x<w;x+=stride){
+          const i=(y*w+x)*4;
+          const r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+          if(a===0)continue;
+          colors.add((r>>3)+','+(g>>3)+','+(b>>3));
+          if(colors.size>=5)return true;
+        }
       }
-      return colors.size>2;
+      return colors.size>=5;
     }catch{return false;}
   });
   return {title:document.title,action:action.length,observe:observe.length,
