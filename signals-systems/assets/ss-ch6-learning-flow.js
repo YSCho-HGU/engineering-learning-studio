@@ -7,11 +7,11 @@ if(typeof renderModule!=="function"||typeof MODULES==="undefined")return;
 var MODULE_ORDER=["periodic","pairs","phase","phasor","filter","fft"];
 var L={
  periodic:{title:["01 · CT에서 DT 주파수로","01 · From CT to DT frequency"],goal:["신호를 표본화한 후 디지털 주파수와 복원 주파수가 어떻게 정해지는지 설명합니다.","Explain how sampling determines digital frequency and reconstructed frequency."],read:["CT와 DT의 시간축을 구분하고 검은 샘플점, 복원 파형을 비교하세요.","Separate physical time and sample index; compare samples and the reconstructed curve."]},
- pairs:{title:["02 · DTFT 핵심 변환쌍","02 · Essential DTFT pairs"],goal:["임펄스, 지연, 지수, 직사각 신호의 시간형태가 스펙트럼과 어떻게 연결되는지 관찰합니다.","Connect impulse, shift, exponential and rectangular sequences to their spectra."],do:["Signal을 하나 선택하고, 해당 신호의 a·M·n₀ 중 한 값만 변경하세요.","Choose a signal; change only its relevant a, M, or n₀."],read:["왼쪽 x[n]의 폭·이동·감쇠가 오른쪽 |X(e^{jΩ})| 또는 위상에 어떻게 반영되는지 보세요. 아래 유도식에서 바뀐 항을 찾으세요.","Observe how the sequence's width, shift or decay changes DTFT magnitude or phase. Locate the changing term in the derivation."]},
- phase:{title:["03 · 지연과 위상의 관계","03 · Delay and phase"],goal:["시간 지연은 DTFT 크기를 유지하지만 위상에 선형 항을 추가함을 확인합니다.","See that delay preserves DTFT magnitude while adding linear phase."],do:["M을 고정하고 n₀를 0→3→6으로 변경하세요.","Hold M fixed; move n₀ from 0 to 3 to 6."],read:["왼쪽에서는 지연을, 가운데서는 동일한 크기를, 오른쪽에서는 −n₀Ω의 위상 기울기를 순서대로 비교하세요.","Compare the time delay, unchanged magnitude, then phase slope −n₀Ω. Match the slope to the time-shift formula."]},
- phasor:{title:["04 · 페이저 합과 필터의 영점","04 · Phasor sums and filter zeros"],goal:["복소 페이저들이 상쇄될 때 이동평균 응답이 작아지는 원리를 이해합니다.","Understand why rotating tap phasors cancel at filter zeros."],do:["M=4로 고정하고 Ω/π를 0→0.5→1로 바꾸세요.","Hold M=4; sweep Ω/π through 0, 0.5 and 1."],read:["왼쪽 페이저 합의 길이와 오른쪽 |H(e^{jΩ})|를 비교하세요. 합이 0일 때 H의 주파수 영점이 됩니다.","Compare phasor-sum length to |H(e^{jΩ})|. A zero sum gives a zero of the frequency response."]},
- filter:{title:["05 · 센서에서의 디지털 필터","05 · Digital filtering of a sensor"],goal:["원하는 저주파와 간섭 성분이 이동평균필터를 지나며 어떻게 달라지는지 분석합니다.","Analyze how averaging changes a useful signal and interference."],do:["f_u, f_n과 진폭은 고정하고 M=2→4→8을 비교하세요.","Hold useful/noise frequencies and amplitude fixed; compare M=2, 4 and 8."],read:["입력·출력 파형을 먼저 비교한 뒤 응답 그래프에서 두 주파수의 |H|를 확인하세요. 이동평균식의 M이 영향을 줍니다.","Compare input/output traces, then read |H| at the two tones; connect the change to M in the moving-average equation."]},
- fft:{title:["06 · 유한 데이터와 FFT 누설","06 · Finite records and FFT leakage"],goal:["On-bin과 Off-bin을 비교해 누설의 원인을 찾고 Hann window, zero padding의 역할을 구분합니다.","Compare on-bin and off-bin tones, then distinguish Hann windowing from zero padding."],do:["On-bin → Off-bin → Hann → Zero padding 순서로 선택하고 그래프마다 한 가지 차이만 확인하세요.","Select On-bin → Off-bin → Hann → Zero padding; identify one change per comparison."],read:["첫 그래프의 관측 길이 N, 둘째의 FFT bin, 셋째의 leakage를 연결하세요. Zero padding은 N을 늘리지 않고 표시 격자만 촘촘하게 합니다.","Connect record length N, DFT bin locations and leakage across the three plots. Padding refines display bins, not measurement length."]}
+ pairs:{title:["02 · DTFT 핵심 변환쌍","02 · Essential DTFT pairs"],goal:["임펄스, 지연, 지수, 직사각 신호의 시간형태가 스펙트럼과 어떻게 연결되는지 관찰합니다.","Connect impulse, shift, exponential and rectangular sequences to their spectra."],do:["먼저 Signal을 바꾸고, 해당 신호에서 필요한 파라미터 하나만 변경하세요.","Choose one signal, then vary only a relevant parameter."],read:["왼쪽 x[n]의 변화를 오른쪽 X(e^{jΩ})의 크기·위상과 연결하세요.","Link the sequence x[n] to the magnitude or phase of X(e^{jΩ})."]},
+ phase:{title:["03 · 지연과 위상의 관계","03 · Delay and phase"],goal:["시간 지연은 DTFT 크기를 유지하지만 위상에 선형 항을 추가함을 확인합니다.","See that delay preserves DTFT magnitude while adding linear phase."],do:["Pulse length M을 고정하고 Delay n0만 증가시켜 보세요.","Hold M fixed and increase delay n0."],read:["시간 이동, 두 크기 스펙트럼, 위상 차이의 기울기를 차례로 관찰하세요.","Observe the delayed signal, unchanged magnitudes, then the phase-difference slope."]},
+ phasor:{title:["04 · 페이저 합과 필터의 영점","04 · Phasor sums and filter zeros"],goal:["복소 페이저들이 상쇄될 때 이동평균 응답이 작아지는 원리를 이해합니다.","Understand why rotating tap phasors cancel at filter zeros."],do:["M을 고정하고 Ω/π를 0부터 1까지 움직여 보세요.","Fix M and sweep Ω/π from 0 to 1."],read:["페이저의 벡터 합 길이와 주파수응답 |H|를 같은 Ω에서 비교하세요.","Compare vector-sum magnitude and |H| at the same Ω."]},
+ filter:{title:["05 · 센서에서의 디지털 필터","05 · Digital filtering of a sensor"],goal:["원하는 저주파와 간섭 성분이 이동평균필터를 지나며 어떻게 달라지는지 분석합니다.","Analyze how averaging changes a useful signal and interference."],do:["주파수·진폭을 고정한 채 Filter length M부터 바꿔 보세요.","Hold frequencies and amplitude fixed; vary filter length M first."],read:["입출력 파형을 비교한 다음, 유효 성분과 잡음 성분의 이득을 읽으세요.","Compare input/output waveforms, then useful/noise gains."]},
+ fft:{title:["06 · 유한 데이터와 FFT 누설","06 · Finite records and FFT leakage"],goal:["On-bin과 Off-bin을 비교해 누설의 원인을 찾고 Hann window, zero padding의 역할을 구분합니다.","Compare on-bin and off-bin tones, then distinguish Hann windowing from zero padding."],do:["1 On-bin → 2 Off-bin → 3 Hann → 4 Zero padding 버튼을 순서대로 실행하세요.","Run 1 On-bin → 2 Off-bin → 3 Hann → 4 Zero padding in order."],read:["원래 데이터 길이는 유지하면서 스펙트럼의 sidelobe와 bin 간격을 비교하세요.","Compare sidelobes and bin spacing without confusing padding with new measurements."]}
 };
 function lang(ko,en){return window.SSContentModel.pair(en,ko)}
 function lookup(id){return L[id]||L.periodic}
@@ -52,14 +52,9 @@ function typesetInlineMath(root){
    +".ss6-top-question p,.ss6-top-question .answer,.ss6-compact-instruction,#ss6-reading-cue,"
    +".periodic-reading-note,#insight,.ss6-live-explanation p,"
    +".ss6-lesson-purpose,.deriv-step p,.reading-note p,.ss6-interpretation .metric .detail,"
-   +".ss6-interpretation .metric .k,.ss6-guide-details .guide-check,"
-   +".heading > p,.figure > p,.question > p,.question .answer,.learning p,.metric .detail,.metric .k");
- var rx=/\|X\(e\^\{jΩ\}\)\||\|H\(e\^\{jΩ\}\)\||Ω\/π|X\(e\^\{jΩ\}\)|Y\(e\^\{jΩ\}\)|H\(e\^\{jΩ\}\)|x\[n\+N₀\]|xw\[n\]|x_w\[n\]|x\[n\]|y\[n\]|x\(t\)|f_s\/f|f\/f_s|T_s|f_s|fₛ|Tₛ|N₀|n₀|Δf|Ω|π|(?<![A-Za-z])(?:F|M|N|L|f|n)(?![A-Za-z])/g;
- var mapping={"|X(e^{jΩ})|":String.raw`\left|X(e^{j\Omega})\right|`,
-  "|H(e^{jΩ})|":String.raw`\left|H(e^{j\Omega})\right|`,
-  "Ω/π":String.raw`\Omega/\pi`,
-  "xw[n]":String.raw`x_w[n]`,
-  "X(e^{jΩ})":String.raw`X(e^{j\Omega})`,
+   +".ss6-interpretation .metric .k,.ss6-guide-details .guide-check");
+ var rx=/X\(e\^\{jΩ\}\)|Y\(e\^\{jΩ\}\)|H\(e\^\{jΩ\}\)|x\[n\+N₀\]|x_w\[n\]|x\[n\]|y\[n\]|x\(t\)|f_s\/f|f\/f_s|T_s|f_s|fₛ|Tₛ|N₀|n₀|Δf|Ω|π|(?<![A-Za-z])(?:F|M|N|L|f|n)(?![A-Za-z])/g;
+ var mapping={"X(e^{jΩ})":String.raw`X(e^{j\Omega})`,
   "Y(e^{jΩ})":String.raw`Y(e^{j\Omega})`,
   "H(e^{jΩ})":String.raw`H(e^{j\Omega})`,
   "x[n+N₀]":String.raw`x[n+N_0]`,
