@@ -60,7 +60,7 @@
     {
       "background": {
         "en": "The same Laplace transform expression can represent different time signals. Select the right- or left-sided signal and compare its support, pole, and ROC.",
-        "ko": "같은 라플라스 변환식도 ROC에 따라 다른 시간 신호를 나타낼 수 있습니다. 오른쪽·왼쪽 수열을 선택해 시간영역 지지, 극점, ROC를 비교하세요."
+        "ko": "같은 라플라스 변환식도 ROC에 따라 다른 시간 신호를 나타낼 수 있습니다. 우측·좌측 시간 신호를 각각 선택하고, 신호가 0이 아닌 시간 구간·극점·ROC를 비교하세요."
       },
       "question": {
         "en": "Does X(s)=1/(s+1) uniquely determine x(t) without an ROC?",
@@ -792,7 +792,7 @@
     {
       "background": {
         "en": "Compare continuous-time waveforms and discrete-time samples on a fixed time axis. Change sampling rate and inspect the relation between sampling frequency and signal bandwidth.",
-        "ko": "고정된 시간축에서 연속시간 파형과 이산 표본을 비교합니다. 샘플링률을 바꾸며 신호 대역폭과의 관계를 확인하세요."
+        "ko": "연속시간 파형은 고정한 채 표본화 주파수만 바꿔 보세요. 표본 간격과 이산시간 수열이 어떻게 달라지는지 비교합니다."
       },
       "question": {
         "en": "Would a 50 Hz sampling rate be sufficient for a bandlimited 30 Hz tone?",
@@ -936,7 +936,7 @@
     {
       "background": {
         "en": "Place an anti-alias filter before the ADC. Compare passband preservation and stopband suppression at different cutoff frequencies.",
-        "ko": "ADC 앞에 안티앨리어싱 필터를 배치합니다. 차단 주파수에 따른 통과대역 보존과 저지대역 감쇠를 비교하세요."
+        "ko": "ADC 앞의 앨리어싱 방지 필터를 조절하세요. 필요한 25 Hz 성분은 보존하면서 140 Hz 간섭이 표본화되기 전에 얼마나 줄어드는지 확인합니다."
       },
       "question": {
         "en": "Why must anti-alias filtering occur before, not after, sampling?",
@@ -1008,7 +1008,7 @@
     {
       "background": {
         "en": "Compare a zero-order hold DAC waveform with ideal bandlimited reconstruction. Observe staircase behavior and spectral imaging.",
-        "ko": "영차 유지(ZOH) DAC 출력과 이상적 대역제한 복원을 비교하세요. 계단형 파형과 스펙트럼 영상을 관찰합니다."
+        "ko": "영차 홀드(ZOH)의 계단형 DAC 출력과 sinc를 사용한 이상적 복원 근사를 같은 시간축에서 비교하세요. 두 파형의 차이를 설명해 보세요."
       },
       "question": {
         "en": "Why does a zero-order hold produce a staircase waveform instead of the ideal reconstructed signal?",
