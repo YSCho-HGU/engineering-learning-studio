@@ -6,15 +6,23 @@ const experiments=[
  {values:{fs:100,f:10,ns:24},
   en:{title:"Start with the reference signal",do:"Use f = 10 Hz, fs = 100 Hz, N = 24. Identify the solid analog curve, dashed analog curve, and black sample stems.",ask:"Do both analog curves cross the same black sample dots?",answer:"Yes. The dashed cosine is fs - f = 90 Hz. At every integer n, both give cos(2πfn/fs), even though their continuous curves differ."},
   ko:{title:"기준 신호부터 관찰하기",do:"f = 10 Hz, fs = 100 Hz, N = 24로 설정합니다. 실선·점선·검은색 샘플을 구분하세요.",ask:"서로 다른 두 연속 신호가 검은색 샘플 점을 모두 통과하나요?",answer:"그렇습니다. 점선은 fs - f = 90 Hz입니다. 연속 파형은 달라도 정수 n에서 두 코사인의 샘플은 동일합니다."}},
+  look:{en:"Watch the TOP graph: teal and dashed red curves differ between samples, but both pass through the black dots.",ko:"위쪽 그래프: 청록색 실선과 빨간 점선은 샘플 사이에서 다르지만 검은 점을 모두 통과하는지 보세요."},
+  change:{en:"Reference: f 10 Hz, fs 100 Hz, N 24",ko:"기준: f 10 Hz, fs 100 Hz, N 24"},
  {values:{fs:100,f:40,ns:24},
   en:{title:"Change only the analog tone",do:"Keep fs = 100 Hz and N = 24; change f from 10 to 40 Hz. Compare the shape BETWEEN sample points.",ask:"Why can 40 Hz and 60 Hz still produce the same sampled cosine?",answer:"cos(2π(100 - 40)n/100) = cos(2πn - 2π40n/100) = cos(2π40n/100) for integer n. This is cosine alias ambiguity."},
   ko:{title:"원 신호 주파수만 바꾸기",do:"fs = 100 Hz와 N = 24는 그대로 두고 f를 10에서 40 Hz로 바꿉니다. 샘플 점 사이의 파형을 비교하세요.",ask:"40 Hz와 60 Hz의 연속 신호가 같은 코사인 샘플을 만드는 이유는?",answer:"정수 n에서 cos(2π(100 - 40)n/100) = cos(2πn - 2π40n/100) = cos(2π40n/100)이기 때문입니다."}},
+  look:{en:"Watch the TOP graph after f changes from 10 to 40 Hz. Compare the continuous curves and the shared black dots.",ko:"위쪽 그래프: f가 10 → 40 Hz로 바뀐 뒤 연속 파형은 달라도 검은 샘플 점이 여전히 겹치는지 보세요."},
+  change:{en:"Only f changes: 10 → 40 Hz",ko:"f만 변경: 10 → 40 Hz"},
  {values:{fs:100,f:40,ns:12},
   en:{title:"Change only the visible sample count",do:"Hold f = 40 Hz and fs = 100 Hz, then decrease N to 12. Compare the top graph and the finite-record DTFT below.",ask:"Did the sampling interval change? What actually changed in the lower spectrum?",answer:"Ts = 1/fs stays 10 ms. Only the observed record length decreases; the finite-record DTFT changes shape and resolution, not its 2π periodicity."},
   ko:{title:"관측 샘플 수만 바꾸기",do:"f = 40 Hz, fs = 100 Hz를 유지하고 N을 12로 줄입니다. 위 그래프와 아래 유한 길이 DTFT를 비교하세요.",ask:"샘플 간격도 바뀌었나요? 아래 스펙트럼은 무엇 때문에 달라졌나요?",answer:"Ts = 1/fs = 10 ms로 동일합니다. 관측 길이 N이 감소하여 유한 길이 DTFT의 모양과 분해 특성이 바뀌지만 2π 주기성은 그대로입니다."}},
+  look:{en:"Compare BOTH graphs: the top shows fewer dots; the bottom spectrum changes shape. Look at Ts separately.",ko:"두 그래프 비교: 위쪽 샘플 점은 줄고 아래 스펙트럼 모양은 변합니다. Ts는 그대로인지 확인하세요."},
+  change:{en:"Only N changes: 24 → 12",ko:"N만 변경: 24 → 12"},
  {values:{fs:160,f:40,ns:24},
   en:{title:"Connect the evidence to digital frequency",do:"Set fs = 160 Hz, f = 40 Hz, N = 24. Read Ω/π in the metric and compare repeated parts of the bottom spectrum.",ask:"What is Ω, and why is the DTFT unchanged when Ω is replaced by Ω + 2π?",answer:"Ω = 2πf/fs = π/2 rad/sample. For integer n, exp(-j(Ω+2π)n) = exp(-jΩn), so every DTFT term—and the full DTFT—is 2π-periodic."},
-  ko:{title:"관찰 결과를 디지털 주파수와 연결하기",do:"fs = 160 Hz, f = 40 Hz, N = 24로 설정합니다. Ω/π 지표와 아래 스펙트럼의 반복 구간을 비교하세요.",ask:"Ω는 얼마인가요? Ω를 Ω + 2π로 바꿔도 DTFT가 같은 이유는?",answer:"Ω = 2πf/fs = π/2 rad/sample입니다. n이 정수이므로 exp(-j(Ω+2π)n) = exp(-jΩn)이고 DTFT의 모든 항이 2π 주기로 반복됩니다."}}
+  ko:{title:"관찰 결과를 디지털 주파수와 연결하기",do:"fs = 160 Hz, f = 40 Hz, N = 24로 설정합니다. Ω/π 지표와 아래 스펙트럼의 반복 구간을 비교하세요.",ask:"Ω는 얼마인가요? Ω를 Ω + 2π로 바꿔도 DTFT가 같은 이유는?",answer:"Ω = 2πf/fs = π/2 rad/sample입니다. n이 정수이므로 exp(-j(Ω+2π)n) = exp(-jΩn)이고 DTFT의 모든 항이 2π 주기로 반복됩니다."}},
+  look:{en:"Read Ω/π = 0.5 in the metric, then find the same spectral pattern one full 2π interval apart in the BOTTOM graph.",ko:"지표에서 Ω/π = 0.5를 확인하고, 아래 그래프에서 2π 간격으로 반복되는 스펙트럼을 찾으세요."},
+  change:{en:"fs: 100 → 160 Hz; f 40 Hz, N 24",ko:"fs: 100 → 160 Hz, f 40 Hz 및 N 24"}
 ];
 let index=0, mode="guided", revealed=false, listener=null;
 function local(en,ko){const v=window.SSContentModel?.mode?.()||"mixed";return v==="en"?en:v==="ko"?ko:en+" / "+ko;}
@@ -26,17 +34,22 @@ function apply(){
  paint();
 }
 function paint(){
- const root=document.getElementById("ss6-guided-root");
- if(!root)return;
- const guided=mode==="guided",d=experiments[index],v=window.SSContentModel?.mode?.()||"mixed";
- const copy=(field)=>local(d.en[field],d.ko[field]);
- root.innerHTML='<div class="ss6-gl-head"><div><strong>'+local("Guided Lab · Experiment 01","따라 하기 실습 · 실험 01")+'</strong><p>'+local("Discover identical samples and DTFT periodicity in four experiments.","네 가지 실험으로 같은 샘플과 DTFT 주기성을 발견합니다.")+'</p></div><div class="ss6-gl-modes" role="group" aria-label="Learning mode"><button type="button" data-gl-mode="guided" aria-pressed="'+guided+'">'+local("Guided Lab","따라 하기")+'</button><button type="button" data-gl-mode="free" aria-pressed="'+(!guided)+'">'+local("Free Exploration","자유 실험")+'</button></div></div>'+
- (guided?'<div class="ss6-gl-body"><div class="ss6-gl-progress" aria-label="'+local("Experiment progress","실습 진행")+'">'+experiments.map((_,i)=>'<button type="button" data-gl-step="'+i+'" aria-current="'+(i===index?"step":"false")+'" aria-label="Step '+(i+1)+'">'+(i+1)+'</button>').join("")+'</div><span class="ss6-gl-count">'+local("STEP","단계")+' '+(index+1)+' / '+experiments.length+'</span><h3>'+copy("title")+'</h3><p class="ss6-gl-instruction"><strong>'+local("Try","따라 하기")+'</strong> · '+copy("do")+'</p><div class="ss6-gl-info"><span>'+local("Current settings","현재 설정")+' · f = '+vals().f+' Hz, fs = '+vals().fs+' Hz, N = '+vals().ns+'</span><span class="'+(matches()?"ss6-gl-match":"ss6-gl-mismatch")+'">'+(matches()?local("Preset applied","권장 설정 적용됨"):local("Values changed: apply preset to compare","값이 변경됨: 권장 설정을 다시 적용하세요"))+'</span></div><p class="ss6-gl-question"><strong>'+local("Observe & think","관찰하고 생각하기")+'</strong> · '+copy("ask")+'</p>'+
- (revealed?'<p class="ss6-gl-answer" role="status"><strong>'+local("Explanation","결과 설명")+'</strong> · '+copy("answer")+'</p>':'')+
- '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Apply values to graphs","그래프에 설정 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide explanation","설명 닫기"):local("Check explanation","결과 확인"))+'</button><span class="ss6-gl-spacer"></span><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===experiments.length-1?local("Start again","처음부터"):local("Next","다음"))+'</button></div></div>':
- '<p class="ss6-gl-free">'+local("All existing sliders, plots and the Step 4 derivation remain available. Try your own values; switch back at any time.","기존 슬라이더·그래프·4번 수식 유도는 그대로 사용합니다. 자유롭게 조건을 바꾸고 언제든 따라 하기 모드로 돌아오세요.")+'</p>');
+ const root=document.getElementById("ss6-guided-root");if(!root)return;
+ const guided=mode==="guided",d=experiments[index];
+ const copy=field=>local(d.en[field],d.ko[field]);
+ const info=field=>local(d[field].en,d[field].ko);
+ const correct=matches(),v=vals(),p=d.values;
+ const settings=Object.keys(p).map(k=>k+" = "+p[k]+(k==="ns"?"": " Hz")).join(" · ");
+ root.innerHTML='<div class="ss6-gl-head"><div><strong>'+local("Guided Lab · 6.1","따라 하기 실습 · 6.1")+'</strong><p>'+local("Follow four short experiments to discover what the samples really tell you.","네 개의 짧은 실험으로 샘플에서 무엇을 알 수 있는지 발견해 보세요.")+'</p></div><div class="ss6-gl-modes" role="group" aria-label="Learning mode"><button type="button" data-gl-mode="guided" aria-pressed="'+guided+'">'+local("Guided Lab","따라 하기")+'</button><button type="button" data-gl-mode="free" aria-pressed="'+(!guided)+'">'+local("Free Exploration","자유 실험")+'</button></div></div>'+
+ (guided?'<div class="ss6-gl-body"><div class="ss6-gl-progress" aria-label="'+local("Experiment steps","실습 단계")+'">'+experiments.map((_,i)=>'<button type="button" data-gl-step="'+i+'" aria-current="'+(i===index?"step":"false")+'" aria-label="'+local("Step ","단계 ")+(i+1)+'">'+(i+1)+'</button>').join("")+'</div><span class="ss6-gl-count">'+local("EXPERIMENT","실험")+' '+(index+1)+' / '+experiments.length+'</span><h3>'+copy("title")+'</h3><p class="ss6-gl-change"><strong>'+local("What changes","변경 조건")+'</strong> · '+info("change")+'</p><p class="ss6-gl-instruction"><strong>'+local("1 · Set","1 · 조건 설정")+'</strong> · '+copy("do")+'</p>'+
+ '<div class="ss6-gl-info"><span>'+local("Now","현재")+' · f = '+v.f+' Hz · fs = '+v.fs+' Hz · N = '+v.ns+'</span><span class="'+(correct?"ss6-gl-match":"ss6-gl-mismatch")+'">'+(correct?local("Ready: values match","준비 완료: 설정 일치"):local("Values differ from this step","현재 단계의 조건과 다름"))+'</span></div>'+
+ '<p class="ss6-gl-target"><strong>'+local("2 · Look here","2 · 여기 관찰")+'</strong> · '+info("look")+'</p><p class="ss6-gl-question"><strong>'+local("3 · Think first","3 · 먼저 생각하기")+'</strong> · '+copy("ask")+'</p>'+
+ (revealed?'<p class="ss6-gl-answer" role="status"><strong>'+local("4 · Explanation","4 · 해설")+'</strong> · '+copy("answer")+'</p>':'')+
+ '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Set experiment values","실험값 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide explanation","해설 닫기"):local("Check my thinking","생각 확인하기"))+'</button><span class="ss6-gl-spacer"></span><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===experiments.length-1?local("Start again","처음부터"):local("Next experiment","다음 실험"))+'</button></div><p class="ss6-gl-foot">'+local("Next automatically applies its values. The original Change–Observe graphs and Step 4 derivation remain below.","다음 실험을 누르면 값이 자동 적용됩니다. 기존 Change·Observe 그래프와 4번 수식 유도는 아래에 그대로 있습니다.")+'</p></div>':
+ '<p class="ss6-gl-free">'+local("Adjust any slider and compare the same original graphs. Returning to Guided Lab does not erase your settings until you apply an experiment.","기존 슬라이더를 자유롭게 조절하여 그래프를 비교하세요. 따라 하기로 돌아와도 실험값 적용 전까지 현재 설정은 유지됩니다.")+'</p>');
  document.querySelectorAll("#wrap_fs,#wrap_f,#wrap_ns,#plot0,#plot1").forEach(el=>el.classList.toggle("ss6-gl-focus",guided));
 }
+
 function mount(){
  const root=document.getElementById("ss6-guided-root");
  if(!root)return;
