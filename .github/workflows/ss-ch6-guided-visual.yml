@@ -6,6 +6,8 @@ on:
       - 'signals-systems/chapter6.html'
       - 'signals-systems/assets/ss-ch6-guided-lab.*'
       - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
+      - 'signals-systems/assets/ss-ch6-math.js'
+      - 'signals-systems/assets/ss-ch6-learning-flow.js'
       - 'tests/ss-ch6-guided-visual.mjs'
       - 'tests/ss-ch6-math-all-sections.mjs'
       - '.github/workflows/ss-ch6-guided-visual.yml'
