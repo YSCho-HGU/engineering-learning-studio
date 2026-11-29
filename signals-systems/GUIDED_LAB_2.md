@@ -108,3 +108,16 @@ The three pilot sections were compared by the number of concepts a student must 
 **Test requirements:** Both `tests/ss-ch6-guided-visual.mjs` and `tests/ss-ch6-guided-reuse.mjs` assert the DOM reading order. They also verify original graphs, focused native controls, checkpoint feedback, Free Exploration recovery, absence of horizontal overflow and document-height stability at desktop 1366px and mobile 390px. `tests/ss-ch6-math-all-sections.mjs` continues verifying other Chapter 6 experiments.
 
 This is an **implementation and automated UI review**, not proof of improved student learning outcomes. A student usability pilot should separately measure number of completed steps, errors in Checkpoints, whether students can explain the corresponding formula, and the amount of scrolling required to compare controls and evidence.
+
+## Chapter 2 and Chapter 3 first cross-chapter adapters
+
+The next expansion uses the unchanged native labs rather than porting numerical code to the shared controller:
+
+- Chapter **2.2**, `dtflip` (Discrete Convolution: 4 Steps): four reference configurations `(n,b)=(0,0.5),(1,0.5),(2,0.5),(2,1)`; observe how the support overlap evolves and how changing `b` changes the selected output sample. Confirm each statement in the original flip/shift, product and output graphs. The original five-phase flip/shift animation stays available.
+- Chapter **3**, `gibbs` (Fourier Partial Sums & Gibbs): four configurations `M=1,3,8,24`. Students distinguish approximation quality from ringing near a jump, and separate convergence to the midpoint at the discontinuity from persistent Gibbs overshoot beside the jump.
+- `assets/ss-guided-ch2-3-config.js` contains 8 experiment descriptions and their bilingual one-question checkpoints.
+- `assets/ss-guided-ch2-3-adapter.js` hooks into the existing `lab.state`, `ctl_*` inputs, `updateModule()`, and existing Canvas. It mounts after the native render and every subsequent Section navigation.
+- `assets/ss-guided-foundations.css` provides a scoped mobile/desktop presentation without altering the graph sizing model.
+- `tests/ss-guided-ch2-3.mjs` audits both chapters and both breakpoints, existing Canvas pixels, reference values, native focused controls, checkpoint feedback, Free Exploration and scroll-height stability.
+
+All other modules in Chapters 2 and 3 retain their existing controls and presentation. Checkpoint content should be reviewed for learning impact separately from automated functional QA.
