@@ -14,7 +14,7 @@ if(!api)throw Error('SSContentModel failed to initialize');
 const sample={title:{en:'Convolution output',ko:'컨벌루션 출력'},controls:[{label:{en:'Output index n',ko:'출력 인덱스 n'}}]};
 for(const mode of ['en','ko','mixed']){
  selectedMode=mode;
- const dynamic={get label(){return api.pair('Convolution output','컨벌루션 출력')}};
+ const dynamic={get label(){return window.SSContentModel.pair('Convolution output','컨벌루션 출력')}};
  const dynamicModel=api.model(dynamic,mode);
  if(mode==='en'&&dynamicModel.label!=='Convolution output')throw Error('Dynamic getter English failed');
  if(mode==='ko'&&dynamicModel.label!=='컨벌루션 출력')throw Error('Dynamic getter Korean failed');
