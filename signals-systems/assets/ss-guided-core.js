@@ -24,6 +24,7 @@ function build(config,adapter){
  const phrase=p=>local(p?.en||"",p?.ko||"");
  const step=()=>steps[index];
  function paint(){
+  if(adapter.isActive&&!adapter.isActive())return;
   const root=byId(dom.root),check=byId(dom.check);
   const host=document.querySelector(dom.host);
   if(!root||!check||!host)return;
@@ -72,6 +73,7 @@ function build(config,adapter){
   paint();
  }
  function handleClick(e){
+  if(adapter.isActive&&!adapter.isActive())return;
   const button=e.target.closest?.("button");
   if(button&&![byId(dom.root),byId(dom.check),byId(dom.more)].some(el=>el?.contains(button)))return;
   if(!button)return;
@@ -89,16 +91,19 @@ function build(config,adapter){
   }
  }
  function handleChange(e){
+  if(adapter.isActive&&!adapter.isActive())return;
   if(e.target?.matches?.("[data-gl-choice]")){
    selected=e.target.dataset.glChoice;verified=false;
    selectedByStep.set(step().id,{choice:selected,verified:false});paint();
   }
  }
  function handleInput(e){
+  if(adapter.isActive&&!adapter.isActive())return;
   if(e.target?.matches?.("[data-gl-prediction]")){prediction=e.target.value;return;}
   if(adapter.isControlInput?.(e.target))paint();
  }
  function mount(){
+  if(adapter.isActive&&!adapter.isActive())return;
   if(!byId(dom.root))return;
   if(!cleanup){
    document.addEventListener("click",handleClick);
