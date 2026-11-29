@@ -168,3 +168,51 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic
    redundant observation instruction while Guided mode is active. */
 .ss6-guided-embedded:not(.ss6-guided-free) .ch6-observe-bridge,
 .ss6-guided-embedded:not(.ss6-guided-free) .controls>.notice{display:none!important}
+
+/* Guided Lab 2.0 final pilot standard (6.1, 6.3, 6.5):
+   Predict + real Change controls | real Observe graphs | Checkpoint | Explain.
+   The checkpoint now follows graphs in DOM and on mobile, never before them. */
+.ss6-guided-embedded:not(.ss6-guided-free) .ss6-native-controls .overlabel,
+.ss6-guided-embedded:not(.ss6-guided-free) .controls>.btnrow{display:none!important}
+.ss6-guided-embedded #ss6-guided-root{padding-bottom:7px;margin-bottom:9px}
+.ss6-guided-embedded .ss6-gl-body{margin-top:6px}
+.ss6-guided-embedded .ss6-gl-progress{margin-bottom:4px}
+.ss6-guided-embedded .ss6-gl-count{font-size:10px}
+.ss6-guided-embedded #ss6-guided-root h3{font-size:15px;margin:3px 0 5px}
+.ss6-guided-embedded .ss-gl2-prediction{margin:5px 0;padding:7px 9px}
+.ss6-guided-embedded .ss-gl2-prediction p{margin:3px 0 5px}
+.ss6-guided-embedded .ss-gl2-prediction textarea{
+ min-height:38px;max-height:76px;resize:vertical;
+ font-size:12px;padding:6px 8px;
+}
+.ss6-guided-embedded .ss6-gl-change{padding:6px 8px;margin:5px 0}
+.ss6-guided-embedded #ss6-control-more{margin:3px 0 8px}
+.ss6-guided-embedded #ss6-guided-check{
+ margin:9px 0 11px;padding:9px 12px;
+ border:1px solid var(--els-border,#69756e);border-radius:10px;
+ background:var(--els-surface,#fff);
+}
+.ss6-guided-embedded #ss6-guided-check .ss-gl2-observe{
+ margin:0 0 9px;padding:5px 9px;
+}
+.ss6-guided-embedded #ss6-guided-check .ss-gl2-checkpoint{
+ margin:5px 0;padding:6px 9px;
+}
+.ss6-guided-embedded #ss6-guided-check .ss-gl2-option{padding:4px 3px}
+.ss6-guided-embedded #ss6-guided-check .ss6-gl-actions{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+ margin:8px 0 0;
+}
+.ss6-guided-embedded #ss6-guided-check .ss6-gl-actions button{
+ min-height:35px;font-size:12px;padding:5px 6px;
+}
+.ss6-guided-embedded #ss6-guided-check [data-gl-verify],
+.ss6-guided-embedded #ss6-guided-check [data-gl-next]{
+ border-color:var(--els-link,#178c84);
+}
+@media(max-width:760px){
+ .ss6-guided-embedded #ss6-guided-check .ss6-gl-actions{
+  grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+ .ss6-guided-embedded #ss6-guided-check{margin:7px 0;padding:9px}
+}
