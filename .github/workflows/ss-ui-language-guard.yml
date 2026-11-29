@@ -1,0 +1,27 @@
+name: S&S Chapter 1-8 language policy
+on:
+  pull_request:
+    paths:
+      - 'signals-systems/chapter[1-8].html'
+      - 'signals-systems/assets/ss-content-model.js'
+      - 'tests/ss-ui-language-guard.mjs'
+      - 'tests/ss-ui-language-baseline.json'
+      - '.github/workflows/ss-ui-language-guard.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'signals-systems/chapter[1-8].html'
+      - 'signals-systems/assets/ss-content-model.js'
+      - 'tests/ss-ui-language-guard.mjs'
+      - 'tests/ss-ui-language-baseline.json'
+  workflow_dispatch:
+jobs:
+  ss-language:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Detect new mixed-language graph and UI labels
+        run: node tests/ss-ui-language-guard.mjs
