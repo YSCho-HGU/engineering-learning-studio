@@ -168,7 +168,8 @@ for(const conf of configurations){
    }
    const h1=a.docHeight;await page.waitForTimeout(700);
    const h2=(await read(page)).docHeight;
-   assert(Math.abs(h1-h2)<=5,"page height must stabilize");
+   console.log("GUIDED HEIGHT",conf.name,step+1,JSON.stringify({h1,h2,delta:h2-h1}));
+   assert(Math.abs(h1-h2)<=5,"page height must stabilize: "+JSON.stringify({h1,h2,delta:h2-h1}));
    testResults.push({step:step+1,mode:e.mode,graph:top,docHeight:h2});
   }
   const theme=page.locator("#ss6-theme-picker");
