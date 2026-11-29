@@ -10,7 +10,7 @@ const ids5=['weight','roc','pairs','props','inverse','stability','rc','second'];
 const ids6=['periodic','pairs','phase','phasor','filter','fft'];
 const $=s=>document.querySelector(s);
 const author=(entry,tag='p')=>M.authored(entry.en,entry.ko,M.mode(),tag);
-const put=(el,entry)=>{if(el&&entry)el.innerHTML=author(entry)};
+const put=(el,entry)=>{if(el&&entry)el.innerHTML=author(entry,['P','SPAN','SMALL'].includes(el.tagName)?'span':'p')};
 const localized=(en,ko)=>M.mode()==='en'?en:M.mode()==='ko'?ko:en+' / '+ko;
 const observations7=[
  ['Notice how sample spacing changes on the fixed time axis. The digital sequence depends on f/fₛ, not just f.','시간축을 고정한 상태에서 표본 간격이 어떻게 달라지는지 관찰하세요. 디지털 수열은 f만이 아니라 f/fₛ에 의해 결정됩니다.'],
