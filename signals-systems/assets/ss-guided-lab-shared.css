@@ -1,0 +1,90 @@
+/* Shared Ch2/Ch3 Guided Lab visual components; keeps native numeric graphs independent. */
+/* Guided Derivation: synchronized equation reveal and graph-reading panels */
+.derivation-panel,.reading-panel{background:#fff;border:1px solid #dce6ec;border-radius:16px;box-shadow:0 5px 19px #1e455407;padding:20px;min-width:0}
+.guide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.guide-head h3,.reading-panel h3{font-size:18px;line-height:1.35;margin:5px 0 8px;color:#173046}
+.guide-head p{font-size:12px;color:#526a7c;margin:0 0 14px}
+.progress-badge{background:#e6f4f5;color:#086c76;font:700 12px system-ui,sans-serif;padding:6px 11px;border-radius:18px;white-space:nowrap}
+.guide-track{height:5px;background:#dcebee;border-radius:8px;margin:4px 0 14px;overflow:hidden}
+.guide-track>div{height:100%;background:#0e8491;border-radius:8px;transition:width .38s ease}
+.guide-steps{display:grid;gap:10px}
+.deriv-step{border:1px solid #dfe9ee;border-radius:12px;padding:12px 14px;background:#fcfdfd;min-width:0}
+.deriv-step.guide-enter{animation:guideReveal .58s cubic-bezier(.18,.65,.27,1) both;border-color:#75c5c7;background:#f2faf9}
+@keyframes guideReveal{from{opacity:0;transform:translateY(19px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.deriv-top{display:flex;align-items:center;gap:9px;font-size:13px;color:#173046;min-width:0}
+.step-index{display:inline-flex;align-items:center;justify-content:center;background:#e3f2f3;color:#087680;border-radius:50%;height:24px;width:24px;min-width:24px;font-size:12px;font-weight:800}
+.deriv-math{margin:9px 0;color:#174b5d;font-family:Cambria,'Cambria Math','Times New Roman',serif;font-size:17px;line-height:1.7;overflow-wrap:anywhere;white-space:normal;overflow-x:auto;padding:6px 10px;background:#eef7f8;border-left:3px solid #0e8491;border-radius:6px}
+.deriv-step p{font-size:13px;color:#486272;margin:8px 0 0;line-height:1.68}
+.guide-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.guide-actions button{background:#fff;color:#20546a;border:1px solid #c8dce5;border-radius:9px;padding:9px 12px;font:700 12px system-ui,'Malgun Gothic',sans-serif;cursor:pointer}
+.guide-actions button:hover{background:#edf8f8;border-color:#0e8491}
+.guide-actions button:disabled{opacity:.4;cursor:not-allowed}
+.guide-actions button.primary{color:#fff;background:#0e8491;border-color:#0e8491}
+.guide-actions button:focus-visible{outline:3px solid #e7ac3f;outline-offset:2px}
+.reading-panel{background:#fafdfd}
+.reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.reading-note{padding:11px 12px;border:1px solid #dce9eb;border-radius:12px;background:#fff}
+.plot-number{font-size:10px;letter-spacing:.09em;color:#0e8491;font-weight:800;display:block;margin-bottom:5px}
+.reading-note strong{display:block;color:#173046;font-size:13px}
+.reading-note p{font-size:12px;line-height:1.62;margin:6px 0 0;color:#344f60}
+.reading-note .ko-explain{color:#617b8a}
+.guide-check{font-size:13px;margin:12px 0 0;color:#395b68;border-top:1px solid #dce9eb;padding-top:11px}
+@media(max-width:750px){.derivation-panel,.reading-panel{padding:15px}.deriv-math{font-size:15px}.reading-grid{grid-template-columns:1fr}.guide-actions button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.deriv-step.guide-enter{animation:none}.guide-track>div{transition:none}}
+/* Guided Lab: keep equation, settings and mobile navigation connected. */
+.guide-context{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;padding:10px 12px;margin:4px 0 12px;border:1px solid var(--line,#dce6ec);border-radius:12px;background:var(--card,#fff);color:var(--ink,#173046)}
+.guide-context>strong{font-size:13px;white-space:nowrap}
+.guide-settings{display:flex;flex:1 1 250px;flex-wrap:wrap;gap:6px}
+.guide-setting{display:inline-flex;align-items:center;gap:7px;padding:4px 9px;border-radius:9px;background:var(--bg,#f3f7f9);font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.guide-setting b{font-weight:600}.guide-setting>span{font-variant-numeric:tabular-nums;font-weight:750}
+.guide-back,.guide-jump{color:var(--a,#0e8491);font-weight:700;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.guide-jump{display:inline-block;margin-top:9px}
+#labControls,#derivationPanel{scroll-margin-top:92px}
+@media(max-width:750px){.guide-context{display:block;padding:10px}.guide-context>strong{display:block;margin-bottom:7px}
+.guide-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.guide-setting{display:flex;justify-content:space-between;min-width:0;flex-wrap:wrap;gap:3px 7px}
+.guide-back{display:inline-block;min-height:32px;padding:6px 0}
+.guide-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-actions button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.deriv-math{overflow-x:auto;overflow-wrap:normal;word-break:normal;-webkit-overflow-scrolling:touch}
+.reading-note{padding:9px 11px}#labControls,#derivationPanel{scroll-margin-top:76px}}
+@media(max-width:380px){.guide-settings{grid-template-columns:1fr}.guide-head h3{font-size:16px}}
+
+/* Palette-safe Guided Lab cards for white, warm and dark themes. */
+html.ss-foundations-standard :is(.guide-context,.deriv-step,.reading-note){
+ background:var(--els-surface-alt,var(--els-surface,#fff));
+ color:var(--els-ink,#173046);
+ border-color:var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard :is(.deriv-math,.guide-setting){
+ background:var(--els-surface-alt,#eef7f8);
+ color:var(--els-ink,#173046);
+ border-color:var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard :is(.guide-head h3,.reading-panel h3,.deriv-top,.deriv-step p,.reading-note strong,.reading-note p,.guide-check,.guide-context>strong){
+ color:var(--els-ink,#173046);
+}
+html.ss-foundations-standard .guide-context :is(.guide-back,.guide-jump),
+html.ss-foundations-standard :is(.guide-back,.guide-jump){color:var(--els-link,var(--els-primary,#0e8491))}
+html.ss-foundations-standard .guide-actions button{
+ background:var(--els-surface,#fff);
+ color:var(--els-ink,#173046);
+ border-color:var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard .guide-actions button.primary{
+ background:var(--els-primary,#0e8491);
+ color:var(--els-primary-text,#fff);
+ border-color:var(--els-primary,#0e8491);
+}
+html.ss-foundations-standard .guide-actions button:focus-visible,
+html.ss-foundations-standard :is(.guide-back,.guide-jump):focus-visible{
+ outline:3px solid var(--els-focus,#e7ac3f);
+ outline-offset:2px;
+}
+html.ss-foundations-standard .progress-badge{
+ background:var(--els-surface-alt,#e6f4f5);
+ color:var(--els-ink,#086c76);
+ border:1px solid var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard .guide-track{background:var(--els-surface-alt,#dcebee)}
+html.ss-foundations-standard .guide-track>div{background:var(--els-primary,#0e8491)}
