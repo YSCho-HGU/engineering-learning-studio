@@ -1,0 +1,40 @@
+name: Live Studio Chapters 5–7 Language QA
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'signals-systems/tests/ss-ch567-language-e2e.mjs'
+      - 'signals-systems/assets/ss-ch567-authored*.js'
+      - 'signals-systems/chapter5.html'
+      - 'signals-systems/chapter6.html'
+      - 'signals-systems/chapter7.html'
+      - '.github/workflows/signals-systems-live-ch567-qa.yml'
+concurrency:
+  group: ss-ch567-language-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  deployed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: signals-systems
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Verify deployed Chapter 5-7 in all languages
+        run: npm run qa:live-ch567
+      - name: Save reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-ss-ch567-languages
+          path: signals-systems/qa-ss-ch567-language/
+          if-no-files-found: ignore
+          retention-days: 14
