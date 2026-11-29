@@ -37,10 +37,22 @@ async function inspect(ch,profile,mode){
   const ctl=document.querySelector(controls),graph=document.querySelector(plots);
   const canvases=[...document.querySelectorAll('canvas')].filter(visible);
   const svgs=[...document.querySelectorAll('svg')].filter(visible);
+  const paint=canvases.filter(canvas=>{
+    try{
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      if(!ctx)return false;
+      const w=canvas.width,h=canvas.height,colors=new Set();
+      for(let y=0;y<6;y++)for(let x=0;x<8;x++){
+        const v=ctx.getImageData(Math.floor((x+.5)*w/8),Math.floor((y+.5)*h/6),1,1).data;
+        colors.add([...v].join(','));
+      }
+      return colors.size>2;
+    }catch{return false;}
+  });
   return {title:document.title,action:action.length,observe:observe.length,
    actionText:action.at(-1)?.innerText?.slice(0,200)||'',observeText:observe.at(-1)?.innerText?.slice(0,200)||'',
    controlsVisible:visible(ctl),plotsVisible:visible(graph),
-   canvasCount:canvases.length,svgCount:svgs.length,
+   canvasCount:canvases.length,paintedCanvases:paint.length,svgCount:svgs.length,plotSvgCount:graph?.querySelectorAll('svg').length||0,
    graphWidth:graph?.getBoundingClientRect().width,
    horizontalOverflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
    mathCount:document.querySelectorAll('math,.katex,.ss-plot-axis-title').length,
@@ -49,6 +61,8 @@ async function inspect(ch,profile,mode){
  if(response?.status()>=400)issues.push({chapter:ch,profile:profile.name,mode,type:'http',detail:response.status()});
  if(base.action<1||base.observe<1)issues.push({chapter:ch,profile:profile.name,mode,type:'guided-prompt-missing',detail:base});
  if(!base.controlsVisible||!base.plotsVisible)issues.push({chapter:ch,profile:profile.name,mode,type:'controls-or-chart-hidden',detail:base});
+ if(ch<=6&&base.canvasCount>0&&base.paintedCanvases===0)issues.push({chapter:ch,profile:profile.name,mode,type:'empty-canvas',detail:base});
+ if(ch>=7&&base.plotSvgCount===0)issues.push({chapter:ch,profile:profile.name,mode,type:'missing-plot-svg',detail:base});
  if(base.horizontalOverflow>12)issues.push({chapter:ch,profile:profile.name,mode,type:'horizontal-overflow',detail:base.horizontalOverflow});
  if(mode==='en'&&/[가-힣]/.test(base.actionText+base.observeText))issues.push({chapter:ch,profile:profile.name,mode,type:'english-coach-mixed'});
  if(mode==='ko'&&!/[가-힣]/.test(base.actionText+base.observeText))issues.push({chapter:ch,profile:profile.name,mode,type:'korean-coach-missing'});
