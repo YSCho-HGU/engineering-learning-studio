@@ -74,6 +74,22 @@ for(const conf of configurations){
    if(step>0){await page.locator("#ss6-guided-check [data-gl-next]").click();await page.waitForTimeout(600);}
    const a=await read(page),e=expected[step],v=a.inspect?.values;
    assert.equal(a.inspect?.index,step,"guided step index");
+   assert.equal(a.inspect?.version,"2.0","Chapter 6 must run shared Guided Lab 2.0");
+   assert.equal(await page.locator("#ss6-guided-root [data-gl-prediction]").count(),1,"prediction input available");
+   assert.equal(await page.locator("#ss6-guided-check [data-gl-choice]").count(),3,"single-choice checkpoint available");
+   if(step===0){
+     await page.locator("#ss6-guided-root [data-gl-prediction]").fill("I expect discrete points at integer sample indices.");
+     assert((await page.evaluate(()=>window.SS6GuidedLab.inspect().prediction)).includes("integer"),"prediction retained");
+     await page.locator("#ss6-guided-check [data-gl-choice=no1]").check();
+     await page.locator("#ss6-guided-check [data-gl-verify]").click();
+     assert.equal((await page.evaluate(()=>window.SS6GuidedLab.inspect().checkpoint)).correct,false,"incorrect answer gives feedback");
+     await page.locator("#ss6-guided-check [data-gl-choice=yes]").check();
+     await page.locator("#ss6-guided-check [data-gl-verify]").click();
+     assert.equal((await page.evaluate(()=>window.SS6GuidedLab.inspect().checkpoint)).correct,true,"correct answer recognized");
+     await page.locator("#ss6-guided-check [data-gl-reveal]").click();
+     assert(await page.locator("#ss6-guided-check .ss6-gl-answer").isVisible(),"explanation revealed on demand");
+   }
+
    for(const [k,value] of Object.entries(e))assert.equal(v[k],value,"step "+step+" "+k);
    assert(a.docWidth<=conf.width+8,"horizontal overflow: "+a.docWidth);
    assert.equal(a.notes,2,"graph captions");
