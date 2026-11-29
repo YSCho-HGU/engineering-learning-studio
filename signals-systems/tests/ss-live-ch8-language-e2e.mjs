@@ -1,4 +1,4 @@
-/* Production GitHub Pages verification. Tests ONLY the integrated Studio URL. */
+/* Production GitHub Pages verification (live PR evidence v3). Tests ONLY the integrated Studio URL. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
