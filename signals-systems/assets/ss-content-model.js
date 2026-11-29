@@ -119,7 +119,7 @@
    // "DAC / ZOH" or mixed text containing a middle dot.
    const descriptor=Object.getOwnPropertyDescriptor(value,key);
    if(descriptor&&typeof descriptor.get==='function'&&
-      /SSContentModel\\.pair/.test(Function.prototype.toString.call(descriptor.get))){
+      /SSContentModel\.pair/.test(Function.prototype.toString.call(descriptor.get))){
     out[key]=part;
     continue;
    }
