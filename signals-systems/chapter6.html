@@ -529,7 +529,7 @@ function ss6FormulaTex(){
   if(t.kind==='shift')return String.raw`X(e^{j\Omega})=e^{-j\Omega n_0}`.replace('n_0',String(n0));
   if(t.kind==='exp')return String.raw`X(e^{j\Omega})=\frac{1}{1-ae^{-j\Omega}}`.replace('-a',String(-A));
   if(t.kind==='rect')return String.raw`X(e^{j\Omega})=e^{-j\Omega(M-1)/2}\frac{\sin(M\Omega/2)}{\sin(\Omega/2)}`.replaceAll('M',String(M));
-  if(t.kind==='sym')return String.raw`X(e^{j\Omega})=\frac{1-a^2}{1-2a\cos\Omega+a^2}`.replaceAll('a',String(A));
+  if(t.kind==='sym')return String.raw`X(e^{j\Omega})=\frac{1-a^2}{1-2a\cos\Omega+a^2}`.replace(/(?<![A-Za-z])a(?![A-Za-z])/g,String(A));
   return String.raw`X(e^{j\Omega})=\sum_{n=-\infty}^{\infty}x[n]e^{-j\Omega n}`;
  }
  const standard={
