@@ -1,0 +1,30 @@
+/* Chapter 6.1 Guided Lab pilot: scoped above the existing 1-2-3-4 experiment. */
+#ss6-guided-root{min-width:0;margin:14px 0 18px;padding:15px 17px;border:1px solid var(--els-border,#69756e);border-radius:13px;background:var(--els-surface,#202925);color:var(--els-ink,#f0f4f1);font:inherit}
+#ss6-guided-root *{box-sizing:border-box}
+.ss6-gl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ss6-gl-head strong{font-size:16px;line-height:1.5}
+.ss6-gl-head p{margin:3px 0 0;color:var(--els-muted,#adbdb4);font-size:13px}
+.ss6-gl-modes{display:flex;gap:5px;flex-wrap:wrap}
+#ss6-guided-root button{border:1px solid var(--els-border,#69756e);border-radius:8px;background:var(--els-surface-alt,#28362f);color:var(--els-ink,#f0f4f1);font-size:13px;font-weight:650;padding:7px 11px;min-height:36px;cursor:pointer}
+#ss6-guided-root button:hover:not(:disabled){border-color:var(--els-link,#6dc8ac)}
+#ss6-guided-root button:focus-visible{outline:3px solid var(--els-focus,#e8c775);outline-offset:2px}
+#ss6-guided-root button:disabled{opacity:.45;cursor:default}
+.ss6-gl-modes button[aria-pressed=true],#ss6-guided-root [data-gl-apply]{border-color:var(--els-link,#6dc8ac);background:var(--els-surface-alt,#28362f)}
+.ss6-gl-body{border-top:1px solid var(--els-border,#69756e);padding-top:13px;margin-top:12px}
+.ss6-gl-progress{display:flex;gap:6px;margin-bottom:10px}
+.ss6-gl-progress button{flex:1 1 0;min-width:0;min-height:32px;padding:4px 7px}
+.ss6-gl-progress button[aria-current=step]{border-color:var(--els-link,#6dc8ac);box-shadow:inset 0 -3px var(--els-link,#6dc8ac)}
+.ss6-gl-count{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--els-link,#6dc8ac)}
+#ss6-guided-root h3{font-size:17px;line-height:1.45;margin:3px 0 8px}
+.ss6-gl-instruction,.ss6-gl-question,.ss6-gl-answer{margin:9px 0;padding:10px 12px;line-height:1.6;font-size:14px;border-radius:9px}
+.ss6-gl-instruction{background:var(--els-surface-alt,#28362f);border-left:3px solid var(--els-link,#6dc8ac)}
+.ss6-gl-question{border:1px solid var(--els-border,#69756e)}
+.ss6-gl-answer{background:var(--els-surface-alt,#28362f)}
+.ss6-gl-info{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:12px;color:var(--els-muted,#adbdb4)}
+.ss6-gl-match{color:var(--els-link,#6dc8ac)}.ss6-gl-mismatch{color:var(--els-ink,#f0f4f1);font-weight:700}
+.ss6-gl-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.ss6-gl-spacer{flex:1 1 10px}
+.ss6-gl-free{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--els-muted,#adbdb4)}
+html body #wrap_fs.ss6-gl-focus,html body #wrap_f.ss6-gl-focus,html body #wrap_ns.ss6-gl-focus{outline:1px solid var(--els-link,#6dc8ac);outline-offset:3px;border-radius:6px}
+html body canvas.ss6-gl-focus{outline:1px solid var(--els-border,#69756e);outline-offset:2px}
+@media(max-width:700px){#ss6-guided-root{padding:12px}.ss6-gl-head{align-items:flex-start}.ss6-gl-modes{width:100%}.ss6-gl-modes button{flex:1}.ss6-gl-spacer{flex-basis:100%;height:0}.ss6-gl-actions button{flex:1 1 auto}}
