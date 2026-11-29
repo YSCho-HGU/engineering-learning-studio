@@ -160,6 +160,9 @@ function mount(){
  if(listener)document.removeEventListener("input",listener);
  listener=(e)=>{if(e.target?.matches?.("#ctrl_fs,#ctrl_f,#ctrl_ns")&&document.getElementById("ss6-guided-root"))paint();};
  document.addEventListener("input",listener);
+ // chapter6's first render runs before this external module is available.
+ // Hook its existing redraw function and request the initial focus overlay.
+ if(typeof requestUpdate==="function")window.SS6GuidedLab.refreshPlots=requestUpdate;
  paint();
 }
 document.addEventListener("click",e=>{
