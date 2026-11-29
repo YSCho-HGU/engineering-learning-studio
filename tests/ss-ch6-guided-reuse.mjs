@@ -46,7 +46,7 @@ for(const device of [{name:"desktop",width:1366},{name:"mobile",width:390}]){
     assert(r.checkpoint===3&&r.prediction,"prediction and checkpoint");
     if(i===0){
      await page.locator("[data-gl-prediction]").fill("I expect the displayed spectrum to respond.");
-     await page.locator("[data-gl-choice=no1]").check();
+     await page.locator("[data-gl-choice]").nth(1).check();
      await page.locator("[data-gl-verify]").click();
      assert.equal((await page.evaluate(()=>window.SS6GuidedLab.inspect().checkpoint)).correct,false);
      await page.locator("[data-gl-choice]").first().check();
