@@ -20,6 +20,17 @@ try{
   if(language==='ko')assert.equal(/[가-힣]/.test(before),true,'Korean review');
   await page.locator('[data-ss-ref-guide="review"] input[value="1"]').check();
   assert.equal(await page.locator('[data-ss-ref-guide="review"] .ss-ref-feedback').isVisible(),true);
+  const transfer=page.locator('[data-ss-ref-guide="review"] .ss-ref-transfer');
+  assert.equal(await transfer.count(),1,'transfer question is present');
+  const correct={2:1,3:0,6:1}[ch];
+  await transfer.locator('input[value="'+(correct===2?0:2)+'"]').check();
+  const wrongFeedback=await transfer.locator('.ss-ref-transfer-feedback').innerText();
+  assert.ok(wrongFeedback.length>8,'hint appears for wrong transfer answer');
+  await transfer.locator('input[value="'+correct+'"]').check();
+  const correctFeedback=await transfer.locator('.ss-ref-transfer-feedback').innerText();
+  assert.notEqual(correctFeedback,wrongFeedback,'feedback changes after correction');
+  if(language==='en')assert.equal(/[가-힣]/.test(correctFeedback),false,'English transfer feedback');
+  if(language==='ko')assert.equal(/[가-힣]/.test(correctFeedback),true,'Korean transfer feedback');
   const result=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,active:window.SSReferenceGuidedLab?.lesson,plots:document.querySelectorAll('.charts canvas').length}));
   assert.ok(result.overflow<13,'no horizontal overflow');
   assert.ok(result.plots>0,'plots still exist');
