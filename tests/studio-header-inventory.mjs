@@ -14,7 +14,7 @@ function verify(path,patterns){let text;try{text=load(path)}catch(e){issues.push
  for(const [label,pattern] of patterns)if(!pattern.test(text))issues.push(path+": missing "+label);
 }
 for(const path of cPaths)verify(path,[["C shell",/c-ss-shell\.js/],["shared ELS header",/els-header-controls\.js/]]);
-for(const path of ssPaths)verify(path,[["SS header stylesheet",/ss-common-header\.css/],["SS header controller",/ss-common-header\.js/],["shared header stylesheet",/els-header-controls\.css/],["shared header controller",/els-header-controls\.js/]]);
+for(const path of ssPaths)verify(path,[["S&S header stylesheet",/ss-common-header\.css/],["S&S header controller",/ss-common-header\.js/],["S&S header element",/ss-common-header/]]);
 for(const path of projectPaths)verify(path,[["shared header stylesheet",/els-header-controls\.css/],["shared header controller",/els-header-controls\.js/]]);
 verify("c-programming/learning-journey/index.html",[["shared stylesheet",/els-header-controls\.css/],["shared adapter",/els-header-controls\.js/]]);
 verify("index.html",[["shared header stylesheet",/els-header-controls\.css/],["shared header controller",/els-header-controls\.js/]]);

@@ -1,0 +1,2854 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "chapter": 1,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 1,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "CT vs DT Signals",
+      "en": "CT vs DT Signals",
+      "ko": "연속시간(CT)과 이산시간(DT) 신호"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Continuous-Time vs Discrete-Time Signals",
+      "en": "Continuous-Time vs Discrete-Time Signals",
+      "ko": "연속시간 신호와 이산시간 신호"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare continuous-time x(t) with samples x[n]=x(nTs). Changing Ts changes sampling times, not the domain of x(t). / 연속시간 x(t)와 표본 x[n]=x(nTs)을 비교합니다. Ts를 바꾸면 표본 시각이 달라지지만 원래 x(t)의 정의역은 그대로입니다.",
+      "en": "Compare continuous-time x(t) with samples x[n]=x(nTs). Changing Ts changes sampling times, not the domain of x(t).",
+      "ko": "연속시간 x(t)와 표본 x[n]=x(nTs)을 비교합니다. Ts를 바꾸면 표본 시각이 달라지지만 원래 x(t)의 정의역은 그대로입니다."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "CT signal — x(t), all real t",
+      "en": "CT signal — x(t), all real t",
+      "ko": "연속시간 신호 — 모든 실수 t에서 정의된 x(t)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "DT sequence — x[n] at integer n",
+      "en": "DT sequence — x[n] at integer n",
+      "ko": "이산시간 수열 — 정수 n에서의 x[n]"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Step, Impulse & Ramp",
+      "en": "Step, Impulse & Ramp",
+      "ko": "단위계단·임펄스·램프"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Elementary Signals · Step, Impulse, Ramp",
+      "en": "Elementary Signals · Step, Impulse, Ramp",
+      "ko": "기본 신호 · 계단, 임펄스, 램프"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Choose a step, ramp, pulse, or impulse. For a CT impulse approximation, compare height with total area as width changes. / 계단·램프·펄스·임펄스를 선택합니다. CT 임펄스 근사에서는 폭을 바꾸며 높이와 전체 면적을 함께 비교하세요.",
+      "en": "Choose a step, ramp, pulse, or impulse. For a CT impulse approximation, compare height with total area as width changes.",
+      "ko": "계단·램프·펄스·임펄스를 선택합니다. CT 임펄스 근사에서는 폭을 바꾸며 높이와 전체 면적을 함께 비교하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Time Shifting & Scaling",
+      "en": "Time Shifting & Scaling",
+      "ko": "시간 이동과 시간 축척"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Time Transformation Explorer",
+      "en": "Time Transformation Explorer",
+      "ko": "시간 이동·반전·축척 탐색"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Track the key points of y(t)=x(at+b). Solve t=(τ−b)/a to determine shift, reversal, and compression. / y(t)=x(at+b)의 주요 시점을 추적합니다. t=(τ−b)/a로 위치를 계산해 이동·반전·압축을 확인하세요.",
+      "en": "Track the key points of y(t)=x(at+b). Solve t=(τ−b)/a to determine shift, reversal, and compression.",
+      "ko": "y(t)=x(at+b)의 주요 시점을 추적합니다. t=(τ−b)/a로 위치를 계산해 이동·반전·압축을 확인하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Original x(t) and transformed y(t)",
+      "en": "Original x(t) and transformed y(t)",
+      "ko": "원래 신호 x(t)와 변환된 신호 y(t)"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "CT/DT Sinusoid Periods",
+      "en": "CT/DT Sinusoid Periods",
+      "ko": "연속·이산 정현파의 주기"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Sinusoids & DT Periodicity",
+      "en": "Sinusoids & DT Periodicity",
+      "ko": "정현파와 이산시간 주기성"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare CT and DT periodicity. CT nonzero-frequency sinusoids are periodic; a DT complex exponential needs rational Ω/(2π). / CT와 DT의 주기 조건을 비교합니다. CT의 0이 아닌 주파수 정현파는 주기적이고, DT 복소지수는 Ω/(2π)가 유리수여야 주기적입니다.",
+      "en": "Compare CT and DT periodicity. CT nonzero-frequency sinusoids are periodic; a DT complex exponential needs rational Ω/(2π).",
+      "ko": "CT와 DT의 주기 조건을 비교합니다. CT의 0이 아닌 주파수 정현파는 주기적이고, DT 복소지수는 Ω/(2π)가 유리수여야 주기적입니다."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "CT cosine — fundamental period T₀",
+      "en": "CT cosine — fundamental period T₀",
+      "ko": "연속시간 코사인 — 기본주기 T₀"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "DT complex exponential e^{j(Ωn+φ)} — Re and Im",
+      "en": "DT complex exponential e^{j(Ωn+φ)} — Re and Im",
+      "ko": "이산시간 복소지수 e^{j(Ωn+φ)} — 실수부와 허수부"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Energy & Average Power",
+      "en": "Energy & Average Power",
+      "ko": "에너지와 평균 전력"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Energy vs Average Power Analyzer",
+      "en": "Energy vs Average Power Analyzer",
+      "ko": "신호의 에너지와 평균 전력 비교"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare finite-window E(T) and P(T) as the observation interval grows. Distinguish energy signals from power signals. / 관찰 구간을 늘리며 E(T)와 P(T)를 비교합니다. 에너지 신호와 전력 신호의 무한시간 판정 기준을 구분하세요.",
+      "en": "Compare finite-window E(T) and P(T) as the observation interval grows. Distinguish energy signals from power signals.",
+      "ko": "관찰 구간을 늘리며 E(T)와 P(T)를 비교합니다. 에너지 신호와 전력 신호의 무한시간 판정 기준을 구분하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Signal x(t) — highlighted window [−T,T]",
+      "en": "Signal x(t) — highlighted window [−T,T]",
+      "ko": "신호 x(t) — 강조된 관측 구간 [−T,T]"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Accumulated energy E(R) as R grows",
+      "en": "Accumulated energy E(R) as R grows",
+      "ko": "관측 구간을 넓힐 때의 누적 에너지 E(R)"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Linearity & Time Invariance",
+      "en": "Linearity & Time Invariance",
+      "ko": "선형성과 시간 불변성"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "System Properties · Definition Tester",
+      "en": "System Properties · Definition Tester",
+      "ko": "시스템 성질 · 정의 검증"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Test linearity and time invariance using two calculation paths. Judge each system property independently. / 두 계산 경로로 선형성과 시간 불변성을 검증합니다. 시스템 성질은 서로 독립적으로 판정하세요.",
+      "en": "Test linearity and time invariance using two calculation paths. Judge each system property independently.",
+      "ko": "두 계산 경로로 선형성과 시간 불변성을 검증합니다. 시스템 성질은 서로 독립적으로 판정하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Linearity test: two paths (must overlap for every input)",
+      "en": "Linearity test: two paths (must overlap for every input)",
+      "ko": "선형성 검사: 두 계산 경로의 결과 비교"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Time invariance: shift input vs shift output",
+      "en": "Time invariance: shift input vs shift output",
+      "ko": "시간 불변성: 입력 이동과 출력 이동 비교"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Even & Odd Signals",
+      "en": "Even & Odd Signals",
+      "ko": "짝신호와 홀신호"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Even & Odd Decomposition",
+      "en": "Even & Odd Decomposition",
+      "ko": "짝·홀 성분 분해"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Split x(t) into even and odd components. Check their symmetry and verify that they reconstruct x(t). / x(t)를 짝성분과 홀성분으로 분해합니다. 대칭성을 확인하고 두 성분의 합이 원래 신호인지 검산하세요.",
+      "en": "Split x(t) into even and odd components. Check their symmetry and verify that they reconstruct x(t).",
+      "ko": "x(t)를 짝성분과 홀성분으로 분해합니다. 대칭성을 확인하고 두 성분의 합이 원래 신호인지 검산하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Original x(t) vs time reversal x(−t)",
+      "en": "Original x(t) vs time reversal x(−t)",
+      "ko": "원래 신호 x(t)와 시간 반전 x(−t)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Even + Odd = Original",
+      "en": "Even + Odd = Original",
+      "ko": "짝성분 + 홀성분 = 원래 신호"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Signal Operations",
+      "en": "Signal Operations",
+      "ko": "신호 연산"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Signal Operations · Add, Multiply, Differentiate",
+      "en": "Signal Operations · Add, Multiply, Differentiate",
+      "ko": "신호 연산 · 덧셈·곱셈·미분·적분"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Compare addition, multiplication, differentiation, and integration. Relate waveform changes to the operation and its units. / 덧셈·곱셈·미분·적분을 비교합니다. 파형 변화와 연산의 의미 및 단위를 함께 해석하세요.",
+      "en": "Compare addition, multiplication, differentiation, and integration. Relate waveform changes to the operation and its units.",
+      "ko": "덧셈·곱셈·미분·적분을 비교합니다. 파형 변화와 연산의 의미 및 단위를 함께 해석하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Input signals x(t) and h(t)",
+      "en": "Input signals x(t) and h(t)",
+      "ko": "입력 신호 x(t), h(t)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Output of selected operation",
+      "en": "Output of selected operation",
+      "ko": "선택한 연산의 출력"
+    },
+    {
+      "chapter": 1,
+      "field": "short",
+      "source": "Sensor-to-Digital Chain",
+      "en": "Sensor-to-Digital Chain",
+      "ko": "센서에서 디지털까지의 신호 처리"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Real-World Signal Explorer · Four Models",
+      "en": "Real-World Signal Explorer · Four Models",
+      "ko": "실제 신호 탐색 · 네 가지 모델"
+    },
+    {
+      "chapter": 1,
+      "field": "desc",
+      "source": "Follow a physical signal through a sensor and ADC to samples x[n]. Compare sampling rate and noise using synthetic examples. / 물리적 신호가 센서와 ADC를 거쳐 x[n]이 되는 과정을 추적합니다. 합성 예제로 표본화율과 잡음의 영향을 확인하세요.",
+      "en": "Follow a physical signal through a sensor and ADC to samples x[n]. Compare sampling rate and noise using synthetic examples.",
+      "ko": "물리적 신호가 센서와 ADC를 거쳐 x[n]이 되는 과정을 추적합니다. 합성 예제로 표본화율과 잡음의 영향을 확인하세요."
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Analog signal (continuous-time model)",
+      "en": "Analog signal (continuous-time model)",
+      "ko": "아날로그 신호(연속시간 모델)"
+    },
+    {
+      "chapter": 1,
+      "field": "title",
+      "source": "Digital samples x[n] (sample index n)",
+      "en": "Digital samples x[n] (sample index n)",
+      "ko": "이산시간 표본 x[n](표본 번호 n)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Impulse Response & LTI",
+      "en": "Impulse Response & LTI",
+      "ko": "임펄스 응답과 LTI"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Select input index k and identify its contribution x[k]h[n−k] to the total convolution output. / 입력 인덱스 k를 선택해 전체 컨벌루션 출력에 더해지는 기여분 x[k]h[n−k]를 확인하세요.",
+      "en": "Select input index k and identify its contribution x[k]h[n−k] to the total convolution output.",
+      "ko": "입력 인덱스 k를 선택해 전체 컨벌루션 출력에 더해지는 기여분 x[k]h[n−k]를 확인하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x[n]",
+      "en": "x[n]",
+      "ko": "x[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h[n]",
+      "en": "h[n]",
+      "ko": "h[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "total y[n]",
+      "en": "total y[n]",
+      "ko": "전체 출력 y[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "selected x[k]h[n−k]",
+      "en": "selected x[k]h[n−k]",
+      "ko": "선택한 x[k]h[n−k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "convolution output",
+      "en": "convolution output",
+      "ko": "컨벌루션 출력"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Discrete Convolution: 4 Steps",
+      "en": "Discrete Convolution: 4 Steps",
+      "ko": "이산 컨벌루션의 네 단계"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Fix output index n; flip and shift h[n−k], then multiply and sum over k. / 출력 인덱스 n을 고정하고 h[n−k]를 반전·이동한 후 k에 대해 곱하고 합하세요.",
+      "en": "Fix output index n; flip and shift h[n−k], then multiply and sum over k.",
+      "ko": "출력 인덱스 n을 고정하고 h[n−k]를 반전·이동한 후 k에 대해 곱하고 합하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x[k] fixed",
+      "en": "x[k] fixed",
+      "ko": "고정된 x[k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "original h[k] reference",
+      "en": "original h[k] reference",
+      "ko": "원래 임펄스 응답 h[k](비교 기준)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "current k=",
+      "en": "current k=",
+      "ko": "현재 k="
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "products already added",
+      "en": "products already added",
+      "ko": "지금까지 합산한 곱 항"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "next product (not yet added)",
+      "en": "next product (not yet added)",
+      "ko": "다음 곱 항(아직 더하지 않음)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x[k]h[n−k]",
+      "en": "x[k]h[n−k]",
+      "ko": "x[k]h[n−k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "final y[n] (reference)",
+      "en": "final y[n] (reference)",
+      "ko": "최종 y[n](참조)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "running sum at selected n",
+      "en": "running sum at selected n",
+      "ko": "선택한 출력 인덱스 n에서의 누적 합"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "y[n]",
+      "en": "y[n]",
+      "ko": "y[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "selected n",
+      "en": "selected n",
+      "ko": "선택한 n"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Convolution Output Support",
+      "en": "Convolution Output Support",
+      "ko": "컨벌루션 출력의 가능한 인덱스 범위"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Predict the earliest and latest possible output indices from the two finite input ranges. / 두 유한 신호의 시작과 끝 인덱스를 이용해 가능한 출력 인덱스 범위를 먼저 예측하세요.",
+      "en": "Predict the earliest and latest possible output indices from the two finite input ranges.",
+      "ko": "두 유한 신호의 시작과 끝 인덱스를 이용해 가능한 출력 인덱스 범위를 먼저 예측하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "start ",
+      "en": "start ",
+      "ko": "시작 "
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "end ",
+      "en": "end ",
+      "ko": "끝 "
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Continuous Convolution: Overlap",
+      "en": "Continuous Convolution: Overlap",
+      "ko": "연속시간 컨벌루션: 겹침"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Shift one rectangular pulse and compare overlap area with the CT convolution output. / 한 사각 펄스를 이동시키며 두 펄스의 겹침 면적과 CT 컨벌루션 출력을 비교하세요.",
+      "en": "Shift one rectangular pulse and compare overlap area with the CT convolution output.",
+      "ko": "한 사각 펄스를 이동시키며 두 펄스의 겹침 면적과 CT 컨벌루션 출력을 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x(τ) fixed",
+      "en": "x(τ) fixed",
+      "ko": "고정된 x(τ)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "original h(τ) reference",
+      "en": "original h(τ) reference",
+      "ko": "원래 h(τ)(참조)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "image of τ=0",
+      "en": "image of τ=0",
+      "ko": "τ=0의 위치"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "image of τ=B",
+      "en": "image of τ=B",
+      "ko": "τ=B의 위치"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "complete x(τ)h(t−τ)",
+      "en": "complete x(τ)h(t−τ)",
+      "ko": "전체 곱 x(τ)h(t−τ)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "integration upper limit ξ",
+      "en": "integration upper limit ξ",
+      "ko": "현재 적분 위치 ξ"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "partial integral at selected t",
+      "en": "partial integral at selected t",
+      "ko": "선택한 t에서 ξ까지의 누적 적분"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "selected t",
+      "en": "selected t",
+      "ko": "선택한 t"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Convolution of Exponentials",
+      "en": "Convolution of Exponentials",
+      "ko": "지수함수의 컨벌루션"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Compare the changing integration interval with the convolution of two causal exponentials. / 두 인과적 지수 신호의 겹치는 적분 구간과 컨벌루션 결과를 함께 살펴보세요.",
+      "en": "Compare the changing integration interval with the convolution of two causal exponentials.",
+      "ko": "두 인과적 지수 신호의 겹치는 적분 구간과 컨벌루션 결과를 함께 살펴보세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x(t)",
+      "en": "x(t)",
+      "ko": "x(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h(t)",
+      "en": "h(t)",
+      "ko": "h(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "x(τ)h(t−τ)",
+      "en": "x(τ)h(t−τ)",
+      "ko": "x(τ)h(t−τ)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "y(t)",
+      "en": "y(t)",
+      "ko": "y(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "RC Low-Pass Pulse Response",
+      "en": "RC Low-Pass Pulse Response",
+      "ko": "RC 저역통과 펄스 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Apply a finite pulse to an RC low-pass system. Compare charging, discharge and the time constant τ. / 유한 펄스를 RC 저역통과 시스템에 입력하고 충전·방전 및 시정수 τ의 효과를 비교하세요.",
+      "en": "Apply a finite pulse to an RC low-pass system. Compare charging, discharge and the time constant τ.",
+      "ko": "유한 펄스를 RC 저역통과 시스템에 입력하고 충전·방전 및 시정수 τ의 효과를 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "pulse ends T",
+      "en": "pulse ends T",
+      "ko": "펄스 종료 시각 T"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "input x(t)",
+      "en": "input x(t)",
+      "ko": "입력 x(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "output y(t)",
+      "en": "output y(t)",
+      "ko": "출력 y(t)"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "impulse response",
+      "en": "impulse response",
+      "ko": "임펄스 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "t=τ",
+      "en": "t=τ",
+      "ko": "t=τ"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "unit-step response",
+      "en": "unit-step response",
+      "ko": "단위계단 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "finite-pulse response",
+      "en": "finite-pulse response",
+      "ko": "유한 펄스 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Moving-Average Sensor Filter",
+      "en": "Moving-Average Sensor Filter",
+      "ko": "센서 신호용 이동평균 필터"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Increase moving-average length M and compare noise suppression with response delay. / 이동평균 길이 M을 늘려 잡음 감소와 응답 지연의 상충 관계를 비교하세요.",
+      "en": "Increase moving-average length M and compare noise suppression with response delay.",
+      "ko": "이동평균 길이 M을 늘려 잡음 감소와 응답 지연의 상충 관계를 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "sensor x[n]",
+      "en": "sensor x[n]",
+      "ko": "센서 x[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "smoothed y[n]",
+      "en": "smoothed y[n]",
+      "ko": "평활화한 y[n]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "moving-average taps",
+      "en": "moving-average taps",
+      "ko": "이동평균 탭"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "step response",
+      "en": "step response",
+      "ko": "계단 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "steady state begins",
+      "en": "steady state begins",
+      "ko": "정상 상태 시작"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Cascade & Parallel LTI",
+      "en": "Cascade & Parallel LTI",
+      "ko": "LTI 시스템의 직렬·병렬 연결"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Connect two LTI systems in cascade or parallel. Compare the two-stage output with one equivalent response. / 두 LTI 시스템을 직렬·병렬로 연결하고 단계별 출력과 등가 시스템의 출력을 비교하세요.",
+      "en": "Connect two LTI systems in cascade or parallel. Compare the two-stage output with one equivalent response.",
+      "ko": "두 LTI 시스템을 직렬·병렬로 연결하고 단계별 출력과 등가 시스템의 출력을 비교하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h₁[k]",
+      "en": "h₁[k]",
+      "ko": "h₁[k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "h₂[k]",
+      "en": "h₂[k]",
+      "ko": "h₂[k]"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "equivalent h_eq",
+      "en": "equivalent h_eq",
+      "ko": "등가 임펄스 응답 h_eq"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "stage-by-stage",
+      "en": "stage-by-stage",
+      "ko": "단계별 시스템 응답"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "equivalent system",
+      "en": "equivalent system",
+      "ko": "등가 시스템"
+    },
+    {
+      "chapter": 2,
+      "field": "short",
+      "source": "Causality & BIBO Stability",
+      "en": "Causality & BIBO Stability",
+      "ko": "인과성과 BIBO 안정성"
+    },
+    {
+      "chapter": 2,
+      "field": "desc",
+      "source": "Check causality from h[n] at negative indices and BIBO stability from Σ|h[n]|. / 음의 인덱스에서 h[n]이 0인지로 인과성을, Σ|h[n]|의 수렴으로 BIBO 안정성을 판단하세요.",
+      "en": "Check causality from h[n] at negative indices and BIBO stability from Σ|h[n]|.",
+      "ko": "음의 인덱스에서 h[n]이 0인지로 인과성을, Σ|h[n]|의 수렴으로 BIBO 안정성을 판단하세요."
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "partial absolute sum",
+      "en": "partial absolute sum",
+      "ko": "임펄스 응답 절댓값의 누적 합"
+    },
+    {
+      "chapter": 2,
+      "field": "label",
+      "source": "output for x[n]=u[n]",
+      "en": "output for x[n]=u[n]",
+      "ko": "x[n]=u[n]에 대한 출력"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Harmonically Related Sinusoids",
+      "en": "Harmonically Related Sinusoids",
+      "ko": "정수배 주파수를 가진 정현파"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Change the second harmonic\\'s amplitude and phase. Compare the time waveform with the Fourier coefficient pair a±2. / 2차 고조파의 진폭과 위상을 바꾸며 시간 파형과 푸리에 계수 쌍 a±2를 비교하세요.",
+      "en": "Change the second harmonic's amplitude and phase. Compare the time waveform with the Fourier coefficient pair a±2.",
+      "ko": "2차 고조파의 진폭과 위상을 바꾸며 시간 파형과 푸리에 계수 쌍 a±2를 비교하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "next period t=T",
+      "en": "next period t=T",
+      "ko": "다음 주기 t=T"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "1st harmonic",
+      "en": "1st harmonic",
+      "ko": "제1고조파"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "2nd harmonic",
+      "en": "2nd harmonic",
+      "ko": "제2고조파"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "sum x(t)",
+      "en": "sum x(t)",
+      "ko": "합성 신호 x(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "complex |aₖ|",
+      "en": "complex |aₖ|",
+      "ko": "복소 푸리에 계수의 크기 |aₖ|"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "CTFS of a Pulse Train",
+      "en": "CTFS of a Pulse Train",
+      "ko": "펄스열의 연속시간 푸리에 급수"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Vary pulse duty cycle τ/T and compare the signed coefficients aₖ, their zeros and the DC term. / 펄스 듀티비 τ/T를 바꾸며 부호를 가진 계수 aₖ, 영점, DC 성분을 비교하세요.",
+      "en": "Vary pulse duty cycle τ/T and compare the signed coefficients aₖ, their zeros and the DC term.",
+      "ko": "펄스 듀티비 τ/T를 바꾸며 부호를 가진 계수 aₖ, 영점, DC 성분을 비교하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "Displayed harmonic range K",
+      "en": "Displayed harmonic range K",
+      "ko": "표시할 고조파 인덱스 범위 K"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "pulse center t=0",
+      "en": "pulse center t=0",
+      "ko": "펄스 중심 t=0"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "t=T",
+      "en": "t=T",
+      "ko": "t=T"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "periodic rectangle",
+      "en": "periodic rectangle",
+      "ko": "주기 직사각 펄스"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "signed aₖ",
+      "en": "signed aₖ",
+      "ko": "부호 있는 계수 aₖ"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Fourier Partial Sums & Gibbs",
+      "en": "Fourier Partial Sums & Gibbs",
+      "ko": "푸리에 부분합과 깁스 현상"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Add odd harmonics to a square-wave approximation. Observe edge sharpening and the overshoot near jumps. / 구형파 근사에 홀수 고조파를 추가하며 불연속점 주변의 파형과 오버슈트를 관찰하세요.",
+      "en": "Add odd harmonics to a square-wave approximation. Observe edge sharpening and the overshoot near jumps.",
+      "ko": "구형파 근사에 홀수 고조파를 추가하며 불연속점 주변의 파형과 오버슈트를 관찰하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "ideal square wave",
+      "en": "ideal square wave",
+      "ko": "이상적인 구형파"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "partial sum Sₘ(t)",
+      "en": "partial sum Sₘ(t)",
+      "ko": "부분합 Sₘ(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "reference",
+      "en": "reference",
+      "ko": "기준 신호"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "Sₘ(t)",
+      "en": "Sₘ(t)",
+      "ko": "Sₘ(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Time Shift & Fourier Phase",
+      "en": "Time Shift & Fourier Phase",
+      "ko": "시간 이동과 푸리에 위상"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Shift a periodic pulse train and compare coefficient magnitude with phase change. / 주기적 펄스열을 시간 이동시키며 푸리에 계수의 크기와 위상 변화를 분리해 확인하세요.",
+      "en": "Shift a periodic pulse train and compare coefficient magnitude with phase change.",
+      "ko": "주기적 펄스열을 시간 이동시키며 푸리에 계수의 크기와 위상 변화를 분리해 확인하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "original center",
+      "en": "original center",
+      "ko": "원래 펄스 중심"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "shift t₀",
+      "en": "shift t₀",
+      "ko": "이동량 t₀"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "original",
+      "en": "original",
+      "ko": "원래 신호"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "shifted",
+      "en": "shifted",
+      "ko": "이동된 신호"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "delay contribution",
+      "en": "delay contribution",
+      "ko": "시간 지연에 의한 위상 변화"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "DTFS & Periodicity",
+      "en": "DTFS & Periodicity",
+      "ko": "이산시간 푸리에 급수와 주기성"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Compare one N-periodic sequence with its N distinct DTFS coefficients. Inspect periodicity in k. / 주기가 N인 수열과 서로 다른 N개의 DTFS 계수를 비교하며 조화 인덱스 k의 주기성을 확인하세요.",
+      "en": "Compare one N-periodic sequence with its N distinct DTFS coefficients. Inspect periodicity in k.",
+      "ko": "주기가 N인 수열과 서로 다른 N개의 DTFS 계수를 비교하며 조화 인덱스 k의 주기성을 확인하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "n=0",
+      "en": "n=0",
+      "ko": "n=0"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "n=N; next period",
+      "en": "n=N; next period",
+      "ko": "n=N(다음 주기)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "periodic sequence",
+      "en": "periodic sequence",
+      "ko": "주기 수열"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "k=0",
+      "en": "k=0",
+      "ko": "k=0"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "k=N; repeat",
+      "en": "k=N; repeat",
+      "ko": "k=N(계수 반복)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "periodic coefficients",
+      "en": "periodic coefficients",
+      "ko": "주기적인 푸리에 계수"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Harmonic Filtering in LTI Systems",
+      "en": "Harmonic Filtering in LTI Systems",
+      "ko": "LTI 시스템의 고조파 필터링"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Change the RC time constant and observe how each Fourier harmonic is attenuated and phase shifted. / RC 시정수를 바꾸며 푸리에 고조파마다 감쇠와 위상 변화가 어떻게 달라지는지 확인하세요.",
+      "en": "Change the RC time constant and observe how each Fourier harmonic is attenuated and phase shifted.",
+      "ko": "RC 시정수를 바꾸며 푸리에 고조파마다 감쇠와 위상 변화가 어떻게 달라지는지 확인하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "input x(t)",
+      "en": "input x(t)",
+      "ko": "입력 x(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "output y(t)",
+      "en": "output y(t)",
+      "ko": "출력 y(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "|aₖ| input",
+      "en": "|aₖ| input",
+      "ko": "입력 |aₖ|"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "|bₖ| output",
+      "en": "|bₖ| output",
+      "ko": "출력 |bₖ|"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Convergence at Jumps",
+      "en": "Convergence at Jumps",
+      "ko": "불연속점에서 푸리에 부분합의 수렴"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Change x(0) at one isolated instant. Compare the unchanged CTFS coefficients with the sum\\'s midpoint at a jump. / 고립된 한 점 x(0)을 바꾸며 CTFS 계수의 불변성과 불연속점에서 급수합의 중간값을 비교하세요.",
+      "en": "Change x(0) at one isolated instant. Compare the unchanged CTFS coefficients with the sum's midpoint at a jump.",
+      "ko": "고립된 한 점 x(0)을 바꾸며 CTFS 계수의 불변성과 불연속점에서 급수합의 중간값을 비교하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "left/right limits",
+      "en": "left/right limits",
+      "ko": "불연속점의 좌극한·우극한"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "partial sum",
+      "en": "partial sum",
+      "ko": "부분합"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "From Fourier Series to CTFT",
+      "en": "From Fourier Series to CTFT",
+      "ko": "푸리에 급수에서 연속시간 푸리에 변환으로"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Increase repetition period T and compare the denser Fourier-series samples T aₖ with the continuous CTFT. / 반복 주기 T를 늘리며 더 촘촘해지는 푸리에 급수 표본 T aₖ와 연속 CTFT를 비교하세요.",
+      "en": "Increase repetition period T and compare the denser Fourier-series samples T aₖ with the continuous CTFT.",
+      "ko": "반복 주기 T를 늘리며 더 촘촘해지는 푸리에 급수 표본 T aₖ와 연속 CTFT를 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "periodic pulse train",
+      "en": "periodic pulse train",
+      "ko": "주기 펄스열"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "continuous CTFT",
+      "en": "continuous CTFT",
+      "ko": "연속 CTFT"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "T aₖ (scaled FS)",
+      "en": "T aₖ (scaled FS)",
+      "ko": "T aₖ(CTFT 비교용 크기 조정 계수)"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Rectangular Pulse & Sinc",
+      "en": "Rectangular Pulse & Sinc",
+      "ko": "직사각 펄스와 sinc"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Widen a rectangular pulse and compare its time width with the signed sinc spectrum and zeros. / 사각 펄스의 폭을 키우며 시간 폭과 부호 있는 sinc 스펙트럼의 폭 및 영점을 비교하세요.",
+      "en": "Widen a rectangular pulse and compare its time width with the signed sinc spectrum and zeros.",
+      "ko": "사각 펄스의 폭을 키우며 시간 폭과 부호 있는 sinc 스펙트럼의 폭 및 영점을 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "rectangular pulse",
+      "en": "rectangular pulse",
+      "ko": "직사각 펄스"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "signed sinc",
+      "en": "signed sinc",
+      "ko": "부호 있는 sinc"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "first positive zero",
+      "en": "first positive zero",
+      "ko": "첫 번째 양의 주파수 영점"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Even Exponential Spectrum",
+      "en": "Even Exponential Spectrum",
+      "ko": "양측 지수 신호의 스펙트럼"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Change exponential decay rate α and compare time localization with spectral spread and DC value. / 지수 감쇠율 α를 바꾸며 시간영역의 집중도와 스펙트럼 폭·DC 값을 비교하세요.",
+      "en": "Change exponential decay rate α and compare time localization with spectral spread and DC value.",
+      "ko": "지수 감쇠율 α를 바꾸며 시간영역의 집중도와 스펙트럼 폭·DC 값을 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "e^{−α|t|}",
+      "en": "e^{−α|t|}",
+      "ko": "e^{−α|t|}"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "2α/(α²+ω²)",
+      "en": "2α/(α²+ω²)",
+      "ko": "2α/(α²+ω²)"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Time Shift & Scaling",
+      "en": "Time Shift & Scaling",
+      "ko": "시간 이동과 축척"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Adjust pulse location and width separately. Determine which control changes magnitude and which changes phase. / 펄스 위치와 폭을 각각 바꾸며 어떤 조절값이 크기와 위상을 바꾸는지 구분하세요.",
+      "en": "Adjust pulse location and width separately. Determine which control changes magnitude and which changes phase.",
+      "ko": "펄스 위치와 폭을 각각 바꾸며 어떤 조절값이 크기와 위상을 바꾸는지 구분하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "centered",
+      "en": "centered",
+      "ko": "중심에 있는 신호"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "shifted",
+      "en": "shifted",
+      "ko": "이동한 신호"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "|τ sinc(ωτ/2)|",
+      "en": "|τ sinc(ωτ/2)|",
+      "ko": "|τ sinc(ωτ/2)|"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "−ωt₀",
+      "en": "−ωt₀",
+      "ko": "−ωt₀"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Signed Spectrum vs Magnitude",
+      "en": "Signed Spectrum vs Magnitude",
+      "ko": "부호 있는 스펙트럼과 크기 스펙트럼"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Compare the signed real spectrum, nonnegative magnitude and phase at the same frequencies. / 같은 주파수에서 부호 있는 실수 스펙트럼, 음수가 아닌 크기, 위상을 나란히 비교하세요.",
+      "en": "Compare the signed real spectrum, nonnegative magnitude and phase at the same frequencies.",
+      "ko": "같은 주파수에서 부호 있는 실수 스펙트럼, 음수가 아닌 크기, 위상을 나란히 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "signed X",
+      "en": "signed X",
+      "ko": "부호 있는 X"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "magnitude |X|",
+      "en": "magnitude |X|",
+      "ko": "크기 |X|"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "RC Low-Pass Frequency Response",
+      "en": "RC Low-Pass Frequency Response",
+      "ko": "RC 저역통과 필터의 주파수 응답"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Compare an RC-filtered pulse with the input in time and frequency. Link smoothing to Y=HX. / RC 필터 전후 펄스를 시간·주파수영역에서 비교하고 평활화 현상을 Y=HX와 연결하세요.",
+      "en": "Compare an RC-filtered pulse with the input in time and frequency. Link smoothing to Y=HX.",
+      "ko": "RC 필터 전후 펄스를 시간·주파수영역에서 비교하고 평활화 현상을 Y=HX와 연결하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "pulse end t=D",
+      "en": "pulse end t=D",
+      "ko": "펄스 종료 시각 t=D"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "input pulse x(t)",
+      "en": "input pulse x(t)",
+      "ko": "입력 펄스 x(t)"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "RC output y(t)",
+      "en": "RC output y(t)",
+      "ko": "RC 출력 y(t)"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "input |X|",
+      "en": "input |X|",
+      "ko": "입력 |X|"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "output |Y|",
+      "en": "output |Y|",
+      "ko": "출력 |Y|"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Cosine Modulation",
+      "en": "Cosine Modulation",
+      "ko": "코사인 변조"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Multiply a signal by cos(ωct) and track its two shifted spectral copies at ±ωc. / 신호에 cos(ωct)를 곱하고 ±ωc로 이동한 두 스펙트럼 복사본을 추적하세요.",
+      "en": "Multiply a signal by cos(ωct) and track its two shifted spectral copies at ±ωc.",
+      "ko": "신호에 cos(ωct)를 곱하고 ±ωc로 이동한 두 스펙트럼 복사본을 추적하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "modulated pulse",
+      "en": "modulated pulse",
+      "ko": "변조된 펄스"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "two-copy sum",
+      "en": "two-copy sum",
+      "ko": "이동된 두 스펙트럼의 합"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "carrier +ωc",
+      "en": "carrier +ωc",
+      "ko": "반송파 +ωc"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "carrier −ωc",
+      "en": "carrier −ωc",
+      "ko": "반송파 −ωc"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Numerical CTFT Approximation",
+      "en": "Numerical CTFT Approximation",
+      "ko": "표본 합을 이용한 CTFT 수치 근사"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Approximate the CTFT with finite samples. Distinguish time-step error from truncation at ±T. / 유한 개 표본으로 CTFT를 근사하며 표본 간격 오차와 ±T 관측구간 절단 오차를 구분하세요.",
+      "en": "Approximate the CTFT with finite samples. Distinguish time-step error from truncation at ±T.",
+      "ko": "유한 개 표본으로 CTFT를 근사하며 표본 간격 오차와 ±T 관측구간 절단 오차를 구분하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "−T observation boundary",
+      "en": "−T observation boundary",
+      "ko": "−T 관측 경계"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "+T observation boundary",
+      "en": "+T observation boundary",
+      "ko": "+T 관측 경계"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "observed samples",
+      "en": "observed samples",
+      "ko": "관측한 표본"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "analytic 2/(1+ω²)",
+      "en": "analytic 2/(1+ω²)",
+      "ko": "해석적 결과 2/(1+ω²)"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "finite numerical sum",
+      "en": "finite numerical sum",
+      "ko": "유한 수치 합"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Why Laplace? Complex Frequency",
+      "en": "Why Laplace? Complex Frequency",
+      "ko": "라플라스 변환: 왜 복소 주파수가 필요한가?"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "가중 인자 e^(−σt)가 적분의 수렴 여부를 어떻게 바꾸는지 확인합니다. (교재 §5.1)",
+      "en": "Examine how the weighting factor e^(−σt) changes convergence of the integral (Section 5.1).",
+      "ko": "가중 인자 e^(−σt)가 적분의 수렴 여부를 어떻게 바꾸는지 확인합니다. (교재 §5.1)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "σ > 0 (converges)",
+      "en": "σ > 0 (converges)",
+      "ko": "σ > 0(수렴)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "σ = 0",
+      "en": "σ = 0",
+      "ko": "σ = 0"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "σ < 0",
+      "en": "σ < 0",
+      "ko": "σ < 0"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "ROC & Signal Direction",
+      "en": "ROC & Signal Direction",
+      "ko": "수렴영역과 신호의 방향"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "같은 유리함수라도 ROC가 달라지면 시간 신호의 방향과 모양이 달라집니다. (교재 §§5.2, 5.4)",
+      "en": "Even with the same rational expression, the time-domain sidedness changes with the ROC (Sections 5.2, 5.4).",
+      "ko": "같은 유리함수라도 ROC가 달라지면 시간 신호의 방향과 모양이 달라집니다. (교재 §§5.2, 5.4)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Right-sided / causal",
+      "en": "Right-sided / causal",
+      "ko": "우측 신호(인과적)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Left-sided",
+      "en": "Left-sided",
+      "ko": "좌측 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Laplace Transform Pairs",
+      "en": "Laplace Transform Pairs",
+      "ko": "라플라스 변환 쌍"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "정의·적분구간·극점·ROC를 함께 관찰합니다. (교재 §5.3)",
+      "en": "Compare the transform definition, integration interval, poles, and ROC (Section 5.3).",
+      "ko": "정의·적분구간·극점·ROC를 함께 관찰합니다. (교재 §5.3)"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Laplace Transform Properties",
+      "en": "Laplace Transform Properties",
+      "ko": "라플라스 변환 성질"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "시간 지연과 지수 가중치를 구별합니다. 하나는 ROC를 유지하고, 다른 하나는 pole과 ROC를 이동시킵니다. (교재 §5.5)",
+      "en": "Distinguish time delay from exponential weighting: one preserves the ROC while the other shifts poles and the ROC (Section 5.5).",
+      "ko": "시간 지연과 지수 가중치를 구별합니다. 하나는 ROC를 유지하고, 다른 하나는 pole과 ROC를 이동시킵니다. (교재 §5.5)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Delay 1 s",
+      "en": "Delay 1 s",
+      "ko": "1초 지연"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pole shift left",
+      "en": "Pole shift left",
+      "ko": "극점 왼쪽 이동"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pole shift right",
+      "en": "Pole shift right",
+      "ko": "극점 오른쪽 이동"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Inverse Laplace & ROC",
+      "en": "Inverse Laplace & ROC",
+      "ko": "역라플라스 변환과 ROC"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "부분분수 결과를 ROC와 결합하면 한 대수식에서 세 가지 시간 신호가 나타납니다. (교재 §§5.4, 5.6)",
+      "en": "Combining partial fractions with the ROC gives three distinct time signals from the same rational expression (Sections 5.4, 5.6).",
+      "ko": "부분분수 결과를 ROC와 결합하면 한 대수식에서 세 가지 시간 신호가 나타납니다. (교재 §§5.4, 5.6)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Right-sided",
+      "en": "Right-sided",
+      "ko": "우측 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Two-sided",
+      "en": "Two-sided",
+      "ko": "양측 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Poles, Zeros & Stability",
+      "en": "Poles, Zeros & Stability",
+      "ko": "극점·영점과 안정성"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "Pole과 zero를 움직여 인과 LTI 시스템의 임펄스 응답과 BIBO 안정성을 판단합니다. (교재 §5.7)",
+      "en": "Move poles and zeros to assess the impulse response and BIBO stability of a causal LTI system (Section 5.7).",
+      "ko": "Pole과 zero를 움직여 인과 LTI 시스템의 임펄스 응답과 BIBO 안정성을 판단합니다. (교재 §5.7)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Stable",
+      "en": "Stable",
+      "ko": "안정"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Unstable",
+      "en": "Unstable",
+      "ko": "불안정"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pole cancellation",
+      "en": "Pole cancellation",
+      "ko": "극점-영점 상쇄"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "First-Order RC Response",
+      "en": "First-Order RC Response",
+      "ko": "1차 RC 응답"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "한 개의 pole로 충전 속도, 63.2% 시간, 차단 주파수 및 위상을 예측합니다. (교재 §§5.8, 5.10, 5.11)",
+      "en": "Use a single pole to predict charging speed, the 63.2% time constant, cutoff frequency, and phase (Sections 5.8, 5.10, 5.11).",
+      "ko": "한 개의 pole로 충전 속도, 63.2% 시간, 차단 주파수 및 위상을 예측합니다. (교재 §§5.8, 5.10, 5.11)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Fast RC",
+      "en": "Fast RC",
+      "ko": "빠른 RC"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Slow RC",
+      "en": "Slow RC",
+      "ko": "느린 RC"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Pulse input",
+      "en": "Pulse input",
+      "ko": "펄스 입력"
+    },
+    {
+      "chapter": 5,
+      "field": "title",
+      "source": "Second-Order System Response",
+      "en": "Second-Order System Response",
+      "ko": "2차 시스템의 감쇠 특성과 응답"
+    },
+    {
+      "chapter": 5,
+      "field": "subtitle",
+      "source": "ζ와 ωₙ을 조절하여 under/critical/over damping을 비교합니다. (교재 §§5.9, 5.11)",
+      "en": "Adjust ζ and ωₙ to compare underdamped, critically damped, and overdamped responses (Sections 5.9, 5.11).",
+      "ko": "ζ와 ωₙ을 조절하여 under/critical/over damping을 비교합니다. (교재 §§5.9, 5.11)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Underdamped ζ=0.25",
+      "en": "Underdamped ζ=0.25",
+      "ko": "부족감쇠 ζ=0.25"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Critical ζ=1",
+      "en": "Critical ζ=1",
+      "ko": "임계감쇠 ζ=1"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Overdamped ζ=1.5",
+      "en": "Overdamped ζ=1.5",
+      "ko": "과대감쇠 ζ=1.5"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "weighted u(t)",
+      "en": "weighted u(t)",
+      "ko": "가중된 u(t)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "finite T integral",
+      "en": "finite T integral",
+      "ko": "0부터 T까지 계산한 적분값"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "limit 1/σ when σ>0",
+      "en": "limit 1/σ when σ>0",
+      "ko": "σ>0일 때의 극한 1/σ"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "ROC",
+      "en": "ROC",
+      "ko": "수렴영역(ROC)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "pole ×",
+      "en": "pole ×",
+      "ko": "극점 ×"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "poles ×",
+      "en": "poles ×",
+      "ko": "극점들 ×"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "original x(t)",
+      "en": "original x(t)",
+      "ko": "원래 신호 x(t)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "transformed signal",
+      "en": "transformed signal",
+      "ko": "변환된 신호"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "resulting ROC",
+      "en": "resulting ROC",
+      "ko": "변환 후 ROC"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "original/new pole ×",
+      "en": "original/new pole ×",
+      "ko": "변환 전·후의 극점 ×"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "Causal impulse response",
+      "en": "Causal impulse response",
+      "ko": "인과적 임펄스 응답"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "zero ○",
+      "en": "zero ○",
+      "ko": "영점 ○"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "input",
+      "en": "input",
+      "ko": "입력"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "output",
+      "en": "output",
+      "ko": "출력"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "t=τ",
+      "en": "t=τ",
+      "ko": "t=τ"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "magnitude",
+      "en": "magnitude",
+      "ko": "크기"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "−3 dB cutoff",
+      "en": "−3 dB cutoff",
+      "ko": "−3 dB 차단 주파수"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "output y(t)",
+      "en": "output y(t)",
+      "ko": "출력 y(t)"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "final value 1",
+      "en": "final value 1",
+      "ko": "최종값 1"
+    },
+    {
+      "chapter": 5,
+      "field": "label",
+      "source": "causal ROC",
+      "en": "causal ROC",
+      "ko": "인과적 ROC"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 6,
+      "field": "desc",
+      "source": "\\ud559\\uc0dd\\uc6a9 \\uc2e4\\uc2b5 \\u00b7 \\uc124\\uce58 \\ubd88\\ud544\\uc694 \\u00b7 \\ubaa8\\ub4e0 \\uacc4\\uc0b0\\uc740 \\ube0c\\ub77c\\uc6b0\\uc800\\uc5d0\\uc11c \\uc2e4\\ud589\\ub429\\ub2c8\\ub2e4.",
+      "en": "Student lab · no installation · all calculations run in the browser.",
+      "ko": "학생용 실습 · 설치 불필요 · 모든 계산은 브라우저에서 실행됩니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "01",
+      "en": "01",
+      "ko": "01"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "Digital Frequency & 2π Periodicity",
+      "en": "Digital Frequency & 2π Periodicity",
+      "ko": "디지털 주파수와 2π 주기성"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "Begin with Ω=2πf/fₛ and integer sample index n. Predict why Ω and Ω+2π describe the same DT sequence, then use the sampled analog cosines as supporting evidence. Chapter 7 examines the physical aliasing consequence.",
+      "en": "Begin with Ω=2πf/fₛ and integer sample index n. Predict why Ω and Ω+2π describe the same DT sequence, then use the sampled analog cosines as supporting evidence. Chapter 7 examines the physical aliasing consequence.",
+      "ko": "Ω=2πf/fₛ와 정수 표본 인덱스 n으로 시작합니다. Ω와 Ω+2π가 동일한 이산시간 수열을 표현하는 이유를 예측한 뒤, 아날로그 코사인 표본을 보조 자료로 비교하세요."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "02",
+      "en": "02",
+      "ko": "02"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "DTFT Transform Pairs",
+      "en": "DTFT Transform Pairs",
+      "ko": "DTFT 변환 쌍"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "\\uc815\\uc758\\uc5d0\\uc11c \\ucd9c\\ubc1c\\ud558\\uc5ec \\uae30\\ubcf8 \\uc2e0\\ud638\\uc758 \\uc2dc\\uac04 \\ubaa8\\uc591\\uacfc \\uc8fc\\ud30c\\uc218 \\uc2a4\\ud399\\ud2b8\\ub7fc \\uc0ac\\uc774\\uc758 \\uad00\\uacc4\\ub97c \\ube44\\uad50\\ud569\\ub2c8\\ub2e4.",
+      "en": "Starting from the definition, compare the time-domain shapes and frequency spectra of basic signals.",
+      "ko": "정의에서 출발하여 기본 신호의 시간 모양과 주파수 스펙트럼 사이의 관계를 비교합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "03",
+      "en": "03",
+      "ko": "03"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "DTFT Time Shift & Phase",
+      "en": "DTFT Time Shift & Phase",
+      "ko": "DTFT의 시간 이동과 위상 변화"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "\\uc2dc\\uac04 \\uc9c0\\uc5f0\\uc774 \\uc6d0\\ub798 \\uc2a4\\ud399\\ud2b8\\ub7fc\\uc758 \\ud06c\\uae30\\ub294 \\ubcf4\\uc874\\ud558\\uba74\\uc11c \\uc704\\uc0c1\\uc5d0\\ub294 \\uc120\\ud615\\uc801 \\ubcc0\\ud654\\ub97c \\uc8fc\\ub294 \\uac83\\uc744 \\ud655\\uc778\\ud569\\ub2c8\\ub2e4.",
+      "en": "Time delay preserves the magnitude spectrum but adds a frequency-dependent phase shift.",
+      "ko": "시간 지연이 원래 스펙트럼의 크기는 보존하면서 위상에는 선형적 변화를 주는 것을 확인합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "04",
+      "en": "04",
+      "ko": "04"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "Phasor Summation",
+      "en": "Phasor Summation",
+      "ko": "복소평면에서 페이저의 합"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "\\uc774\\ub3d9\\ud3c9\\uade0\\uc758 M\\uac1c \\ud0ed\\uc774 \\ubcf5\\uc18c\\ud3c9\\uba74\\uc5d0\\uc11c \\ud569\\uc131\\ub418\\ub294 \\ubc29\\ubc95\\uc744 \\ubcf4\\uba74, \\uc5b4\\ub5a4 \\uc8fc\\ud30c\\uc218\\uac00 \\uc0c1\\uc1c4\\ub418\\ub294\\uc9c0 \\uc9c1\\uad00\\uc801\\uc73c\\ub85c \\uc54c \\uc218 \\uc788\\uc2b5\\ub2c8\\ub2e4.",
+      "en": "Observe how M moving-average taps add as vectors in the complex plane to reveal the filter's frequency response.",
+      "ko": "이동평균의 M개 탭이 복소평면에서 합성되는 방법을 보면, 어떤 주파수가 상쇄되는지 직관적으로 알 수 있습니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "05",
+      "en": "05",
+      "ko": "05"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "Digital Filtering & Response",
+      "en": "Digital Filtering & Response",
+      "ko": "디지털 필터링과 응답"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "100 Hz\\ub85c \\uc0d8\\ud50c\\ub9c1\\ud55c 2 Hz \\uc720\\ud6a8 \\uc131\\ubd84\\uacfc 45 Hz \\uac04\\uc12d \\uc131\\ubd84\\uc744 \\uc774\\ub3d9\\ud3c9\\uade0\\uc73c\\ub85c \\ucc98\\ub9ac\\ud558\\uace0, \\uac10\\uc1e0\\ub7c9\\uacfc \\uc9c0\\uc5f0\\uc744 \\uc608\\uce21\\ud569\\ub2c8\\ub2e4.",
+      "en": "Sample a 2 Hz desired signal and a 45 Hz interference at 100 Hz, then compare moving-average noise attenuation with signal distortion.",
+      "ko": "100 Hz로 샘플링한 2 Hz 유효 성분과 45 Hz 간섭 성분을 이동평균으로 처리하고, 감쇠량과 지연을 예측합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "short",
+      "source": "06",
+      "en": "06",
+      "ko": "06"
+    },
+    {
+      "chapter": 6,
+      "field": "title",
+      "source": "DFT, FFT & Spectral Leakage",
+      "en": "DFT, FFT & Spectral Leakage",
+      "ko": "DFT·FFT와 스펙트럼 누설"
+    },
+    {
+      "chapter": 6,
+      "field": "subtitle",
+      "source": "정수 주기와 비정수 주기 관측을 비교하고, Hann window와 zero padding이 스펙트럼에 주는 영향을 확인합니다.",
+      "en": "Compare integer-period and noninteger-period observations, then examine the effects of a Hann window and zero padding on the spectrum.",
+      "ko": "정수 주기와 비정수 주기 관측을 비교하고, Hann window와 zero padding이 스펙트럼에 주는 영향을 확인합니다."
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "±π boundaries (spectrum repeats every 2π)",
+      "en": "±π boundaries (spectrum repeats every 2π)",
+      "ko": "±π 경계(스펙트럼은 2π마다 반복)"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Observed real cosine × window",
+      "en": "Observed real cosine × window",
+      "ko": "관측한 실수 코사인 × 윈도"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Finite-record DTFT (dense curve)",
+      "en": "Finite-record DTFT (dense curve)",
+      "ko": "유한 관측 구간의 DTFT(연속 주파수 곡선)"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Actual tone f",
+      "en": "Actual tone f",
+      "ko": "실제 정현파 주파수 f"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Rectangular",
+      "en": "Rectangular",
+      "ko": "직사각 윈도"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Hann",
+      "en": "Hann",
+      "ko": "한 윈도(Hann)"
+    },
+    {
+      "chapter": 6,
+      "field": "label",
+      "source": "Tone frequency",
+      "en": "Tone frequency",
+      "ko": "정현파 주파수"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Sampling theorem",
+      "en": "Sampling theorem",
+      "ko": "표본화 정리"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "같은 아날로그 정현파를 서로 다른 sampling rate로 관찰합니다. 시간축은 항상 0–0.20 s로 고정합니다.",
+      "en": "Observe the same analog sinusoid at different sampling rates. Keep the time axis fixed at 0–0.20 s.",
+      "ko": "같은 아날로그 정현파를 서로 다른 sampling rate로 관찰합니다. 시간축은 항상 0–0.20 s로 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Analog tone f (Hz)",
+      "en": "Analog tone f (Hz)",
+      "ko": "아날로그 정현파 주파수 f (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Sampling fₛ (Hz)",
+      "en": "Sampling fₛ (Hz)",
+      "ko": "표본화 주파수 fₛ (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.20 s · analog waveform and samples",
+      "en": "Fixed 0–0.20 s · analog waveform and samples",
+      "ko": "고정된 0–0.20 s 구간 · 아날로그 파형과 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Original analog cosine",
+      "en": "Original analog cosine",
+      "ko": "원래 아날로그 코사인"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Samples at t=n/fₛ",
+      "en": "Samples at t=n/fₛ",
+      "ko": "t=n/fₛ에서의 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Discrete-time sequence x[n] = cos(2π(f/fₛ)n)",
+      "en": "Discrete-time sequence x[n] = cos(2π(f/fₛ)n)",
+      "ko": "이산시간 수열 x[n] = cos(2π(f/fₛ)n)"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "x[n] at integer n",
+      "en": "x[n] at integer n",
+      "ko": "정수 n에서의 x[n]"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Spectral replicas",
+      "en": "Spectral replicas",
+      "ko": "표본화에 따른 스펙트럼 반복"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "시간 샘플링이 주파수축에서 스펙트럼의 반복을 만드는 이유를 관찰합니다. 주파수축은 −500~500 Hz로 고정합니다.",
+      "en": "Observe how sampling in time creates periodic spectral replicas along the frequency axis, fixed at −500 to 500 Hz.",
+      "ko": "시간 샘플링이 주파수축에서 스펙트럼의 반복을 만드는 이유를 관찰합니다. 주파수축은 −500~500 Hz로 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Signal band B (Hz)",
+      "en": "Signal band B (Hz)",
+      "ko": "신호 대역폭 B (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed frequency axis · replicas spaced by fₛ",
+      "en": "Fixed frequency axis · replicas spaced by fₛ",
+      "ko": "고정 주파수축 · fₛ 간격의 스펙트럼 복제"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Overlapped sampled spectrum",
+      "en": "Overlapped sampled spectrum",
+      "ko": "겹쳐진 표본화 스펙트럼"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Aliasing",
+      "en": "Aliasing",
+      "ko": "앨리어싱"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "아날로그 원래 파형과 alias 파형이 다르지만 표본 지점에서는 일치하는 현상을 관찰합니다. 시간축은 고정합니다.",
+      "en": "Observe different analog and aliased waveforms that agree at every sampling instant, using a fixed time axis.",
+      "ko": "아날로그 원래 파형과 alias 파형이 다르지만 표본 지점에서는 일치하는 현상을 관찰합니다. 시간축은 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.15 s · original and aliased cosine",
+      "en": "Fixed 0–0.15 s · original and aliased cosine",
+      "ko": "고정된 0–0.15 s 구간 · 원 신호와 앨리어싱 코사인"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Identical sample values",
+      "en": "Identical sample values",
+      "ko": "일치하는 표본값"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Sinc reconstruction",
+      "en": "Sinc reconstruction",
+      "ko": "sinc 보간을 이용한 신호 복원"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "유한 개의 표본을 이용한 sinc 보간 근사를 확인합니다. 표본 수가 유한하므로 가장자리에서 작은 오차가 남을 수 있습니다.",
+      "en": "Examine finite-sample sinc interpolation. A finite record can leave small errors near the boundaries.",
+      "ko": "유한 개의 표본을 이용한 sinc 보간 근사를 확인합니다. 표본 수가 유한하므로 가장자리에서 작은 오차가 남을 수 있습니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Tone f (Hz)",
+      "en": "Tone f (Hz)",
+      "ko": "정현파 주파수 f (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed −0.12…0.12 s · ideal sinc kernel, finite-sum approximation",
+      "en": "Fixed −0.12…0.12 s · ideal sinc kernel, finite-sum approximation",
+      "ko": "고정된 −0.12…0.12 s 구간 · 이상적 sinc 커널과 유한합 근사"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Original CT signal",
+      "en": "Original CT signal",
+      "ko": "원래 연속시간 신호"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Finite sinc sum (101 samples)",
+      "en": "Finite sinc sum (101 samples)",
+      "ko": "유한 sinc 합(표본 101개)"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Available samples",
+      "en": "Available samples",
+      "ko": "사용 가능한 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Anti-alias filter",
+      "en": "Anti-alias filter",
+      "ko": "표본화 전 앨리어싱 방지 필터"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "원하는 25 Hz 성분과 140 Hz 간섭 성분을 fₛ=160 Hz로 샘플링합니다. 간섭을 ADC 전에 감쇠시키는 효과를 확인합니다.",
+      "en": "Sample a desired 25 Hz tone together with 140 Hz interference at fₛ=160 Hz. Observe why the interference must be attenuated before the ADC.",
+      "ko": "원하는 25 Hz 성분과 140 Hz 간섭 성분을 fₛ=160 Hz로 샘플링합니다. 간섭을 ADC 전에 감쇠시키는 효과를 확인합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Interference rejection (%)",
+      "en": "Interference rejection (%)",
+      "ko": "간섭 성분 감쇠율 (%)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.15 s · filtered analog input and ADC samples",
+      "en": "Fixed 0–0.15 s · filtered analog input and ADC samples",
+      "ko": "고정된 0–0.15 s 구간 · 필터링된 아날로그 입력과 ADC 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Desired 25 Hz",
+      "en": "Desired 25 Hz",
+      "ko": "원하는 25 Hz 성분"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "After analog anti-alias filter",
+      "en": "After analog anti-alias filter",
+      "ko": "아날로그 앨리어싱 방지 필터 통과 후"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "ADC samples",
+      "en": "ADC samples",
+      "ko": "ADC 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "Quantization",
+      "en": "Quantization",
+      "ko": "진폭 양자화"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "시간 표본화와 진폭 양자화는 별개입니다. 동일한 샘플링률에서 bit depth만 변경하여 양자화 오차를 확인합니다.",
+      "en": "Time sampling and amplitude quantization are distinct. Hold the sampling rate fixed and vary only the bit depth to inspect quantization error.",
+      "ko": "시간 표본화와 진폭 양자화는 별개입니다. 동일한 샘플링률에서 bit depth만 변경하여 양자화 오차를 확인합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "ADC bits",
+      "en": "ADC bits",
+      "ko": "ADC 비트 수"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.10 s · analog waveform vs quantized samples",
+      "en": "Fixed 0–0.10 s · analog waveform vs quantized samples",
+      "ko": "고정된 0–0.10 s 구간 · 아날로그 파형과 양자화 표본"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Analog input",
+      "en": "Analog input",
+      "ko": "아날로그 입력"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Ideal sampled values",
+      "en": "Ideal sampled values",
+      "ko": "이상적인 표본값"
+    },
+    {
+      "chapter": 7,
+      "field": "short",
+      "source": "DAC / ZOH",
+      "en": "DAC / ZOH",
+      "ko": "DAC와 영차 홀드(ZOH)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "7.7 · Zero-Order Hold vs Ideal Reconstruction",
+      "en": "7.7 · Zero-Order Hold vs Ideal Reconstruction",
+      "ko": "7.7 · 영차 홀드와 이상적 복원"
+    },
+    {
+      "chapter": 7,
+      "field": "desc",
+      "source": "실제 DAC의 계단형 출력(ZOH)과 이상적 sinc 복원을 비교합니다. 시간축을 0–0.25 s로 고정합니다.",
+      "en": "Compare the staircase output of a practical DAC (ZOH) with ideal sinc reconstruction. Fix the time axis at 0–0.25 s.",
+      "ko": "실제 DAC의 계단형 출력(ZOH)과 이상적 sinc 복원을 비교합니다. 시간축을 0–0.25 s로 고정합니다."
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "DAC sample rate (Hz)",
+      "en": "DAC sample rate (Hz)",
+      "ko": "DAC 표본화 주파수 (Hz)"
+    },
+    {
+      "chapter": 7,
+      "field": "title",
+      "source": "Fixed 0–0.25 s · original / ZOH / sinc approximation",
+      "en": "Fixed 0–0.25 s · original / ZOH / sinc approximation",
+      "ko": "고정된 0–0.25 s 구간 · 원 신호 / ZOH / sinc 근사"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Original",
+      "en": "Original",
+      "ko": "원래 신호"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "DAC ZOH staircase",
+      "en": "DAC ZOH staircase",
+      "ko": "DAC의 ZOH 계단형 파형"
+    },
+    {
+      "chapter": 7,
+      "field": "label",
+      "source": "Finite sinc approximation",
+      "en": "Finite sinc approximation",
+      "ko": "유한 sinc 근사"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Why Z?",
+      "en": "Why Z?",
+      "ko": "왜 Z 변환이 필요한가?"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "감쇠·증가하는 이산 지수수열의 pole과 ROC를 연결합니다. 시간축 n=0…15를 고정합니다.",
+      "en": "Connect poles and ROCs to decaying or growing discrete-time exponential sequences. Fix the index axis at n=0…15.",
+      "ko": "감쇠·증가하는 이산 지수수열의 pole과 ROC를 연결합니다. 시간축 n=0…15를 고정합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Pole a",
+      "en": "Pole a",
+      "ko": "극점 a"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Causal exponential x[n] = aⁿu[n] · fixed n-axis",
+      "en": "Causal exponential x[n] = aⁿu[n] · fixed n-axis",
+      "ko": "인과 지수수열 x[n] = aⁿu[n] · 고정된 n축"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Sequence aⁿ",
+      "en": "Sequence aⁿ",
+      "ko": "수열 aⁿ"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Pole z=a · exterior ROC |z|>|a|",
+      "en": "Pole z=a · exterior ROC |z|>|a|",
+      "ko": "극점 z=a · 외부 ROC |z|>|a|"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Right / Left inverse",
+      "en": "Right- and Left-Sided Inverse Z-Transforms",
+      "ko": "동일한 Z 변환식과 우측·좌측 수열"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "n 영역의 완전히 다른 두 수열을 선택하고 각 Z-transform의 합과 수렴조건을 직접 추적합니다. 결과 대수식은 같지만 ROC가 다릅니다.",
+      "en": "Select two distinct time-domain sequences and trace their Z-transform sums and convergence conditions. The rational expression is identical, but the ROC differs.",
+      "ko": "n 영역의 완전히 다른 두 수열을 선택하고 각 Z-transform의 합과 수렴조건을 직접 추적합니다. 결과 대수식은 같지만 ROC가 다릅니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Select time-domain signal",
+      "en": "Select time-domain signal",
+      "ko": "시간영역 신호 선택"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Annular ROC",
+      "en": "Annular ROC",
+      "ko": "고리형 ROC"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "우측수열과 좌측수열을 합하면 두 수렴영역의 교집합인 annular ROC가 만들어집니다.",
+      "en": "Combining a right-sided sequence with a left-sided sequence produces the intersection of their convergence regions: an annular ROC.",
+      "ko": "우측수열과 좌측수열을 합하면 두 수렴영역의 교집합인 annular ROC가 만들어집니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Inner pole a",
+      "en": "Inner pole a",
+      "ko": "안쪽 극점 a"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Outer pole b",
+      "en": "Outer pole b",
+      "ko": "바깥쪽 극점 b"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "x[n]=aⁿu[n] − bⁿu[−n−1]",
+      "en": "x[n]=aⁿu[n] − bⁿu[−n−1]",
+      "ko": "x[n]=aⁿu[n] − bⁿu[−n−1]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Two-sided sequence",
+      "en": "Two-sided sequence",
+      "ko": "양측 수열"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Annular ROC, two poles and two zeros",
+      "en": "Annular ROC, two poles and two zeros",
+      "ko": "고리형 수렴영역(ROC) · 극점과 영점"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Partial fractions",
+      "en": "Partial fractions",
+      "ko": "부분분수 전개"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.4 · Inverse Z-Transform / Partial Fractions",
+      "en": "8.4 · Inverse Z-Transform / Partial Fractions",
+      "ko": "8.4 · 역 Z 변환 / 부분분수 전개"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "두 pole의 유리함수를 부분분수로 전개하고, ROC에 따라 항별로 역변환하여 x[n]을 복원합니다.",
+      "en": "Expand the two-pole rational function into partial fractions and invert each term according to its ROC to reconstruct x[n].",
+      "ko": "두 pole의 유리함수를 부분분수로 전개하고, ROC에 따라 항별로 역변환하여 x[n]을 복원합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Choose ROC",
+      "en": "Choose ROC",
+      "ko": "ROC 선택"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Reconstructed x[n] = x₁[n] + x₂[n]",
+      "en": "Reconstructed x[n] = x₁[n] + x₂[n]",
+      "ko": "복원된 x[n] = x₁[n] + x₂[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Result x[n]",
+      "en": "Result x[n]",
+      "ko": "결과 x[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Partial fraction terms (same axes)",
+      "en": "Partial fraction terms (same axes)",
+      "ko": "부분분수 항(동일 축)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "A/(1−az⁻¹)",
+      "en": "A/(1−az⁻¹)",
+      "ko": "A/(1−az⁻¹)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "B/(1−bz⁻¹)",
+      "en": "B/(1−bz⁻¹)",
+      "ko": "B/(1−bz⁻¹)"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Two poles · ROC determines each term",
+      "en": "Two poles · ROC determines each term",
+      "ko": "극점 두 개 · ROC가 각 항을 결정"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Pole–zero filter",
+      "en": "Pole–zero filter",
+      "ko": "극점–영점 필터"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.5 · Pole Location & Frequency Response",
+      "en": "8.5 · Pole Location & Frequency Response",
+      "ko": "8.5 · 극점 위치와 주파수 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "인과적 1-pole 저역통과 필터에서 pole을 단위원에 가깝게 이동하며 impulse response와 frequency response를 함께 관찰합니다.",
+      "en": "Move the pole of a causal one-pole low-pass filter toward the unit circle and compare impulse and frequency responses.",
+      "ko": "인과적 1-pole 저역통과 필터에서 pole을 단위원에 가깝게 이동하며 impulse response와 frequency response를 함께 관찰합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "H(z)=(1−a)/(1−az⁻¹) · pole and zero",
+      "en": "H(z)=(1−a)/(1−az⁻¹) · pole and zero",
+      "ko": "H(z)=(1−a)/(1−az⁻¹) · 극점과 영점"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Impulse response h[n] = (1−a)aⁿu[n]",
+      "en": "Impulse response h[n] = (1−a)aⁿu[n]",
+      "ko": "임펄스 응답 h[n] = (1−a)aⁿu[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Impulse response",
+      "en": "Impulse response",
+      "ko": "임펄스 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "|H(eʲΩ)| · DC normalized to 1",
+      "en": "|H(eʲΩ)| · DC normalized to 1",
+      "ko": "|H(eʲΩ)| · DC 이득을 1로 정규화"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Frequency response magnitude",
+      "en": "Frequency response magnitude",
+      "ko": "주파수 응답의 크기"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "FIR cancellation",
+      "en": "FIR cancellation",
+      "ko": "FIR 상쇄"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.6 · FIR Moving Average / Cancellation to Zeros",
+      "en": "8.6 · FIR Moving Average / Cancellation to Zeros",
+      "ko": "8.6 · FIR 이동평균 / 상쇄에 의한 영점"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "평균으로 시간영역의 진동이 상쇄되는 현상을 관찰하고, 같은 주파수의 notch와 단위원 영점을 연결합니다. Ω는 0…2π 범위에서 표시합니다.",
+      "en": "Observe how averaging cancels oscillations in time and produces frequency notches and unit-circle zeros. Display Ω from 0 to 2π.",
+      "ko": "평균으로 시간영역의 진동이 상쇄되는 현상을 관찰하고, 같은 주파수의 notch와 단위원 영점을 연결합니다. Ω는 0…2π 범위에서 표시합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Averaging length N",
+      "en": "Averaging length N",
+      "ko": "이동평균 길이 N"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Input Ω / (2π/N)",
+      "en": "Input Ω / (2π/N)",
+      "ko": "입력 Ω / (2π/N)"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "A · Input x[n] vs steady-state average y[n]",
+      "en": "A · Input x[n] vs steady-state average y[n]",
+      "ko": "A · 입력 x[n]과 정상상태 평균 출력 y[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Input cos(Ωn)",
+      "en": "Input cos(Ωn)",
+      "ko": "입력 cos(Ωn)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Output y[n]",
+      "en": "Output y[n]",
+      "ko": "출력 y[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "B · |H(eʲΩ)|, selected frequency (2π-periodic)",
+      "en": "B · |H(eʲΩ)|, selected frequency (2π-periodic)",
+      "ko": "B · |H(eʲΩ)|와 선택 주파수(2π 주기)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Frequency response",
+      "en": "Frequency response",
+      "ko": "주파수 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "C · Unit-circle zeros, origin pole (order N−1), ROC |z|>0",
+      "en": "C · Unit-circle zeros, origin pole (order N−1), ROC |z|>0",
+      "ko": "C · 단위원 영점, 원점의 극점(차수 N−1), ROC |z|>0"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "BIBO test",
+      "en": "BIBO test",
+      "ko": "임펄스 응답 절댓값 합으로 BIBO 안정성 검사"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "pole과 ROC의 위치만 확인하지 않고, 임펄스응답의 절대합이 실제로 수렴하는지 관찰하여 BIBO 안정성을 판정합니다.",
+      "en": "Do not infer stability from pole and ROC placement alone; inspect whether the absolute sum of the impulse response actually converges.",
+      "ko": "pole과 ROC의 위치만 확인하지 않고, 임펄스응답의 절대합이 실제로 수렴하는지 관찰하여 BIBO 안정성을 판정합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Pole radius a",
+      "en": "Pole radius a",
+      "ko": "극점 위치 a"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Support direction",
+      "en": "Support direction",
+      "ko": "수열이 존재하는 시간 방향"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Number of terms M",
+      "en": "Number of terms M",
+      "ko": "항의 개수 M"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "B · S(M) = sum of |h[n]|",
+      "en": "B · S(M) = sum of |h[n]|",
+      "ko": "B · S(M) = |h[n]|의 합"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "S(M)",
+      "en": "S(M)",
+      "ko": "S(M)"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "C · ROC vs unit circle |z|=1",
+      "en": "C · ROC vs unit circle |z|=1",
+      "ko": "C · ROC와 단위원 |z|=1"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Sensor IIR",
+      "en": "Sensor IIR",
+      "ko": "센서 IIR 필터"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.8 · Digital Sensor Smoother / Real Data Model",
+      "en": "8.8 · Digital Sensor Smoother / Real Data Model",
+      "ko": "8.8 · 디지털 센서 평활화 / 실제 데이터 모델"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "차분방정식을 실제 센서 표본 처리에 적용합니다. 측정 잡음과 입력 변화에 대한 평활화·지연의 절충을 관찰합니다.",
+      "en": "Apply the difference equation to sensor samples and examine the tradeoff between noise reduction and response delay.",
+      "ko": "차분방정식을 실제 센서 표본 처리에 적용합니다. 측정 잡음과 입력 변화에 대한 평활화·지연의 절충을 관찰합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Smoothing pole a",
+      "en": "Smoothing pole a",
+      "ko": "평활화 극점 a"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Sensor noise level",
+      "en": "Sensor noise level",
+      "ko": "센서 잡음의 크기"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "A · Raw noisy sensor samples and filtered output",
+      "en": "A · Raw noisy sensor samples and filtered output",
+      "ko": "A · 잡음이 있는 센서 원시 표본과 필터 출력"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Noisy measurement x[n]",
+      "en": "Noisy measurement x[n]",
+      "ko": "잡음이 있는 측정값 x[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Filtered y[n]",
+      "en": "Filtered y[n]",
+      "ko": "필터 출력 y[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Underlying signal",
+      "en": "Underlying signal",
+      "ko": "잡음이 없는 실제 신호"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "B · Step response without noise · latency tradeoff",
+      "en": "B · Step response without noise · latency tradeoff",
+      "ko": "B · 잡음 없는 계단 응답 · 지연과 평활화의 절충"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Noise-free filtered step",
+      "en": "Noise-free filtered step",
+      "ko": "잡음이 없는 입력에 대한 필터 계단 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Ideal step",
+      "en": "Ideal step",
+      "ko": "이상적인 계단"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "C · Noise-rejection frequency response",
+      "en": "C · Noise-rejection frequency response",
+      "ko": "C · 잡음 제거의 주파수 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "|H(eʲΩ)|",
+      "en": "|H(eʲΩ)|",
+      "ko": "|H(eʲΩ)|"
+    }
+  ]
+}

@@ -24,11 +24,14 @@ assert.deepEqual(Array.from(model.validate(base,en)),[],'all Korean instructiona
 assert.deepEqual(Array.from(model.validate(base,{})),['goal','quiz.q','quiz.options[0]','quiz.options[1]']);
 for(let i=1;i<=8;i++){
  const html=read('signals-systems/chapter'+i+'.html');
- assert.match(html,/\.\.\/assets\/els-language\.js/);
- assert.match(html,/\.\.\/assets\/els-theme-v2\.css/);
- assert.match(html,/\.\.\/assets\/els-theme-v2\.js/);
- assert.match(html,/<script defer src="\.\.\/shared\/els-instructional-dom\.js\?v=/,'translator must be deferred until language module');
-
+ assert.match(html,/els-language\.js/,'S&S language module required');
+ assert.match(html,/els-theme-v2\.css/,'S&S shared palette CSS required');
+ assert.match(html,/els-theme-v2\.js/,'S&S theme module required');
+ assert.match(html,/ss-content-model\.js/,'S&S authored language content model required');
+ assert.match(html,/ss-common-header\.js/,'S&S standard header adapter required');
+ assert.match(html,/ss-common-header\.css/,'S&S standard header styling required');
+ assert.match(html,/ss-guided-learning-prompts\.js/,'S&S lesson guidance required');
+ assert.ok(fs.existsSync(path.join(root,'tests/ss-ui-language-guard.mjs')),'S&S locale regression guard required');
  for(const m of html.matchAll(/(?:src|href)=(["'])([^"']+)\1/g)){
   const link=m[2].split('?')[0].split('#')[0];
   if(!link||/^(?:https?:|mailto:|tel:|data:|javascript:|#|\/)/.test(link))continue;

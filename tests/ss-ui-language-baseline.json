@@ -1,0 +1,5 @@
+{
+  "version": 2,
+  "description": "The 106 original detector findings have been normalized via explicit pairs and localized controls. Newly detected mixed UI literals fail CI.",
+  "findings": []
+}

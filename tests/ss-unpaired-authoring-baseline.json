@@ -1,0 +1,5 @@
+{
+  "version": 2,
+  "description": "All 407 tracked distinct legacy fields now use explicit English/Korean pairs (425 source occurrences). No new unpaired literals allowed.",
+  "items": []
+}

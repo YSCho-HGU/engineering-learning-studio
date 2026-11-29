@@ -12,9 +12,8 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(base+"/signals-systems/applications.html#part-c",{waitUntil:"domcontentloaded"});
-   const card=page.locator("#topics-c .ss-app-topic").filter({hasText:"Chirp, STFT, and Spectrogram"});
-   check(await card.count()===1,"Part C STFT card missing");
-   check(await card.locator('a[href="./applications-chirp-stft.html"]').count()===1,"STFT launch link missing");
+   // STFT is an optional extension, not a required Part C lesson card.
+   check(await page.locator('#topics-c a.ss-app-lesson-row[href="./applications-fft-lab.html"]').count()===1,'FFT core entry point missing');
    await page.goto(base+"/signals-systems/applications-chirp-stft.html",{waitUntil:"domcontentloaded"});
    await page.locator("#stft-spectrogram rect[fill^='rgb']").first().waitFor({timeout:20000});
    const calculations=await page.evaluate(()=>{
@@ -110,13 +109,8 @@ try{
    check(math?.total>=4&&math.errors===0&&math.missing===0,"STFT KaTeX error "+JSON.stringify(math));
    const excess=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    check(excess<=8,"Document horizontal overflow "+width+": "+excess);
-   if(width===1366){
-    await page.locator("#ss-presentation-toggle").click();
-    check(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation mode missing");
-    await page.keyboard.press("Escape");
-    check(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation mode Esc failed");
-   }
-   await page.screenshot({path:"tests/screenshots/stft-"+width+".png",fullPage:true});
+   // Presentation mode intentionally removed; preserve focus on lesson content.
+  if(width===1366)check(await page.locator('#ss-presentation-toggle').count()===0,'Retired presentation toggle reappeared');   await page.screenshot({path:"tests/screenshots/stft-"+width+".png",fullPage:true});
    check(errors.length===0,"JS errors: "+errors.join("; "));
    console.log("PASS STFT lab "+width+"px",JSON.stringify(calculations));
   }catch(e){failures.push(width+": "+String(e.message||e))}

@@ -150,7 +150,7 @@ html[data-ss-sidebar="collapsed"] body > #ss-sidebar-restore:not([hidden]){
  */
 @media(max-width:650px){
  html .ss-layout-root{
-  grid-template-columns:var(--ss-sidebar-closed) minmax(0,1fr)!important;
+  display:grid!important;grid-template-columns:var(--ss-sidebar-closed) minmax(0,1fr)!important;
   width:100%!important;min-width:0!important;max-width:100%!important;
  }
  html .ss-layout-root > .ss-layout-main,
@@ -164,5 +164,44 @@ html[data-ss-sidebar="collapsed"] body > #ss-sidebar-restore:not([hidden]){
   max-width:85vw!important;
   height:calc(100dvh - var(--ss-layout-header,46px))!important;
   box-shadow:8px 0 20px rgba(0,0,0,.16)!important;
+ }
+}
+
+
+/* Mobile equation readability: never crop a long KaTeX/MathML line.
+ * Keep actual symbol size legible and let students horizontally swipe formula cards. */
+@media(max-width:650px){
+ html .ss-layout-root :is(.hero-callout,.formula,.ss-found-math,.deriv-math){
+  min-width:0!important;max-width:100%!important;
+ }
+ html .ss-layout-root :is(.hero-callout .formula,#formula,.deriv-math){
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;
+  touch-action:pan-x pan-y;
+  scrollbar-width:thin;
+ }
+ html .ss-layout-root .hero-callout{align-items:stretch!important}
+ html .ss-layout-root .hero-callout .formula{display:block!important;width:100%!important}
+ html .ss-layout-root .katex-display{
+  max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-width:thin;
+ }
+}
+
+/* Ch5/Ch6 legacy standalone mobile rules use html.ss*-native .shell/.app
+ * with display:block!important. Override those higher-specificity selectors
+ * so the compact navigation occupies a left rail, not a full viewport row. */
+@media(max-width:650px){
+ html.ss5-native body .shell.ss-layout-root,
+ html.ss6-compact-workspace body .app.ss-layout-root,
+ html body .app.ss-layout-root {
+  display:grid!important;
+  grid-template-columns:var(--ss-sidebar-closed) minmax(0,1fr)!important;
+  align-items:start!important;
+ }
+ html.ss5-native body .shell.ss-layout-root > .main,
+ html.ss6-compact-workspace body .app.ss-layout-root > .main {
+  grid-column:2!important;grid-row:1!important;
+  min-width:0!important;margin:0!important;
  }
 }

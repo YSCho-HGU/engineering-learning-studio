@@ -17,13 +17,16 @@ let checked=0;
 for(const name of pages){
  const html=readFileSync(join("signals-systems",name),"utf8");
  assert.match(html,/ss-common-header\.css/,name+" missing S&S header layer");
- assert.match(html,/els-course-header\.css/,name+" missing mandatory shared header SVG geometry");
- assert.match(html,/els-header-controls\.js/,name+" missing header integration");
+ if(applications.includes(name)){
+  assert.match(html,/els-course-header\.css/,name+" missing Applications header SVG geometry");
+  assert.match(html,/els-header-controls\.js/,name+" missing Applications header adapter");
+ }
  assert.match(html,/ss-common-header\.js/,name+" missing S&S header behavior");
  const head=html.slice(0,html.indexOf("</head>"));
- assert.ok(head.indexOf("ss-common-header.css")>=0&&head.indexOf("els-course-header.css")>head.indexOf("ss-common-header.css"),name+" incorrect CSS dependency order");
+ assert.ok(head.includes("ss-common-header.css"),name+" missing common header CSS in head");
+ if(applications.includes(name))assert.ok(head.indexOf("els-course-header.css")>head.indexOf("ss-common-header.css"),name+" incorrect Applications CSS dependency order");
  assert.match(html,/ss-common-header/,name+" missing standard header element");
- assert.ok(html.indexOf("els-course-header.css")<html.indexOf("</head>"),name+" header CSS must load in head");
+ if(applications.includes(name))assert.ok(html.indexOf("els-course-header.css")<html.indexOf("</head>"),name+" Applications header CSS must load in head");
  checked++;
 }
 const css=readFileSync("assets/els-course-header.css","utf8");

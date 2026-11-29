@@ -20,9 +20,8 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(base+"/signals-systems/applications.html#part-c",{waitUntil:"domcontentloaded"});
-   const card=page.locator("#topics-c .ss-app-topic").filter({hasText:"FFT of Real Audio, Music & Sensor Data"});
-   assert(await card.count()===1,"Real FFT lab card missing");
-   assert(await card.locator('a[href="./applications-fft-upload.html"]').count()===1,"FFT upload link missing");
+   const card=page.locator('#topics-c a.ss-app-lesson-row[href="./applications-fft-upload.html"]');
+   assert(await card.count()===1,'FFT upload lesson link missing from current catalog');
    await page.goto(base+"/signals-systems/applications-fft-upload.html",{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>!!window.SSRealFFT,{timeout:15000});
    const pure=await page.evaluate(()=>{
@@ -139,13 +138,8 @@ try{
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
    assert(math?.total>=2&&math.errors===0&&math.missing===0,"FFT upload KaTeX error "+JSON.stringify(math));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Horizontal page overflow "+width);
-   if(width===1366){
-    await page.locator("#ss-presentation-toggle").click();
-    assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation mode missing");
-    await page.keyboard.press("Escape");
-    assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation Escape missing");
-   }
-   assert(errors.length===0,"JavaScript errors "+errors.join(";"));
+   // Presentation mode intentionally removed; preserve focus on lesson content.
+  if(width===1366)assert(await page.locator('#ss-presentation-toggle').count()===0,'Retired presentation toggle reappeared');   assert(errors.length===0,"JavaScript errors "+errors.join(";"));
    console.log("PASS real audio/sensor FFT",width,JSON.stringify({pure,audio}));
   }catch(e){failures.push(width+": "+String(e.message||e))}
   finally{await page.close()}

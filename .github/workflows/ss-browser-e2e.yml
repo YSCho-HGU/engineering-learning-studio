@@ -1,0 +1,45 @@
+name: S&S Guided Lab Chromium E2E
+on:
+  pull_request:
+    paths:
+      - 'signals-systems/chapter[1-8].html'
+      - 'signals-systems/assets/ss-guided-learning-prompts.js'
+      - 'signals-systems/assets/ss-guided-lab-controller.js'
+      - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
+      - 'signals-systems/assets/ss-content-model.js'
+      - 'signals-systems/assets/ss-sidebar-layout.css'
+      - 'signals-systems/assets/ss-common-header.css'
+      - 'tests/ss-browser-e2e.mjs'
+      - 'tests/ss-visual-layout-audit.mjs'
+      - '.github/workflows/ss-browser-e2e.yml'
+  workflow_dispatch:
+jobs:
+  chromium-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run local HTTP server and full browser test
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ss-http.log 2>&1 &
+          sleep 2
+          node tests/ss-visual-layout-audit.mjs
+          node tests/ss-browser-e2e.mjs
+      - name: Attach JSON report and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss-guided-browser-qa
+          path: |
+            ss-browser-results.json
+            qa-screenshots/
+            qa-visual-detail/
+            ss-visual-layout.json
+          if-no-files-found: warn
