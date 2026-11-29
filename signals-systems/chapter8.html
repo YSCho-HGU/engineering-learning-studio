@@ -313,7 +313,7 @@ html.ss8-native .plot-card .legend i {border:1px solid var(--els-border)}
 <div class="brand"><h2>Z-Transform Visual Lab</h2></div>
 <div class="ss8-sidebar-title">LEARNING EXPERIMENTS / 학습 주제</div>
 <nav id="nav" class="ss8-lab-nav" aria-label="Chapter 8 experiments"></nav>
-<section class="ss8-progress" id="ss8-progress"><strong id="ss8-progress-count">My Lab Progress</strong><button type="button" id="ss8-mark-reviewed">Mark lab reviewed · 학습 확인</button><small>Self-reported study · 채점 결과 아님</small></section>
+<section class="ss8-progress" id="ss8-progress"><strong id="ss8-progress-count">My Lab Progress</strong><button type="button" id="ss8-mark-reviewed">Mark lab reviewed</button><small>Self-reported study · 채점 결과 아님</small></section>
 </aside><div class="ss8-workspace ss-layout-main"><main>
 <div class="ss8-standard-layout">
 <section class="ss8-card ss8-chapter-lead"><div class="eyebrow">INTERACTIVE EXPERIMENT</div><h2 id="title">8.1 · Z-Transform</h2><p id="intro" class="intro">Explore poles, zeros, convergence regions, and discrete-time systems.</p></section>
@@ -563,4 +563,21 @@ window.SSChapter8=Object.freeze({
  currentState(){return {...stepsState[current]}}
 });
 </script><link rel="stylesheet" href="./assets/ss-sidebar-layout.css?v=20261129-mobile2">
+
+<script>
+/* Accessible auxiliary-button localization; no navigation or simulation reset. */
+(function(){
+  const buttonId="ss8-mark-reviewed";
+  const english="Mark lab reviewed";
+  const korean="학습 확인";
+  function refresh(){
+    const el=document.getElementById(buttonId);
+    if(el&&window.SSContentModel)el.textContent=window.SSContentModel.pair(english,korean);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);
+  else refresh();
+  window.addEventListener('els-language-change',refresh);
+  window.addEventListener('storage',event=>{if(event.key==='els-language')refresh()});
+})();
+</script>
 </body></html>
