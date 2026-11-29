@@ -37,15 +37,31 @@ function show(root,role,words){
  const value=heading+' '+statement;
  if(card.textContent!==value)card.textContent=value;
 }
+function equationScrollCue(){
+ if(ch>4||!matchMedia('(max-width:650px)').matches)return;
+ const formula=document.getElementById('formula');
+ if(!formula)return;
+ const needed=formula.scrollWidth>formula.clientWidth+8;
+ let cue=formula.parentElement?.querySelector(':scope > .ss-equation-swipe-hint');
+ if(needed){
+  formula.setAttribute('tabindex','0');
+  formula.setAttribute('aria-label',pair('Scrollable equation, swipe sideways to read','좌우로 밀어 전체 수식 읽기'));
+  if(!cue){cue=document.createElement('p');cue.className='ss-equation-swipe-hint';formula.insertAdjacentElement('afterend',cue);}
+  const label=pair('↔ Swipe sideways to read the full equation','↔ 수식을 좌우로 밀어 끝까지 확인하세요');
+  if(cue.textContent!==label)cue.textContent=label;
+ }else if(cue){cue.remove();}
+}
 function refresh(){
  const index=activeIndex(),item=tasks[ch][index];
  if(!item)return;
  const [change,observe]=targets[ch].map(sel=>document.querySelector(sel));
  if(change)show(change,'action',item.slice(0,2));
  if(observe)show(observe,'observe',item.slice(2,4));
+ equationScrollCue();
 }
 const css=document.createElement('style');
 css.textContent='.ss-coach-note{margin:8px 0 12px;padding:8px 10px;border:1px solid var(--els-border,#b9cbd4);border-radius:8px;background:var(--els-surface-alt,rgba(134,158,172,.09));color:var(--els-ink,inherit);font-size:0.94em;line-height:1.55;overflow-wrap:anywhere}.ss-coach-note:last-child{margin-bottom:10px}@media(max-width:640px){.ss-coach-note{padding:8px 9px;line-height:1.6}}';
+css.textContent+='\n.ss-equation-swipe-hint{margin:5px 0 10px!important;color:var(--els-muted,#77909f)!important;font-size:11px!important;line-height:1.5!important;text-align:right!important;}';
 document.head.appendChild(css);
 let queued=false;
 function queue(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh()})}
