@@ -18,7 +18,7 @@ function activeIndex(){
 }
 const targets={
  1:['#controls','#plots'],2:['#labControls','.charts'],3:['#labControls','.charts'],4:['#labControls','.charts'],
- 5:['.controlgrid','.ss5-observe'],6:['.controls .control-grid','.charts'],7:['#controls','#plots'],8:['#controls','#plots']
+ 5:['.controlgrid','.plots'],6:['.controls .control-grid','.charts'],7:['#controls','#plots'],8:['#controls','#plots']
 };
 const language=()=>w.SSContentModel?.mode?.()||'mixed';
 const pair=(en,ko)=>w.SSContentModel?.pair(en,ko)||en+' · '+ko;
