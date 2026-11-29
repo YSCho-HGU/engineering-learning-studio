@@ -251,7 +251,7 @@
       "field": "title",
       "source": "Signal Operations · Add, Multiply, Differentiate",
       "en": "Signal Operations · Add, Multiply, Differentiate",
-      "ko": "신호 연산 · 덧셈, 곱셈, 미분"
+      "ko": "신호 연산 · 덧셈·곱셈·미분·적분"
     },
     {
       "chapter": 1,
@@ -748,7 +748,7 @@
       "field": "label",
       "source": "stage-by-stage",
       "en": "stage-by-stage",
-      "ko": "단계별 계산"
+      "ko": "단계별 시스템 응답"
     },
     {
       "chapter": 2,
@@ -1105,7 +1105,7 @@
       "field": "label",
       "source": "left/right limits",
       "en": "left/right limits",
-      "ko": "좌·우 극한"
+      "ko": "불연속점의 좌극한·우극한"
     },
     {
       "chapter": 3,
@@ -1196,7 +1196,7 @@
       "field": "label",
       "source": "first positive zero",
       "en": "first positive zero",
-      "ko": "첫 번째 양의 영점"
+      "ko": "첫 번째 양의 주파수 영점"
     },
     {
       "chapter": 4,
@@ -1910,7 +1910,7 @@
       "field": "title",
       "source": "DTFT Time Shift & Phase",
       "en": "DTFT Time Shift & Phase",
-      "ko": "DTFT 시간 이동과 위상"
+      "ko": "DTFT의 시간 이동과 위상 변화"
     },
     {
       "chapter": 6,
@@ -1931,7 +1931,7 @@
       "field": "title",
       "source": "Phasor Summation",
       "en": "Phasor Summation",
-      "ko": "페이저 합성"
+      "ko": "복소평면에서 페이저의 합"
     },
     {
       "chapter": 6,
@@ -2022,7 +2022,7 @@
       "field": "label",
       "source": "Hann",
       "en": "Hann",
-      "ko": "한 윈도"
+      "ko": "한 윈도(Hann)"
     },
     {
       "chapter": 6,
@@ -2274,7 +2274,7 @@
       "field": "short",
       "source": "Quantization",
       "en": "Quantization",
-      "ko": "양자화"
+      "ko": "진폭 양자화"
     },
     {
       "chapter": 7,
@@ -2427,7 +2427,7 @@
       "chapter": 8,
       "field": "short",
       "source": "Right / Left inverse",
-      "en": "Right / Left inverse",
+      "en": "Right- and Left-Sided Inverse Z-Transforms",
       "ko": "동일한 Z 변환식과 우측·좌측 수열"
     },
     {
@@ -2491,7 +2491,7 @@
       "field": "title",
       "source": "Annular ROC, two poles and two zeros",
       "en": "Annular ROC, two poles and two zeros",
-      "ko": "고리형 ROC · 극점 두 개와 영점 두 개"
+      "ko": "고리형 수렴영역(ROC) · 극점과 영점"
     },
     {
       "chapter": 8,
@@ -2715,7 +2715,7 @@
       "field": "label",
       "source": "Pole radius a",
       "en": "Pole radius a",
-      "ko": "극점 반경 a"
+      "ko": "극점 위치 a"
     },
     {
       "chapter": 8,
@@ -2785,7 +2785,7 @@
       "field": "label",
       "source": "Sensor noise level",
       "en": "Sensor noise level",
-      "ko": "센서 잡음 수준"
+      "ko": "센서 잡음의 크기"
     },
     {
       "chapter": 8,
