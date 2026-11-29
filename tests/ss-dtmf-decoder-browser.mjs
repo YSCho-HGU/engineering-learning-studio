@@ -93,13 +93,8 @@ for(const width of [1366,390]){
   assert(math?.total>=2&&math.errors===0&&math.missing===0,"DTMF KaTeX failed "+JSON.stringify(math));
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   assert(overflow<=8,"Horizontal overflow "+width+" : "+overflow);
-  if(width===1366){
-   await page.locator("#ss-presentation-toggle").click();
-   assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation Mode not enabled");
-   await page.keyboard.press("Escape");
-   assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation Esc failed");
-  }
-  assert(jsErrors.length===0,"JavaScript errors "+JSON.stringify(jsErrors));
+  // Presentation mode intentionally removed; preserve focus on lesson content.
+  if(width===1366)assert(await page.locator('#ss-presentation-toggle').count()===0,'Retired presentation toggle reappeared');  assert(jsErrors.length===0,"JavaScript errors "+JSON.stringify(jsErrors));
   await page.screenshot({path:"tests/screenshots/dtmf-"+width+".png",fullPage:true});
   console.log("PASS DTMF FFT lesson",width+"px","48 numerical checks, mystery and sequence, language and theme");
  }catch(e){failures.push(width+": "+(e.stack||e.message||e))}
