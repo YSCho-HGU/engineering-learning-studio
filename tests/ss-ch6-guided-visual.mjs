@@ -77,6 +77,28 @@ for(const conf of configurations){
    for(const [k,value] of Object.entries(e))assert.equal(v[k],value,"step "+step+" "+k);
    assert(a.docWidth<=conf.width+8,"horizontal overflow: "+a.docWidth);
    assert.equal(a.notes,2,"graph captions");
+   const reading=await page.evaluate(()=>{
+     const displayed=selector=>{
+       const el=document.querySelector(selector);
+       return !!el&&getComputedStyle(el).display!=="none"&&el.getBoundingClientRect().height>0;
+     };
+     return {
+       guide:displayed("#ss6-guided-root"),
+       observe:displayed("#ss6-guided-check .ss6-gl-target"),
+       predict:displayed(".ss6-step-predict"),
+       derivation:!!document.getElementById("derivationPanel"),
+       graphTitles:document.querySelectorAll(".figure h3").length,
+       legacyStepNav:displayed(".ss6-step-nav"),
+       nativeInstruction:displayed(".ss6-compact-instruction"),
+       readingCue:displayed("#ss6-reading-cue"),
+       frequencyNote:displayed("#frequency-learning-note"),
+       graphDescription:displayed(".figure > p:not(.ss6-gl-visual-note)"),
+       duplicateQuestion:displayed(".body-col > .question"),
+       focusNote:displayed(".ss6-gl-visual-note")
+     };
+   });
+   assert(reading.guide&&reading.observe&&reading.predict&&reading.derivation&&reading.graphTitles>=2,"essential explanation hierarchy "+JSON.stringify(reading));
+   assert(!reading.legacyStepNav&&!reading.nativeInstruction&&!reading.readingCue&&!reading.frequencyNote&&!reading.graphDescription&&!reading.duplicateQuestion&&!reading.focusNote,"duplicate guidance suppressed "+JSON.stringify(reading));
    assert.equal(a.overlays,0,"no full-surface SVG layers may cover graphs");
    assert(a.markers>=4,"highlight marker-only overlay");
    assert(a.plotHealth.every(h=>h.opaque>500&&h.tones>5&&h.nonGray>100),"native graph must contain waveform and axes "+JSON.stringify(a.plotHealth));
@@ -129,6 +151,11 @@ for(const conf of configurations){
   assert.equal(free.overlays,0,"free mode retains no SVG overlays");
   assert.equal(free.markers,0,"free mode removes focus markers");
   assert(await page.locator("#wrap_mode").isVisible(),"native mode selector available in free mode");
+  const exploreReading=await page.evaluate(()=>{
+   const isVisible=selector=>{const e=document.querySelector(selector);return !!e&&getComputedStyle(e).display!=="none"&&e.getBoundingClientRect().height>0;};
+   return {instruction:isVisible(".ss6-compact-instruction"),graphCue:isVisible("#ss6-reading-cue"),nativeQuestion:isVisible(".body-col > .question")};
+  });
+  assert(exploreReading.instruction&&exploreReading.graphCue,"native contextual guidance restored in Free Exploration "+JSON.stringify(exploreReading));
   await page.screenshot({path:"qa/ch6-guided-visual/"+conf.name+".png",fullPage:true,animations:"disabled"});
   assert.equal(errors.length,0,"JavaScript errors "+JSON.stringify(errors));
   report.push({device:conf.name,passed:true,results:testResults});
