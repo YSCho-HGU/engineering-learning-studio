@@ -3,6 +3,7 @@ import fs from 'node:fs';
 const base='http://127.0.0.1:8765';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const diagnostics=[];
+const layoutIssues=[];
 fs.mkdirSync('qa-visual-detail',{recursive:true});
 for(let ch=1;ch<=8;ch++){
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
@@ -17,6 +18,11 @@ for(let ch=1;ch<=8;ch++){
   return {rects,math,scrollHeight:document.documentElement.scrollHeight,scrollWidth:document.documentElement.scrollWidth};
  });
  diagnostics.push({chapter:ch,...state});
+ const header=state.rects.header;
+ const main=state.rects.main||state.rects['.main'];
+ if(main&&main.top>480)layoutIssues.push({chapter:ch,type:'main-below-first-screen',top:main.top});
+ if(main&&header&&main.top<header.bottom-3)layoutIssues.push({chapter:ch,type:'header-overlaps-main',headerBottom:header.bottom,mainTop:main.top});
+ if(ch>=5&&ch<=6&&main&&main.top>280)layoutIssues.push({chapter:ch,type:'sidebar-pushes-down-main',top:main.top});
  await page.screenshot({path:'qa-visual-detail/ch'+ch+'-top.png'});
  const target=await page.locator(ch<=4?'#controls, #labControls':ch<=6?'.controlgrid, .control-grid':'#controls').first();
  if(await target.count()){await target.scrollIntoViewIfNeeded();await page.waitForTimeout(160);await page.screenshot({path:'qa-visual-detail/ch'+ch+'-controls.png'});}
@@ -26,4 +32,6 @@ for(let ch=1;ch<=8;ch++){
 }
 await browser.close();
 fs.writeFileSync('ss-visual-layout.json',JSON.stringify(diagnostics,null,2));
+console.log('Mobile layout issues: '+JSON.stringify(layoutIssues));
+if(layoutIssues.length)process.exitCode=1;
 console.log(JSON.stringify(diagnostics.map(d=>({chapter:d.chapter,main:d.rects['main']||d.rects['.main']||d.rects['.ss8-main'],experiment:d.rects['.experiment'],mathOverflows:d.math.length,scrollHeight:d.scrollHeight})),null,2));
