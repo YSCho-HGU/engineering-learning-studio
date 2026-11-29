@@ -5,6 +5,7 @@ on:
       - 'signals-systems/chapter[1-8].html'
       - 'signals-systems/assets/ss-guided-learning-prompts.js'
       - 'signals-systems/assets/ss-guided-lab-controller.js'
+      - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
       - 'signals-systems/assets/ss-content-model.js'
       - 'tests/ss-browser-e2e.mjs'
       - '.github/workflows/ss-browser-e2e.yml'
