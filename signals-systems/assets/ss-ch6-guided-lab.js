@@ -49,6 +49,7 @@ function paint(){
  '<p class="ss6-gl-free">'+local("Adjust any slider and compare the same original graphs. Returning to Guided Lab does not erase your settings until you apply an experiment.","기존 슬라이더를 자유롭게 조절하여 그래프를 비교하세요. 따라 하기로 돌아와도 실험값 적용 전까지 현재 설정은 유지됩니다.")+'</p>');
  document.querySelectorAll("#wrap_fs,#wrap_f,#wrap_ns,#plot0,#plot1").forEach(el=>el.classList.toggle("ss6-gl-focus",guided));
  paintNearGraphs();
+ window.SS6GuidedLab?.refreshPlots?.();
 }
 
 function paintNearGraphs(){
@@ -68,6 +69,90 @@ function nearScroll(target){
  if(!el)return;
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
  el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+}
+/* Draw focus rings in the same CSS-pixel plot coordinates as chapter6 drawChart().
+   No canvas width/height changes, new ResizeObserver, animation loop, or plot-data edits. */
+function annotate(values){
+ const top=document.getElementById("plot0"),bottom=document.getElementById("plot1");
+ if(!top||!bottom)return;
+ const guided=mode==="guided",N=Number(values.ns),fs=Number(values.fs),f=Number(values.f);
+ const descriptions=[
+  ["Matching sample dots","같은 샘플 점"],
+  ["Between-sample curves","샘플 사이 파형"],
+  ["Visible N samples","관측 샘플 N개"],
+  ["Spectrum repeats after 2π","2π 간격의 스펙트럼 반복"]
+ ];
+ for(const [i,canvas] of [top,bottom].entries()){
+  const fig=canvas.closest(".figure"),old=fig?.querySelector(".ss6-gl-visual-note");
+  if(!guided){old?.remove();continue;}
+  let note=old;
+  if(!note&&fig){note=document.createElement("p");note.className="ss6-gl-visual-note";note.setAttribute("role","note");(fig.querySelector(".legend")||canvas).insertAdjacentElement("afterend",note);}
+  if(note){
+   const msg=index===0?(i===0?descriptions[0]:["Finite-record DTFT","유한 길이 DTFT"]):
+    index===1?(i===0?descriptions[1]:["Same 2π-periodic spectrum","2π 주기 스펙트럼"]):
+    index===2?(i===0?descriptions[2]:["N changes spectral shape","N에 따른 스펙트럼 변화"]):
+    (i===0?["Digital samples stay equally spaced","샘플 간격 유지"]:descriptions[3]);
+   note.textContent=local("Focus: "+msg[0],"관찰 지점: "+msg[1]);
+  }
+ }
+ if(!guided)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ const render=(cv,fn)=>{
+  const rect=cv.getBoundingClientRect(),w=Math.max(200,rect.width),h=Math.max(200,rect.height);
+  if(!w||!h)return;
+  const ctx=cv.getContext("2d");if(!ctx)return;
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);
+  const pad={l:77,r:19,t:25,b:56},W=w-pad.l-pad.r,H=h-pad.t-pad.b;
+  if(W<=0||H<=0){ctx.restore();return;}
+  const X=(v,min,max)=>pad.l+(v-min)/(max-min)*W;
+  const Y=(v,min,max)=>pad.t+(max-v)/(max-min)*H;
+  const ring=(x,y,r=8)=>{
+   if(!Number.isFinite(x)||!Number.isFinite(y))return;
+   ctx.beginPath();ctx.arc(x,y,r+2,0,2*Math.PI);
+   ctx.strokeStyle="rgba(18,30,37,.9)";ctx.lineWidth=5;ctx.stroke();
+   ctx.beginPath();ctx.arc(x,y,r+2,0,2*Math.PI);
+   ctx.strokeStyle="#ffcb59";ctx.lineWidth=3;ctx.stroke();
+  };
+  const band=(x0,x1)=>{
+   ctx.fillStyle="rgba(250,186,64,.10)";
+   ctx.fillRect(x0,pad.t,Math.max(2,x1-x0),H);
+   ctx.save();ctx.setLineDash([5,4]);ctx.lineWidth=2;ctx.strokeStyle="#dfa329";
+   ctx.strokeRect(x0+1,pad.t+1,Math.max(2,x1-x0)-2,H-2);ctx.restore();
+  };
+  const segment=(x0,x1,y)=>{
+   ctx.strokeStyle="rgba(18,30,37,.92)";ctx.lineWidth=5;
+   ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+   ctx.strokeStyle="#ffcb59";ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);
+   ctx.moveTo(x0,y-6);ctx.lineTo(x0,y+6);ctx.moveTo(x1,y-6);ctx.lineTo(x1,y+6);ctx.stroke();
+  };
+  fn({X,Y,ring,band,segment,pad,W,H});
+  ctx.restore();
+ };
+ const sample=(n)=>Math.cos(2*Math.PI*f*n/fs);
+ const spectral=(omegaPi)=>{
+  let re=0,im=0;
+  for(let n=0;n<N;n++){const x=sample(n),a=Math.PI*omegaPi*n;re+=x*Math.cos(a);im-=x*Math.sin(a);}
+  return Math.hypot(re,im)/N;
+ };
+ render(top,({X,Y,ring,band,segment,pad})=>{
+  const pt=n=>ring(X(n,0,N-1),Y(sample(n),-1.15,1.15),7);
+  if(index===0){[2,5,8].filter(n=>n<N).forEach(pt);}
+  if(index===1){
+   band(X(0.18,0,N-1),X(0.82,0,N-1));
+   [1,2,3].forEach(pt);
+  }
+  if(index===2){
+   segment(X(0,0,N-1),X(N-1,0,N-1),pad.t+7);
+   [0,Math.floor((N-1)/2),N-1].forEach(pt);
+  }
+  if(index===3){[0,2,4].forEach(pt);}
+ });
+ render(bottom,({X,Y,ring,band})=>{
+  const mark=omegaPi=>ring(X(omegaPi,-2,2),Y(spectral(omegaPi),0,1.08),9);
+  if(index===2){mark(-2*f/fs);mark(2*f/fs);}
+  if(index===3){mark(-1.5);mark(.5);}
+ });
 }
 function mount(){
  const root=document.getElementById("ss6-guided-root");
@@ -96,6 +181,6 @@ document.addEventListener("click",e=>{
  if(action==="next"){index=(index+1)%experiments.length;revealed=false;apply();}
 });
 document.addEventListener("els-language-change",()=>{if(document.getElementById("ss6-guided-root"))paint();});
-window.SS6GuidedLab={mount,inspect:()=>({mode,index,values:vals(),matches:matches()})};
+window.SS6GuidedLab={mount,annotate,inspect:()=>({mode,index,values:vals(),matches:matches()})};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
