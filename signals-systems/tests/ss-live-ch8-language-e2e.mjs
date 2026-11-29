@@ -58,7 +58,7 @@ try{
       assert.ok(!/\b(?:LEARNING EXPERIMENTS|Inverse|Signals|Frequency Response|Sensor Smoothing|Two-Sided)\b/i.test(result.sidebar+result.menu),'Korean navigation contains untranslated English words');
      }
      assert.ok(result.scrollWidth<=result.viewport+6,'Horizontal viewport overflow');
-     if(lab===2&&lang==='mixed')assert.ok(result.enText.includes('One algebraic expression for H(z)'),'Live Chapter 8.2 uses stale mixed fragments');
+     if(lab===2&&lang==='mixed')assert.ok(result.enText.includes('One algebraic expression')&&!/[가-힣]/u.test(result.enText),'Chapter 8.2 English is mixed or missing: '+JSON.stringify(result.enText.slice(0,180)));
      if(lab===2)await page.screenshot({path:out+'/chapter8-2-'+lang+'-'+width+'.png',fullPage:true});
      passed.push({width,lang,lab});
     }
