@@ -23,6 +23,7 @@ const allowed=new Set(baseline.findings.map(x=>JSON.stringify(x)));
 const legacy=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-unpaired-authoring-baseline.json'),'utf8'));
 const legacySet=new Set(legacy.items.map(x=>JSON.stringify(x)));
 const unpairedRe=/\b(title|label|desc|subtitle|short|caption|tooltip)\s*:\s*'((?:\\.|[^'\\])*)'/g;
+const doubleQuotedRe=/\b(title|label|desc|subtitle|short|caption|tooltip)\s*:\s*"((?:\\.|[^"\\])*)"/g;
 const authoredRe=/\b(title|label|desc|subtitle|short|caption|tooltip)\s*:\s*\{\s*en:\s*'((?:\\.|[^'\\])*)'\s*,\s*ko:\s*'((?:\\.|[^'\\])*)'\s*\}/g;
 const mappedPairs=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-legacy-translation-pairs.json'),'utf8')).entries;
 const missingConvertedPairs=[];
@@ -56,6 +57,9 @@ for(let ch=1;ch<=8;ch++){
  for(const m of html.matchAll(unpairedRe)){
   const candidate={chapter:ch,field:m[1],value:m[2]};
   if(candidate.value.trim()&&!legacySet.has(JSON.stringify(candidate)))newUnpaired.push(candidate);
+ }
+ for(const m of html.matchAll(doubleQuotedRe)){
+  if(m[2].trim())newUnpaired.push({chapter:ch,field:m[1],value:m[2]});
  }
  for(const m of html.matchAll(authoredRe)){
   if(!m[2].trim()||!m[3].trim()||/[가-힣]/.test(m[2])||!/[가-힣]/.test(m[3])){
