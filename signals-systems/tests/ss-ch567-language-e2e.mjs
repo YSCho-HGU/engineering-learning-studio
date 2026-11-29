@@ -1,4 +1,4 @@
-/* Public deployed Studio Ch5-7 authored language QA; no legacy repository references. */
+/* Public deployed Studio Ch5-7 (final math-step verification) authored language QA; no legacy repository references. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
