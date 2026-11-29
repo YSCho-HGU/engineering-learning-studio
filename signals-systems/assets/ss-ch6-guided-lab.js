@@ -78,29 +78,24 @@ function paint(){
  window.SS6GuidedLab?.refreshPlots?.();
  requestAnimationFrame(()=>{if(document.getElementById("ss6-guided-root"))annotate(vals());});
 }
-/* Nonintrusive SVG highlights. Coordinate domains follow the current native
-   6.1 mode: CT 0..200 ms + DT n=0..20, or alias mode n=0..N-1 + DTFT. */
+/* Marker-only HTML overlay: never cover the underlying native Canvas with an
+   SVG-sized surface. This preserves all waveforms, axes, grids and hover events. */
 function annotate(values){
  const canvases=[document.getElementById("plot0"),document.getElementById("plot1")];
  if(canvases.some(c=>!c))return;
- const fs=Number(values.fs),f=Number(values.f),modeValue=String(values.mode||"frequency");
- const count=modeValue==="alias"?Number(values.ns):21;
- if(![fs,f,count].every(Number.isFinite)||fs<=0||count<2)return;
- const guided=mode==="guided",NS="http://www.w3.org/2000/svg";
- const labelModes=[
-  [["CT sampling points","CT 샘플링 시점"],["First 21 DT samples","처음 21개 DT 샘플"]],
-  [["CT oscillations","CT 진동"],["Digital oscillations","DT 진동"]],
-  [["Denser sampling instants","조밀해진 샘플링 시점"],["Changed x[n]","변경된 x[n]"]],
-  [["Identical analog samples","동일한 아날로그 샘플"],["DTFT 2π periodicity","DTFT 2π 주기성"]]
+ const fs=Number(values.fs),f=Number(values.f),nativeMode=String(values.mode||"frequency");
+ const N=nativeMode==="alias"?Number(values.ns):21;
+ if(![fs,f,N].every(Number.isFinite)||fs<=0||N<2)return;
+ const guided=mode==="guided";
+ const captions=[
+  [["Sampling instants","샘플링 시점"],["DT sample values","DT 샘플값"]],
+  [["Faster CT oscillation","빠른 CT 진동"],["Digital oscillation","디지털 진동"]],
+  [["New sampling instants","달라진 샘플링 시점"],["New x[n] values","달라진 x[n] 값"]],
+  [["Shared sample values","공통 샘플값"],["2π DTFT repetition","DTFT 2π 반복"]]
  ];
- const create=(tag,attrs,parent)=>{
-  const el=document.createElementNS(NS,tag);
-  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
-  parent.appendChild(el);return el;
- };
  for(const [plot,canvas] of canvases.entries()){
   const figure=canvas.closest(".figure");if(!figure)continue;
-  figure.querySelector(".ss6-gl-svg-overlay")?.remove();
+  figure.querySelectorAll(".ss6-gl-focus-ring,.ss6-gl-svg-overlay").forEach(e=>e.remove());
   let caption=figure.querySelector(".ss6-gl-visual-note");
   if(!guided){caption?.remove();continue;}
   if(!caption){
@@ -108,54 +103,44 @@ function annotate(values){
    caption.setAttribute("role","note");
    (figure.querySelector(".legend")||canvas).insertAdjacentElement("afterend",caption);
   }
-  caption.textContent=local("Focus: "+labelModes[index][plot][0],"관찰 지점: "+labelModes[index][plot][1]);
-  const rect=canvas.getBoundingClientRect(),fr=figure.getBoundingClientRect(),w=rect.width,h=rect.height;
-  if(w<200||h<150)continue;
-  const svg=create("svg",{class:"ss6-gl-svg-overlay",viewBox:"0 0 "+w+" "+h,"aria-hidden":"true"},figure);
-  svg.style.left=rect.left-fr.left+"px";svg.style.top=rect.top-fr.top+"px";
-  svg.style.width=w+"px";svg.style.height=h+"px";
-  const measured=svg.getBoundingClientRect();
-  svg.style.left=rect.left-fr.left+rect.left-measured.left+"px";
-  svg.style.top=rect.top-fr.top+rect.top-measured.top+"px";
-  const l=77,t=25,W=w-96,H=h-81;
+  caption.textContent=local("Focus: "+captions[index][plot][0],"관찰 지점: "+captions[index][plot][1]);
+  const cr=canvas.getBoundingClientRect(),fr=figure.getBoundingClientRect();
+  const w=cr.width,h=cr.height,W=w-96,H=h-81;
   if(W<=0||H<=0)continue;
-  const x=(v,min,max)=>l+(v-min)/(max-min)*W;
-  const y=v=>t+(1.15-v)/2.3*H;
-  const ring=(px,py,r=9)=>{
+  const x=(value,min,max)=>77+(value-min)/(max-min)*W;
+  const y=value=>25+(1.15-value)/2.3*H;
+  const addRing=(px,py)=>{
    if(!Number.isFinite(px)||!Number.isFinite(py))return;
-   create("circle",{cx:px,cy:py,r,fill:"none",stroke:"#151e25","stroke-width":5},svg);
-   create("circle",{cx:px,cy:py,r,fill:"none",stroke:"#ffcb59","stroke-width":3},svg);
+   const mark=document.createElement("span");
+   mark.className="ss6-gl-focus-ring";
+   mark.setAttribute("aria-hidden","true");
+   mark.style.left=(cr.left-fr.left+px)+"px";
+   mark.style.top=(cr.top-fr.top+py)+"px";
+   figure.appendChild(mark);
   };
   const sample=n=>Math.cos(2*Math.PI*f*n/fs);
-  if(modeValue!=="alias"){
-   if(plot===0){
-    for(const n of [2,5,8]){
-     if(n<=Math.floor(.2*fs))ring(x(1000*n/fs,0,200),y(sample(n)),8);
-    }
-   }else{
-    for(const n of [2,5,8])ring(x(n,0,20),y(sample(n)),8);
+  if(nativeMode!=="alias"){
+   for(const n of [2,5,8]){
+    if(plot===0&&n<=Math.floor(.2*fs))addRing(x(1000*n/fs,0,200),y(sample(n)));
+    if(plot===1)addRing(x(n,0,20),y(sample(n)));
    }
-   continue;
-  }
-  if(plot===0){
-   for(const n of [2,5,8].filter(n=>n<count))ring(x(n,0,count-1),y(sample(n)),9);
+  }else if(plot===0){
+   for(const n of [2,5,8].filter(n=>n<N))addRing(x(n,0,N-1),y(sample(n)));
   }else{
-   const magnitude=omegaPi=>{
+   const mag=q=>{
     let re=0,im=0;
-    for(let n=0;n<count;n++){
-     const angle=Math.PI*omegaPi*n,value=sample(n);
-     re+=value*Math.cos(angle);im-=value*Math.sin(angle);
+    for(let n=0;n<N;n++){
+     const angle=Math.PI*q*n,v=sample(n);
+     re+=v*Math.cos(angle);im-=v*Math.sin(angle);
     }
-    return Math.hypot(re,im)/count;
+    return Math.hypot(re,im)/N;
    };
    for(const q of [-1.2,.8]){
-    const v=magnitude(q);
-    ring(x(q,-2,2),t+(1.08-v)/1.08*H,10);
+    addRing(x(q,-2,2),25+(1.08-mag(q))/1.08*H);
    }
   }
  }
 }
-
 function mount(){
  const root=document.getElementById("ss6-guided-root");
  if(!root)return;
