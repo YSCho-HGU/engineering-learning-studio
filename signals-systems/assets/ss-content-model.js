@@ -24,7 +24,7 @@
   // Explicit language pairs are already localized by pair().
   // Do not pass their Mixed presentation back through fragment translation.
   if(m==='mixed'&&source.includes(' · ')){
-   const delimiter=source.lastIndexOf(' · ');
+   const delimiter=source.indexOf(' · ');
    const left=source.slice(0,delimiter),right=source.slice(delimiter+3);
    if(left.trim()&&!korean.test(left)&&korean.test(right))return source;
   }
