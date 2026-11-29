@@ -21,13 +21,14 @@ async function hasYellowRing(page,x,y,which){
  return page.evaluate(({x,y,which})=>{
   const c=document.getElementById(which),d=c.getContext("2d");
   const rect=c.getBoundingClientRect(),sx=c.width/rect.width,sy=c.height/rect.height;
-  const xx=Math.round(x*sx),yy=Math.round(y*sy),r=17;
+  const xx=Math.round(x*sx),yy=Math.round(y*sy),r=Math.ceil(17*Math.max(sx,sy));
+  const left=Math.max(0,xx-r),top=Math.max(0,yy-r);
+  const width=Math.max(1,Math.min(c.width,xx+r)-left),height=Math.max(1,Math.min(c.height,yy+r)-top);
+  const pixels=d.getImageData(left,top,width,height).data;
   let hits=0;
-  for(let px=Math.max(0,xx-r);px<Math.min(c.width,xx+r);px++){
-   for(let py=Math.max(0,yy-r);py<Math.min(c.height,yy+r);py++){
-    const [R,G,B,A]=d.getImageData(px,py,1,1).data;
-    if(A>150&&R>230&&G>160&&B>55&&B<160&&R>G)hits++;
-   }
+  for(let i=0;i<pixels.length;i+=4){
+   const R=pixels[i],G=pixels[i+1],B=pixels[i+2],A=pixels[i+3];
+   if(A>150&&R>230&&G>160&&B>55&&B<160&&R>G)hits++;
   }
   return hits;
  },{x,y,which});
