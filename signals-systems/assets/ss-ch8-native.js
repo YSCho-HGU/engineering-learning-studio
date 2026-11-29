@@ -16,15 +16,16 @@ function updateProgress(){
 /* Predict is a learning introduction, not a fixed-length prompt.
    Keep Background and Prediction separate from the 2/3 experiment row. */
 const PREDICT=[
- {background:'A discrete exponential x[n]=aⁿu[n] may decay or grow as n increases. The Z-transform weights each sample by z⁻ⁿ. Convergence restricts which complex z are allowed; this set is the ROC. 감쇠와 발산, 그리고 단위원의 포함 여부를 먼저 연결해 보세요.',prompt:'a를 1보다 작게/크게 바꾸면 시간수열과 ROC는 어떻게 변할까요? 단위원이 ROC 안에 있는 경우는 언제일까요?'},
- {background:'For an LTI system, H(z)=1/(1−az⁻¹) alone does not uniquely specify the impulse response h[n]. Its ROC is essential. 같은 대수식 H(z)와 pole z=a라도 바깥쪽 ROC는 인과적 h[n], 안쪽 ROC는 비인과적 h[n]을 뜻합니다. 여기서는 a=0.8로 고정하고 오른쪽 또는 왼쪽 수열을 먼저 선택합니다. 그 수열의 합 범위, 기하급수 전개, H(z)와 ROC가 어떻게 도출되는지 오른쪽에서 비교하세요.',prompt:'같은 H(z)를 갖는 두 임펄스응답이 왜 서로 다른 n 영역에 나타날까요? 각 수열의 합 범위는 무엇인가요? 왜 서로 다른 수열로부터 동일한 H(z)가 나오지만 ROC는 다른가요?'},
- {background:'Two-sided sequences add a right-sided contribution and a left-sided contribution. Each component has its own convergence region, so the result converges where the regions overlap. 합의 Z-transform에서 pole·zero와 실제 ROC를 구분합니다.',prompt:'a<1<b일 때 aⁿu[n]−bⁿu[−n−1]은 어디에서 수렴할까요? 왜 ROC가 고리형이 되며 단위원은 포함될까요?'},
- {background:'Inverse Z-transform is an actual calculation: factor the denominator, determine the partial-fraction coefficients, and then use the given ROC to choose each term’s time direction. 두 pole a<b인 X(z)=1/[(1−az⁻¹)(1−bz⁻¹)]을 사용합니다. 주어진 2차 유리식의 역변환은 먼저 X(z)를 1차 분모를 가진 항들의 합으로 분해한 뒤, 각 1차항에 Z-transform pair와 ROC를 적용해 시간수열을 복원합니다. 계수는 암기할 필요가 없습니다. 1=A(1−bz⁻¹)+B(1−az⁻¹)로 통분하고 상수항과 z⁻¹항의 계수를 비교하여 A+B=1, bA+aB=0을 얻습니다. 이어서 B=1−A를 대입하면 (b−a)A=−a이므로 A=−a/(b−a), B=b/(b−a)입니다.',math:String.raw`\begin{aligned}X(z)&=\frac{1}{(1-az^{-1})(1-bz^{-1})}\\[5pt]&=\frac{A}{1-az^{-1}}+\frac{B}{1-bz^{-1}}\\[5pt]1&=A(1-bz^{-1})+B(1-az^{-1})\\A+B&=1,\quad bA+aB=0\\A&=-\frac{a}{b-a},\quad B=\frac{b}{b-a}\end{aligned}`,prompt:'같은 X(z)에서 ROC를 외부·고리형·내부로 바꿀 때 두 항의 우측/좌측 방향은 어떻게 바뀔까요? 최종 x[n]의 부호도 예측하세요.'},
- {background:'The causal one-pole smoother has H(z)=(1−a)/(1−az⁻¹). Moving the pole toward +1 makes the impulse-response tail longer and changes the unit-circle frequency response. Pole 위치는 시간적 기억과 주파수 선택성에 동시에 영향을 줍니다.',prompt:'a가 커질수록 h[n]의 감소 속도와 고주파 응답은 어떻게 변할까요?'},
- {background:'An N-point moving average computes y[n]=(1/N)Σₖ₌₀ᴺ⁻¹x[n−k]. For a sinusoidal input, averaging N delayed phasors may cancel exactly. 이때 H(eʲΩ)=0이고 같은 지점 z=eʲΩ는 Z-plane의 zero입니다. 본 실험의 입력 정현파는 모든 정수 n에서 존재하므로 정상상태 응답을 봅니다.',prompt:'N=4이고 Ω=π/2라면 네 표본의 평균이 왜 0이 될까요? 시간 파형의 출력, |H(eʲΩ)| notch, 단위원 zero가 어떻게 연결될까요?'},
- {background:'BIBO stability is not decided solely by whether a system is causal. For LTI systems it requires the absolute impulse-response sum Σ|h[n]| to be finite. Partial sums S(M) show how that series behaves as M grows. 우측수열과 좌측수열의 수렴 조건을 pole 및 ROC와 연결합니다.',prompt:'a=0.8과 a=1.2 각각에서 causal/anti-causal 중 어떤 쪽의 S(M)이 유한한 값으로 수렴할까요? M을 늘리면서 확인하세요.'},
- {background:'A sensor smoother implements y[n]=ay[n−1]+(1−a)x[n], where x[n] is a noisy measured signal. The z⁻¹ term is an actual one-sample state delay. a controls both noise reduction and response delay. 실습에서는 n=12에서 실제 환경 값이 변하도록 구성한 모의 센서 데이터를 사용합니다.',prompt:'a=0.9와 a=0.3의 계단응답과 고주파 억제 성능을 비교하면 어떤 차이가 나타날까요?'}
+ {en:"A discrete exponential x[n] = aⁿu[n] decays when |a| < 1 and grows when |a| > 1. The Z-transform weights samples by z⁻ⁿ. Its region of convergence (ROC) contains values of z for which the infinite sum converges.",ko:"이산시간 지수신호 x[n] = aⁿu[n]은 |a| < 1이면 감쇠하고 |a| > 1이면 증가합니다. Z 변환은 각 표본에 z⁻ⁿ을 곱하여 합산하며, 무한급수가 수렴하는 z의 영역을 ROC라고 합니다.",qen:"As a changes, how do the sequence and ROC change? Under what condition does the ROC include the unit circle?",qko:"a의 크기가 변하면 수열과 ROC는 어떻게 달라질까요? ROC가 단위원을 포함하는 조건은 무엇일까요?"},
+ {en:"One algebraic expression for H(z) can correspond to different impulse responses. Here a = 0.8 is fixed. A right-sided h[n] has ROC |z| > 0.8; a left-sided h[n] has ROC |z| < 0.8. Select each sequence and compare its summation limits, geometric-series expansion, and ROC.",ko:"동일한 대수식 H(z)라도 ROC에 따라 서로 다른 임펄스 응답을 나타낼 수 있습니다. 여기서는 a = 0.8로 고정합니다. 오른쪽 수열 h[n]의 ROC는 |z| > 0.8이고 왼쪽 수열의 ROC는 |z| < 0.8입니다. 두 수열을 각각 선택하여 합산 범위, 기하급수 전개, ROC를 비교하세요.",qen:"Why can two different impulse responses have the same algebraic H(z)? How do their summation limits and ROCs differ?",qko:"서로 다른 두 임펄스 응답이 어떻게 같은 대수식 H(z)를 가질 수 있을까요? 합산 범위와 ROC는 어떻게 다른가요?"},
+ {en:"A two-sided sequence contains both right-sided and left-sided terms. Its Z-transform converges only where the two component ROCs overlap. The intersection can form an annulus between two poles.",ko:"양쪽 수열은 오른쪽 수열과 왼쪽 수열의 합으로 구성됩니다. 전체 Z 변환은 두 수열의 ROC가 겹치는 영역에서만 수렴하며, 그 교집합은 두 극점 사이의 고리 영역이 될 수 있습니다.",qen:"For 0 < a < 1 < b, what is the ROC of aⁿu[n] − bⁿu[−n−1]? Does it contain the unit circle?",qko:"0 < a < 1 < b일 때 aⁿu[n] − bⁿu[−n−1]의 ROC는 무엇인가요? 단위원을 포함하나요?"},
+ {en:"To compute an inverse Z-transform, first factor the rational expression and find the partial-fraction coefficients. Then use the given ROC to choose a right-sided or left-sided inverse for each term. Determine A and B by equating the constant and z⁻¹ coefficients; do not memorize them.",ko:"역 Z 변환은 먼저 유리식을 인수분해하고 부분분수 계수를 구한 다음, 주어진 ROC에 따라 각 항의 오른쪽 또는 왼쪽 수열을 결정합니다. 상수항과 z⁻¹의 계수를 비교하여 A와 B를 직접 구해 보세요.",qen:"How do the two inverse-sequence directions change when the ROC moves from the exterior to an annulus and then to the interior?",qko:"ROC를 바깥쪽에서 고리형, 안쪽으로 바꾸면 두 부분분수항의 시간방향은 각각 어떻게 바뀌나요?",math:String.raw`\begin{aligned}X(z)&=\frac{1}{(1-az^{-1})(1-bz^{-1})}\\[5pt]&=\frac{A}{1-az^{-1}}+\frac{B}{1-bz^{-1}}\\[5pt]1&=A(1-bz^{-1})+B(1-az^{-1})\\A+B&=1,\quad bA+aB=0\\A&=-\frac{a}{b-a},\quad B=\frac{b}{b-a}\end{aligned}`},
+ {en:"A causal first-order smoother has H(z) = (1−a)/(1−az⁻¹). For 0 < a < 1, increasing a makes its impulse response decay more slowly and changes the frequency response on the unit circle.",ko:"인과적 1차 평활 필터의 전달함수는 H(z) = (1−a)/(1−az⁻¹)입니다. 0 < a < 1에서 a가 증가하면 임펄스 응답의 감쇠가 느려지고 단위원에서의 주파수 응답도 달라집니다.",qen:"When a increases, what happens to the duration of h[n] and the attenuation of high frequencies?",qko:"a가 커지면 h[n]의 지속시간과 고주파 감쇠는 어떻게 변할까요?"},
+ {en:"An N-point moving average adds N delayed input samples with equal weights. At certain digital frequencies, the corresponding phasors cancel, giving H(eʲΩ) = 0. These frequencies correspond to zeros on the unit circle.",ko:"N점 이동평균 필터는 N개의 지연된 입력 표본을 같은 가중치로 더합니다. 특정 디지털 주파수에서는 페이저 합이 0이 되어 H(eʲΩ) = 0이 되며, 해당 주파수는 단위원 위의 영점에 대응합니다.",qen:"For N = 4 and Ω = π/2, why do the four phasors cancel? Relate the output waveform, frequency-response notch, and unit-circle zero.",qko:"N = 4, Ω = π/2에서 네 페이저의 합이 왜 0이 될까요? 출력 파형, 주파수 응답의 notch, 단위원 영점을 연결해 보세요."},
+ {en:"For an LTI system, BIBO stability requires the absolute sum Σ|h[n]| to converge. A causal impulse response is not necessarily stable. Examine how the partial sum S(M) changes with M and how its behavior relates to the ROC.",ko:"LTI 시스템의 BIBO 안정성을 위해서는 절대합 Σ|h[n]|이 수렴해야 합니다. 인과적 임펄스 응답이라고 해서 반드시 안정적인 것은 아닙니다. M이 증가할 때 부분합 S(M)이 어떻게 달라지는지, ROC와 어떻게 연결되는지 확인하세요.",qen:"For a = 0.8 and a = 1.2, which of the causal or anti-causal sequences has a convergent absolute sum? Verify using increasing M.",qko:"a = 0.8과 a = 1.2에서 인과·비인과 수열 중 절대합이 수렴하는 것은 무엇인가요? M을 증가시키며 확인하세요."},
+ {en:"A digital sensor smoother uses y[n] = ay[n−1] + (1−a)x[n]. The delay y[n−1] represents the stored state from the previous sample. Changing a trades faster tracking for greater noise suppression. The simulated sensor signal changes level at n = 12.",ko:"디지털 센서 평활 필터는 y[n] = ay[n−1] + (1−a)x[n]을 사용합니다. y[n−1]은 직전 표본의 저장된 상태를 뜻합니다. a를 변경하면 변화 추적 속도와 잡음 억제 성능 사이의 관계를 확인할 수 있습니다. 모의 센서 신호는 n = 12에서 값이 변합니다.",qen:"Compare a = 0.9 with a = 0.3. Which one better suppresses high-frequency noise, and which one responds faster to the step?",qko:"a = 0.9와 a = 0.3을 비교하면 어느 쪽이 고주파 잡음을 더 억제하고, 어느 쪽이 계단 변화에 더 빠르게 반응할까요?"}
 ];
+
 function refresh(){
  const lab=active();
  document.querySelectorAll('#nav [data-exp]').forEach((button,i)=>{
@@ -44,8 +45,28 @@ function refresh(){
    button.appendChild(title);
   }
  });
+ const lang=window.ELSLanguage?.get?.()||'mixed';
+ const stageTitles=[
+  ['.ss8-stage-predict','Predict','예측','Think before changing parameters','변수를 바꾸기 전에 예상하기'],
+  ['.ss8-stage-change','Change','변경','Adjust one parameter','변수 하나 조절하기'],
+  ['.ss8-stage-observe','Observe','관찰','Compare signals and the z-plane','신호와 z-평면 비교하기'],
+  ['.ss8-stage-explain','Explain','설명','Derivation and graph interpretation','수식 유도와 그래프 해석']
+ ];
+ for(const [selector,en,ko,enHint,koHint] of stageTitles){
+  const target=document.querySelector(selector+' .ss8-stage-head > span:last-child');
+  if(target){
+   const heading=lang==='en'?en:lang==='ko'?ko:en+' / '+ko;
+   const hint=lang==='en'?enHint:lang==='ko'?koHint:enHint+' / '+koHint;
+   target.innerHTML=heading+' <small>'+hint+'</small>';
+  }
+ }
  const heading=$('title'),prompt=$('ss8-predict-question');
- if(prompt){const p=PREDICT[lab-1];const bgMode=window.ELSLanguage?.get?.()||'mixed';const bgEn="Inverse Z-transform is an actual calculation: factor the denominator, determine partial-fraction coefficients, and use the given ROC to choose each term's time direction. For X(z)=1/[(1−az⁻¹)(1−bz⁻¹)] with two poles a<b, decompose the second-order rational expression into first-order terms and apply the appropriate Z-transform pair and ROC. There is no need to memorize coefficients. Multiplying through gives 1=A(1−bz⁻¹)+B(1−az⁻¹). Matching constant and z⁻¹ coefficients gives A+B=1 and bA+aB=0. Substitute B=1−A to obtain (b−a)A=−a, hence A=−a/(b−a) and B=b/(b−a).",bgKo="두 pole a<b인 X(z)=1/[(1−az⁻¹)(1−bz⁻¹)]을 사용합니다. 주어진 2차 유리식의 역변환은 먼저 X(z)를 1차 분모를 가진 항들의 합으로 분해한 뒤, 각 1차항에 Z-transform pair와 ROC를 적용해 시간수열을 복원합니다. 계수는 암기할 필요가 없습니다. 1=A(1−bz⁻¹)+B(1−az⁻¹)로 통분하고 상수항과 z⁻¹항의 계수를 비교하여 A+B=1, bA+aB=0을 얻습니다. 이어서 B=1−A를 대입하면 (b−a)A=−a이므로 A=−a/(b−a), B=b/(b−a)입니다.";const background=lab===4?(bgMode==='en'?bgEn:bgMode==='ko'?bgKo:bgEn+String.fromCharCode(10)+bgKo):p?.background;prompt.innerHTML=p?'<div class="ss8-predict-background"><strong>Background / 학습 배경</strong><p>' +background+'</p>'+(p.math?'<div class="ss8-latex" data-latex="'+p.math.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"></div>':'')+'</div><div class="ss8-predict-task"><strong>Predict / 먼저 예측해 보세요</strong><p>'+p.prompt+'</p></div>':'Predict the effect of changing parameters.';}
+ if(prompt){
+  const p=PREDICT[lab-1],mode=window.ELSLanguage?.get?.()||'mixed';
+  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const prose=(en,ko)=>window.SSContentModel.authored(en,ko,mode);
+  prompt.innerHTML=p?'<div class="ss8-predict-background"><strong>'+(mode==='en'?'Background':mode==='ko'?'학습 배경':'Background / 학습 배경')+'</strong>'+prose(p.en,p.ko)+(p.math?'<div class="ss8-latex" data-latex="'+esc(p.math)+'"></div>':'')+'</div><div class="ss8-predict-task"><strong>'+(mode==='en'?'Predict':mode==='ko'?'먼저 예측해 보세요':'Predict / 먼저 예측해 보세요')+'</strong>'+prose(p.qen,p.qko)+'</div>':'';
+ }
  updateProgress();
  try{history.replaceState(null,'',location.pathname+location.search+'#lab='+lab)}catch(_){}
  document.dispatchEvent(new CustomEvent('ss-ch8-experiment-change',{detail:{lesson:lab}}));
@@ -63,7 +84,7 @@ function setup(){
  });
  if(window.ELSLanguage){
   window.ELSLanguage.bindSelect($('ss8-language-picker'));
-  window.ELSLanguage.subscribe(mode=>{document.documentElement.dataset.elsLanguage=mode});
+  window.ELSLanguage.subscribe(mode=>{document.documentElement.dataset.elsLanguage=mode;refresh()});
  }
  window.addEventListener('storage',e=>{if(e.key===KEY)updateProgress()});
  const initial=Number((location.hash.match(/lab=(\d+)/)||[])[1]);
