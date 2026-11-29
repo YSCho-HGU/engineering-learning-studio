@@ -360,27 +360,50 @@ body{font-size:17px;line-height:1.66}
 })();
 </script>
 <script>
+function ss6AxisNotation(label){
+ const table={
+  "n":{tex:"n"},"sample index n":{tex:"n",prefix:"sample index"},
+  "n (samples)":{tex:"n",suffix:"samples"},
+  "t (ms)":{tex:"t",suffix:"ms"},
+  "x(t)":{tex:"x(t)"},"x[n]":{tex:"x[n]"},
+  "xw[n]":{tex:"x_w[n]"},
+  "Ω/π":{tex:"\\Omega/\\pi"},
+  "digital frequency Ω/π":{tex:"\\Omega/\\pi",prefix:"digital frequency"},
+  "|X(e^{jΩ})|":{tex:"\\left|X(e^{j\\Omega})\\right|"},
+  "|X|":{tex:"\\lvert X\\rvert"},
+  "|H|":{tex:"\\left|H(e^{j\\Omega})\\right|"},
+  "2|X| / Σw":{tex:"\\dfrac{2\\lvert X\\rvert}{\\sum_n w[n]}"},
+  "frequency (Hz)":{label:"frequency (Hz)"},
+  "phase (rad)":{label:"phase (rad)"},
+  "phase difference (rad)":{label:"phase difference (rad)"},
+  "time (seconds)":{label:"time (s)"},
+  "sensor units":{label:"sensor units"},
+  "normalized amplitude (dB)":{label:"normalized amplitude (dB)"},
+  "Re (complex plane)":{tex:"\\operatorname{Re}",suffix:"complex plane"},
+  "Im (complex plane)":{tex:"\\operatorname{Im}",suffix:"complex plane"}
+ };
+ return table[label]||{label};
+}
 function ssAxisKey(id,xlabel,ylabel,x0,x1,y0,y1){
  const el=document.getElementById(id);if(!el)return;
  const host=el.closest('.plotbox,.figure,.compare-card');if(!host)return;
  let key=host.querySelector('.axis-key');
  if(!key){key=document.createElement('div');key.className='axis-key';key.setAttribute('aria-label','Graph axis information');const legend=host.querySelector('.legend');if(legend)host.insertBefore(key,legend);else host.appendChild(key)}
  const fmt=v=>{if(!Number.isFinite(v))return String(v);const a=Math.abs(v);return (a>=100?Number(v.toFixed(0)):a>=10?Number(v.toFixed(1)):Number(v.toFixed(2))).toString()};
- if(active==='periodic'){
-  key.replaceChildren();
-  const add=(axis,label,tex,min,max)=>{
-   const group=document.createElement('span');group.className='ss6-axis-group';
-   group.append(document.createTextNode(axis+': '));
-   if(tex){const math=document.createElement('span');ss6RenderInlineMath(math,tex);group.append(math)}
-   else group.append(document.createTextNode(label));
-   group.append(document.createTextNode(' ['+fmt(min)+' … '+fmt(max)+']'));
-   key.append(group);
-  };
-  add('X',xlabel, xlabel==='n'?'n':xlabel==='t (ms)'?'t':null,x0,x1);
-  add('Y',ylabel,ylabel==='x[n]'?'x[n]':ylabel==='x(t)'?'x(t)':null,y0,y1);
-  return;
- }
- key.textContent=`X-axis: ${xlabel} [${fmt(x0)} … ${fmt(x1)}]   |   Y-axis: ${ylabel} [${fmt(y0)} … ${fmt(y1)}]`;
+ const add=(axis,label,min,max)=>{
+  const data=ss6AxisNotation(label);
+  const group=document.createElement('span');group.className='ss6-axis-group';
+  group.append(document.createTextNode(axis+': '));
+  if(data.prefix)group.append(document.createTextNode(data.prefix+' '));
+  if(data.tex){const math=document.createElement('span');ss6RenderInlineMath(math,data.tex);group.append(math)}
+  else group.append(document.createTextNode(data.label||label));
+  if(data.suffix)group.append(document.createTextNode(' ('+data.suffix+')'));
+  group.append(document.createTextNode(' ['+fmt(min)+' … '+fmt(max)+']'));
+  key.append(group);
+ };
+ key.replaceChildren();
+ add('X',xlabel,x0,x1);
+ add('Y',ylabel,y0,y1);
 }
 </script>
 <meta name="ss-studio-version" content="Integrated Rev1">
