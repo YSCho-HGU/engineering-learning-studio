@@ -21,8 +21,8 @@ const baseline=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-ui-language-b
 const allowed=new Set(baseline.findings.map(x=>JSON.stringify(x)));
 const legacy=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/ss-unpaired-authoring-baseline.json'),'utf8'));
 const legacySet=new Set(legacy.items.map(x=>JSON.stringify(x)));
-const unpairedRe=/\\b(title|label|desc|subtitle|short|caption|tooltip)\\s*:\\s*'((?:\\\\.|[^'\\\\])*)'/g;
-const authoredRe=/\\b(title|label|desc|subtitle|short|caption|tooltip)\\s*:\\s*\\{\\s*en:\\s*'((?:\\\\.|[^'\\\\])*)'\\s*,\\s*ko:\\s*'((?:\\\\.|[^'\\\\])*)'\\s*\\}/g;
+const unpairedRe=/\b(title|label|desc|subtitle|short|caption|tooltip)\s*:\s*'((?:\\.|[^'\\])*)'/g;
+const authoredRe=/\b(title|label|desc|subtitle|short|caption|tooltip)\s*:\s*\{\s*en:\s*'((?:\\.|[^'\\])*)'\s*,\s*ko:\s*'((?:\\.|[^'\\])*)'\s*\}/g;
 const invalidAuthored=[];
 const newUnpaired=[];
 const current=[];
