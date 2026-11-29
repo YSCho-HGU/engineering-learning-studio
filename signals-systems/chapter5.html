@@ -587,6 +587,7 @@ function revealGuide(moduleId,state,guideFactory){
  window.ELSChapterFiveProseMath?.render(rp);
  window.ELSChapterFiveInlineMath?.render(rp);
  ss5RestoreCheck(moduleId);
+ document.dispatchEvent(new CustomEvent('ss-guided-derivation-updated',{detail:{chapter:5}}));
 }
 
 /* Student graph-reading checkpoints: each claim corresponds to a plotted quantity.
