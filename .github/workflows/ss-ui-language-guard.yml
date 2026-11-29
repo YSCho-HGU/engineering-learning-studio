@@ -6,6 +6,7 @@ on:
       - 'signals-systems/assets/ss-content-model.js'
       - 'tests/ss-ui-language-guard.mjs'
       - 'tests/ss-ui-language-baseline.json'
+      - 'tests/ss-unpaired-authoring-baseline.json'
       - '.github/workflows/ss-ui-language-guard.yml'
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - 'signals-systems/assets/ss-content-model.js'
       - 'tests/ss-ui-language-guard.mjs'
       - 'tests/ss-ui-language-baseline.json'
+      - 'tests/ss-unpaired-authoring-baseline.json'
   workflow_dispatch:
 jobs:
   ss-language:
