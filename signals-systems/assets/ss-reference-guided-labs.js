@@ -46,11 +46,11 @@ function mount(){
  const isActive=active()===lesson.id;
  document.querySelectorAll('[data-ss-ref-guide]').forEach(el=>{if(!isActive||!el.isConnected)el.remove()});
  if(!isActive)return;
- const controls=document.querySelector('#labControls')||(chapter===6?document.querySelector('.controls .control-grid'):null);
+ const controls=document.querySelector('#labControls')||(chapter===6?document.querySelector('.experiment .controls'):null);
  const plots=document.querySelector('.charts');
  if(!controls||!plots)return;
  let predict=document.querySelector('[data-ss-ref-guide="predict"]');
- if(!predict){predict=document.createElement('section');predict.className='ss-ref-guide';predict.dataset.ssRefGuide='predict';controls.insertAdjacentElement('beforebegin',predict);}
+ if(!predict){predict=document.createElement('section');predict.className='ss-ref-guide';predict.dataset.ssRefGuide='predict';controls.insertAdjacentElement('afterbegin',predict);}
  const predMarkup='<h3>'+pair('1. Predict · Before changing a control','1. 예측 · 조작하기 전에')+'</h3><p>'+pair(...lesson.predict)+'</p><p class="ss-ref-subtitle">'+pair('Write or say your prediction; then change only one control.','예측을 적거나 말한 뒤 조절 변수 하나만 변경하세요.')+'</p>';
  if(predict.innerHTML!==predMarkup)predict.innerHTML=predMarkup;
  let review=document.querySelector('[data-ss-ref-guide="review"]');
