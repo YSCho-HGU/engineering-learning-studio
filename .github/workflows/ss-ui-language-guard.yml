@@ -7,6 +7,7 @@ on:
       - 'tests/ss-ui-language-guard.mjs'
       - 'tests/ss-ui-language-baseline.json'
       - 'tests/ss-unpaired-authoring-baseline.json'
+      - 'tests/ss-content-locale-smoke.mjs'
       - '.github/workflows/ss-ui-language-guard.yml'
   push:
     branches: [main]
@@ -27,3 +28,5 @@ jobs:
           node-version: '22'
       - name: Detect new mixed-language graph and UI labels
         run: node tests/ss-ui-language-guard.mjs
+      - name: Verify three content presentation modes
+        run: node tests/ss-content-locale-smoke.mjs
