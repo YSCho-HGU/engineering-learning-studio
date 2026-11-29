@@ -86,3 +86,20 @@ html.ss7-native[data-els-theme] :is(.ss7-key-equation,.step .math,.ss7-period-eq
  html.ss7-native .ss7-stage-explain .step{padding:12px}
  html.ss7-native .ss7-stage-explain .step .math{padding:11px 12px}
 }
+
+/* Responsive Chapter 7 KaTeX containment, preserving all SVG/plot dimensions. */
+@media(max-width:780px){
+ html.ss7-native :is(.ss7-workspace,.ss7-standard-layout,.ss7-card,.ss7-stage-pair,.ss7-stage-change,.ss7-stage-observe,.ss7-stage-explain,.ss7-derivation,.ss7-interpret,.ss7-explain-grid,#step-content,.step,.ss7-key-formula,.ss7-period-equation){
+  min-width:0;max-width:100%;box-sizing:border-box;
+ }
+ html.ss7-native :is(.ss7-key-equation,.ss7-period-equation,.step .math,#step-content .math){
+  display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;
+  overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;
+ }
+ html.ss7-native :is(.ss7-key-equation,.ss7-period-equation,.step .math,#step-content .math) .katex-display{
+  max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;
+ }
+ html.ss7-native :is(.ss7-stage-predict,.ss7-stage-explain,.ss7-key-formula) :is(p,h2,h3,strong){
+  overflow-wrap:anywhere;
+ }
+}
