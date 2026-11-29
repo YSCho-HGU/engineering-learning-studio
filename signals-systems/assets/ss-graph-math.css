@@ -72,3 +72,31 @@ html[data-els-theme] .ss-graph-axis-x .katex{font-size:1.0em}
  .plotbox :is(.legend,.axis-key){column-gap:10px;row-gap:5px}
  .ss-graph-caption-math .katex{font-size:.98em!important}
 }
+
+/* Shared Ch 1-8 graph reading standard — presentation only.
+   Keep native plot geometry, event handling, and all authored labels intact. */
+:is(.plot-card,.figure,.plotbox) :is(.plot-title,h3,.legend,.axis-key,.sub){
+ min-width:0;
+ overflow-wrap:break-word;
+}
+:is(.plot-card,.figure,.plotbox) :is(.legend,.axis-key){
+ line-height:1.55;
+}
+:is(.plot-card,.figure,.plotbox) :is(.legend,.axis-key) .katex,
+:is(.plot-card,.figure,.plotbox) .ss-graph-caption-math .katex{
+ display:inline-block;
+ max-width:100%;
+ white-space:nowrap;
+ vertical-align:baseline;
+}
+:is(.plot-card,.figure,.plotbox) :is(.legend,.axis-key) math{
+ vertical-align:baseline;
+ max-width:100%;
+}
+@media(max-width:600px){
+ :is(.plot-card,.figure,.plotbox) :is(.legend,.axis-key){
+  font-size:12px!important;
+  line-height:1.55!important;
+ }
+ .ss-graph-axis-math{max-width:calc(100% - 12px)}
+}
