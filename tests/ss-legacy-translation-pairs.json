@@ -1113,6 +1113,328 @@
       "source": "partial sum",
       "en": "partial sum",
       "ko": "부분합"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "From Fourier Series to CTFT",
+      "en": "From Fourier Series to CTFT",
+      "ko": "푸리에 급수에서 CTFT로"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Increase repetition period T and compare the denser Fourier-series samples T aₖ with the continuous CTFT. / 반복 주기 T를 늘리며 더 촘촘해지는 푸리에 급수 표본 T aₖ와 연속 CTFT를 비교하세요.",
+      "en": "Increase repetition period T and compare the denser Fourier-series samples T aₖ with the continuous CTFT.",
+      "ko": "반복 주기 T를 늘리며 더 촘촘해지는 푸리에 급수 표본 T aₖ와 연속 CTFT를 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "periodic pulse train",
+      "en": "periodic pulse train",
+      "ko": "주기 펄스열"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "continuous CTFT",
+      "en": "continuous CTFT",
+      "ko": "연속 CTFT"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "T aₖ (scaled FS)",
+      "en": "T aₖ (scaled FS)",
+      "ko": "T aₖ(크기를 조정한 푸리에 급수 계수)"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Rectangular Pulse & Sinc",
+      "en": "Rectangular Pulse & Sinc",
+      "ko": "직사각 펄스와 sinc"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Widen a rectangular pulse and compare its time width with the signed sinc spectrum and zeros. / 사각 펄스의 폭을 키우며 시간 폭과 부호 있는 sinc 스펙트럼의 폭 및 영점을 비교하세요.",
+      "en": "Widen a rectangular pulse and compare its time width with the signed sinc spectrum and zeros.",
+      "ko": "사각 펄스의 폭을 키우며 시간 폭과 부호 있는 sinc 스펙트럼의 폭 및 영점을 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "rectangular pulse",
+      "en": "rectangular pulse",
+      "ko": "직사각 펄스"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "signed sinc",
+      "en": "signed sinc",
+      "ko": "부호 있는 sinc"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "first positive zero",
+      "en": "first positive zero",
+      "ko": "첫 번째 양의 영점"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Even Exponential Spectrum",
+      "en": "Even Exponential Spectrum",
+      "ko": "양측 지수 신호의 스펙트럼"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Change exponential decay rate α and compare time localization with spectral spread and DC value. / 지수 감쇠율 α를 바꾸며 시간영역의 집중도와 스펙트럼 폭·DC 값을 비교하세요.",
+      "en": "Change exponential decay rate α and compare time localization with spectral spread and DC value.",
+      "ko": "지수 감쇠율 α를 바꾸며 시간영역의 집중도와 스펙트럼 폭·DC 값을 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "e^{−α|t|}",
+      "en": "e^{−α|t|}",
+      "ko": "e^{−α|t|}"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "2α/(α²+ω²)",
+      "en": "2α/(α²+ω²)",
+      "ko": "2α/(α²+ω²)"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Time Shift & Scaling",
+      "en": "Time Shift & Scaling",
+      "ko": "시간 이동과 축척"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Adjust pulse location and width separately. Determine which control changes magnitude and which changes phase. / 펄스 위치와 폭을 각각 바꾸며 어떤 조절값이 크기와 위상을 바꾸는지 구분하세요.",
+      "en": "Adjust pulse location and width separately. Determine which control changes magnitude and which changes phase.",
+      "ko": "펄스 위치와 폭을 각각 바꾸며 어떤 조절값이 크기와 위상을 바꾸는지 구분하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "centered",
+      "en": "centered",
+      "ko": "중심에 있는 신호"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "shifted",
+      "en": "shifted",
+      "ko": "이동한 신호"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "|τ sinc(ωτ/2)|",
+      "en": "|τ sinc(ωτ/2)|",
+      "ko": "|τ sinc(ωτ/2)|"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "−ωt₀",
+      "en": "−ωt₀",
+      "ko": "−ωt₀"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Signed Spectrum vs Magnitude",
+      "en": "Signed Spectrum vs Magnitude",
+      "ko": "부호 있는 스펙트럼과 크기"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Compare the signed real spectrum, nonnegative magnitude and phase at the same frequencies. / 같은 주파수에서 부호 있는 실수 스펙트럼, 음수가 아닌 크기, 위상을 나란히 비교하세요.",
+      "en": "Compare the signed real spectrum, nonnegative magnitude and phase at the same frequencies.",
+      "ko": "같은 주파수에서 부호 있는 실수 스펙트럼, 음수가 아닌 크기, 위상을 나란히 비교하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "signed X",
+      "en": "signed X",
+      "ko": "부호 있는 X"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "magnitude |X|",
+      "en": "magnitude |X|",
+      "ko": "크기 |X|"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "RC Low-Pass Frequency Response",
+      "en": "RC Low-Pass Frequency Response",
+      "ko": "RC 저역통과 필터의 주파수 응답"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Compare an RC-filtered pulse with the input in time and frequency. Link smoothing to Y=HX. / RC 필터 전후 펄스를 시간·주파수영역에서 비교하고 평활화 현상을 Y=HX와 연결하세요.",
+      "en": "Compare an RC-filtered pulse with the input in time and frequency. Link smoothing to Y=HX.",
+      "ko": "RC 필터 전후 펄스를 시간·주파수영역에서 비교하고 평활화 현상을 Y=HX와 연결하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "pulse end t=D",
+      "en": "pulse end t=D",
+      "ko": "펄스 종료 시각 t=D"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "input pulse x(t)",
+      "en": "input pulse x(t)",
+      "ko": "입력 펄스 x(t)"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "RC output y(t)",
+      "en": "RC output y(t)",
+      "ko": "RC 출력 y(t)"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "input |X|",
+      "en": "input |X|",
+      "ko": "입력 |X|"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "output |Y|",
+      "en": "output |Y|",
+      "ko": "출력 |Y|"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Cosine Modulation",
+      "en": "Cosine Modulation",
+      "ko": "코사인 변조"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Multiply a signal by cos(ωct) and track its two shifted spectral copies at ±ωc. / 신호에 cos(ωct)를 곱하고 ±ωc로 이동한 두 스펙트럼 복사본을 추적하세요.",
+      "en": "Multiply a signal by cos(ωct) and track its two shifted spectral copies at ±ωc.",
+      "ko": "신호에 cos(ωct)를 곱하고 ±ωc로 이동한 두 스펙트럼 복사본을 추적하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "modulated pulse",
+      "en": "modulated pulse",
+      "ko": "변조된 펄스"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "two-copy sum",
+      "en": "two-copy sum",
+      "ko": "이동된 두 스펙트럼의 합"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "carrier +ωc",
+      "en": "carrier +ωc",
+      "ko": "반송파 +ωc"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "carrier −ωc",
+      "en": "carrier −ωc",
+      "ko": "반송파 −ωc"
+    },
+    {
+      "chapter": 4,
+      "field": "short",
+      "source": "Numerical CTFT Approximation",
+      "en": "Numerical CTFT Approximation",
+      "ko": "수치적 CTFT 근사"
+    },
+    {
+      "chapter": 4,
+      "field": "desc",
+      "source": "Approximate the CTFT with finite samples. Distinguish time-step error from truncation at ±T. / 유한 개 표본으로 CTFT를 근사하며 표본 간격 오차와 ±T 관측구간 절단 오차를 구분하세요.",
+      "en": "Approximate the CTFT with finite samples. Distinguish time-step error from truncation at ±T.",
+      "ko": "유한 개 표본으로 CTFT를 근사하며 표본 간격 오차와 ±T 관측구간 절단 오차를 구분하세요."
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "−T observation boundary",
+      "en": "−T observation boundary",
+      "ko": "−T 관측 경계"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "+T observation boundary",
+      "en": "+T observation boundary",
+      "ko": "+T 관측 경계"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "observed samples",
+      "en": "observed samples",
+      "ko": "관측한 표본"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "analytic 2/(1+ω²)",
+      "en": "analytic 2/(1+ω²)",
+      "ko": "해석적 결과 2/(1+ω²)"
+    },
+    {
+      "chapter": 4,
+      "field": "label",
+      "source": "finite numerical sum",
+      "en": "finite numerical sum",
+      "ko": "유한 수치 합"
     }
   ]
 }
