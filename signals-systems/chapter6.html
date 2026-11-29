@@ -363,9 +363,24 @@ body{font-size:17px;line-height:1.66}
 function ssAxisKey(id,xlabel,ylabel,x0,x1,y0,y1){
  const el=document.getElementById(id);if(!el)return;
  const host=el.closest('.plotbox,.figure,.compare-card');if(!host)return;
- let key=host.querySelector('.axis-key');if(!key){key=document.createElement('div');key.className='axis-key';key.setAttribute('aria-label','Graph axis information');const legend=host.querySelector('.legend');if(legend)host.insertBefore(key,legend);else host.appendChild(key)}
- const fmtAxis=v=>{if(!Number.isFinite(v))return String(v);const a=Math.abs(v);return (a>=100?Number(v.toFixed(0)):a>=10?Number(v.toFixed(1)):Number(v.toFixed(2))).toString()};
- key.textContent=`X-axis: ${xlabel} [${fmtAxis(x0)} … ${fmtAxis(x1)}]   |   Y-axis: ${ylabel} [${fmtAxis(y0)} … ${fmtAxis(y1)}]`;
+ let key=host.querySelector('.axis-key');
+ if(!key){key=document.createElement('div');key.className='axis-key';key.setAttribute('aria-label','Graph axis information');const legend=host.querySelector('.legend');if(legend)host.insertBefore(key,legend);else host.appendChild(key)}
+ const fmt=v=>{if(!Number.isFinite(v))return String(v);const a=Math.abs(v);return (a>=100?Number(v.toFixed(0)):a>=10?Number(v.toFixed(1)):Number(v.toFixed(2))).toString()};
+ if(active==='periodic'){
+  key.replaceChildren();
+  const add=(axis,label,tex,min,max)=>{
+   const group=document.createElement('span');group.className='ss6-axis-group';
+   group.append(document.createTextNode(axis+': '));
+   if(tex){const math=document.createElement('span');ss6RenderInlineMath(math,tex);group.append(math)}
+   else group.append(document.createTextNode(label));
+   group.append(document.createTextNode(' ['+fmt(min)+' … '+fmt(max)+']'));
+   key.append(group);
+  };
+  add('X',xlabel, xlabel==='n'?'n':xlabel==='t (ms)'?'t':null,x0,x1);
+  add('Y',ylabel,ylabel==='x[n]'?'x[n]':ylabel==='x(t)'?'x(t)':null,y0,y1);
+  return;
+ }
+ key.textContent=`X-axis: ${xlabel} [${fmt(x0)} … ${fmt(x1)}]   |   Y-axis: ${ylabel} [${fmt(y0)} … ${fmt(y1)}]`;
 }
 </script>
 <meta name="ss-studio-version" content="Integrated Rev1">
@@ -441,7 +456,45 @@ function togglePlay(){if(playTimer){stopPlay();return}const conf={periodic:['f',
 function requestUpdate(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;update()})}
 function setMetrics(data){data.forEach((m,i)=>{if($('met'+i))$('met'+i).textContent=window.SSContentModel.text(m[0]);if($('metd'+i))$('metd'+i).textContent=window.SSContentModel.text(m[1]||'')})}
 function setInsight(str){if($('insight'))$('insight').textContent=window.SSContentModel.text(str)}
-function setLegend(i,items=[]){const el=$('legend'+i);if(!el)return;if(!items||!items.length){el.innerHTML='';el.style.display='none';return}el.innerHTML=items.map(it=>`<span class="legend-item"><span class="legend-chip ${it.kind||'line'}" style="--lc:${ssTraceColor(it.color)}"></span>${window.SSContentModel.text(it.label)}</span>`).join('');el.style.display='flex'}
+function ss6RenderInlineMath(node,tex){
+ if(!node)return;
+ node.textContent=tex;
+ node.classList.add('ss6-math-inline');
+ const fallback=node.textContent;
+ if(window.ELSLabUI?.renderMath){
+  try{window.ELSLabUI.renderMath(node,tex,{display:false,fallbackHTML:fallback});return}catch(e){}
+ }
+ if(window.katex?.render){
+  try{window.katex.render(tex,node,{displayMode:false,throwOnError:false});return}catch(e){}
+ }
+ // Explicit MathML fallback for the Chapter 6.1 notation used in graphs.
+ const m={
+  'x[n]':'<mi>x</mi><mo>[</mo><mi>n</mi><mo>]</mo>',
+  'x(t)':'<mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo>',
+  'T_s':'<msub><mi>T</mi><mi>s</mi></msub>',
+  'x(t)=\\cos(2\\pi ft)':'<mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo>)</mo>'
+ };
+ if(m[tex])node.innerHTML='<math xmlns="http://www.w3.org/1998/Math/MathML">'+m[tex]+'</math>';
+}
+function setLegend(i,items=[]){
+ const el=$('legend'+i);if(!el)return;
+ if(!items||!items.length){el.replaceChildren();el.style.display='none';return}
+ el.replaceChildren();
+ items.forEach(it=>{
+  const item=document.createElement('span');item.className='legend-item';
+  const chip=document.createElement('span');chip.className='legend-chip '+(it.kind||'line');
+  chip.style.setProperty('--lc',ssTraceColor(it.color));item.append(chip);
+  if(it.math){
+   if(it.prefix)item.append(document.createTextNode(it.prefix+' '));
+   const math=document.createElement('span');ss6RenderInlineMath(math,it.math);item.append(math);
+   if(it.suffix)item.append(document.createTextNode(' '+it.suffix));
+  }else{
+   const label=document.createElement('span');label.textContent=window.SSContentModel.text(it.label||'');item.append(label);
+  }
+  el.append(item);
+ });
+ el.style.display='flex';
+}
 function setFormula(s){const el=$('formula');if(!el)return;el.innerHTML=s; const tex=active==='periodic'?String.raw`\displaystyle \Omega=2\pi\frac{f}{f_s}\qquad X(e^{j(\Omega+2\pi)})=X(e^{j\Omega})`:null;if(!tex)return;const render=()=>{if(window.katex){try{window.katex.render(tex,el,{throwOnError:false,displayMode:true});el.dataset.mathRendered='true'}catch(e){el.innerHTML=s}}};render();if(!el.dataset.mathRendered){window.addEventListener('load',render,{once:true})}}
 function initCanvas(id){const cv=$(id);if(!cv)return null;const rect=cv.getBoundingClientRect();const w=Math.max(200,rect.width),h=Math.max(200,rect.height),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d);const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return{g,w,h}}
 function elsPlotColors(){return window.ssPlotColors?window.ssPlotColors():{background:'#ffffff',ink:'#1b2730',muted:'#455663',axis:'#344f62',grid:'#c6d2da',rocFill:'rgba(19,133,120,0.13)',rocLabel:'#14736d'};}
