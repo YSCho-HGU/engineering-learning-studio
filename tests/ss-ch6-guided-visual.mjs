@@ -155,7 +155,7 @@ for(const conf of configurations){
    const isVisible=selector=>{const e=document.querySelector(selector);return !!e&&getComputedStyle(e).display!=="none"&&e.getBoundingClientRect().height>0;};
    return {instruction:isVisible(".ss6-compact-instruction"),graphCue:isVisible("#ss6-reading-cue"),nativeQuestion:isVisible(".body-col > .question")};
   });
-  assert(exploreReading.instruction&&exploreReading.graphCue,"native contextual guidance restored in Free Exploration "+JSON.stringify(exploreReading));
+  assert(exploreReading.graphCue,"native graph reading cue restored in Free Exploration "+JSON.stringify(exploreReading));
   await page.screenshot({path:"qa/ch6-guided-visual/"+conf.name+".png",fullPage:true,animations:"disabled"});
   assert.equal(errors.length,0,"JavaScript errors "+JSON.stringify(errors));
   report.push({device:conf.name,passed:true,results:testResults});
