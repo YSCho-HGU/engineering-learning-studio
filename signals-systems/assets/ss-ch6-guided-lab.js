@@ -24,7 +24,7 @@ const experiments=[
   change:{en:"Compare 40 and 60 Hz at fs=100 Hz",ko:"fs=100 Hz에서 40 Hz와 60 Hz 비교"},
   look:{en:"Look for shared black dots, then repeated DTFT peaks.",ko:"검은 샘플 점의 일치와 DTFT 스펙트럼 반복을 찾으세요."}}
 ];
-let index=0, mode="guided", revealed=false, listener=null;
+let index=0, mode="guided", revealed=false, expanded=false, listener=null;
 function local(en,ko){const v=window.SSContentModel?.mode?.()||"mixed";return v==="en"?en:v==="ko"?ko:en+" / "+ko;}
 function vals(){
  const native=(typeof state!=="undefined"&&state.periodic)||window.__dtftApp?.state?.periodic||{};
@@ -72,9 +72,19 @@ function paint(){
  '<div class="ss6-gl-actions"><button type="button" data-gl-apply>'+local("Apply settings","조건 적용")+'</button><button type="button" data-gl-reveal aria-expanded="'+revealed+'">'+(revealed?local("Hide answer","해설 닫기"):local("Check answer","해설 보기"))+'</button><button type="button" data-gl-prev '+(index===0?"disabled":"")+'>'+local("Previous","이전")+'</button><button type="button" data-gl-next>'+(index===3?local("Restart","처음부터"):local("Next","다음"))+'</button></div>':'';
  document.querySelectorAll("#wrap_fs,#wrap_f,#wrap_ns").forEach(el=>el.classList.remove("ss6-gl-focus","ss6-gl-target-control"));
  document.querySelectorAll("#plot0,#plot1").forEach(el=>el.classList.toggle("ss6-gl-focus",guided));
- const keys=[["f","fs"],["f"],["fs"],["f","fs","ns"]][index];
+ const keys=[["f"],["f"],["fs"],["f","ns"]][index];
  if(guided)keys.forEach(k=>document.getElementById("wrap_"+k)?.classList.add("ss6-gl-target-control"));
- document.querySelector(".ss6-guided-embedded")?.classList.toggle("ss6-guided-free",!guided);
+ const experiment=document.querySelector(".ss6-guided-embedded");
+ experiment?.classList.toggle("ss6-guided-free",!guided);
+ experiment?.classList.toggle("ss6-show-all-controls",guided&&expanded);
+ const more=document.getElementById("ss6-control-more");
+ if(more){
+  const rest=Object.entries({f:"f",fs:"fs",ns:"N"}).filter(([k])=>!keys.includes(k)&&document.getElementById("ctrl_"+k));
+  const short=rest.map(([k,label])=>label+" = "+v[k]+(k==="ns"?"":" Hz")).join(" · ");
+  more.innerHTML=guided&&rest.length?
+   '<span>'+local("Other settings","그 외 설정")+': '+short+'</span> <button type="button" data-gl-more aria-expanded="'+expanded+'">'+
+   (expanded?local("Hide extra sliders","추가 변수 접기"):local("Show extra sliders","추가 변수 펼치기"))+'</button>':'';
+ }
  window.SS6GuidedLab?.refreshPlots?.();
  requestAnimationFrame(()=>{if(document.getElementById("ss6-guided-root"))annotate(vals());});
 }
@@ -156,13 +166,14 @@ function mount(){
  requestAnimationFrame(()=>{if(document.getElementById("ss6-guided-root"))annotate(vals());});
 }
 document.addEventListener("click",e=>{
- const b=e.target.closest?.("#ss6-guided-root button,#ss6-guided-check button");if(!b)return;
- if(b.hasAttribute("data-gl-mode")){mode=b.dataset.glMode;revealed=false;paint();}
- else if(b.hasAttribute("data-gl-step")){index=Number(b.dataset.glStep);revealed=false;apply();}
+ const b=e.target.closest?.("#ss6-guided-root button,#ss6-guided-check button,#ss6-control-more button");if(!b)return;
+ if(b.hasAttribute("data-gl-more")){expanded=!expanded;paint();}
+ else if(b.hasAttribute("data-gl-mode")){mode=b.dataset.glMode;revealed=false;expanded=false;paint();}
+ else if(b.hasAttribute("data-gl-step")){index=Number(b.dataset.glStep);revealed=false;expanded=false;apply();}
  else if(b.hasAttribute("data-gl-apply"))apply();
  else if(b.hasAttribute("data-gl-reveal")){revealed=!revealed;paint();}
- else if(b.hasAttribute("data-gl-prev")){index=Math.max(0,index-1);revealed=false;apply();}
- else if(b.hasAttribute("data-gl-next")){index=(index+1)%experiments.length;revealed=false;apply();}
+ else if(b.hasAttribute("data-gl-prev")){index=Math.max(0,index-1);revealed=false;expanded=false;apply();}
+ else if(b.hasAttribute("data-gl-next")){index=(index+1)%experiments.length;revealed=false;expanded=false;apply();}
 });
 document.addEventListener("els-language-change",()=>{if(document.getElementById("ss6-guided-root"))paint();});
 window.SS6GuidedLab={mount,annotate,inspect:()=>({mode,index,values:vals(),matches:matches()})};
