@@ -37,3 +37,24 @@ html body canvas.ss6-gl-focus{outline:1px solid var(--els-border,#69756e);outlin
 .ss6-gl-info{line-height:1.6}
 #ss6-guided-root .ss6-gl-actions button{white-space:normal}
 @media(max-width:700px){.ss6-gl-change,.ss6-gl-target,.ss6-gl-instruction,.ss6-gl-question,.ss6-gl-answer{padding:9px 10px;margin:7px 0}.ss6-gl-foot{margin-top:10px}}
+
+/* Compact synchronized guide placed immediately above existing 2/3 observation graphs.
+   Not sticky: prevents covering charts on small viewports and avoids layout feedback loops. */
+#ss6-guided-near-plots{min-width:0;max-width:100%;padding:10px 13px;margin:0 0 10px;border:1px solid var(--els-border,#69756e);border-left:3px solid var(--els-link,#6dc8ac);border-radius:10px;background:var(--els-surface-alt,#28362f);color:var(--els-ink,#f0f4f1)}
+#ss6-guided-near-plots[hidden]{display:none!important}
+.ss6-gl-near-heading{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:center;line-height:1.4}
+.ss6-gl-near-heading strong{font-size:14px;font-weight:750}
+.ss6-gl-near-observe{font-size:14px;line-height:1.6;margin:7px 0 5px;overflow-wrap:anywhere}
+.ss6-gl-near-status{font-size:12px;line-height:1.5;color:var(--els-muted,#adbdb4);margin:0 0 8px}
+.ss6-gl-near-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#ss6-guided-near-plots button{font:inherit;font-size:12px;font-weight:650;line-height:1.4;min-height:34px;padding:5px 10px;border:1px solid var(--els-border,#69756e);border-radius:7px;background:var(--els-surface,#202925);color:var(--els-ink,#f0f4f1);cursor:pointer}
+#ss6-guided-near-plots button:hover:not(:disabled),#ss6-guided-near-plots button:focus-visible{border-color:var(--els-link,#6dc8ac)}
+#ss6-guided-near-plots button:focus-visible{outline:3px solid var(--els-focus,#e8c775);outline-offset:2px}
+#ss6-guided-near-plots button:disabled{opacity:.45;cursor:default}
+#ss6-guided-root,#ss6-guided-near-plots{scroll-margin-top:74px}
+@media(max-width:700px){
+ #ss6-guided-near-plots{padding:10px;margin-bottom:9px}
+ .ss6-gl-near-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ss6-guided-near-plots button{min-width:0;min-height:39px}
+ .ss6-gl-near-observe{font-size:13px}
+}
