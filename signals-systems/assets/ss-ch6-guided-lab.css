@@ -92,3 +92,38 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic
    otherwise repeats the same instruction immediately below it. */
 .ss6-guided-embedded:not(.ss6-guided-free) .ss6-native-controls h3{display:none}
 .ss6-guided-embedded:not(.ss6-guided-free) .ss6-native-controls .overlabel{margin:0 0 7px}
+
+/* Chapter 6.1 student readability pass.
+   Keep mathematical phrases intact and separate axes from signal legends. */
+.ss6-guided-embedded .figure .legend{
+ display:flex;flex-direction:column;align-items:flex-start;
+ gap:6px;margin:9px 0 3px;line-height:1.55;
+}
+.ss6-guided-embedded .legend-item{
+ display:flex;align-items:baseline;flex-wrap:wrap;
+ column-gap:5px;row-gap:2px;font-size:12px;
+ overflow-wrap:normal;word-break:normal;
+}
+.ss6-guided-embedded .legend-chip{align-self:center}
+.ss6-guided-embedded .ss6-math-inline,
+.ss6-guided-embedded .ss6-math-inline math,
+.ss6-guided-embedded .ss6-math-inline .katex{
+ display:inline-block;white-space:nowrap;vertical-align:middle;
+ max-width:100%;
+}
+.ss6-guided-embedded .axis-key{display:flex;gap:4px 15px;align-items:center}
+.ss6-guided-embedded .ss6-axis-group{
+ display:inline-flex;align-items:baseline;gap:4px;
+ flex-wrap:wrap;min-width:0;
+}
+.ss6-guided-embedded .ss6-axis-group .ss6-math-inline{white-space:nowrap}
+.ss6-guided-embedded:not(.ss6-guided-free) .ss-hover-hint{
+ display:none!important;
+}
+/* Keep the graph and its math legible without repeating another exercise brief. */
+.ss6-guided-embedded .figure h3{line-height:1.4}
+.ss6-guided-embedded .figure{min-width:0}
+@media(max-width:700px){
+ .ss6-guided-embedded .axis-key{gap:4px 9px}
+ .ss6-guided-embedded .legend-item{font-size:11px}
+}
