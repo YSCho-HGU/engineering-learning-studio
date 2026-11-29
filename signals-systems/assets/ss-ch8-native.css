@@ -146,3 +146,37 @@ html.ss8-native .ss8-math-source,
 html.ss8-native .ss8-latex{font-size:var(--ss-math-step-size,19px)}
 html.ss8-native .ss8-key-equation{font-size:var(--ss-math-key-size,20px)}
 
+
+/* Authored English/Korean Predict paragraphs: never interleave languages inside sentences. */
+html.ss8-native :is(.ss8-predict-background,.ss8-predict-task) p + p{
+ margin-top:9px;
+ padding-top:9px;
+ border-top:1px solid var(--els-border,#b8c8c8);
+}
+html.ss8-native :is(.ss8-predict-background,.ss8-predict-task) p[lang="en"]{
+ line-height:1.75;
+ overflow-wrap:anywhere;
+}
+html.ss8-native :is(.ss8-predict-background,.ss8-predict-task) p[lang="ko"]{
+ line-height:1.75;
+ overflow-wrap:anywhere;
+}
+html.ss8-native .ss8-ko-explanation{color:var(--els-ink)!important}
+@media(max-width:650px){
+ html.ss8-native :is(.ss8-predict-background,.ss8-predict-task){padding:12px}
+}
+
+/* Paired authored teaching copy: predictable paragraph boundaries across all Ch8 cards. */
+html.ss8-native :is(#intro,#reading,#step-content,#check-q,#check-a,#insight) [data-ss-authored]{
+ overflow-wrap:anywhere;
+ line-height:1.72;
+ margin:0;
+ color:var(--els-ink);
+}
+html.ss8-native :is(#intro,#reading,#step-content,#check-q,#check-a,#insight) [data-ss-authored]+[data-ss-authored]{
+ margin-top:9px;
+ padding-top:9px;
+ border-top:1px solid var(--els-border);
+}
+html.ss8-native :is(.ss8-authored-reading,.ss8-authored-step){min-width:0;max-width:100%}
+html.ss8-native #intro [data-ss-authored]{font-size:inherit}
