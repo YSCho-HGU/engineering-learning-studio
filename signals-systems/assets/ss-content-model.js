@@ -19,7 +19,7 @@
   // The HTML renderer must not translate and append its Korean half again.
   if(m==='mixed'&&source.includes('\n')){
    const split=source.indexOf('\n'),english=source.slice(0,split),koreanText=source.slice(split+1);
-   if(korean.test(koreanText) && plain(koreanText,'en')===english)return source;
+   if(english.trim()&&!korean.test(english)&&korean.test(koreanText))return source;
   }
   if(!source||!korean.test(source)&&!reverse.has(source))return source;
   const pair=source.trim().match(inlinePattern);
@@ -38,6 +38,21 @@
   }
   if(m==='en')return english;
   return korean.test(source)&&english!==source?english+'\n'+source:source;
+ }
+ // The preferred contract for new educational explanations: full authored paragraphs,
+ // never sentence fragments inferred from existing mixed-language strings.
+ function authored(en,ko,m=mode(),tag='p'){
+  const validTag=['p','div','span','small'].includes(tag)?tag:'p';
+  const encode=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const enText=String(en??''),koText=String(ko??'');
+  const english='<'+validTag+' lang="en" data-ss-authored="en">'+encode(enText)+'</'+validTag+'>';
+  const koreanText='<'+validTag+' lang="ko" data-ss-authored="ko">'+encode(koText)+'</'+validTag+'>';
+  return m==='en'?english:m==='ko'?koreanText:english+koreanText;
+ }
+ function authoredText(content,m=mode()){
+  if(!content||typeof content!=='object'||!Object.hasOwn(content,'en')||!Object.hasOwn(content,'ko'))
+   return text(content,m);
+  return m==='en'?String(content.en):m==='ko'?String(content.ko):String(content.en)+'\n'+String(content.ko);
  }
  // Translate an explicitly authored English/Korean pair without inspecting the DOM.
  function pair(en,ko,m=mode(),long=false){
@@ -83,6 +98,11 @@
   if(depth>12)return value;
   if(typeof value==='string')return text(value,m);
   if(!value||typeof value!=='object')return value;
+  if(!Array.isArray(value)&&Object.getPrototypeOf(value)===Object.prototype&&
+     typeof value.en==='string'&&typeof value.ko==='string'&&
+     Object.keys(value).every(k=>k==='en'||k==='ko')){
+    return authoredText(value,m);
+  }
   if(Array.isArray(value))return value.map(v=>model(v,m,depth+1));
   if(Object.getPrototypeOf(value)!==Object.prototype)return value;
   const out={};
@@ -98,5 +118,5 @@
   }
   return out;
  }
- window.SSContentModel=Object.freeze({text,html,model,graph,pair,mode,translations,version:'20261122-data-v5'});
+ window.SSContentModel=Object.freeze({text,html,model,graph,pair,authored,authoredText,mode,translations,version:'20261129-authored-v1'});
 })(window);
