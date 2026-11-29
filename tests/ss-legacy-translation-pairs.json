@@ -784,6 +784,335 @@
       "source": "output for x[n]=u[n]",
       "en": "output for x[n]=u[n]",
       "ko": "x[n]=u[n]에 대한 출력"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Harmonically Related Sinusoids",
+      "en": "Harmonically Related Sinusoids",
+      "ko": "조화 관계에 있는 정현파"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Change the second harmonic\\'s amplitude and phase. Compare the time waveform with the Fourier coefficient pair a±2. / 2차 고조파의 진폭과 위상을 바꾸며 시간 파형과 푸리에 계수 쌍 a±2를 비교하세요.",
+      "en": "Change the second harmonic's amplitude and phase. Compare the time waveform with the Fourier coefficient pair a±2.",
+      "ko": "2차 고조파의 진폭과 위상을 바꾸며 시간 파형과 푸리에 계수 쌍 a±2를 비교하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "next period t=T",
+      "en": "next period t=T",
+      "ko": "다음 주기 t=T"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "1st harmonic",
+      "en": "1st harmonic",
+      "ko": "제1고조파"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "2nd harmonic",
+      "en": "2nd harmonic",
+      "ko": "제2고조파"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "sum x(t)",
+      "en": "sum x(t)",
+      "ko": "합성 신호 x(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "complex |aₖ|",
+      "en": "complex |aₖ|",
+      "ko": "복소 푸리에 계수의 크기 |aₖ|"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "CTFS of a Pulse Train",
+      "en": "CTFS of a Pulse Train",
+      "ko": "펄스열의 연속시간 푸리에 급수"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Vary pulse duty cycle τ/T and compare the signed coefficients aₖ, their zeros and the DC term. / 펄스 듀티비 τ/T를 바꾸며 부호를 가진 계수 aₖ, 영점, DC 성분을 비교하세요.",
+      "en": "Vary pulse duty cycle τ/T and compare the signed coefficients aₖ, their zeros and the DC term.",
+      "ko": "펄스 듀티비 τ/T를 바꾸며 부호를 가진 계수 aₖ, 영점, DC 성분을 비교하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "Displayed harmonic range K",
+      "en": "Displayed harmonic range K",
+      "ko": "화면에 표시할 조화 범위 K"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "pulse center t=0",
+      "en": "pulse center t=0",
+      "ko": "펄스 중심 t=0"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "t=T",
+      "en": "t=T",
+      "ko": "t=T"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "periodic rectangle",
+      "en": "periodic rectangle",
+      "ko": "주기 직사각 펄스"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "signed aₖ",
+      "en": "signed aₖ",
+      "ko": "부호 있는 계수 aₖ"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Fourier Partial Sums & Gibbs",
+      "en": "Fourier Partial Sums & Gibbs",
+      "ko": "푸리에 부분합과 깁스 현상"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Add odd harmonics to a square-wave approximation. Observe edge sharpening and the overshoot near jumps. / 구형파 근사에 홀수 고조파를 추가하며 불연속점 주변의 파형과 오버슈트를 관찰하세요.",
+      "en": "Add odd harmonics to a square-wave approximation. Observe edge sharpening and the overshoot near jumps.",
+      "ko": "구형파 근사에 홀수 고조파를 추가하며 불연속점 주변의 파형과 오버슈트를 관찰하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "ideal square wave",
+      "en": "ideal square wave",
+      "ko": "이상적인 구형파"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "partial sum Sₘ(t)",
+      "en": "partial sum Sₘ(t)",
+      "ko": "부분합 Sₘ(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "reference",
+      "en": "reference",
+      "ko": "기준 신호"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "Sₘ(t)",
+      "en": "Sₘ(t)",
+      "ko": "Sₘ(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Time Shift & Fourier Phase",
+      "en": "Time Shift & Fourier Phase",
+      "ko": "시간 이동과 푸리에 위상"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Shift a periodic pulse train and compare coefficient magnitude with phase change. / 주기적 펄스열을 시간 이동시키며 푸리에 계수의 크기와 위상 변화를 분리해 확인하세요.",
+      "en": "Shift a periodic pulse train and compare coefficient magnitude with phase change.",
+      "ko": "주기적 펄스열을 시간 이동시키며 푸리에 계수의 크기와 위상 변화를 분리해 확인하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "original center",
+      "en": "original center",
+      "ko": "원래 펄스 중심"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "shift t₀",
+      "en": "shift t₀",
+      "ko": "이동량 t₀"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "original",
+      "en": "original",
+      "ko": "원래 신호"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "shifted",
+      "en": "shifted",
+      "ko": "이동된 신호"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "delay contribution",
+      "en": "delay contribution",
+      "ko": "시간 지연에 의한 위상 변화"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "DTFS & Periodicity",
+      "en": "DTFS & Periodicity",
+      "ko": "이산시간 푸리에 급수와 주기성"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Compare one N-periodic sequence with its N distinct DTFS coefficients. Inspect periodicity in k. / 주기가 N인 수열과 서로 다른 N개의 DTFS 계수를 비교하며 조화 인덱스 k의 주기성을 확인하세요.",
+      "en": "Compare one N-periodic sequence with its N distinct DTFS coefficients. Inspect periodicity in k.",
+      "ko": "주기가 N인 수열과 서로 다른 N개의 DTFS 계수를 비교하며 조화 인덱스 k의 주기성을 확인하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "n=0",
+      "en": "n=0",
+      "ko": "n=0"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "n=N; next period",
+      "en": "n=N; next period",
+      "ko": "n=N(다음 주기)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "periodic sequence",
+      "en": "periodic sequence",
+      "ko": "주기 수열"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "k=0",
+      "en": "k=0",
+      "ko": "k=0"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "k=N; repeat",
+      "en": "k=N; repeat",
+      "ko": "k=N(계수 반복)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "periodic coefficients",
+      "en": "periodic coefficients",
+      "ko": "주기적인 푸리에 계수"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Harmonic Filtering in LTI Systems",
+      "en": "Harmonic Filtering in LTI Systems",
+      "ko": "LTI 시스템의 고조파 필터링"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Change the RC time constant and observe how each Fourier harmonic is attenuated and phase shifted. / RC 시정수를 바꾸며 푸리에 고조파마다 감쇠와 위상 변화가 어떻게 달라지는지 확인하세요.",
+      "en": "Change the RC time constant and observe how each Fourier harmonic is attenuated and phase shifted.",
+      "ko": "RC 시정수를 바꾸며 푸리에 고조파마다 감쇠와 위상 변화가 어떻게 달라지는지 확인하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "input x(t)",
+      "en": "input x(t)",
+      "ko": "입력 x(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "output y(t)",
+      "en": "output y(t)",
+      "ko": "출력 y(t)"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "|aₖ| input",
+      "en": "|aₖ| input",
+      "ko": "입력 |aₖ|"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "|bₖ| output",
+      "en": "|bₖ| output",
+      "ko": "출력 |bₖ|"
+    },
+    {
+      "chapter": 3,
+      "field": "short",
+      "source": "Convergence at Jumps",
+      "en": "Convergence at Jumps",
+      "ko": "불연속점에서의 급수 수렴"
+    },
+    {
+      "chapter": 3,
+      "field": "desc",
+      "source": "Change x(0) at one isolated instant. Compare the unchanged CTFS coefficients with the sum\\'s midpoint at a jump. / 고립된 한 점 x(0)을 바꾸며 CTFS 계수의 불변성과 불연속점에서 급수합의 중간값을 비교하세요.",
+      "en": "Change x(0) at one isolated instant. Compare the unchanged CTFS coefficients with the sum's midpoint at a jump.",
+      "ko": "고립된 한 점 x(0)을 바꾸며 CTFS 계수의 불변성과 불연속점에서 급수합의 중간값을 비교하세요."
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "left/right limits",
+      "en": "left/right limits",
+      "ko": "좌·우 극한"
+    },
+    {
+      "chapter": 3,
+      "field": "label",
+      "source": "partial sum",
+      "en": "partial sum",
+      "ko": "부분합"
     }
   ]
 }
