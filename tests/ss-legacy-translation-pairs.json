@@ -2366,6 +2366,489 @@
       "source": "Finite sinc approximation",
       "en": "Finite sinc approximation",
       "ko": "유한 sinc 근사"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Region of convergence",
+      "en": "Region of convergence",
+      "ko": "수렴영역"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "No finite signal value at this coordinate",
+      "en": "No finite signal value at this coordinate",
+      "ko": "이 좌표에서 유한한 신호값이 없습니다"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Why Z?",
+      "en": "Why Z?",
+      "ko": "Z 변환이 필요한 이유"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "감쇠·증가하는 이산 지수수열의 pole과 ROC를 연결합니다. 시간축 n=0…15를 고정합니다.",
+      "en": "Connect poles and ROCs to decaying or growing discrete-time exponential sequences. Fix the index axis at n=0…15.",
+      "ko": "감쇠·증가하는 이산 지수수열의 pole과 ROC를 연결합니다. 시간축 n=0…15를 고정합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Pole a",
+      "en": "Pole a",
+      "ko": "극점 a"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Causal exponential x[n] = aⁿu[n] · fixed n-axis",
+      "en": "Causal exponential x[n] = aⁿu[n] · fixed n-axis",
+      "ko": "인과 지수수열 x[n] = aⁿu[n] · 고정된 n축"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Sequence aⁿ",
+      "en": "Sequence aⁿ",
+      "ko": "수열 aⁿ"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Pole z=a · exterior ROC |z|>|a|",
+      "en": "Pole z=a · exterior ROC |z|>|a|",
+      "ko": "극점 z=a · 외부 ROC |z|>|a|"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Right / Left inverse",
+      "en": "Right / Left inverse",
+      "ko": "우측/좌측 역변환"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "n 영역의 완전히 다른 두 수열을 선택하고 각 Z-transform의 합과 수렴조건을 직접 추적합니다. 결과 대수식은 같지만 ROC가 다릅니다.",
+      "en": "Select two distinct time-domain sequences and trace their Z-transform sums and convergence conditions. The rational expression is identical, but the ROC differs.",
+      "ko": "n 영역의 완전히 다른 두 수열을 선택하고 각 Z-transform의 합과 수렴조건을 직접 추적합니다. 결과 대수식은 같지만 ROC가 다릅니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Select time-domain signal",
+      "en": "Select time-domain signal",
+      "ko": "시간영역 신호 선택"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Annular ROC",
+      "en": "Annular ROC",
+      "ko": "고리형 ROC"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "우측수열과 좌측수열을 합하면 두 수렴영역의 교집합인 annular ROC가 만들어집니다.",
+      "en": "Combining a right-sided sequence with a left-sided sequence produces the intersection of their convergence regions: an annular ROC.",
+      "ko": "우측수열과 좌측수열을 합하면 두 수렴영역의 교집합인 annular ROC가 만들어집니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Inner pole a",
+      "en": "Inner pole a",
+      "ko": "안쪽 극점 a"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Outer pole b",
+      "en": "Outer pole b",
+      "ko": "바깥쪽 극점 b"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "x[n]=aⁿu[n] − bⁿu[−n−1]",
+      "en": "x[n]=aⁿu[n] − bⁿu[−n−1]",
+      "ko": "x[n]=aⁿu[n] − bⁿu[−n−1]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Two-sided sequence",
+      "en": "Two-sided sequence",
+      "ko": "양측 수열"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Annular ROC, two poles and two zeros",
+      "en": "Annular ROC, two poles and two zeros",
+      "ko": "고리형 ROC · 극점 두 개와 영점 두 개"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Partial fractions",
+      "en": "Partial fractions",
+      "ko": "부분분수 전개"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.4 · Inverse Z-Transform / Partial Fractions",
+      "en": "8.4 · Inverse Z-Transform / Partial Fractions",
+      "ko": "8.4 · 역 Z 변환 / 부분분수 전개"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "두 pole의 유리함수를 부분분수로 전개하고, ROC에 따라 항별로 역변환하여 x[n]을 복원합니다.",
+      "en": "Expand the two-pole rational function into partial fractions and invert each term according to its ROC to reconstruct x[n].",
+      "ko": "두 pole의 유리함수를 부분분수로 전개하고, ROC에 따라 항별로 역변환하여 x[n]을 복원합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Choose ROC",
+      "en": "Choose ROC",
+      "ko": "ROC 선택"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Reconstructed x[n] = x₁[n] + x₂[n]",
+      "en": "Reconstructed x[n] = x₁[n] + x₂[n]",
+      "ko": "복원된 x[n] = x₁[n] + x₂[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Result x[n]",
+      "en": "Result x[n]",
+      "ko": "결과 x[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Partial fraction terms (same axes)",
+      "en": "Partial fraction terms (same axes)",
+      "ko": "부분분수 항(동일 축)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "A/(1−az⁻¹)",
+      "en": "A/(1−az⁻¹)",
+      "ko": "A/(1−az⁻¹)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "B/(1−bz⁻¹)",
+      "en": "B/(1−bz⁻¹)",
+      "ko": "B/(1−bz⁻¹)"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Two poles · ROC determines each term",
+      "en": "Two poles · ROC determines each term",
+      "ko": "극점 두 개 · ROC가 각 항을 결정"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Pole–zero filter",
+      "en": "Pole–zero filter",
+      "ko": "극점–영점 필터"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.5 · Pole Location & Frequency Response",
+      "en": "8.5 · Pole Location & Frequency Response",
+      "ko": "8.5 · 극점 위치와 주파수 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "인과적 1-pole 저역통과 필터에서 pole을 단위원에 가깝게 이동하며 impulse response와 frequency response를 함께 관찰합니다.",
+      "en": "Move the pole of a causal one-pole low-pass filter toward the unit circle and compare impulse and frequency responses.",
+      "ko": "인과적 1-pole 저역통과 필터에서 pole을 단위원에 가깝게 이동하며 impulse response와 frequency response를 함께 관찰합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "H(z)=(1−a)/(1−az⁻¹) · pole and zero",
+      "en": "H(z)=(1−a)/(1−az⁻¹) · pole and zero",
+      "ko": "H(z)=(1−a)/(1−az⁻¹) · 극점과 영점"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "Impulse response h[n] = (1−a)aⁿu[n]",
+      "en": "Impulse response h[n] = (1−a)aⁿu[n]",
+      "ko": "임펄스 응답 h[n] = (1−a)aⁿu[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Impulse response",
+      "en": "Impulse response",
+      "ko": "임펄스 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "|H(eʲΩ)| · DC normalized to 1",
+      "en": "|H(eʲΩ)| · DC normalized to 1",
+      "ko": "|H(eʲΩ)| · DC 이득을 1로 정규화"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Frequency response magnitude",
+      "en": "Frequency response magnitude",
+      "ko": "주파수 응답의 크기"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "FIR cancellation",
+      "en": "FIR cancellation",
+      "ko": "FIR 상쇄"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.6 · FIR Moving Average / Cancellation to Zeros",
+      "en": "8.6 · FIR Moving Average / Cancellation to Zeros",
+      "ko": "8.6 · FIR 이동평균 / 상쇄에 의한 영점"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "평균으로 시간영역의 진동이 상쇄되는 현상을 관찰하고, 같은 주파수의 notch와 단위원 영점을 연결합니다. Ω는 0…2π 범위에서 표시합니다.",
+      "en": "Observe how averaging cancels oscillations in time and produces frequency notches and unit-circle zeros. Display Ω from 0 to 2π.",
+      "ko": "평균으로 시간영역의 진동이 상쇄되는 현상을 관찰하고, 같은 주파수의 notch와 단위원 영점을 연결합니다. Ω는 0…2π 범위에서 표시합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Averaging length N",
+      "en": "Averaging length N",
+      "ko": "이동평균 길이 N"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Input Ω / (2π/N)",
+      "en": "Input Ω / (2π/N)",
+      "ko": "입력 Ω / (2π/N)"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "A · Input x[n] vs steady-state average y[n]",
+      "en": "A · Input x[n] vs steady-state average y[n]",
+      "ko": "A · 입력 x[n]과 정상상태 평균 출력 y[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Input cos(Ωn)",
+      "en": "Input cos(Ωn)",
+      "ko": "입력 cos(Ωn)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Output y[n]",
+      "en": "Output y[n]",
+      "ko": "출력 y[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "B · |H(eʲΩ)|, selected frequency (2π-periodic)",
+      "en": "B · |H(eʲΩ)|, selected frequency (2π-periodic)",
+      "ko": "B · |H(eʲΩ)|와 선택 주파수(2π 주기)"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Frequency response",
+      "en": "Frequency response",
+      "ko": "주파수 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "C · Unit-circle zeros, origin pole (order N−1), ROC |z|>0",
+      "en": "C · Unit-circle zeros, origin pole (order N−1), ROC |z|>0",
+      "ko": "C · 단위원 영점, 원점의 극점(차수 N−1), ROC |z|>0"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "BIBO test",
+      "en": "BIBO test",
+      "ko": "BIBO 안정성 검사"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "pole과 ROC의 위치만 확인하지 않고, 임펄스응답의 절대합이 실제로 수렴하는지 관찰하여 BIBO 안정성을 판정합니다.",
+      "en": "Do not infer stability from pole and ROC placement alone; inspect whether the absolute sum of the impulse response actually converges.",
+      "ko": "pole과 ROC의 위치만 확인하지 않고, 임펄스응답의 절대합이 실제로 수렴하는지 관찰하여 BIBO 안정성을 판정합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Pole radius a",
+      "en": "Pole radius a",
+      "ko": "극점 반경 a"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Support direction",
+      "en": "Support direction",
+      "ko": "수열의 방향"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Number of terms M",
+      "en": "Number of terms M",
+      "ko": "항의 개수 M"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "B · S(M) = sum of |h[n]|",
+      "en": "B · S(M) = sum of |h[n]|",
+      "ko": "B · S(M) = |h[n]|의 합"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "S(M)",
+      "en": "S(M)",
+      "ko": "S(M)"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "C · ROC vs unit circle |z|=1",
+      "en": "C · ROC vs unit circle |z|=1",
+      "ko": "C · ROC와 단위원 |z|=1"
+    },
+    {
+      "chapter": 8,
+      "field": "short",
+      "source": "Sensor IIR",
+      "en": "Sensor IIR",
+      "ko": "센서 IIR 필터"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "8.8 · Digital Sensor Smoother / Real Data Model",
+      "en": "8.8 · Digital Sensor Smoother / Real Data Model",
+      "ko": "8.8 · 디지털 센서 평활화 / 실제 데이터 모델"
+    },
+    {
+      "chapter": 8,
+      "field": "desc",
+      "source": "차분방정식을 실제 센서 표본 처리에 적용합니다. 측정 잡음과 입력 변화에 대한 평활화·지연의 절충을 관찰합니다.",
+      "en": "Apply the difference equation to sensor samples and examine the tradeoff between noise reduction and response delay.",
+      "ko": "차분방정식을 실제 센서 표본 처리에 적용합니다. 측정 잡음과 입력 변화에 대한 평활화·지연의 절충을 관찰합니다."
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Smoothing pole a",
+      "en": "Smoothing pole a",
+      "ko": "평활화 극점 a"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Sensor noise level",
+      "en": "Sensor noise level",
+      "ko": "센서 잡음 수준"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "A · Raw noisy sensor samples and filtered output",
+      "en": "A · Raw noisy sensor samples and filtered output",
+      "ko": "A · 잡음이 있는 센서 원시 표본과 필터 출력"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Noisy measurement x[n]",
+      "en": "Noisy measurement x[n]",
+      "ko": "잡음이 있는 측정값 x[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Filtered y[n]",
+      "en": "Filtered y[n]",
+      "ko": "필터 출력 y[n]"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Underlying signal",
+      "en": "Underlying signal",
+      "ko": "실제 기반 신호"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "B · Step response without noise · latency tradeoff",
+      "en": "B · Step response without noise · latency tradeoff",
+      "ko": "B · 잡음 없는 계단 응답 · 지연과 평활화의 절충"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Noise-free filtered step",
+      "en": "Noise-free filtered step",
+      "ko": "잡음 없는 필터 계단 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "Ideal step",
+      "en": "Ideal step",
+      "ko": "이상적인 계단"
+    },
+    {
+      "chapter": 8,
+      "field": "title",
+      "source": "C · Noise-rejection frequency response",
+      "en": "C · Noise-rejection frequency response",
+      "ko": "C · 잡음 제거의 주파수 응답"
+    },
+    {
+      "chapter": 8,
+      "field": "label",
+      "source": "|H(eʲΩ)|",
+      "en": "|H(eʲΩ)|",
+      "ko": "|H(eʲΩ)|"
     }
   ]
 }
