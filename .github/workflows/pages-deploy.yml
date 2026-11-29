@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout exact release commit
         uses: actions/checkout@v4
@@ -103,11 +103,23 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # Pages upload can be visible to REST while deploy-pages still reports
+      # a transient "Found 0 artifact(s)" error. Retry once after propagation.
+      - name: Wait for Pages metadata propagation
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry GitHub Pages deployment
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
         uses: actions/deploy-pages@v4
 
       - name: Record production deployment identity
         shell: bash
         run: |
-          echo "Deployment URL: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployment URL: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Expected build-info.json commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "Browser QA runs independently in Studio Pages - postdeploy QA." >> "$GITHUB_STEP_SUMMARY"
