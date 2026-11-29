@@ -1,7 +1,7 @@
 /* Numerically computed transfer verification plots, isolated from chapter controls. */
 (function(w){
 'use strict';
-const ch=Number(location.pathname.match(/chapter([236])\\.html/)?.[1]||0);
+const ch=Number(location.pathname.match(/chapter([236])\.html/)?.[1]||0);
 if(![2,3,6].includes(ch))return;
 const correct={2:1,3:0,6:1}[ch];
 const pair=(en,ko)=>w.SSContentModel?.pair?.(en,ko)||en+' / '+ko;
