@@ -106,13 +106,13 @@
   if(depth>12)return value;
   if(typeof value==='string')return text(value,m);
   if(!value||typeof value!=='object')return value;
-  if(!Array.isArray(value)&&Object.getPrototypeOf(value)===Object.prototype&&
+  if(!Array.isArray(value)&&Object.prototype.toString.call(value)==='[object Object]'&&
      typeof value.en==='string'&&typeof value.ko==='string'&&
      Object.keys(value).every(k=>k==='en'||k==='ko')){
     return authoredText(value,m);
   }
   if(Array.isArray(value))return value.map(v=>model(v,m,depth+1));
-  if(Object.getPrototypeOf(value)!==Object.prototype)return value;
+  if(Object.prototype.toString.call(value)!=='[object Object]')return value;
   const out={};
   for(const [key,part] of Object.entries(value)){
    // Translated accessor fields already selected their locale when read.
