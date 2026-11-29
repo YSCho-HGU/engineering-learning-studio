@@ -17,22 +17,17 @@ async function getGeometry(page){
    inspect:window.SS6GuidedLab?.inspect?.()||null};
  });
 }
-async function hasYellowRing(page,x,y,which){
- return page.evaluate(({x,y,which})=>{
-  const c=document.getElementById(which),d=c.getContext("2d");
-  const rect=c.getBoundingClientRect(),sx=c.width/rect.width,sy=c.height/rect.height;
-  const xx=Math.round(x*sx),yy=Math.round(y*sy),r=Math.ceil(17*Math.max(sx,sy));
-  const left=Math.max(0,xx-r),top=Math.max(0,yy-r);
-  const width=Math.trunc(Math.max(1,Math.min(c.width,xx+r)-left)),height=Math.trunc(Math.max(1,Math.min(c.height,yy+r)-top));
-  if(![left,top,width,height].every(Number.isFinite))throw new Error("Non-finite pixel rectangle "+JSON.stringify({x,y,which,sx,sy,left,top,width,height}));
-  const pixels=d.getImageData(Math.trunc(left),Math.trunc(top),width,height).data;
-  let hits=0;
-  for(let i=0;i<pixels.length;i+=4){
-   const R=pixels[i],G=pixels[i+1],B=pixels[i+2],A=pixels[i+3];
-   if(A>150&&R>230&&G>160&&B>55&&B<160&&R>G)hits++;
-  }
-  return hits;
- },{x,y,which});
+async function checkSvgMarker(page,which,x,y){
+ return page.evaluate(({which,x,y})=>{
+  const canvas=document.getElementById(which),fig=canvas?.closest(".figure");
+  const svg=fig?.querySelector("svg.ss6-gl-svg-overlay");
+  if(!svg)return {ok:false,reason:"missing SVG"};
+  const circles=[...svg.querySelectorAll('circle[stroke="#ffcb59"]')].map(c=>({cx:Number(c.getAttribute("cx")),cy:Number(c.getAttribute("cy"))}));
+  const match=circles.find(c=>Math.hypot(c.cx-x,c.cy-y)<1.25);
+  const a=canvas.getBoundingClientRect(),b=svg.getBoundingClientRect();
+  const aligned=Math.abs(a.left-b.left)<2&&Math.abs(a.top-b.top)<2&&Math.abs(a.width-b.width)<2&&Math.abs(a.height-b.height)<2;
+  return {ok:!!match&&aligned,circles,aligned,canvas:{w:a.width,h:a.height},svg:{w:b.width,h:b.height}};
+ },{which,x,y});
 }
 const results=[];
 for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:390,dpr:2}]){
@@ -58,6 +53,7 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
      console.log("CH6 DIAGNOSTIC",variant.label,JSON.stringify(diag));
    }
    assert.equal((await getGeometry(page)).notes,2,"both plot focus notes present");
+   assert.equal(await page.locator(".ss6-gl-svg-overlay").count(),2,"both overlay layers present");
    assert(a.docWidth<=variant.width+8,"no horizontal overflow: "+JSON.stringify(a));
    assert(a.canvases.every(c=>c.width>210&&c.height>140),"canvas usable: "+JSON.stringify(a));
    const w=a.canvases[0].width,h=a.canvases[0].height;
@@ -67,8 +63,8 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
     const n=step===0?2:step===1?1:2;
     const x=77+n/(N-1)*(w-96);
     const y=25+(1.15-Math.cos(2*Math.PI*f*n/fs))/2.3*(h-81);
-    const hits=await hasYellowRing(page,x,y,"plot0");
-    assert(hits>10,"highlight should overlay plotted sample: "+variant.label+" step "+step+" hits "+hits);
+    const mark=await checkSvgMarker(page,"plot0",x,y);
+    assert(mark.ok,"highlight must match sample coordinates: "+variant.label+" step "+step+" "+JSON.stringify(mark));
    }
    if(step===3){
     const X=77+(-1.5+2)/4*(a.canvases[1].width-96);
@@ -78,7 +74,8 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
       for(let n=0;n<N;n++){const x=Math.cos(2*Math.PI*f*n/fs),a=om*n;re+=x*Math.cos(a);im-=x*Math.sin(a);}
       return 25+(1.08-Math.hypot(re,im)/N)/1.08*(document.getElementById("plot1").getBoundingClientRect().height-81);
     });
-    assert((await hasYellowRing(page,X,y,"plot1"))>10,"periodic DTFT peak highlight missing");
+    const mark=await checkSvgMarker(page,"plot1",X,y);
+    assert(mark.ok,"periodic DTFT peak highlight missing: "+JSON.stringify(mark));
    }
    await pause(800);
    const b=await getGeometry(page);
@@ -88,6 +85,7 @@ for(const variant of [{label:"desktop",width:1366,dpr:1},{label:"mobile",width:3
   await page.locator("#ss6-guided-root [data-gl-mode=free]").click();
   await page.waitForTimeout(400);
   assert.equal((await getGeometry(page)).notes,0,"free exploration must remove captions");
+  assert.equal(await page.locator(".ss6-gl-svg-overlay").count(),0,"free exploration must remove overlays");
   await page.screenshot({path:"qa/ch6-guided-visual/"+variant.label+".png",fullPage:true,animations:"disabled"});
   assert.equal(errors.length,0,"runtime errors: "+errors.join("; "));
   report.push({variant:variant.label,passed:true,results:results.filter(x=>x.variant===variant.label)});
