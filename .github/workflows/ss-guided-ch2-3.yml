@@ -8,6 +8,7 @@ on:
       - 'signals-systems/assets/ss-guided-ch2-3-*'
       - 'signals-systems/assets/ss-guided-foundations.css'
       - 'signals-systems/assets/ss-guided-core.js'
+      - 'signals-systems/assets/ss-foundations-standard.js'
       - 'tests/ss-guided-ch2-3.mjs'
       - '.github/workflows/ss-guided-ch2-3.yml'
   workflow_dispatch:
