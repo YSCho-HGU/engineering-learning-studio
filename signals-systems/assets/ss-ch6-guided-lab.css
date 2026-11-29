@@ -163,3 +163,8 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic
 .ss6-guided-embedded .ss6-gl-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ss6-guided-embedded .ss6-gl-actions button{min-height:35px;overflow-wrap:anywhere}
 @media(max-width:650px){.ss6-guided-embedded .ss-gl2-prediction textarea{min-height:45px}.ss6-guided-embedded .ss-gl2-option{font-size:12px}}
+
+/* 6.3 and 6.5 reuse the checkpoint beside real controls; avoid a second
+   redundant observation instruction while Guided mode is active. */
+.ss6-guided-embedded:not(.ss6-guided-free) .ch6-observe-bridge,
+.ss6-guided-embedded:not(.ss6-guided-free) .controls>.notice{display:none!important}
