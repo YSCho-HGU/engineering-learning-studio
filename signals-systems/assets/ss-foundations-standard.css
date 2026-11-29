@@ -49,31 +49,134 @@ html.ss-foundations-standard .ss-found-bridge{margin:16px 0}
 @media(max-width:1000px){html.ss-foundations-standard :is(.experiment){grid-template-columns:1fr!important}html.ss-foundations-standard .ss-found-four-step .ss-found-23{grid-template-columns:1fr}}
 @media(max-width:650px){html.ss-foundations-standard .ss-common-header{gap:6px;padding:5px 8px!important}html.ss-foundations-standard .ss-common-menu{max-width:45vw}html.ss-foundations-standard .ss-found-four-step :is(.ss-found-controls,.ss-found-observe,.ss-found-explain){padding:11px}}
 
-/* Mobile mathematical expressions stay readable through local horizontal scrolling,
-   without forcing the whole document wider than its viewport. */
-@media(max-width:700px){
- html.ss-foundations-standard main :is(p,li,.formula,.math,.deriv-math,.ss7-key-equation,.ss8-key-equation):has(.katex){
-   box-sizing:border-box;
-   min-width:0;
-   max-width:100%;
-   overflow-x:auto;
-   overflow-y:hidden;
-   scrollbar-width:thin;
- }
- html.ss-foundations-standard main :is(.card,.step,.deriv-step,.ss7-card,.ss8-card,.ss-found-explain,.ss-found-observe){
-   min-width:0;
-   max-width:100%;
- }
+/* Student directions: keep ②/③ in one visual investigation and ④ visibly connected. */
+html.ss-foundations-standard .ss-found-action-cue{
+ margin:0 0 12px;padding:9px 12px;border-left:3px solid var(--els-primary,#299c8f);
+ border-radius:6px;background:var(--els-surface-alt,var(--els-surface));
+ color:var(--els-ink);font-size:14px;line-height:1.55;white-space:pre-line;
+}
+html.ss-foundations-standard .ss-found-stage{line-height:1.45;flex-wrap:wrap}
+html.ss-foundations-standard .ss-found-stage span{flex-shrink:0}
+html.ss-foundations-standard .ss-found-23 > section{min-width:0}
+html.ss-foundations-standard .ss-found-explain :is(.reading-panel,.derivation-panel,.learning,.question){max-width:100%;min-width:0}
+@media(max-width:650px){
+ html.ss-foundations-standard .ss-found-action-cue{font-size:13px;padding:9px 10px}
 }
 
-/* Prevent small browser viewport/font rounding from producing a document-level
-   horizontal scrollbar. Long formulas remain accessible within their own
-   horizontal scroll containers defined above. */
-@media(max-width:700px){
- html.ss-foundations-standard,html.ss-foundations-standard body{
-  max-width:100%;overflow-x:clip
- }
- html.ss-foundations-standard main :is(.formula,.math,.ss-found-predict p,.ss-found-four-step p):has(.katex){
-  overflow-x:auto;scrollbar-width:thin;min-width:0;max-width:100%
- }
+/* Chapter 1-4: live evidence from the same ② controls and ③ plotted metrics. */
+html.ss-foundations-standard .ss-found-live-link{
+  min-width:0;margin:6px 0 14px;padding:15px 16px;border:1px solid var(--els-border);
+  border-radius:12px;background:var(--els-surface-alt,var(--els-surface));
+  color:var(--els-ink);
 }
+html.ss-foundations-standard .ss-found-live-title{
+  margin:0 0 5px;font-size:16px;line-height:1.45;
+}
+html.ss-foundations-standard .ss-found-live-columns{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;align-items:start;
+}
+html.ss-foundations-standard .ss-found-live-column{
+  min-width:0;border:1px solid var(--els-border);border-radius:10px;
+  padding:11px 12px;background:var(--els-surface);
+}
+html.ss-foundations-standard .ss-found-live-column-title{
+  margin:0 0 8px;font-size:14px;line-height:1.5;font-weight:750;color:var(--els-ink);
+}
+html.ss-foundations-standard .ss-found-live-items{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
+  gap:8px;margin:0;
+}
+html.ss-foundations-standard .ss-found-live-item{min-width:0}
+html.ss-foundations-standard .ss-found-live-item dt{
+  margin:0 0 2px;font-size:12px;line-height:1.4;
+  color:var(--els-muted);overflow-wrap:anywhere;
+}
+html.ss-foundations-standard .ss-found-live-item dd{
+  margin:0;font-weight:750;font-size:15px;line-height:1.5;
+  color:var(--els-ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+html.ss-foundations-standard .ss-found-live-detail{
+  display:block;margin-top:2px;font-size:11px;line-height:1.5;
+  color:var(--els-muted);overflow-wrap:anywhere;
+}
+html.ss-foundations-standard .ss-found-live-empty{
+  margin:0;color:var(--els-muted);font-size:13px;
+}
+html.ss-foundations-standard .ss-found-live-conclusion{
+  white-space:pre-line;margin:12px 0 0;padding:10px 12px;
+  border-left:3px solid var(--els-primary,#299c8f);
+  border-radius:6px;background:var(--els-surface);
+  font-size:14px;line-height:1.6;color:var(--els-ink);
+}
+@media(max-width:760px){
+ html.ss-foundations-standard .ss-found-live-columns{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ html.ss-foundations-standard .ss-found-live-link{padding:11px 12px}
+ html.ss-foundations-standard .ss-found-live-items{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}
+ html.ss-foundations-standard .ss-found-live-conclusion{font-size:13px}
+}
+
+/* Formula-to-evidence cards: keep long KaTeX equations out of graph/control areas. */
+html.ss-foundations-standard .ss-found-live-math{
+ min-width:0;margin-top:12px;padding:12px 14px;
+ background:var(--els-surface);border:1px solid var(--els-border);
+ border-radius:10px;color:var(--els-ink);
+}
+html.ss-foundations-standard .ss-found-live-math-title{
+ margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--els-ink);
+}
+html.ss-foundations-standard .ss-found-live-math-row{
+ min-width:0;margin:0 0 9px;
+}
+html.ss-foundations-standard .ss-found-live-math-row:last-child{margin-bottom:0}
+html.ss-foundations-standard .ss-found-live-math-caption{
+ font-size:12px;line-height:1.4;font-weight:650;
+ color:var(--els-muted,var(--els-ink));margin:0 0 4px;
+}
+html.ss-foundations-standard .ss-found-live-equation{
+ display:block;box-sizing:border-box;min-width:0;width:100%;
+ padding:7px 9px;overflow-x:auto;overflow-y:hidden;
+ border-radius:7px;background:var(--els-surface-alt,var(--els-surface));
+ color:var(--els-ink);font-size:16px;line-height:1.65;
+ white-space:normal;scrollbar-width:thin;
+}
+html.ss-foundations-standard .ss-found-live-equation .katex-display{
+ margin:.2em 0;text-align:left;overflow:visible;
+}
+html.ss-foundations-standard .ss-found-live-equation .katex-display>.katex{
+ text-align:left;white-space:nowrap;
+}
+html.ss-foundations-standard .ss-found-live-equation[data-ss-math-state="error"],
+html.ss-foundations-standard .ss-found-live-equation[data-ss-math-state="waiting"]{
+ white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;
+}
+@media(max-width:650px){
+ html.ss-foundations-standard .ss-found-live-math{padding:10px}
+ html.ss-foundations-standard .ss-found-live-equation{font-size:14px;padding:7px}
+}
+
+/* Mobile formula containment: Chapter 2–4 guided steps and Foundation live math.
+ * Keep long equations horizontally scrollable inside their own card, never on page.
+ * Do not alter graph calculations, desktop pairing, or mathematical text.
+ */
+@media(max-width:780px){
+ html.ss-foundations-standard .ss-found-four-step,
+ html.ss-foundations-standard :is(.ss-found-predict,.ss-found-23,.ss-found-controls,.ss-found-observe,.ss-found-explain,.ss-found-live-link,.ss-found-live-math,.ss-found-live-column,.derivation-panel,.reading-panel,.hero-callout,.body-col,.charts,.figure){
+   min-width:0;max-width:100%;box-sizing:border-box;
+ }
+ html.ss-foundations-standard .ss-found-four-step .ss-found-23,
+ html.ss-foundations-standard .ss-found-live-columns{grid-template-columns:minmax(0,1fr)!important}
+ html.ss-foundations-standard :is(.ss-found-katex,.ss-found-live-equation,.ss-found-step-stack .ss-found-math,.ss-found-live-math-row,.deriv-math,.formula,.hero-callout .formula){
+   display:block;min-width:0;max-width:100%;box-sizing:border-box;
+   overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+ }
+ html.ss-foundations-standard :is(.ss-found-katex,.ss-found-live-equation,.ss-found-step-stack .ss-found-math,.deriv-math,.formula) .katex-display{
+   max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden;
+ }
+ html.ss-foundations-standard .ss-found-four-step :is(p,h2,h3,strong,dt,dd){overflow-wrap:anywhere}
+}
+
+/* Explicit authored English-first Predict text retains its paragraph separator in Mixed mode. */
+html.ss-foundations-standard .ss-found-intro{white-space:pre-line;overflow-wrap:anywhere}
