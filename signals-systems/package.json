@@ -13,7 +13,10 @@
     "qa:graph-geometry": "node tests/ss-graph-geometry-e2e.mjs",
     "qa:math-independent": "node tests/ss-independent-math-e2e.mjs",
     "qa:english": "node tests/ss-english-content-e2e.mjs",
-    "qa:language-model": "node tests/ss-data-language-contract.mjs"
+    "qa:language-model": "node tests/ss-data-language-contract.mjs",
+    "qa:guided": "node tests/ss-guided-lab-browser-e2e.mjs",
+    "qa:guided:all": "node tests/ss-guided-contract-all-chapters.mjs",
+    "qa:guided:i18n-theme": "node tests/ss-guided-language-theme-e2e.mjs"
   },
   "devDependencies": {
     "playwright": "^1.56.0"
