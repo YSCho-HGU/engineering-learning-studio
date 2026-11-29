@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head>
+<head><script src="./assets/ss-studio-redirect.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e2940">
@@ -17,25 +17,6 @@
 @media(max-width:1050px){.app{grid-template-columns:225px minmax(0,1fr)}.sidebar{padding:24px 10px}.main{padding:24px 22px 40px}.experiment{grid-template-columns:1fr}.controls{position:static}.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}.charts .figure canvas{height:245px}}
 @media(max-width:750px){.app{display:block}.sidebar{position:relative;height:auto;padding:12px 12px 5px}.brand{padding:5px 10px 11px;border:0}.brand h1{font-size:19px;margin:3px 0}.brand p,.side-label,.side-foot{display:none}.nav{display:flex;overflow-x:auto;gap:8px;padding:4px 3px 13px}.nav button{white-space:nowrap;padding:9px;flex:0 0 auto;min-width:max-content}.nav .nav-name{white-space:nowrap;overflow-wrap:normal}.nav-name{font-size:12px}.main{padding:18px 13px 35px}.topline{margin-bottom:12px}.heading h2{font-size:27px}.charts,.charts.three{grid-template-columns:1fr}.figure.wide{grid-column:span 1}.metrics{grid-template-columns:1fr 1fr}.metric .v{font-size:20px}.hero-callout .formula{font-size:15px}.figure canvas{height:245px}.mobile-bar{display:block;color:#a7ced3;font-size:11px;padding-left:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-
-/* Same-state learning bridge; no effect on plots, model parameters or desktop grid. */
-.ch6-observe-bridge,.ch6-context{margin:12px 0;padding:12px 15px;border-radius:11px;
- border:1px solid var(--els-border,#abd0d5);border-left:4px solid var(--els-link,#16849c);
- background:var(--els-surface-alt,#edf7f8);color:var(--els-ink,#193e51);
- font:500 13px/1.6 system-ui,"Malgun Gothic",sans-serif}
-.ch6-observe-bridge p,.ch6-context p{margin:5px 0 0;line-height:1.6}
-.ch6-context-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
-.ch6-context-header strong,.ch6-observe-bridge strong{font-weight:800}
-.ch6-same{font-size:12px;font-weight:750;color:var(--els-link,#16849c)}
-.ch6-values-title{font-size:12px!important;font-weight:800!important;margin-top:10px!important}
-.ch6-context-values{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
-.ch6-context-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap;
- padding:4px 8px;border:1px solid var(--els-border,#c4dadf);border-radius:7px;
- background:var(--els-surface,#fff);font:500 12px/1.5 system-ui,sans-serif}
-.ch6-context-chip strong{font-weight:750}
-.ch6-verify{margin:13px 0 0;padding:12px 0 0;border-top:1px solid var(--els-border,#c2d4d8);
- color:var(--els-ink,#193e51);font:600 13px/1.6 system-ui,"Malgun Gothic",sans-serif}
-@media(max-width:600px){.ch6-observe-bridge,.ch6-context{padding:10px 11px}}
 /* Guided Derivation: synchronized equation reveal and graph-reading panels */
 .derivation-panel,.reading-panel{background:#fff;border:1px solid #dce6ec;border-radius:16px;box-shadow:0 5px 19px #1e455407;padding:20px;min-width:0}
 .guide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -360,68 +341,27 @@ body{font-size:17px;line-height:1.66}
 })();
 </script>
 <script>
-function ss6AxisNotation(label){
- const table={
-  "n":{tex:"n"},"sample index n":{tex:"n",prefix:"sample index"},
-  "n (samples)":{tex:"n",suffix:"samples"},
-  "t (ms)":{tex:"t",suffix:"ms"},
-  "x(t)":{tex:"x(t)"},"x[n]":{tex:"x[n]"},
-  "xw[n]":{tex:"x_w[n]"},
-  "Ω/π":{tex:"\\Omega/\\pi"},
-  "digital frequency Ω/π":{tex:"\\Omega/\\pi",prefix:"digital frequency"},
-  "|X(e^{jΩ})|":{tex:"\\left|X(e^{j\\Omega})\\right|"},
-  "|X|":{tex:"\\lvert X\\rvert"},
-  "|H|":{tex:"\\left|H(e^{j\\Omega})\\right|"},
-  "2|X| / Σw":{tex:"\\dfrac{2\\lvert X\\rvert}{\\sum_n w[n]}"},
-  "frequency (Hz)":{label:"frequency (Hz)"},
-  "phase (rad)":{label:"phase (rad)"},
-  "phase difference (rad)":{label:"phase difference (rad)"},
-  "time (seconds)":{label:"time (s)"},
-  "sensor units":{label:"sensor units"},
-  "normalized amplitude (dB)":{label:"normalized amplitude (dB)"},
-  "Re (complex plane)":{tex:"\\operatorname{Re}",suffix:"complex plane"},
-  "Im (complex plane)":{tex:"\\operatorname{Im}",suffix:"complex plane"}
- };
- return table[label]||{label};
-}
 function ssAxisKey(id,xlabel,ylabel,x0,x1,y0,y1){
  const el=document.getElementById(id);if(!el)return;
  const host=el.closest('.plotbox,.figure,.compare-card');if(!host)return;
- let key=host.querySelector('.axis-key');
- if(!key){key=document.createElement('div');key.className='axis-key';key.setAttribute('aria-label','Graph axis information');const legend=host.querySelector('.legend');if(legend)host.insertBefore(key,legend);else host.appendChild(key)}
- const fmt=v=>{if(!Number.isFinite(v))return String(v);const a=Math.abs(v);return (a>=100?Number(v.toFixed(0)):a>=10?Number(v.toFixed(1)):Number(v.toFixed(2))).toString()};
- const add=(axis,label,min,max)=>{
-  const data=ss6AxisNotation(label);
-  const group=document.createElement('span');group.className='ss6-axis-group';
-  group.append(document.createTextNode(axis+': '));
-  if(data.prefix)group.append(document.createTextNode(data.prefix+' '));
-  if(data.tex){const math=document.createElement('span');ss6RenderInlineMath(math,data.tex);group.append(math)}
-  else group.append(document.createTextNode(data.label||label));
-  if(data.suffix)group.append(document.createTextNode(' ('+data.suffix+')'));
-  group.append(document.createTextNode(' ['+fmt(min)+' … '+fmt(max)+']'));
-  key.append(group);
- };
- key.replaceChildren();
- add('X',xlabel,x0,x1);
- add('Y',ylabel,y0,y1);
+ let key=host.querySelector('.axis-key');if(!key){key=document.createElement('div');key.className='axis-key';key.setAttribute('aria-label','Graph axis information');const legend=host.querySelector('.legend');if(legend)host.insertBefore(key,legend);else host.appendChild(key)}
+ const fmtAxis=v=>{if(!Number.isFinite(v))return String(v);const a=Math.abs(v);return (a>=100?Number(v.toFixed(0)):a>=10?Number(v.toFixed(1)):Number(v.toFixed(2))).toString()};
+ key.textContent=`X-axis: ${xlabel} [${fmtAxis(x0)} … ${fmtAxis(x1)}]   |   Y-axis: ${ylabel} [${fmtAxis(y0)} … ${fmtAxis(y1)}]`;
 }
 </script>
 <meta name="ss-studio-version" content="Integrated Rev1">
-<link rel="stylesheet" href="../assets/design-system.css?v=1">
+<link rel="stylesheet" href="./assets/design-system.css?v=1">
 <link rel="stylesheet" href="./assets/ss-lab-theme.css?v=5">
-<link rel="stylesheet" href="../assets/els-theme-v2.css?v=6"><link rel="stylesheet" href="./assets/ss6-white-theme-fix.css?v=1">
+<link rel="stylesheet" href="./assets/els-theme-v2.css?v=6"><link rel="stylesheet" href="./assets/ss6-white-theme-fix.css?v=1">
 
-<script src="../assets/els-language.js?v=1"></script>
-<script src="../assets/els-theme-v2.js?v=20261122-neutral-last"></script>
-<link rel="stylesheet" href="./assets/ss-trace-palette.css?v=4"><script src="./assets/ss-trace-palette.js?v=2"></script><script src="./assets/ss-sidebar-toggle.js?v=20261124-picker-q12" defer></script><link rel="stylesheet" href="../assets/els-typography-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-common-header.css?v=canonical-clean-v5"><link rel="stylesheet" href="./assets/ss-readable-themes.css?v=1"><script src="./assets/ss-common-header.js?v=canonical-clean-v6" defer></script><link rel="stylesheet" href="./assets/ss-graph-workspace-layout.css?v=1">
-<link rel="stylesheet" href="./assets/ss-learning-bridges.css?v=1"><script defer src="./assets/ss-learning-bridges.js?v=1"></script><link rel="stylesheet" href="./assets/ss-chapter5-layout-standard.css?v=20261122-smooth-nav"><link rel="stylesheet" href="./assets/ss-chapter5-internal-rhythm.css?v=20261122a"><link rel="stylesheet" href="./assets/ss-graph-math.css?v=20261125-graph-label-v2"><script src="./assets/ss-graph-math.js?v=20261125-graph-label-v2"></script><script src="./assets/ss-content-model.js?v=20261122-unified-v7"></script><link rel="stylesheet" href="../assets/els-header-controls.css?v=mobile-return-v2"><link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
-<link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
-<script src="./assets/ss-canvas-typography.js?v=1" defer></script>
-<link rel="stylesheet" href="../assets/els-course-header.css?v=v9-compact-adjacent"></head>
-<body><header class="ss6-site-header ss-common-header els-course-header" aria-label="Engineering Learning Studio navigation">
-<div class="els-header-left"><a class="ss6-home ss-common-home" href="../">← Studio</a>
-<details class="els-ss-chapter-menu ss-common-menu"><summary class="ss6-site-title ss-common-title">Signals &amp; Systems · Chapter 6 · DTFT <span aria-hidden="true">⌄</span></summary><nav class="els-ss-chapter-links ss-common-links" aria-label="Choose Chapter"></nav></details></div>
-<nav class="ss-chapter-arrows ss-four-navigation els-course-header-navigation" aria-label="Chapter and section navigation"><a class="ss-chapter-arrow ss-nav-chapter els-header-arrow" href="./chapter5.html" aria-label="Previous chapter" title="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/><path d="M5 5v14"/></svg></a><button type="button" class="ss-chapter-arrow ss-nav-section els-header-arrow" disabled aria-disabled="true" aria-label="Previous section" title="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ss-chapter-arrow ss-nav-section els-header-arrow"  aria-label="Next section" title="Next section"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="ss-chapter-arrow ss-nav-chapter els-header-arrow" href="./chapter7.html" aria-label="Next chapter" title="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/><path d="M19 5v14"/></svg></a></nav><div class="ss-common-actions"><label class="ss-common-language" for="ss6-language-picker"><span class="ss-language-icon" aria-hidden="true">🌐</span><select class="ss-common-language-select" id="ss6-language-picker" aria-label="Language"><option value="mixed">한/영</option><option value="en">English</option><option value="ko">한국어</option></select></label><label class="ss-common-theme" for="ss6-theme-picker"><select id="ss6-theme-picker" data-els-theme-picker aria-label="Theme"></select></label></div></header>
+<script src="./assets/els-language.js?v=1"></script>
+<script src="./assets/els-theme-v2.js?v=20261122-neutral-last"></script>
+<link rel="stylesheet" href="./assets/ss-trace-palette.css?v=4"><script src="./assets/ss-trace-palette.js?v=2"></script><script src="./assets/ss-sidebar-toggle.js?v=20261129-mobile2" defer></script><link rel="stylesheet" href="./assets/els-typography-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-common-header.css?v=20261129-mobile2"><link rel="stylesheet" href="./assets/ss-readable-themes.css?v=1"><script src="./assets/ss-common-header.js?v=20261122-navigation-language-v2" defer></script><link rel="stylesheet" href="./assets/ss-graph-workspace-layout.css?v=1">
+<link rel="stylesheet" href="./assets/ss-learning-bridges.css?v=1"><script defer src="./assets/ss-learning-bridges.js?v=1"></script><link rel="stylesheet" href="./assets/ss-chapter5-layout-standard.css?v=20261122-smooth-nav"><link rel="stylesheet" href="./assets/ss-chapter5-internal-rhythm.css?v=20261122a"><link rel="stylesheet" href="./assets/ss-graph-math.css?v=20261122b"><script src="./assets/ss-graph-math.js?v=20261122b"></script><script src="./assets/ss-content-model.js?v=20261129-authored-v3"></script><link rel="stylesheet" href="./assets/ss-advanced-live-bridge.css?v=20261127-final-math-qa-v2"><script defer src="./assets/ss-advanced-live-equations.js?v=20261127-final-math-qa-v2"></script><script defer src="./assets/ss-advanced-live-bridge.js?v=20261127-final-math-qa-v2" data-ss-advanced-live="6"></script><script defer src="./assets/ss-guided-lab-contract.js?v=20261129"></script></head>
+<body><header class="ss6-site-header ss-common-header" aria-label="Engineering Learning Studio navigation">
+<a class="ss6-home ss-common-home" href="./index.html#overview">← Studio</a>
+<details class="els-ss-chapter-menu ss-common-menu"><summary class="ss6-site-title ss-common-title">Signals &amp; Systems · Chapter 6 · DTFT <span aria-hidden="true">⌄</span></summary><nav class="els-ss-chapter-links ss-common-links" aria-label="Choose Chapter"></nav></details>
+<div class="ss-common-actions"><label class="ss-common-language" for="ss6-language-picker"><span class="ss-language-icon" aria-hidden="true">🌐</span><select class="ss-common-language-select" id="ss6-language-picker" aria-label="Language"><option value="mixed">한/영</option><option value="en">English</option><option value="ko">한국어</option></select></label><label class="ss-common-theme" for="ss6-theme-picker"><select id="ss6-theme-picker" data-els-theme-picker aria-label="Theme"></select></label></div></header>
 <div id="app" class="app ss-layout-root"></div>
 <script>
 
@@ -470,8 +410,8 @@ function attr(s){return esc(String(s))}
 function shell(){const links=MODULES.map(original=>{const m=window.SSContentModel.model(original);return `<button data-nav="${m.id}" type="button" aria-current="${active===m.id?'page':'false'}" class="${active===m.id?'active':''}"><span class="num">${m.short}</span><span class="nav-name">${m.title}</span></button>`}).join('');$('app').innerHTML=`<aside class="sidebar ss-layout-sidebar"><div class="ss-sidebar-topline"><button type="button" class="ss-side-toggle" aria-label="목차 접기" aria-expanded="true"><span class="ss-toggle-icon" aria-hidden="true">≪</span></button><span class="ss-sidebar-chapter-label">Signals &amp; Systems · Ch 06</span></div><div class="brand"><h1>DTFT Visual Lab</h1></div><div class="side-label">${KO.guide}</div><nav class="nav" aria-label="Experiments">${links}</nav></aside><main class="main ss-layout-main"><div class="topline"><span class="breadcrumb">CHAPTER 06 / INTERACTIVE CONCEPTS</span><span class="tag">No install / Offline ready</span></div><div id="content"></div><footer class="footer"><span>Based on 601_Ch6_DTFT_Rev4 / Oppenheim, Willsky &amp; Nawab, 2nd ed.</span><span>Standalone HTML · all results computed locally in your browser</span></footer></main>`;document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>switchModule(b.dataset.nav)))}
 function ctlHTML(c,s){const v=s[c.key];let inp='';if(c.type==='range'){inp=`<input id="ctrl_${c.key}" data-ctrl="${c.key}" aria-label="${attr(c.name)}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}"><div class="ends"><span>${c.min}${c.unit||''}</span><span>${c.max}${c.unit||''}</span></div>`}else{inp=`<select id="ctrl_${c.key}" data-ctrl="${c.key}" aria-label="${attr(c.name)}">${c.values.map(([a,b])=>`<option value="${a}" ${String(a)===String(v)?'selected':''}>${b}</option>`).join('')}</select>`}return `<div class="ctrl" id="wrap_${c.key}"><label for="ctrl_${c.key}">${c.name}<output id="val_${c.key}">${c.type==='range'?clean(Number(v),Number.isInteger(Number(c.step))?0:2)+(c.unit||''):''}</output></label>${inp}</div>`}
 function figHTML(name,sub,i,wide=false){return `<section class="figure ${wide?'wide':''}"><h3>${name}</h3><p>${sub}</p><canvas id="plot${i}" role="img" aria-label="${attr(name)}" width="600" height="270"></canvas><div class="legend" id="legend${i}"></div></section>`}
-function renderModule(){stopGuidePlay();stopPlay();const m=window.SSContentModel.model(MODULES.find(o=>o.id===active)),s=state[active];$('content').innerHTML=window.SSContentModel.html(`<header class="heading"><div class="overlabel">EXPERIMENT ${m.short} / ${m.en}</div><h2>${m.title}</h2><p>${m.subtitle}</p></header><div class="hero-callout"><div class="formula" id="formula">${m.formula}</div><div class="hint">Predict → Observe → Explain / 예측 → 관찰 → 설명</div></div><div class="experiment ${['periodic','phase','filter'].includes(active)?'ss6-guided-embedded':''}"><aside class="controls">${['periodic','phase','filter'].includes(active)?'<section id="ss6-guided-root" aria-label="Guided Lab controls and instructions"></section>':''}<div class="ss6-native-controls"><div class="overlabel">${KO.controls}</div><h3>Change one thing</h3></div><div class="control-grid">${m.controls.map(c=>ctlHTML(c,s)).join('')}</div>${['periodic','phase','filter'].includes(active)?'<div id="ss6-control-more" aria-label="Additional experiment parameters"></div>':''}<div class="btnrow"><button id="reset" type="button" class="btn">${KO.reset}</button><button id="play" type="button" class="btn primary">${KO.play}</button></div><p class="notice">${KO.predict}</p></aside><div class="body-col">${active==='fft'?`<section class="fft-guide"><div class="overlabel">LEAKAGE / Guided experiments</div><h3>한 개의 정현파가 왜 여러 FFT bin에 퍼져 보일까요?</h3><p>1 → 2 → 3 → 4 순서로 눌러 관측 주기 수, 양 끝단 모양, 스펙트럼을 비교하세요.</p><div class="preset-row"><button type="button" data-fft-preset="aligned">1. On-bin (4.00 Hz)</button><button type="button" data-fft-preset="offbin">2. Off-bin (4.15 Hz)</button><button type="button" data-fft-preset="hann">3. Hann (4.15 Hz)</button><button type="button" data-fft-preset="padding">4. Zero padding ×4</button></div><p class="fft-status" id="fftstatus" role="status"></p></section>`:''}${active==='periodic'?'':`<div class="ch6-observe-bridge"><strong>${ch6Text("2 + 3 · Observe & Compare","2 + 3 · 관찰·비교")}</strong><p>${ch6Text("The graphs use the current controls; Step 4 explains the same experiment.","현재 실험값의 그래프입니다. 4번에서 같은 결과를 수식으로 설명합니다.")}</p></div>`}<div class="charts ${m.plots.length===3?'three':''}">${m.plots.map((p,i)=>figHTML(p[0],p[1],i,m.plots.length===3&&i===2)).join('')}</div>${['periodic','phase','filter'].includes(active)?'<section id="ss6-guided-check" aria-label="Observation and explanation"></section>':''}<div class="metrics">${m.metric.map((name,i)=>`<div class="metric"><div class="k">${name}</div><div class="v" id="met${i}">-</div><div class="detail" id="metd${i}"></div></div>`).join('')}</div><section class="derivation-panel" id="derivationPanel" aria-label="Guided derivation"></section><section class="reading-panel" id="readingPanel" aria-label="Graph interpretation"></section><section class="learning"><h3>${KO.observe} / Key insight</h3><p id="insight"></p></section><section class="question"><div class="overlabel">CHECK YOURSELF</div><h3>${KO.question}</h3><p>${m.q}</p><details><summary>${KO.reveal}</summary><div class="answer">${m.a}</div></details></section></div></div>`);
- $('reset').addEventListener('click',()=>{state[active]=JSON.parse(JSON.stringify(defaults[active]));renderModule()});$('play').addEventListener('click',togglePlay);document.querySelectorAll('[data-fft-preset]').forEach(b=>b.addEventListener('click',()=>{stopPlay();const presets={aligned:{n:'512',f:4,pad:'1',window:'rect'},offbin:{n:'512',f:4.15,pad:'1',window:'rect'},hann:{n:'512',f:4.15,pad:'1',window:'hann'},padding:{n:'512',f:4.15,pad:'4',window:'hann'}};Object.assign(state.fft,presets[b.dataset.fftPreset]);renderModule()}));document.querySelectorAll('[data-ctrl]').forEach(el=>{const handler=()=>{let val=el.value;const spec=m.controls.find(c=>c.key===el.dataset.ctrl);if(spec.type==='range')val=Number(val);s[spec.key]=val;const out=$('val_'+spec.key);if(out&&spec.type==='range')out.textContent=clean(val,Number.isInteger(Number(spec.step))?0:2)+(spec.unit||'');updateVisibility();requestUpdate()};el.addEventListener('input',handler);el.addEventListener('change',handler)});updateVisibility();requestUpdate();if(window.SS6GuidedRegistry){window.SS6GuidedLab=window.SS6GuidedRegistry[active]||null;}if(window.SS6GuidedLab){window.SS6GuidedLab.refreshPlots=requestUpdate;window.SS6GuidedLab.mount();}if(resizeObserver)resizeObserver.disconnect();resizeObserver=new ResizeObserver(()=>requestUpdate());document.querySelectorAll('canvas').forEach(cv=>resizeObserver.observe(cv));document.title=m.en+' | DTFT Visual Lab';}
+function renderModule(){stopGuidePlay();stopPlay();const m=window.SSContentModel.model(MODULES.find(o=>o.id===active)),s=state[active];$('content').innerHTML=window.SSContentModel.html(`<header class="heading"><div class="overlabel">EXPERIMENT ${m.short} / ${m.en}</div><h2>${m.title}</h2><p>${m.subtitle}</p></header><div class="hero-callout"><div class="formula" id="formula">${m.formula}</div><div class="hint">Formula \u2192 Graph \u2192 Interpretation</div></div><div class="experiment"><aside class="controls"><div class="overlabel">${KO.controls}</div><h3>Change one thing</h3><div class="control-grid">${m.controls.map(c=>ctlHTML(c,s)).join('')}</div><div class="btnrow"><button id="reset" type="button" class="btn">${KO.reset}</button><button id="play" type="button" class="btn primary">${KO.play}</button></div><p class="notice">${KO.predict}</p></aside><div class="body-col">${active==='fft'?`<section class="fft-guide"><div class="overlabel">LEAKAGE / Guided experiments</div><h3>한 개의 정현파가 왜 여러 FFT bin에 퍼져 보일까요?</h3><p>1 → 2 → 3 → 4 순서로 눌러 관측 주기 수, 양 끝단 모양, 스펙트럼을 비교하세요.</p><div class="preset-row"><button type="button" data-fft-preset="aligned">1. On-bin (4.00 Hz)</button><button type="button" data-fft-preset="offbin">2. Off-bin (4.15 Hz)</button><button type="button" data-fft-preset="hann">3. Hann (4.15 Hz)</button><button type="button" data-fft-preset="padding">4. Zero padding ×4</button></div><p class="fft-status" id="fftstatus" role="status"></p></section>`:''}${active==='periodic'?'<section class="periodic-reading-note"><strong>Read the top graph:</strong> Solid teal = original analog cosine f; red dashed = a different analog cosine (f_s − f); black stems and dots = the sampled sequence x[n] at t = nT_s. <strong>Visible sample count N</strong> changes only how many samples are shown. The lower graph uses those same N samples to calculate a finite-record DTFT.</section>':''}<div class="charts ${m.plots.length===3?'three':''}">${m.plots.map((p,i)=>figHTML(p[0],p[1],i,m.plots.length===3&&i===2)).join('')}</div><div class="metrics">${m.metric.map((name,i)=>`<div class="metric"><div class="k">${name}</div><div class="v" id="met${i}">-</div><div class="detail" id="metd${i}"></div></div>`).join('')}</div><section class="derivation-panel" id="derivationPanel" aria-label="Guided derivation"></section><section class="reading-panel" id="readingPanel" aria-label="Graph interpretation"></section><section class="learning"><h3>${KO.observe} / Key insight</h3><p id="insight"></p></section><section class="question"><div class="overlabel">CHECK YOURSELF</div><h3>${KO.question}</h3><p>${m.q}</p><details><summary>${KO.reveal}</summary><div class="answer">${m.a}</div></details></section></div></div>`);
+ $('reset').addEventListener('click',()=>{state[active]=JSON.parse(JSON.stringify(defaults[active]));renderModule()});$('play').addEventListener('click',togglePlay);document.querySelectorAll('[data-fft-preset]').forEach(b=>b.addEventListener('click',()=>{stopPlay();const presets={aligned:{n:'512',f:4,pad:'1',window:'rect'},offbin:{n:'512',f:4.15,pad:'1',window:'rect'},hann:{n:'512',f:4.15,pad:'1',window:'hann'},padding:{n:'512',f:4.15,pad:'4',window:'hann'}};Object.assign(state.fft,presets[b.dataset.fftPreset]);renderModule()}));document.querySelectorAll('[data-ctrl]').forEach(el=>{const handler=()=>{let val=el.value;const spec=m.controls.find(c=>c.key===el.dataset.ctrl);if(spec.type==='range')val=Number(val);s[spec.key]=val;const out=$('val_'+spec.key);if(out&&spec.type==='range')out.textContent=clean(val,Number.isInteger(Number(spec.step))?0:2)+(spec.unit||'');updateVisibility();requestUpdate()};el.addEventListener('input',handler);el.addEventListener('change',handler)});updateVisibility();requestUpdate();if(resizeObserver)resizeObserver.disconnect();resizeObserver=new ResizeObserver(()=>requestUpdate());document.querySelectorAll('canvas').forEach(cv=>resizeObserver.observe(cv));document.title=m.en+' | DTFT Visual Lab';}
 function switchModule(id){if(id===active)return;active=id;document.querySelectorAll('[data-nav]').forEach(b=>{const yes=b.dataset.nav===id;b.classList.toggle('active',yes);b.setAttribute('aria-current',yes?'page':'false')});renderModule();window.scrollTo({top:0,behavior:'smooth'})}
 function updateVisibility(){if(active!=='pairs')return;const s=state.pairs;for(const k of ['a','m','n0']){const x=$('wrap_'+k);if(x)x.style.display=(k==='a'?['exp','sym'].includes(s.kind):k==='m'?s.kind==='rect':s.kind==='shift')?'':'none'}}
 function stopPlay(){if(playTimer){clearInterval(playTimer);playTimer=null}const b=$('play');if(b)b.textContent=KO.play}
@@ -479,47 +419,8 @@ function togglePlay(){if(playTimer){stopPlay();return}const conf={periodic:['f',
 function requestUpdate(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;update()})}
 function setMetrics(data){data.forEach((m,i)=>{if($('met'+i))$('met'+i).textContent=window.SSContentModel.text(m[0]);if($('metd'+i))$('metd'+i).textContent=window.SSContentModel.text(m[1]||'')})}
 function setInsight(str){if($('insight'))$('insight').textContent=window.SSContentModel.text(str)}
-function ss6RenderInlineMath(node,tex){
- if(!node)return;
- node.textContent=tex;
- node.classList.add('ss6-math-inline');
- const fallback=node.textContent;
- if(window.ELSLabUI?.renderMath){
-  try{if(window.ELSLabUI.renderMath(node,tex,{display:false,fallbackHTML:fallback}))return}catch(e){}
- }
- if(window.katex?.render){
-  try{window.katex.render(tex,node,{displayMode:false,throwOnError:false});return}catch(e){}
- }
- // Explicit MathML fallback for the Chapter 6.1 notation used in graphs.
- const m={
-  'x[n]':'<mi>x</mi><mo>[</mo><mi>n</mi><mo>]</mo>',
-  't':'<mi>t</mi>', 'n':'<mi>n</mi>',
-  'x(t)':'<mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo>',
-  'T_s':'<msub><mi>T</mi><mi>s</mi></msub>',
-  'x(t)=\\cos(2\\pi ft)':'<mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo>)</mo>'
- };
- if(m[tex])node.innerHTML='<math xmlns="http://www.w3.org/1998/Math/MathML">'+m[tex]+'</math>';
-}
-function setLegend(i,items=[]){
- const el=$('legend'+i);if(!el)return;
- if(!items||!items.length){el.replaceChildren();el.style.display='none';return}
- el.replaceChildren();
- items.forEach(it=>{
-  const item=document.createElement('span');item.className='legend-item';
-  const chip=document.createElement('span');chip.className='legend-chip '+(it.kind||'line');
-  chip.style.setProperty('--lc',ssTraceColor(it.color));item.append(chip);
-  if(it.math){
-   if(it.prefix)item.append(document.createTextNode(it.prefix+' '));
-   const math=document.createElement('span');ss6RenderInlineMath(math,it.math);item.append(math);
-   if(it.suffix)item.append(document.createTextNode(' '+it.suffix));
-  }else{
-   const label=document.createElement('span');label.textContent=window.SSContentModel.text(it.label||'');item.append(label);
-  }
-  el.append(item);
- });
- el.style.display='flex';
-}
-function setFormula(s){const el=$('formula');if(!el)return;el.innerHTML=s;const tex=active==='periodic'?String.raw`\displaystyle \Omega=2\pi\frac{f}{f_s}\qquad X(e^{j(\Omega+2\pi)})=X(e^{j\Omega})`:null;if(!tex)return;const render=()=>{if(window.katex){try{window.katex.render(tex,el,{throwOnError:false,displayMode:true});el.dataset.mathRendered='true'}catch(e){el.innerHTML=s}}};render();if(!el.dataset.mathRendered){window.addEventListener('load',render,{once:true})}}
+function setLegend(i,items=[]){const el=$('legend'+i);if(!el)return;if(!items||!items.length){el.innerHTML='';el.style.display='none';return}el.innerHTML=items.map(it=>`<span class="legend-item"><span class="legend-chip ${it.kind||'line'}" style="--lc:${ssTraceColor(it.color)}"></span>${window.SSContentModel.text(it.label)}</span>`).join('');el.style.display='flex'}
+function setFormula(s){const el=$('formula');if(!el)return;el.innerHTML=s; const tex=active==='periodic'?String.raw`\displaystyle \Omega=2\pi\frac{f}{f_s}\qquad X(e^{j(\Omega+2\pi)})=X(e^{j\Omega})`:null;if(!tex)return;const render=()=>{if(window.katex){try{window.katex.render(tex,el,{throwOnError:false,displayMode:true});el.dataset.mathRendered='true'}catch(e){el.innerHTML=s}}};render();if(!el.dataset.mathRendered){window.addEventListener('load',render,{once:true})}}
 function initCanvas(id){const cv=$(id);if(!cv)return null;const rect=cv.getBoundingClientRect();const w=Math.max(200,rect.width),h=Math.max(200,rect.height),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d);const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return{g,w,h}}
 function elsPlotColors(){return window.ssPlotColors?window.ssPlotColors():{background:'#ffffff',ink:'#1b2730',muted:'#455663',axis:'#344f62',grid:'#c6d2da',rocFill:'rgba(19,133,120,0.13)',rocLabel:'#14736d'};}
 function drawChart(id,opt){opt=window.SSContentModel.graph(opt);
@@ -558,9 +459,9 @@ function drawChart(id,opt){opt=window.SSContentModel.graph(opt);
  g.restore();
  // Draw tick labels outside clipping, using the same niceStep/tickLabel algorithm as Ch5 Rev3.
  g.textBaseline='middle';
- for(let k=Math.ceil(ymin/yStep-1e-9),count=0;k<=Math.floor(ymax/yStep+1e-9)&&count<40;k++,count++){const v=k*yStep;g.font=window.SSCanvasTypography?.font('tick',{bold:Math.abs(v)<1e-9})||((Math.abs(v)<1e-9?'bold ':'')+'15px system-ui');g.textAlign='right';g.fillStyle=Math.abs(v)<1e-9?plotTheme.ink:plotTheme.muted;g.fillText(tickLabel(v,yStep),m.l-9,Y(v))}
- for(let k=Math.ceil(xmin/xStep-1e-9),count=0;k<=Math.floor(xmax/xStep+1e-9)&&count<40;k++,count++){const v=k*xStep;g.font=window.SSCanvasTypography?.font('tick',{bold:Math.abs(v)<1e-9})||((Math.abs(v)<1e-9?'bold ':'')+'15px system-ui');g.textAlign='center';g.fillStyle=Math.abs(v)<1e-9?plotTheme.ink:plotTheme.muted;g.fillText(tickLabel(v,xStep),X(v),h-m.b+16)}
- g.fillStyle=plotTheme.ink;g.font=window.SSCanvasTypography?.font('axis',{bold:true})||'bold 17px system-ui';
+ for(let k=Math.ceil(ymin/yStep-1e-9),count=0;k<=Math.floor(ymax/yStep+1e-9)&&count<40;k++,count++){const v=k*yStep;g.font=(Math.abs(v)<1e-9?'bold ':'')+'15px system-ui';g.textAlign='right';g.fillStyle=Math.abs(v)<1e-9?plotTheme.ink:plotTheme.muted;g.fillText(tickLabel(v,yStep),m.l-9,Y(v))}
+ for(let k=Math.ceil(xmin/xStep-1e-9),count=0;k<=Math.floor(xmax/xStep+1e-9)&&count<40;k++,count++){const v=k*xStep;g.font=(Math.abs(v)<1e-9?'bold ':'')+'15px system-ui';g.textAlign='center';g.fillStyle=Math.abs(v)<1e-9?plotTheme.ink:plotTheme.muted;g.fillText(tickLabel(v,xStep),X(v),h-m.b+16)}
+ g.fillStyle=plotTheme.ink;g.font='bold 17px system-ui';
  if(opt.xlabel){g.textAlign='center';if(!window.SSGraphMath?.renderCanvas(id,'x',opt.xlabel,{x:m.l+W/2,y:h-16,w,h}))g.fillText(opt.xlabel,m.l+W/2,h-16)}
  if(opt.ylabel&&!window.SSGraphMath?.renderCanvas(id,'y',opt.ylabel,{x:19,y:m.t+H/2,w,h})){g.save();g.translate(19,m.t+H/2);g.rotate(-PI/2);g.textAlign='center';g.fillText(opt.ylabel,0,0);g.restore()}
  ssAxisKey(id,opt.xlabel||'sample index n',opt.ylabel||'amplitude',xmin,xmax,ymin,ymax);
@@ -568,60 +469,24 @@ function drawChart(id,opt){opt=window.SSContentModel.graph(opt);
 }
 function drawPhasors(id,M,w){const z=initCanvas(id);if(!z)return;const plotTheme=elsPlotColors();const{g,h,w:width}=z;const cx=width/2,cy=h/2,scale=Math.min((width-50)/2,(h-40)/2)*.85;g.fillStyle=plotTheme.background;g.fillRect(0,0,width,h);g.strokeStyle=plotTheme.grid;g.lineWidth=1;for(let j=-1;j<=1;j++){g.beginPath();g.moveTo(cx+j*scale,10);g.lineTo(cx+j*scale,h-10);g.stroke();g.beginPath();g.moveTo(10,cy+j*scale);g.lineTo(width-10,cy+j*scale);g.stroke()}g.strokeStyle=plotTheme.grid;g.beginPath();g.arc(cx,cy,scale,0,TAU);g.stroke();
  g.strokeStyle=plotTheme.axis;g.lineWidth=2;g.beginPath();g.moveTo(10,cy);g.lineTo(width-10,cy);g.moveTo(cx,10);g.lineTo(cx,h-10);g.stroke();
- g.font=window.SSCanvasTypography?.font('axis',{bold:true})||'bold 17px system-ui';g.fillStyle=plotTheme.muted;g.textAlign='left';g.fillText('Re',width-29,cy-11);g.fillText('Im',cx+10,13);
- g.font=window.SSCanvasTypography?.font('tick')||'14px system-ui';g.fillStyle=plotTheme.muted;g.textAlign='center';g.fillText('-1',cx-scale,cy+13);g.fillText('+1',cx+scale,cy+13);
+ g.font='bold 17px system-ui';g.fillStyle=plotTheme.muted;g.textAlign='left';g.fillText('Re',width-29,cy-11);g.fillText('Im',cx+10,13);
+ g.font='14px system-ui';g.fillStyle=plotTheme.muted;g.textAlign='center';g.fillText('-1',cx-scale,cy+13);g.fillText('+1',cx+scale,cy+13);
  g.textAlign='right';g.fillText('+1',cx-8,cy-scale);g.fillText('-1',cx-8,cy+scale);
- g.fillStyle=plotTheme.background;g.strokeStyle=plotTheme.axis;g.lineWidth=1.7;g.beginPath();g.arc(cx,cy,4.5,0,TAU);g.fill();g.stroke();g.fillStyle=plotTheme.axis;g.textAlign='left';g.font=window.SSCanvasTypography?.font('minor',{bold:true})||'bold 11px system-ui';g.fillText('0',cx+7,cy-10);
- let a=0,b=0;const arrow=(sx,sy,ex,ey,color,widthLine)=>{const xx=cx+sx*scale,yy=cy-sy*scale,XX=cx+ex*scale,YY=cy-ey*scale,ang=Math.atan2(YY-yy,XX-xx);g.strokeStyle=color;g.fillStyle=color;g.lineWidth=widthLine;g.beginPath();g.moveTo(xx,yy);g.lineTo(XX,YY);g.stroke();g.beginPath();g.moveTo(XX,YY);g.lineTo(XX-9*Math.cos(ang-.35),YY-9*Math.sin(ang-.35));g.lineTo(XX-9*Math.cos(ang+.35),YY-9*Math.sin(ang+.35));g.closePath();g.fill()};for(let k=0;k<M;k++){const re=Math.cos(-w*k)/M,im=Math.sin(-w*k)/M;arrow(a,b,a+re,b+im,C.teal,2);a+=re;b+=im}arrow(0,0,a,b,C.coral,3);g.fillStyle=C.coral;g.beginPath();g.arc(cx+a*scale,cy-b*scale,5,0,TAU);g.fill();g.fillStyle=C.ink;g.font=window.SSCanvasTypography?.font('annotation')||'12px system-ui';g.fillText(`Sum = ${clean(Math.hypot(a,b),3)}`,15,h-13);ssAxisKey(id,'Re (complex plane)','Im (complex plane)',-1,1,-1,1);ssHoverBind(id,{kind:'complex',plane:'z',w:width,h,pad:{l:10,r:10,t:10,b:10},center:{cx,cy,scale},xmin:-1,xmax:1,ymin:-1,ymax:1,xlabel:'Re',ylabel:'Im',markers:[{x:a,y:b,type:'Sum vector'}]});}
+ g.fillStyle=plotTheme.background;g.strokeStyle=plotTheme.axis;g.lineWidth=1.7;g.beginPath();g.arc(cx,cy,4.5,0,TAU);g.fill();g.stroke();g.fillStyle=plotTheme.axis;g.textAlign='left';g.font='bold 11px system-ui';g.fillText('0',cx+7,cy-10);
+ let a=0,b=0;const arrow=(sx,sy,ex,ey,color,widthLine)=>{const xx=cx+sx*scale,yy=cy-sy*scale,XX=cx+ex*scale,YY=cy-ey*scale,ang=Math.atan2(YY-yy,XX-xx);g.strokeStyle=color;g.fillStyle=color;g.lineWidth=widthLine;g.beginPath();g.moveTo(xx,yy);g.lineTo(XX,YY);g.stroke();g.beginPath();g.moveTo(XX,YY);g.lineTo(XX-9*Math.cos(ang-.35),YY-9*Math.sin(ang-.35));g.lineTo(XX-9*Math.cos(ang+.35),YY-9*Math.sin(ang+.35));g.closePath();g.fill()};for(let k=0;k<M;k++){const re=Math.cos(-w*k)/M,im=Math.sin(-w*k)/M;arrow(a,b,a+re,b+im,C.teal,2);a+=re;b+=im}arrow(0,0,a,b,C.coral,3);g.fillStyle=C.coral;g.beginPath();g.arc(cx+a*scale,cy-b*scale,5,0,TAU);g.fill();g.fillStyle=C.ink;g.font='12px system-ui';g.fillText(`Sum = ${clean(Math.hypot(a,b),3)}`,15,h-13);ssAxisKey(id,'Re (complex plane)','Im (complex plane)',-1,1,-1,1);ssHoverBind(id,{kind:'complex',plane:'z',w:width,h,pad:{l:10,r:10,t:10,b:10},center:{cx,cy,scale},xmin:-1,xmax:1,ymin:-1,ymax:1,xlabel:'Re',ylabel:'Im',markers:[{x:a,y:b,type:'Sum vector'}]});}
 
 // Shared bilingual learning UI, invoked from each lab's numeric update loop.
 const guideItem=(head,math,ko)=>({head,math,ko});
 const guidePlot=(title,en,ko)=>({title,en,ko});
 const guideView={count:{},previous:{},timer:null,playing:false,duration:2600,lastModule:null};
 function stopGuidePlay(){if(guideView.timer!==null){clearInterval(guideView.timer);guideView.timer=null}guideView.playing=false}
-
-/* Learning guidance is presentation-only; graph and derivation continue using state[active]. */
-const CH6_DIRECTIONS={
- periodic:["Predict how f and f_s change Ω.","f와 f_s가 Ω를 어떻게 바꾸는지 예측하세요.","Change f with f_s fixed; compare the samples, DTFT and Ω.","f_s를 고정하고 f를 바꾼 뒤 샘플·DTFT·Ω를 비교하세요."],
- pairs:["Predict the chosen sequence and its spectrum.","선택한 수열과 스펙트럼을 예측하세요.","Change the signal or one parameter and trace the affected equation.","신호 또는 변수 하나를 바꾸고 유도식에서 달라지는 항을 찾으세요."],
- phase:["Predict which graph changes when n₀ increases.","n₀가 증가할 때 어떤 그래프가 바뀌는지 예측하세요.","Change n₀ and compare magnitude, phase and the delay factor.","n₀를 바꿔 크기·위상·지연 인자를 비교하세요."],
- phasor:["Predict the phasor sum for M and Ω.","M과 Ω에 대한 페이저 합을 예측하세요.","Change Ω or M and compare the phasor sum with |H|.","Ω 또는 M을 바꿔 벡터 합과 |H|를 비교하세요."],
- filter:["Predict which frequency is attenuated by the moving average.","이동평균 필터가 감쇠할 주파수를 예측하세요.","Change M or the noise frequency and compare waveform and gain.","M이나 잡음 주파수를 바꾸고 파형과 이득을 비교하세요."],
- fft:["Predict the effects of the window and FFT grid.","윈도와 FFT 격자의 영향을 예측하세요.","Compare Hann and rectangular windows, then change only zero padding.","Hann과 직사각 윈도를 비교한 뒤 zero padding만 변경하세요."]
-};
-function ch6Text(en,ko){const m=window.SSContentModel.mode();return m==='en'?en:m==='ko'?ko:en+' / '+ko}
-function ch6CurrentSettings(id,values){
- const model=MODULES.find(m=>m.id===id);
- if(!model)return '';
- return model.controls.filter(c=>values[c.key]!==undefined)
-  .filter(c=>id!=='pairs'||c.key!=='a'||['exp','sym'].includes(values.kind))
-  .filter(c=>id!=='pairs'||c.key!=='m'||values.kind==='rect')
-  .filter(c=>id!=='pairs'||c.key!=='n0'||values.kind==='shift')
-  .map(c=>{const opt=c.type==='select'?c.values?.find(v=>String(v[0])===String(values[c.key])):null;
-   const val=opt?opt[1]:String(values[c.key])+(c.unit||'');
-   return '<span class="ch6-context-chip"><strong>'+esc(c.name)+'</strong> '+esc(val)+'</span>'}).join('');
-}
-function ch6Guidance(id,values){
- const d=CH6_DIRECTIONS[id]||CH6_DIRECTIONS.periodic;
- return '<section class="ch6-context" aria-label="Current graph and derivation relationship">'+
- '<div class="ch6-context-header"><strong>'+ch6Text('4 · Explain these graphs','4 · 위 그래프 설명')+'</strong>'+
- '<span class="ch6-same">'+ch6Text('Same experiment settings','동일한 실험 조건')+'</span></div>'+
- '<p>'+ch6Text('These equations explain the current graphs. Changing a parameter updates both; Previous/Next reveals explanation steps only.','위 그래프와 같은 실험값을 사용합니다. 실험값 변경은 그래프·수식을 갱신하고, 이전/다음은 설명만 전개합니다.')+'</p>'+
- '<p class="ch6-values-title">'+ch6Text('Current experiment values','현재 실험값')+'</p>'+ '<div class="ch6-context-values">'+ch6CurrentSettings(id,values)+'</div>'+
- '<p><strong>'+ch6Text('Predict:','예측:')+'</strong> '+ch6Text(d[0],d[1])+'</p></section>';
-}
-function ch6Verify(id){
- const d=CH6_DIRECTIONS[id]||CH6_DIRECTIONS.periodic;
- return '<p class="ch6-verify"><strong>'+ch6Text('Verify:','검증:')+'</strong> '+ch6Text(d[2],d[3])+'</p>';
-}
-
 function revealGuide(moduleId,state,guideFactory){
  const pane=document.getElementById('derivationPanel'),rp=document.getElementById('readingPanel');if(!pane||!rp)return;
  const rawGuide=guideFactory(state),d=window.SSContentModel.model(rawGuide),total=d.steps.length;
  const n=Math.max(1,Math.min(total,guideView.count[moduleId]||1));
  const animate=guideView.previous[moduleId]!==undefined&&n>guideView.previous[moduleId]&&n===guideView.previous[moduleId]+1;
  const displayStep=(v,i)=>`<article class="deriv-step ${animate&&i===n-1?'guide-enter':''}" aria-label="Step ${i+1} of ${total}"><div class="deriv-top"><span class="step-index">${i+1}</span><strong>${v.head}</strong></div><div class="deriv-math">${v.math}</div><p>${v.ko}</p></article>`;
- pane.innerHTML=window.SSContentModel.html(`${ch6Guidance(moduleId,state)}<div class="guide-head"><div><div class="overlabel">GUIDED DERIVATION / 단계별 수식 유도</div><h3>Equation → Derivation → Meaning / 수식 유도와 의미</h3><p>${ch6Text("Step controls reveal the explanation; experiment controls update the results.","수식 단계는 설명만 진행하고 실험 변수는 결과를 바꿉니다.")}</p></div><span class="progress-badge" role="status">Step ${n} / ${total}</span></div><div class="guide-track" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${n}" aria-label="Derivation progress"><div style="width:${100*n/total}%"></div></div><div class="guide-steps">${d.steps.slice(0,n).map(displayStep).join('')}</div><div class="guide-actions"><button id="previousStep" type="button" ${n<=1?'disabled':''}>◀ Previous / 이전</button><button id="nextStep" type="button" ${n>=total?'disabled':''}>Next step / 다음 ▶</button><button id="guidePlay" type="button" class="primary" aria-pressed="${guideView.playing}">${guideView.playing?'Pause animation / 일시정지':'▶ Play animation / 자동 전개'}</button><button id="allSteps" type="button">${n===total?'Restart / 처음부터':'Show all / 전체 보기'}</button></div>${ch6Verify(moduleId)}`);
+ pane.innerHTML=window.SSContentModel.html(`<div class="guide-head"><div><div class="overlabel">GUIDED DERIVATION / 단계별 수식 유도</div><h3>Equation → Derivation → Meaning / 수식 유도와 의미</h3><p>Adjust a variable to update the equations. / 변수를 변경하면 아래 수식도 갱신됩니다.</p></div><span class="progress-badge" role="status">Step ${n} / ${total}</span></div><div class="guide-track" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${n}" aria-label="Derivation progress"><div style="width:${100*n/total}%"></div></div><div class="guide-steps">${d.steps.slice(0,n).map(displayStep).join('')}</div><div class="guide-actions"><button id="previousStep" type="button" ${n<=1?'disabled':''}>◀ Previous / 이전</button><button id="nextStep" type="button" ${n>=total?'disabled':''}>Next step / 다음 ▶</button><button id="guidePlay" type="button" class="primary" aria-pressed="${guideView.playing}">${guideView.playing?'Pause animation / 일시정지':'▶ Play animation / 자동 전개'}</button><button id="allSteps" type="button">${n===total?'Restart / 처음부터':'Show all / 전체 보기'}</button></div>`);
  if(moduleId==="periodic"&&typeof window.__ss6TypesetGuide==="function")window.__ss6TypesetGuide(pane,state);
  if(moduleId!=="periodic"&&window.ELSChapterSixMath)window.ELSChapterSixMath.renderGuide(moduleId,state,pane);
  const change=next=>{guideView.count[moduleId]=Math.max(1,Math.min(total,next));revealGuide(moduleId,state,guideFactory)};
@@ -689,7 +554,7 @@ const GUIDES6={
 
 function currentGuidedId(){return active}
 function currentGuidedState(id){return state[id]}
-function update(){const s=state[active];if(active==='periodic')drawPeriodic(s);if(active==='pairs')drawPairs(s);if(active==='phase')drawPhase(s);if(active==='phasor')drawAverage(s);if(active==='filter')drawFilter(s);if(active==='fft')drawFFT(s);revealGuide(active,s,GUIDES6[active]);document.documentElement.dataset.ready='true';window.__dtftApp={active,state:JSON.parse(JSON.stringify(state)),healthy:true}}
+function update(){const s=state[active];if(active==='periodic')drawPeriodic(s);if(active==='pairs')drawPairs(s);if(active==='phase')drawPhase(s);if(active==='phasor')drawAverage(s);if(active==='filter')drawFilter(s);if(active==='fft')drawFFT(s);revealGuide(active,s,GUIDES6[active]);document.documentElement.dataset.ready='true';window.__dtftApp={active,state:JSON.parse(JSON.stringify(state)),healthy:true};document.dispatchEvent(new CustomEvent('ss-advanced-live-update',{detail:{chapter:6,lesson:active,state:{...s}}}))}
 window.addEventListener('els:themechange',()=>update());
 document.addEventListener('els-language-change',()=>{
  document.querySelectorAll('[data-nav]').forEach(button=>{
@@ -741,7 +606,6 @@ function drawPeriodic(s){
   [`${other} Hz`,`f₂ = f_s − f = ${fs} − ${f} Hz`],
   [`${clean(maxDiff,11)}`,'same value at each sampling instant']]);
  setInsight(`Sampling at f_s=${fs} Hz means T_s=${clean(1000/fs,2)} ms. Solid teal is ${f} Hz; dashed red is a different analog waveform at ${other} Hz. Black stems are the actual samples x[n]. Both analog curves pass through every sample at t=nT_s. N=${N} changes only the number of displayed samples (and the DTFT observation length), not the sampling rate. The lower finite-record DTFT repeats every 2π in Ω.`);
- window.SS6GuidedLab?.annotate?.(s);
 }
 function makePairSequence(s){const seq=[];for(let n=-14;n<=30;n++){let x=0;if(s.kind==='impulse')x=n===0?1:0;else if(s.kind==='shift')x=n===s.n0?1:0;else if(s.kind==='exp')x=n>=0?Math.pow(s.a,n):0;else if(s.kind==='rect')x=n>=0&&n<s.m?1:0;else if(s.kind==='sym')x=Math.pow(s.a,Math.abs(n));seq.push([n,x])}return seq}
 function pairTransform(s,w){if(s.kind==='impulse')return[1,0];if(s.kind==='shift')return cis(-w*s.n0);if(s.kind==='exp'){const ar=1-s.a*Math.cos(w),ai=s.a*Math.sin(w),den=ar*ar+ai*ai;return[ar/den,-ai/den]}if(s.kind==='sym'){const v=(1-s.a*s.a)/(1-2*s.a*Math.cos(w)+s.a*s.a);return[v,0]}const seq=[];for(let n=0;n<s.m;n++)seq.push([n,1]);return spectrum(seq,w)}
@@ -752,7 +616,7 @@ function drawFilter(s){const fs=100,N=220,M=s.m,signal=[],filtered=[];for(let n=
 function fft(re,im){const n=re.length;let j=0;for(let i=1;i<n;i++){let bit=n>>1;while(j&bit){j^=bit;bit>>=1}j^=bit;if(i<j){let a=re[i];re[i]=re[j];re[j]=a;a=im[i];im[i]=im[j];im[j]=a}}for(let len=2;len<=n;len<<=1){const theta=-TAU/len;for(let start=0;start<n;start+=len){for(let k=0;k<(len>>1);k++){const ang=theta*k,c=Math.cos(ang),sn=Math.sin(ang),i=start+k,jj=i+len/2,tr=c*re[jj]-sn*im[jj],ti=sn*re[jj]+c*im[jj];re[jj]=re[i]-tr;im[jj]=im[i]-ti;re[i]+=tr;im[i]+=ti}}}return{re,im}}
 // Spectrum corresponds to the SAME real cosine displayed in the time plot.
 function fftSignal(N,L,f,win,fs){const re=new Float64Array(L),im=new Float64Array(L);let sum=0;for(let n=0;n<N;n++){const w=win==='hann'?.5-.5*Math.cos(TAU*n/(N-1)):1;re[n]=w*Math.cos(TAU*f*n/fs);sum+=w}fft(re,im);const out=new Float64Array(L/2+1);for(let k=0;k<out.length;k++)out[k]=2*Math.hypot(re[k],im[k])/sum;return out}
-function fftGuide(s,N,fs){const cycles=N*s.f/fs,nearest=Math.round(cycles),coherent=Math.abs(cycles-nearest)<1e-8,el=$('fftstatus');if(el){el.innerHTML=window.SSContentModel.html(`<b>${clean(cycles,2)} cycles</b> during ${clean(N/fs,2)} seconds. Nearest bin k=${nearest}, f=${clean(nearest*fs/N,3)} Hz. ${coherent?'✅ 정수 주기, FFT bin 일치.':'⚠ 비정수 주기, FFT bin과 불일치 → leakage.'}<span>${s.window==='hann'?'Hann: 먼 sidelobe는 감소하지만 main lobe는 넓어집니다.':'Rectangular: main lobe는 좁지만 먼 sidelobe가 큽니다.'}</span>`)}const presets={aligned:['rect',4,'1'],offbin:['rect',4.15,'1'],hann:['hann',4.15,'1'],padding:['hann',4.15,'4']};document.querySelectorAll('[data-fft-preset]').forEach(b=>{const [w,f,pad]=presets[b.dataset.fftPreset],yes=N===512&&s.window===w&&Math.abs(s.f-f)<1e-8&&String(s.pad)===pad;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',yes?'true':'false')})}
+function fftGuide(s,N,fs){const cycles=N*s.f/fs,nearest=Math.round(cycles),coherent=Math.abs(cycles-nearest)<1e-8,el=$('fftstatus');if(el){el.innerHTML=`<b>${clean(cycles,2)} cycles</b> ${window.SSContentModel.pair('during','동안')} ${clean(N/fs,2)} ${window.SSContentModel.pair('seconds','초')}. ${window.SSContentModel.pair('Nearest bin','가장 가까운 빈')} k=${nearest}, f=${clean(nearest*fs/N,3)} Hz. ${coherent?window.SSContentModel.pair('✅ Integer-period record: FFT bins align.','✅ 정수 주기 구간이므로 FFT 빈과 일치합니다.'):window.SSContentModel.pair('⚠ Noninteger periods: energy leaks across FFT bins.','⚠ 비정수 주기로 인해 에너지가 여러 FFT 빈으로 퍼집니다.')}<span>${s.window==='hann'?window.SSContentModel.pair('Hann: lower distant sidelobes, but a wider main lobe.','Hann 창: 먼 사이드로브는 작아지지만 메인 로브가 넓어집니다.'):window.SSContentModel.pair('Rectangular: narrow main lobe, but higher distant sidelobes.','직사각형 창: 메인 로브는 좁지만 먼 사이드로브가 큽니다.')}</span>`}const presets={aligned:['rect',4,'1'],offbin:['rect',4.15,'1'],hann:['hann',4.15,'1'],padding:['hann',4.15,'4']};document.querySelectorAll('[data-fft-preset]').forEach(b=>{const [w,f,pad]=presets[b.dataset.fftPreset],yes=N===512&&s.window===w&&Math.abs(s.f-f)<1e-8&&String(s.pad)===pad;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',yes?'true':'false')})}
 function drawFFT(s){const N=Number(s.n),pad=Number(s.pad),fs=128,L=N*pad,time=[],up=[],down=[];for(let n=0;n<N;n++){const env=s.window==='hann'?.5-.5*Math.cos(TAU*n/(N-1)):1;time.push([n,Math.cos(TAU*s.f*n/fs)*env]);up.push([n,env]);down.push([n,-env])}
  drawChart('plot0',{xmin:0,xmax:N-1,ymin:-1.14,ymax:1.14,xlabel:'sample index n (full record)',ylabel:'xw[n]',xticks:5,series:[{xy:up,color:C.gray,width:1.2,dash:true},{xy:down,color:C.gray,width:1.2,dash:true},{xy:time,color:C.teal,width:1.8}]});setLegend(0,[{label:'Observed real cosine × window',color:C.teal,kind:'line'},{label:`±${s.window==='hann'?'Hann':'Rectangular'} envelope`,color:C.gray,kind:'dashed'}]);
  const dense=fftSignal(N,8192,s.f,s.window,fs),dft=fftSignal(N,L,s.f,s.window,fs),curve=[],dots=[];let peak=0,peakK=0;for(let k=0;k<dense.length;k+=3){const f=k*fs/8192;if(f>13)break;curve.push([f,dense[k]])}for(let k=0;k<dft.length;k++){const f=k*fs/L;if(f>13)break;dots.push([f,dft[k]]);if(dft[k]>peak){peak=dft[k];peakK=k}}
@@ -776,24 +640,13 @@ window.__dtftChecks={
 };
 
 </script>
-<script src="./assets/ss-guided-ch6-1-config.js?v=2.0"></script>
-<script src="./assets/ss-guided-core.js?v=guided-final-20261129"></script>
-<script src="./assets/ss-ch6-guided-lab.js?v=guided2-ch61"></script>
-<link rel="stylesheet" href="./assets/ss-ch6-guided-lab.css?v=guided-final-20261129">
 <script src="./assets/els-lab-components.js?v=1"></script>
-<script src="./assets/ss-ch6-math.js?v=all-sections-20261129"></script>
-<script src="./assets/ss-ch6-frequency-foundations.js?v=math-20261129"></script>
-<script src="./assets/ss-ch6-learning-flow.js?v=all-sections-20261129"></script>
-<script src="./assets/ss-guided-ch6-3-5-config.js?v=guided2-phase-filter-1"></script>
-<script src="./assets/ss-guided-ch6-3-5-adapter.js?v=guided2-phase-filter-1"></script>
+<script src="./assets/ss-ch6-math.js?v=1"></script>
+<script src="./assets/ss-ch6-frequency-foundations.js?v=7"></script>
+<script src="./assets/ss-ch6-learning-flow.js?v=20261122-shared-model"></script>
 <script src="./assets/ss-applications.js?v=3"></script>
 <link rel="stylesheet" href="./assets/els-lab-components.css?v=1">
 <link rel="stylesheet" href="./assets/ss-ch6-standalone.css?v=20261122-q3-canonical">
-<link rel="stylesheet" href="./assets/ss-reading-rhythm.css?v=1"><link rel="stylesheet" href="./assets/ss-four-step-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-formula-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-ui-standard.css?v=ch4-sidebar-owner-v2"><link rel="stylesheet" href="./assets/ss-sidebar-layout.css?v=20261122-ch4-standard">
-<link rel="stylesheet" href="./assets/ss-mobile-ch4-standard.css?v=20261124-picker-q12">
-<script src="./assets/ss-mobile-ch4-standard.js?v=20261124-a" defer></script>
-<script defer src="../shared/els-instructional-dom.js?v=2"></script>
-<script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script><script src="./assets/ss-detail-card-math.js?v=2" defer></script>
-<script src="./assets/ss-chapters-math-audit.js?v=1" defer></script>
+<link rel="stylesheet" href="./assets/ss-reading-rhythm.css?v=1"><link rel="stylesheet" href="./assets/ss-four-step-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-formula-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-ui-standard.css?v=3"><link rel="stylesheet" href="./assets/ss-sidebar-layout.css?v=20261129-mobile2">
 </body>
 </html>
