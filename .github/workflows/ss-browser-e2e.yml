@@ -8,6 +8,7 @@ on:
       - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
       - 'signals-systems/assets/ss-content-model.js'
       - 'tests/ss-browser-e2e.mjs'
+      - 'tests/ss-visual-layout-audit.mjs'
       - '.github/workflows/ss-browser-e2e.yml'
   workflow_dispatch:
 jobs:
@@ -28,6 +29,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ss-http.log 2>&1 &
           sleep 2
           node tests/ss-browser-e2e.mjs
+          node tests/ss-visual-layout-audit.mjs
       - name: Attach JSON report and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,4 +38,6 @@ jobs:
           path: |
             ss-browser-results.json
             qa-screenshots/
+            qa-visual-detail/
+            ss-visual-layout.json
           if-no-files-found: warn
