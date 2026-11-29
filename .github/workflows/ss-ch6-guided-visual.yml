@@ -5,6 +5,8 @@ on:
     paths:
       - 'signals-systems/chapter6.html'
       - 'signals-systems/assets/ss-ch6-guided-lab.*'
+      - 'signals-systems/assets/ss-guided-core.js'
+      - 'signals-systems/assets/ss-guided-ch6-1-config.js'
       - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
       - 'signals-systems/assets/ss-ch6-math.js'
       - 'signals-systems/assets/ss-ch6-learning-flow.js'
