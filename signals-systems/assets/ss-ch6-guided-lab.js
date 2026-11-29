@@ -89,6 +89,12 @@ function annotate(ctx){
  }
 }
 const adapter={
+ dom:{root:"ss6-guided-root",check:"ss6-guided-check",more:"ss6-control-more",host:".ss6-guided-embedded"},
+ controlKeys:["f","fs","ns"],
+ controlLabels:{f:"f",fs:"fs",ns:"N"},
+ controlWrap:key=>document.getElementById("wrap_"+key),
+ controlInput:key=>document.getElementById("ctrl_"+key),
+ isControlInput:element=>!!element?.matches?.("#ctrl_fs,#ctrl_f,#ctrl_ns"),
  read,matches,apply,annotate,
  onPaint(){if(typeof requestUpdate==="function")requestUpdate();}
 };
