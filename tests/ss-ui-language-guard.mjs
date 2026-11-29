@@ -35,8 +35,8 @@ for(let ch=1;ch<=8;ch++){
  const html=fs.readFileSync(file,'utf8');
  if(!html.includes('SSContentModel')){console.error('Content model integration missing:',file);missing++;}
  current.push(...scan(html,ch));
- for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)){
-  if(/\\btype\\s*=\\s*['"](?:application\\/json|module)/i.test(match[1])||!match[2].trim())continue;
+ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+  if(/\btype\s*=\s*['"](?:application\/json|module)/i.test(match[1])||!match[2].trim())continue;
   try{new vm.Script(match[2],{filename:file});}
   catch(err){scriptSyntaxErrors.push({chapter:ch,error:err.message});}
  }
