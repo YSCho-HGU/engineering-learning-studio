@@ -21,6 +21,13 @@
    const split=source.indexOf('\n'),english=source.slice(0,split),koreanText=source.slice(split+1);
    if(english.trim()&&!korean.test(english)&&korean.test(koreanText))return source;
   }
+  // Explicit language pairs are already localized by pair().
+  // Do not pass their Mixed presentation back through fragment translation.
+  if(m==='mixed'&&source.includes(' · ')){
+   const delimiter=source.lastIndexOf(' · ');
+   const left=source.slice(0,delimiter),right=source.slice(delimiter+3);
+   if(left.trim()&&!korean.test(left)&&korean.test(right))return source;
+  }
   if(!source||!korean.test(source)&&!reverse.has(source))return source;
   const pair=source.trim().match(inlinePattern);
   if(pair&&korean.test(pair[1])!==korean.test(pair[2])){
