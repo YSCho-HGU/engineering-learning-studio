@@ -45,3 +45,14 @@
 #ss6-guided-check{min-width:0;margin:4px 0 10px;padding:8px 0;border-top:1px solid var(--els-border,#69756e);color:var(--els-ink,#1b2730)}
 #ss6-guided-check:empty{display:none}
 .ss6-guided-embedded .ss6-gl-target,.ss6-guided-embedded .ss6-gl-question,.ss6-guided-embedded .ss6-gl-answer{margin:6px 0}
+
+/* Guided mode owns step sequencing; hide the redundant native sequence selector.
+   Free Exploration keeps every native control available. */
+.ss6-guided-embedded:not(.ss6-guided-free) #wrap_mode{display:none!important}
+/* Do not squeeze CT/DT waveforms into two unreadably narrow graph cards.
+   Preserve side-by-side when there is enough plot width. */
+html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic"] .charts,
+html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic"] .ss6-step-graphs{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;
+}
+html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module="periodic"] .figure.wide{grid-column:1/-1!important}
