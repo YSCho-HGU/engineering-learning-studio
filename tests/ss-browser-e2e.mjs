@@ -69,6 +69,17 @@ async function inspect(ch,profile,mode){
  if(errors.length)issues.push({chapter:ch,profile:profile.name,mode,type:'pageerror',detail:errors.slice(0,4)});
  let visited=1,passed=0;
  if(mode==='mixed'&&profile.name==='desktop'){
+   const stepNext=page.locator('#next-step,#nextStep,#next').first();
+   if(await stepNext.count()&&await stepNext.isVisible()&&!await stepNext.isDisabled()){
+     const status=page.locator('#step-num,#step-number,.progress-badge').first();
+     const before=await status.textContent().catch(()=>null);
+     await stepNext.click({timeout:3000}).catch(()=>{});
+     await page.waitForTimeout(150);
+     const after=await status.textContent().catch(()=>null);
+     if(before!==null&&before===after)issues.push({chapter:ch,profile:profile.name,mode,type:'guided-step-stalled',before,after});
+   }
+ }
+ if(mode==='mixed'&&profile.name==='desktop'){
    const nav=page.locator(spec.nav);
    const total=await nav.count();
    for(let k=1;k<total;k++){
