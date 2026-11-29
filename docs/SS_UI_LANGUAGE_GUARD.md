@@ -1,12 +1,18 @@
-# Signals & Systems Chapter 1–8 — multilingual authoring and QA
+# Signals & Systems Chapter 1–8 — bilingual authoring and QA
 
-## Result of the 2026-11-29 static audit
+## 2026-11-29 migration results
 
-The original 106 findings from the first audit have been migrated to language-specific model properties or locally rendered controls. The source-level mixed UI detector now finds zero within its scope. This is **not** a claim that every visible label or every chart state has been verified in a browser.
+- **407 distinct legacy single-language fields** have been translated into complete English/Korean pairs, covering **425 source occurrences**.
+- The previous mixed-language detector baseline (106 initial candidates) is now **zero**, and the legacy unpaired authoring baseline is also **zero**.
+- Explicit translations live in `tests/ss-legacy-translation-pairs.json`. Math-only labels that are identical in both languages display once in Mixed mode.
+- All 407 entries are tested under `en`, `ko` and `mixed` (1,221 validations), including numeric data preservation and no recursive double translation.
+- These are source-level and content-model tests; live desktop/mobile browser E2E has not yet been completed.
 
-## Mandatory authoring format
+## Language display contract
 
-For all *new* learning content fields `title`, `label`, `desc`, `subtitle`, `short`, `caption` and `tooltip`, write a complete English/Korean pair:
+Use the global `localStorage["els-language"]`: `en`, `ko`, `mixed`. English mode contains English prose; Korean mode contains Korean prose; Mixed presents English before Korean. Symbols such as `x[n]`, `H(z)`, `ROC`, units and mathematical notation remain unchanged.
+
+For new **model data** that passes through `SSContentModel.model()`, author complete explicit objects:
 
 ```js
 {
@@ -16,21 +22,34 @@ For all *new* learning content fields `title`, `label`, `desc`, `subtitle`, `sho
 }
 ```
 
-Pass data through `SSContentModel.model(data)` before inserting text. For dynamically generated standalone buttons, call `SSContentModel.pair(en,ko)` while rendering. In mixed mode the model shows English first then Korean. English mode must not contain Korean; Korean mode must not contain untranslated English explanatory prose. Preserve symbols such as x[n], H(z), ROC, and units without translation.
+For **graph/legend fields** that must already be strings when drawing, use a locale-sensitive getter:
 
-Do not encode bilingual content in a single `'English / 한국어'` literal. Avoid runtime fallback translation for new authored sentences.
+```js
+{
+  get title(){return window.SSContentModel.pair('Magnitude spectrum','크기 스펙트럼')},
+  curves:[{
+    fn:x=>Math.sin(x),
+    get label(){return window.SSContentModel.pair('Input signal','입력 신호')}
+  }]
+}
+```
 
-## Mandatory test
+The getter resolves each time the field is read. Rerender the plot/header on `els-language-change`, without resetting numerical controls. This is intentionally different from resolving a pair once while initializing an immutable module.
+
+For buttons, render `window.SSContentModel.pair(en,ko)` during each UI update. Do not write `'English / 한국어'` as one content literal. Avoid relying on heuristic fragments when authoring new material.
+
+## Required CI checks
 
 ```sh
 node tests/ss-ui-language-guard.mjs
-node tests/ss-ui-language-guard.mjs --json
+node tests/ss-content-locale-smoke.mjs
+node tests/ss-all-pairs-smoke.mjs
 ```
 
-The CI gate checks: no new hard-coded Korean/English mixture in selected UI properties/buttons, no newly created unpaired authoring fields, well-formed {en,ko} pairs, chapter integration with SSContentModel, and inline JavaScript syntax.
+CI fails for new single-language prose fields, newly hard-coded mixed strings in the covered UI selectors, malformed/empty authored pairs, missing migrated pairs, missing content-model integration, and inline JavaScript syntax errors. Both single-quoted and double-quoted new unpaired properties are rejected.
 
-The 407 **distinct** legacy unpaired fields tracked in `tests/ss-unpaired-authoring-baseline.json` are migration debt, not approved examples. Delete baseline entries as they are migrated; never add new entries just to make CI pass. The zero-finding mixed UI baseline is in `tests/ss-ui-language-baseline.json`.
+The migration lookup file is a historical audit and regression fixture, not a place to add a new legacy exception. Both baseline files must remain empty.
 
-## Manual and browser release verification still needed
+## Remaining browser checks
 
-For each Chapter 1–8 in ENG, 한국어, and ENG + 한국어, inspect the chart title, x/y-axis, legend, tooltip/hover hint, auxiliary buttons, guided-step controls, and accessibility labels at desktop and mobile widths. Exercise controls while switching languages and check the current experiment state remains unchanged. Run live browser E2E tests before stating production QA is complete.
+For each Chapter 1–8, run ENG / 한국어 / ENG + 한국어 with changing sliders and navigation. Check headings, graph titles, x/y axes, legends, dynamically generated plot annotations, hover hints, guided controls, and mobile layout, preserving the active lesson and numeric state. Review embedded math separately from translated natural language. Record actual browser QA before merging to `main`.
