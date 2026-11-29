@@ -339,7 +339,7 @@
         {xy:sampleByTime,color:C.ink,type:"stem",radius:3.4}
       ]});
     setLegend(0,[
-      {color:C.teal,kind:"line",prefix:"CT signal",math:String.raw`x(t)=\\cos(2\\pi ft)`,suffix:"f = "+f+" Hz"},
+      {color:C.teal,kind:"line",prefix:"CT signal",math:String.raw`x(t)=\cos(2\pi ft)`,suffix:"f = "+f+" Hz"},
       {color:C.ink,kind:"stem",prefix:totalInWindow+" samples / 200 ms;",math:"T_s",suffix:"= "+clean(Ts*1000,2)+" ms"}
     ]);
     drawChart("plot1",{
