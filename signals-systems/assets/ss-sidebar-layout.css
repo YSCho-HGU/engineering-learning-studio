@@ -187,3 +187,21 @@ html[data-ss-sidebar="collapsed"] body > #ss-sidebar-restore:not([hidden]){
   scrollbar-width:thin;
  }
 }
+
+/* Ch5/Ch6 legacy standalone mobile rules use html.ss*-native .shell/.app
+ * with display:block!important. Override those higher-specificity selectors
+ * so the compact navigation occupies a left rail, not a full viewport row. */
+@media(max-width:650px){
+ html.ss5-native body .shell.ss-layout-root,
+ html.ss6-compact-workspace body .app.ss-layout-root,
+ html body .app.ss-layout-root {
+  display:grid!important;
+  grid-template-columns:var(--ss-sidebar-closed) minmax(0,1fr)!important;
+  align-items:start!important;
+ }
+ html.ss5-native body .shell.ss-layout-root > .main,
+ html.ss6-compact-workspace body .app.ss-layout-root > .main {
+  grid-column:2!important;grid-row:1!important;
+  min-width:0!important;margin:0!important;
+ }
+}
