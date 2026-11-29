@@ -26,7 +26,7 @@ async function checkSvgMarker(page,which,x,y){
   const match=circles.find(c=>Math.hypot(c.cx-x,c.cy-y)<1.25);
   const a=canvas.getBoundingClientRect(),b=svg.getBoundingClientRect();
   const aligned=Math.abs(a.left-b.left)<2&&Math.abs(a.top-b.top)<2&&Math.abs(a.width-b.width)<2&&Math.abs(a.height-b.height)<2;
-  return {ok:!!match&&aligned,circles,aligned,canvas:{w:a.width,h:a.height},svg:{w:b.width,h:b.height}};
+  return {ok:!!match&&aligned,circles,aligned,delta:{x:b.left-a.left,y:b.top-a.top,w:b.width-a.width,h:b.height-a.height},canvas:{w:a.width,h:a.height},svg:{w:b.width,h:b.height}};
  },{which,x,y});
 }
 const results=[];
