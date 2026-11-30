@@ -132,10 +132,10 @@ if(process.env.C_JOURNEY_BROWSER==="1"){
    assert(await page.locator("body > .ss-common-header").count()===1,slug+" single SS-style header");
    assert(await page.locator(".c-ss-shell > .c-ss-sidebar").count()===1,slug+" left chapter sidebar");
    assert(await page.locator(".c-ss-shell > .c-ss-workspace").count()===1,slug+" right learning workspace");
-   assert(await page.locator(".ss-common-menu .ss-common-links a").count()===9,slug+" eight chapter links plus home");
+   assert(await page.locator(".ss-common-menu .ss-common-links a").count()===11,slug+" ten published chapter links plus home");
    assert(await page.locator(".ss-four-navigation > *").count()===4,slug+" four chapter/section arrows");
    assert(await page.locator("#lesson-nav button").count()>0,slug+" section TOC preserved");
-   assert(await page.locator("#c-language").count()===1,slug+" common language picker");
+   assert(await page.locator("#c-course-language").count()===1,slug+" common language picker");
    assert(await page.locator("[data-els-theme-picker]").count()===1,slug+" one common theme picker");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+8),slug+" no full-page overflow");
    assert(shellErrors.length===0,slug+" no shell runtime errors "+shellErrors.join(";"));
