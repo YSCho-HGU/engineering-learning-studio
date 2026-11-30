@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import fs from 'node:fs';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const base='http://127.0.0.1:8765/signals-systems';
 const cases=[{ch:2,target:1},{ch:3,target:2},{ch:6,target:0}];
@@ -18,6 +19,7 @@ try{
   const before=await page.locator('[data-ss-ref-guide="review"]').innerText();
   if(language==='en')assert.equal(/[가-힣]/.test(before),false,'English-only review');
   if(language==='ko')assert.equal(/[가-힣]/.test(before),true,'Korean review');
+  const stateBefore=await page.evaluate(()=>JSON.stringify(window.__visualLab?.state||window.__dtftApp?.state));
   await page.locator('[data-ss-ref-guide="review"] input[name="ss-ref-'+ch+'"][value="1"]').check();
   assert.equal(await page.locator('[data-ss-ref-guide="review"] .ss-ref-feedback').isVisible(),true);
   const transfer=page.locator('[data-ss-ref-guide="review"] .ss-ref-transfer');
@@ -40,6 +42,11 @@ try{
   await verification.locator('button[data-transfer-view="compare"]').click();
   assert.equal(await verification.locator('button[data-transfer-view="compare"]').getAttribute('aria-pressed'),'true');
   assert.ok((await verification.innerText()).length>45,'verification explains comparison');
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__visualLab?.state||window.__dtftApp?.state)),stateBefore,'Transfer must not alter original lab controls');
+  if(width===390){
+    fs.mkdirSync('qa-screenshots',{recursive:true});
+    await verification.screenshot({path:'qa-screenshots/transfer-ch'+ch+'-'+language+'-390.png'});
+  }
   if(ch===2){
     assert.ok((await verification.innerText()).includes(language==='ko'?'가로축 k':'horizontal axis k') || language==='mixed','product axis k must be explained');
     assert.ok((await verification.innerText()).includes(language==='ko'?'가로축 n':'horizontal axis n') || language==='mixed','output axis n must be explained');
