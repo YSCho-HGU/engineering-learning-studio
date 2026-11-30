@@ -32,7 +32,7 @@ async function inspectHub(part,view){
   };
  },part);
  assert.ok(result.header,"Standard header lost on "+part);
- assert.ok(result.rowWidth>150,"Card collapsed "+part);
+ assert.ok(result.rowWidth>150,"Card collapsed "+part+" "+JSON.stringify(result));
  assert.ok(result.collectionWidth>=result.topicGridWidth*.94,"Module collection unexpectedly half width "+part+" "+JSON.stringify(result));
  assert.ok(parseFloat(result.radius)>=10,"Card radius differs "+part);
  assert.ok(parseFloat(result.heading)>=(view==="mobile"?15:16),"Card heading too small "+part);
