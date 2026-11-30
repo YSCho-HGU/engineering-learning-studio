@@ -4,6 +4,27 @@
 **Scope:** Signals & Systems Chapters 1–8, 62 existing lesson-specific action/observation prompts  
 **Status:** Design and source-code review. Browser CI and student usability study are release prerequisites, not presumed complete.
 
+## Wave 0 automated verification result — 2026-11-30
+
+**Technical reference gate: PASS** on commit `a98b6e71cc2a96759c92eb236e260bf8ba6d338d`.
+
+Evidence from GitHub Actions:
+- S&S Guided Lab Chromium E2E: **success**, run `46344263977`.
+  - Existing Chapter 1–8 browser E2E: **48 pages, 54 navigation checks, 0 issues**.
+  - Reference Guided Labs: **18 browser cases passed** (3 lessons × 3 locales × 2 viewports).
+  - Mobile screenshots of the new Transfer verification panels captured by the workflow artifact.
+- Integrated Signals and Systems Guided Lab QA: **success**, run `46344263957`.
+- S&S Chapter 1–8 language policy: **success**, run `46344263929`.
+- Live Studio Chapters 5–7 Language QA: **success**, run `46344263927`.
+
+A prior selector collision between Concept Check and Transfer radio groups was fixed. Chapter 2 now separates product values on horizontal axis **k** from convolution output on horizontal axis **n**, instead of overlaying different quantities on one axis. The browser suite verifies that original experiment state remains unchanged while using Transfer plots.
+
+**Decision:** Approve the three representative lessons as a **technical and pedagogical reference specification for Wave 1 development**, not as evidence of measured student learning gains. Screenshot artifact collection passed; a human review of the images on real mobile hardware and a student pilot remain recommended before declaring the user experience empirically validated.
+
+**Release caution:** This PR targets PR #19's feature branch and remains Draft. A green Wave 0 suite does not override PR #19's broader Studio CI failures, and production deployment is not authorized by this decision.
+
+---
+
 ## 1. Decision
 
 Adopt a **common pedagogical contract, not a rigid identical visual layout**. Preserve each chapter's existing numerical model and control behavior. All Guided Labs should implement the conceptual sequence:
