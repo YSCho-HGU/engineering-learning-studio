@@ -10,6 +10,11 @@ on:
       - 'signals-systems/assets/ss-sidebar-layout.css'
       - 'signals-systems/assets/ss-common-header.css'
       - 'tests/ss-browser-e2e.mjs'
+      - 'tests/ss-reference-guided-labs-browser.mjs'
+      - 'signals-systems/assets/ss-reference-guided-labs.js'
+      - 'signals-systems/assets/ss-transfer-verification.js'
+      - 'signals-systems/assets/ss-wave1-guided.js'
+      - 'tests/ss-wave1-guided-browser.mjs'
       - 'tests/ss-visual-layout-audit.mjs'
       - '.github/workflows/ss-browser-e2e.yml'
   workflow_dispatch:
@@ -32,6 +37,8 @@ jobs:
           sleep 2
           node tests/ss-visual-layout-audit.mjs
           node tests/ss-browser-e2e.mjs
+          node tests/ss-reference-guided-labs-browser.mjs
+          node tests/ss-wave1-guided-browser.mjs
       - name: Attach JSON report and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
