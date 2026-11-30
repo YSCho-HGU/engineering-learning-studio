@@ -12,10 +12,12 @@ for(let chapter=1;chapter<=8;chapter++){
  try{
   const response=await page.goto(base+route,{waitUntil:"domcontentloaded",timeout:30000});
   if(!response?.ok())throw Error("HTTP "+response?.status());
+  // QA-only auditor is injected on demand; do not add diagnostic code to production chapter pages.
+  await page.addScriptTag({url:"/signals-systems/assets/ss-chapters-math-audit.js"});
   await page.waitForFunction(()=>!!window.SSChaptersMathAudit,{timeout:15000});
   await page.waitForTimeout(500);
   for(const language of ["en","ko","mixed"]){
-   const select=page.locator("select[aria-label='Language']").first();
+   const select=page.locator("select.ss-common-language-select,select[aria-label='Language']").first();
    if(await select.count()){await select.selectOption(language);await page.waitForTimeout(200)}
    const snapshot=await page.evaluate(()=>{
     window.SSMathCore?.renderNow?.();
