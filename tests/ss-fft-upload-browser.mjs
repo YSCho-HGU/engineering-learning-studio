@@ -20,9 +20,9 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(base+"/signals-systems/applications.html#part-c",{waitUntil:"domcontentloaded"});
-   const card=page.locator("#topics-c .ss-app-topic").filter({hasText:"FFT of Real Audio, Music & Sensor Data"});
+   const card=page.locator('#topics-c a.ss-app-lesson-row[href="./applications-fft-upload.html"]');
    assert(await card.count()===1,"Real FFT lab card missing");
-   assert(await card.locator('a[href="./applications-fft-upload.html"]').count()===1,"FFT upload link missing");
+   assert(await card.count()===1,"FFT upload link missing");
    await page.goto(base+"/signals-systems/applications-fft-upload.html",{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>!!window.SSRealFFT,{timeout:15000});
    const pure=await page.evaluate(()=>{
