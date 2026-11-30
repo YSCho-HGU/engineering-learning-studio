@@ -32,7 +32,9 @@ const apps={
  sound:{href:"./applications-fft-sound-fingerprint.html",name:["Sound Fingerprints","소리의 주파수 지문"]},
  upload:{href:"./applications-fft-upload.html",name:["Audio / Sensor FFT","오디오·센서 FFT"]},
  image:{href:"./applications-fft-image.html",name:["2D Image FFT","2D 영상 FFT"]},
- theory:{href:"./applications-fft-theory.html",name:["FFT Concept Guide","FFT 기초 이론 가이드"]}
+ theory:{href:"./applications-fft-theory.html",name:["FFT Concept Guide","FFT 기초 이론 가이드"]},
+ audiofilter:{href:"./applications-audio-filter.html",name:["Audio Filtering","오디오 필터링"]},
+ chirpecho:{href:"./applications-chirp-echo.html",name:["Chirp Echo","처프 에코"]}
 };
 const chapters=[
  {n:1,name:["Signals & Systems","신호와 시스템"],branch:"foundation",
