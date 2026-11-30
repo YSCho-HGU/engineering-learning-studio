@@ -19,19 +19,19 @@ try{
    try{
     const response=await page.goto(base+"/signals-systems/"+name,{waitUntil:"domcontentloaded",timeout:25000});
     assert.equal(response?.status(),200,name+" HTTP");
-    await page.locator("header.ss-common-header.els-course-header").waitFor({timeout:12000});
+    await page.locator("header.ss-common-header").waitFor({timeout:12000});
     const measure=await page.evaluate(()=>{
       const header=document.querySelector("header.ss-common-header");
       const box=header.getBoundingClientRect();
-      const arrows=[...header.querySelectorAll(".ss-four-navigation svg")];
-      const svg=arrows.map(x=>{const b=x.getBoundingClientRect();return [b.width,b.height]});
-      const styles=[...document.styleSheets].some(x=>(x.href||"").includes("els-course-header.css"));
-      return {h:box.height,w:box.width,left:box.left,arrows:svg,styles,scroll:document.documentElement.scrollWidth,client:innerWidth};
+      const arrows=[...header.querySelectorAll(".ss-four-navigation .ss-chapter-arrow")];
+      const arrowBoxes=arrows.map(x=>{const b=x.getBoundingClientRect();return [b.width,b.height,x.getAttribute("aria-label")]});
+      const styles=[...document.styleSheets].some(x=>(x.href||"").includes("ss-common-header.css"));
+      return {h:box.height,w:box.width,left:box.left,arrows:arrowBoxes,styles,scroll:document.documentElement.scrollWidth,client:innerWidth};
     });
     assert.ok(measure.styles,name+" common CSS absent");
     assert.ok(measure.h>=40&&measure.h<=200,name+" unexpected header height: "+JSON.stringify(measure));
     assert.ok(measure.w<=width+2,name+" header overflows viewport");
-    assert.ok(measure.arrows.every(([w,h])=>w>=10&&w<=28&&h>=10&&h<=28),name+" oversized SVG: "+JSON.stringify(measure));
+    if(/^chapter[1-8]\.html$/.test(name)){assert.equal(measure.arrows.length,4,name+" must have chapter and section arrows");assert.ok(measure.arrows.every(([w,h,label])=>w>=10&&w<=54&&h>=10&&h<=54&&label),name+" arrow geometry/accessibility: "+JSON.stringify(measure));}
     assert.ok(measure.scroll<=width+8,name+" horizontal overflow: "+JSON.stringify(measure));
     if(name.includes("applications-lab.html")){
       await page.locator("#ss-al-canvas-1").waitFor({timeout:12000});
