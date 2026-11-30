@@ -180,7 +180,7 @@ function specializedScene(s,scene){
   '<p class="c191-caption">'+tr("Step 4개가 함수 호출 1회입니다. Reset은 static 값을 1000으로 되돌립니다. 이는 실행 시뮬레이션입니다.","Four steps make one function call. Reset restores the simulated static value to 1000.")+'</p>';
  }
  if(scene==="cli"){
-  return '<label for="c191-command">'+tr("실행 명령","Command line")+'</label><div class="c191-task"><input id="c191-command" data-setting="argv" style="flex:1;min-width:170px" value="'+esc(s.argv)+'"/></div>'+
+  return '<label for="c191-command">'+tr("실행 명령","Command line")+'</label><div class="c191-task"><input id="c191-command" data-setting="argv" style="flex:1;min-width:170px" value="'+esc(s.argv)+'"/><button type="button" data-action="parse">'+tr("인자 분석","Parse arguments")+'</button></div>'+
   '<div class="c191-argv"><div><strong>argc = '+model.argc+'</strong></div>'+model.args.map((arg,i)=>'<div><small>argv['+i+']</small><code>'+esc(arg)+'</code></div>').join("")+'</div>'+
   '<label class="c191-task"><input type="checkbox" data-setting="fileAvailable" '+(model.passed?"checked":"")+'/> '+tr("모의 파일 열기 성공","Simulate file-open success")+'</label>'+
   '<div class="c191-stage-list">'+model.rows.map(([label],i)=>'<div class="c191-file '+(i===model.idx?"active":i>model.idx?"pending":"")+'"><small>'+tr("단계 ","Stage ")+(i+1)+'</small><strong>'+esc(label)+'</strong></div>').join("")+'</div>'+

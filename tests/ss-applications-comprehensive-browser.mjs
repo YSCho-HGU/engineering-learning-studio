@@ -18,7 +18,9 @@ const cases=[
  {id:"c-fingerprint",path:"applications-fft-sound-fingerprint.html",expected:"#finger-wave"},
  {id:"c-upload",path:"applications-fft-upload.html",expected:"main"},
  {id:"c-image",path:"applications-fft-image.html",expected:"#image-input-canvas"},
- {id:"c-stft",path:"applications-chirp-stft.html",expected:"#stft-time-plot"}
+ {id:"c-stft",path:"applications-chirp-stft.html",expected:"#stft-time-plot"},
+ {id:"d-audio-filter",path:"applications-audio-filter.html",expected:"#gainplot"},
+ {id:"d-chirp-echo",path:"applications-chirp-echo.html",expected:"#echo-plot"}
 ];
 const browser=await chromium.launch({headless:true});
 const failures=[],results=[];
@@ -97,6 +99,21 @@ async function checkOne(context,item,width,mode){
     const paused=await play.innerText();
     assert.ok(/Play|재생/.test(paused),item.id+" animation did not pause");
    }
+  }
+  // Part D: numerical graph must redraw on a meaningful physical parameter change.
+  if(item.id.startsWith("d-")){
+   const graph=page.locator(item.id==="d-audio-filter"?"#gainplot":"#echo-plot");
+   const slider=page.locator(item.id==="d-audio-filter"?"#cutoff":"#distance");
+   const before=await graph.evaluate(c=>c.toDataURL());
+   await slider.evaluate(input=>{
+    const next=Number(input.value)===Number(input.max)?Number(input.min):Number(input.max);
+    input.value=String(next);
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+   });
+   await page.waitForTimeout(450);
+   const after=await graph.evaluate(c=>c.toDataURL());
+   assert.notEqual(after,before,item.id+" graph failed to redraw on physical control change");
   }
   const mathState=await page.evaluate(()=>{
    window.SSMathCore?.renderNow?.();

@@ -140,10 +140,12 @@ for(const width of [390,1280]){
   await page.locator('#lesson-nav button[data-lesson="7"]').click();
   assert.ok((await page.locator('.c191-argv').innerText()).includes("argc = 2"));
   await page.locator('#c191-command').fill("./sensor data.txt -v");
+   await page.locator('[data-action="parse"]').click();
   await page.locator('[data-action="step"]').click();
   await page.locator('[data-action="step"]').click();
   assert.ok((await page.locator('.c191-stage-explain').innerText()).includes("return 1"));
   await page.locator('#c191-command').fill("./sensor data.txt");
+   await page.locator('[data-action="parse"]').click();
   await page.locator('[data-setting="fileAvailable"]').check();
   for(let i=0;i<5;i++)await page.locator('[data-action="step"]').click();
   assert.ok((await page.locator('.c191-file.active').innerText()).includes("fclose"));

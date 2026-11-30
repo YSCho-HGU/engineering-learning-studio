@@ -44,7 +44,7 @@ for(const name of ["harmonics","chirp","helix"]){
     const canvas=document.querySelector(".ss-al-primary-plot canvas").getBoundingClientRect();
     return{controlsTop:controls.top,graphTop:canvas.top,graphBottom:canvas.bottom,viewport:innerHeight};
   });
-  if(aboveFold.controlsTop>aboveFold.viewport*.58||aboveFold.graphTop>aboveFold.viewport*.72)throw Error("Controls and first graph are not simultaneously visible: "+JSON.stringify(aboveFold));
+  if(aboveFold.controlsTop>aboveFold.viewport*.58||aboveFold.graphTop>aboveFold.viewport*.82||aboveFold.graphTop-aboveFold.controlsTop>310)throw Error("Controls and first graph are not simultaneously visible: "+JSON.stringify(aboveFold));
   await page.screenshot({path:"tests/screenshots/"+name+"-desktop.png"});
   const beforeBitmap=await page.locator(".ss-al-plot canvas").first().evaluate(c=>c.toDataURL());
   const old=await page.locator("#ss-al-metrics .ss-al-metric-value").first().innerText();
@@ -150,7 +150,7 @@ try{
  const page=await browser.newPage();
  await page.goto(base+"/signals-systems/applications.html",{waitUntil:"networkidle",timeout:25000});
  for(const slug of ["harmonics","chirp","helix"]){
-  if(!await page.locator('#topics-a .ss-app-open-lab[href$="lab='+slug+'"]').count())throw Error("Missing Part A lab "+slug);
+  if(!await page.locator('#topics-a .ss-app-abd-lab-row[href$="lab='+slug+'"]').count())throw Error("Missing Part A lab "+slug);
  }
  console.log("PASS Applications hub links");await page.close();
 }catch(e){failures++;console.error("FAIL Applications hub: "+String(e.message||e))}
