@@ -18,7 +18,9 @@ const cases=[
  {id:"c-fingerprint",path:"applications-fft-sound-fingerprint.html",expected:"#finger-wave"},
  {id:"c-upload",path:"applications-fft-upload.html",expected:"main"},
  {id:"c-image",path:"applications-fft-image.html",expected:"#image-input-canvas"},
- {id:"c-stft",path:"applications-chirp-stft.html",expected:"#stft-time-plot"}
+ {id:"c-stft",path:"applications-chirp-stft.html",expected:"#stft-time-plot"},
+ {id:"d-audio-filter",path:"applications-audio-filter.html",expected:"#gainplot"},
+ {id:"d-chirp-echo",path:"applications-chirp-echo.html",expected:"#echo-plot"}
 ];
 const browser=await chromium.launch({headless:true});
 const failures=[],results=[];
