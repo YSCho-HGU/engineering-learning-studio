@@ -71,11 +71,11 @@ for(const width of [390,1280]){
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))problems.push(width+' lab horizontal scroll');
  await page.screenshot({path:'qa-dynamic-memory-'+width+'.png',fullPage:true});
  await page.goto('http://127.0.0.1:8765/c-programming/dynamic-memory/practice/',{waitUntil:'networkidle'});
- const help=page.locator('.cp-coach');
+ const help=page.locator('.cp-guided-lab');
  if(!await help.isVisible())problems.push(width+' P1 coaching missing');
- const hint=help.locator('.cp-coach-reveal').first();
+ const hint=help.locator('.cp-guided-reveal').first();
  await hint.click();
- if(!await help.locator('.cp-coach-help').first().isVisible())problems.push(width+' hint not revealed');
+ if(!await help.locator('.cp-guided-hint').first().isVisible())problems.push(width+' hint not revealed');
  await page.locator('.cp-nav-item').nth(1).click();
  if(!await help.isVisible())problems.push(width+' P2 coaching missing');
  await page.locator('.cp-nav-item').nth(2).click();
