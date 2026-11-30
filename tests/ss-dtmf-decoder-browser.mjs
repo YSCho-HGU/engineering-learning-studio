@@ -94,10 +94,7 @@ for(const width of [1366,390]){
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   assert(overflow<=8,"Horizontal overflow "+width+" : "+overflow);
   if(width===1366){
-   await page.locator("#ss-presentation-toggle").click();
-   assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation Mode not enabled");
-   await page.keyboard.press("Escape");
-   assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation Esc failed");
+   assert(await page.locator("#ss-presentation-toggle").count()===0,"Retired Presentation Mode should remain absent");
   }
   assert(jsErrors.length===0,"JavaScript errors "+JSON.stringify(jsErrors));
   await page.screenshot({path:"tests/screenshots/dtmf-"+width+".png",fullPage:true});
