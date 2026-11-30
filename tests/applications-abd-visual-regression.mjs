@@ -81,7 +81,7 @@ try{
   }
   await photo("catalog-"+view);
  }
- console.log("PASS Part A: 6 labs. Part B: 3 labs + 4 planned. Part D: 6 planned. No fake links.");
+ console.log("PASS Part A: 6 labs. Part B: 3 labs + 4 planned. Part D: 2 live integrated labs. No fake links.");
  for(const lab of labs){
   await p.setViewportSize({width:1366,height:850});
   await p.goto(url("applications-lab.html","?lab="+lab));
