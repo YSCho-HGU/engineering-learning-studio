@@ -11,7 +11,7 @@ try{
   const ctx=await browser.newContext({viewport:{width,height:850},acceptDownloads:true,permissions:["clipboard-read","clipboard-write"]});
   const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
   await p.goto(base);await p.locator(".tile").first().waitFor();
-  await p.locator("#c-language").selectOption("mixed");
+  await p.locator("#c-course-language").selectOption("mixed");
   assert.equal(await p.locator("#lesson-nav").isVisible(),width>780,"default sidebar");
   const title=await p.locator(".ss-common-title").evaluate(n=>({scroll:n.scrollHeight,client:n.clientHeight,width:n.scrollWidth,clientWidth:n.clientWidth}));
   assert.ok(title.scroll<=title.client+2&&title.width<=title.clientWidth+2,"chapter title clipped");
