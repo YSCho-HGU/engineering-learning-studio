@@ -1,4 +1,4 @@
-/* Signals & Systems learning map: Chapter 1–8 to implemented Applications A–C.
+/* Signals & Systems learning map: Chapter 1–8 to implemented Applications A–D.
  * Pure presentation/route integration. Does not alter the transform explorer,
  * chapter simulations, user preferences or experiment state.
  */
@@ -252,9 +252,13 @@ function fullRender(){
  footer.append(anchor("./applications-fft-theory.html#samples",lang("FFT foundation guide (optional)","FFT 기초 이론 가이드 (선택)"),"ss-j-footer-link"));
  finish.append(footer);
  finish.append(node("p","ss-j-planned",lang(
-  "Available now: Part A (6 labs), Part B (3 labs), Part C (7 core FFT labs + 1 optional STFT preview). Part D integration labs are planned, not yet executable.",
-  "현재 실습: Part A 6개, Part B 3개, Part C FFT 핵심 7개와 선택 STFT 1개. Part D의 통합 실습은 기획 단계이며 아직 실행할 수 없습니다.")));
- mount.append(finish);
+  "Available now: Part A (6 labs), Part B (3 labs), Part C (7 core FFT labs + 1 optional STFT preview). Part D provides two executable integrated labs (Audio Filtering and Chirp Echo).",
+  "현재 실습: Part A 6개, Part B 3개, Part C FFT 핵심 7개와 선택 STFT 1개. Part D에는 오디오 필터링과 처프 에코 통합 실습 2개가 제공됩니다.")));
+ const integrated=node("div","ss-j-footer-links");
+  integrated.append(anchor(apps.audiofilter.href,lang("Part D · Audio Filtering","Part D · 오디오 필터링"),"ss-j-footer-link"));
+  integrated.append(anchor(apps.chirpecho.href,lang("Part D · Chirp Echo","Part D · 처프 에코"),"ss-j-footer-link"));
+  finish.append(integrated);
+  mount.append(finish);
 }
 W.ELSLanguage?.subscribe?.(fullRender);
 fullRender();
