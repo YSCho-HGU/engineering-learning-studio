@@ -22,7 +22,7 @@ try{
   assert.equal(await page.locator("#lesson-nav [aria-current=step] .n").innerText(),"03");
   assert.match(await page.locator("#studio-content").innerText(),/Technology Stack Selector/);
   assert.equal(await page.locator('#lesson-nav details[data-group="labs"]').evaluate(n=>n.open),true);
-  await page.locator('.c-four-navigation button[data-direction="1"]').click();
+  await page.locator('.ss-four-navigation button[data-direction="1"]').click();
   assert.equal(await page.locator("#lesson-nav [aria-current=step] .n").innerText(),"04");
   await page.locator(".c-sidebar-toggle").click();
   await page.locator("#lesson-nav").waitFor({state:"hidden"});
