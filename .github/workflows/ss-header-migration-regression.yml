@@ -7,6 +7,7 @@ on:
       - 'signals-systems/applications.html'
       - 'signals-systems/assets/ss-common-header.js'
       - 'tests/ss-header-migration-regression.mjs'
+      - 'tests/ss-header-migration-browser.mjs'
       - '.github/workflows/ss-header-migration-regression.yml'
   push:
     branches: [main]
@@ -23,3 +24,16 @@ jobs:
           node-version: '22'
       - name: Protect original Studio home, SVG arrows and language icon
         run: node tests/ss-header-migration-regression.mjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Start local Studio server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/header-http.log" 2>&1 &
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break
+            sleep 1
+          done
+      - name: Verify header and route in mobile and desktop Chromium
+        run: node tests/ss-header-migration-browser.mjs
