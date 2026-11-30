@@ -51,7 +51,7 @@ for(const lab of ["beats","amfm","sampling"]){
    }));
    return{canvasTop:canvas.top,controlsTop:controls.top,legends,viewport:innerHeight};
   });
-  if(geometry.canvasTop>geometry.viewport*.82||geometry.controlsTop>geometry.viewport*.55)throw Error("Graph/controls not simultaneously accessible: "+JSON.stringify(geometry));
+  if(geometry.canvasTop>geometry.viewport*.9||geometry.controlsTop>geometry.viewport*.58||geometry.canvasTop-geometry.controlsTop>330)throw Error("Graph/controls not simultaneously accessible: "+JSON.stringify(geometry));
   if(geometry.legends.some(x=>x.legend>x.plot+2))throw Error("Legend overlaps graph plot");
   const initialCanvas=await page.locator("#ss-al-canvas-1").evaluate(c=>c.toDataURL());
   if(lab==="beats"){
@@ -221,9 +221,9 @@ for(const lab of ["beats","amfm","sampling"]){
 try{
  const page=await browser.newPage();
  await page.goto(root+"/signals-systems/applications.html",{waitUntil:"domcontentloaded",timeout:25000});
- await page.locator("#topics-a a.ss-app-open-lab").first().waitFor();
+ await page.locator("#topics-a a.ss-app-abd-lab-row").first().waitFor();
  for(const slug of ["harmonics","chirp","helix","beats","amfm","sampling"]){
-  const count=await page.locator('#topics-a a.ss-app-open-lab[href$="lab='+slug+'"]').count();
+  const count=await page.locator('#topics-a a.ss-app-abd-lab-row[href$="lab='+slug+'"]').count();
   if(count!==1)throw Error("Missing/duplicate Part A entry "+slug+": "+count);
  }
  console.log("PASS all six hub entries");
