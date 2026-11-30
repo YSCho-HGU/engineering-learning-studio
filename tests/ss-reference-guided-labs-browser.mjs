@@ -31,7 +31,7 @@ try{
   assert.notEqual(correctFeedback,wrongFeedback,'feedback changes after correction');
   const verification=page.locator('[data-ss-transfer-plot]');
   await verification.waitFor({timeout:5000});
-  assert.equal(await verification.locator('svg[role="img"]').count(),1,'computed transfer SVG present');
+  assert.equal(await verification.locator('svg[role="img"]').count(),ch===2?2:1,'computed transfer SVG present');
   assert.ok((await verification.locator('svg polyline,svg circle').count())>0,'graph has plotted numerical data');
   await verification.locator('button[data-transfer-view="a"]').click();
   assert.equal(await verification.locator('button[data-transfer-view="a"]').getAttribute('aria-pressed'),'true');
@@ -40,6 +40,11 @@ try{
   await verification.locator('button[data-transfer-view="compare"]').click();
   assert.equal(await verification.locator('button[data-transfer-view="compare"]').getAttribute('aria-pressed'),'true');
   assert.ok((await verification.innerText()).length>45,'verification explains comparison');
+  if(ch===2){
+    assert.ok((await verification.innerText()).includes(language==='ko'?'가로축 k':'horizontal axis k') || language==='mixed','product axis k must be explained');
+    assert.ok((await verification.innerText()).includes(language==='ko'?'가로축 n':'horizontal axis n') || language==='mixed','output axis n must be explained');
+    assert.equal(await verification.locator('svg:not([hidden])').count(),2,'two separate convolution panels');
+  }
   if(language==='en')assert.equal(/[가-힣]/.test(await verification.innerText()),false,'English-only verification');
   if(language==='ko')assert.ok(/[가-힣]/.test(await verification.innerText()),'Korean verification');
   if(language==='en')assert.equal(/[가-힣]/.test(correctFeedback),false,'English transfer feedback');
