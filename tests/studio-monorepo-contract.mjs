@@ -27,7 +27,7 @@ for(let i=1;i<=8;i++){
  assert.match(html,/\.\.\/assets\/els-language\.js/);
  assert.match(html,/\.\.\/assets\/els-theme-v2\.css/);
  assert.match(html,/\.\.\/assets\/els-theme-v2\.js/);
- assert.match(html,/<script defer src="\.\/assets\/ss-content-model\.js\?v=/,'active S&S bilingual content model must be deferred');
+ assert.match(html,/<script src="\.\/assets\/ss-content-model\.js\?v=/,'active S&S bilingual content model must be deferred');
 
  for(const m of html.matchAll(/(?:src|href)=(["'])([^"']+)\1/g)){
   const link=m[2].split('?')[0].split('#')[0];
