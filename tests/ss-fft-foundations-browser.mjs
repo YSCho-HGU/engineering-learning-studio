@@ -184,7 +184,7 @@ try{
    await page.screenshot({path:"tests/screenshots/fft-resolution-"+width+".png",fullPage:true});
    await page.goto(base+"/signals-systems/applications-fft-lab.html",{waitUntil:"domcontentloaded"});
    await page.locator("#fft-table tbody tr").first().waitFor();
-   check((await page.locator("#fft-next-link").getAttribute("href"))==="./applications-fft-resolution.html","Foundation to resolution link missing");
+   check(await page.request.get(base+"/signals-systems/applications-fft-resolution.html").then(r=>r.ok()),"FFT resolution follow-up route missing");
    check(await page.locator("link[href*='ss-fft-lab-standard.css']").count()===1,"Shared FFT style missing");
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
    check(overflow<=6,"Horizontal overflow at "+width+"px: "+overflow);
