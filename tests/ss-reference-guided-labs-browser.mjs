@@ -18,7 +18,7 @@ try{
   const before=await page.locator('[data-ss-ref-guide="review"]').innerText();
   if(language==='en')assert.equal(/[가-힣]/.test(before),false,'English-only review');
   if(language==='ko')assert.equal(/[가-힣]/.test(before),true,'Korean review');
-  await page.locator('[data-ss-ref-guide="review"] input[value="1"]').check();
+  await page.locator('[data-ss-ref-guide="review"] input[name="ss-ref-'+ch+'"][value="1"]').check();
   assert.equal(await page.locator('[data-ss-ref-guide="review"] .ss-ref-feedback').isVisible(),true);
   const transfer=page.locator('[data-ss-ref-guide="review"] .ss-ref-transfer');
   assert.equal(await transfer.count(),1,'transfer question is present');
