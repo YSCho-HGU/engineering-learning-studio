@@ -62,3 +62,27 @@ The interval contains 84 commits and modifies/adds **55 total files**: **51 unde
 6. Add a synchronization **protected-file manifest + semantic release gate**: header Studio target, 4 SVG controls, Applications menu/overview, `ss-learning-journey`, canonical issue repo, no duplicate ELS language/theme JS, math caption processing or its tested replacement, and Guided Lab checkpoints.
 
 **Release rule:** `main` and the deployed Pages site are authoritative only after required CI and post-deploy browser checks pass. Do not equate source diff review with a completed 51-file functional test.
+
+## 6. Recovery integration record — 2026-11-30 (PR #23, not released)
+
+**Decision:** Preserve the full post-sync Guided Lab and bilingual authored educational content; selectively restore the old Studio integration and mathematical presentation capabilities rather than reset to a historical tree.
+
+**Provenance:**
+- Last identified green main scoped CI before the sync: [run 46236197365](https://github.com/YSCho-HGU/engineering-learning-studio/actions/runs/46236197365) at commit `d60a77012e56b22bc6f385af6f389d5c1e27f447`.
+- Pre-sync feature reference: `04231300a0a3e9c4826addbe1ef490b15b6a9fbe`, eight commits after that green CI (not a claim that all browser journeys were green).
+- Problematic current main: `3555c42a7abee36e5aa9a8c531b599f19a93f244`. GitHub Pages deployment succeeded in run `46263597253`, but production postdeploy QA `46263649696` and scoped CI `46263597251` failed.
+- Restore-on-current work: [PR #23](https://github.com/YSCho-HGU/engineering-learning-studio/pull/23), based on PR #22; conflict-prone PR #21 code has not been blindly merged.
+
+**Changes applied on the isolated recovery branch:**
+1. Restore original S&S four-arrow SVG header, integrated Studio home navigation, Learning Map and current Applications A–D entry points; keep original newer chapter teaching code.
+2. Restore feedback destination to `YSCho-HGU/engineering-learning-studio`.
+3. Use the canonical shared ELS language/theme/design assets; remove divergent duplicated S&S copies.
+4. Restore mathematical caption/axis label rendering (`ss-graph-math.js` and CSS), including `X[k]`, `|H(e^{jΩ})|`, `f_s`, and `Δf`, and the mobile equation overflow rules from pre-sync CSS. These files concern display, not simulations or numerical algorithms.
+5. Fix the C Chapter 19 explicit command-line argument analysis control and retain its detailed student browser test.
+6. Reconcile legacy QA selectors with published Chapters 19/21 and the intentionally restored native header/standalone chapter structure. Keep numerical, language/theme and student-interaction assertions instead of silently dropping test categories.
+7. Add permanent regression checks for pre-authored SVG arrows, Studio home target, Learning Map, Applications, graph math captions, mobile equation protections, canonical feedback and current Guided Lab assets.
+
+**Unresolved release gates:**
+- Full scoped Studio CI must pass, including C student journeys, Chapter 1–8 math and localization, shared header, Part A–D numerical/browser tests, and admin security.
+- PR #23 remains a draft until those gates pass and production GitHub Pages postdeploy smoke QA succeeds. A successful Pages publish alone is not evidence of a healthy Studio.
+- Outstanding user-visible equivalence checks from V-01 through V-05 remain mandatory; the newer guided controller and authoring enhancements are not to be rolled back merely because older script references disappeared.
