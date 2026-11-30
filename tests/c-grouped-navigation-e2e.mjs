@@ -7,7 +7,7 @@ import {chromium} from "playwright";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {spawn} from "node:child_process";
 const catalog=JSON.parse(readFileSync("c-programming/course-catalog.json","utf8"));
-const entries=catalog.chapters.filter(x=>x.published&&x.kind!=="ai-capstone"); // 211 has separate TOC and browser tests.
+const entries=catalog.chapters.filter(x=>x.published&&x.kind!=="ai-capstone"&&x.id!=="191"); // 191 and 211 have dedicated lesson navigation browser suites.
 const root=process.env.C_NAV_BASE||"http://127.0.0.1:8791/";
 const out="qa-output/c-navigation";
 mkdirSync(out,{recursive:true});
@@ -73,10 +73,10 @@ try{
     await last.evaluate(b=>{const group=b.closest("details");if(group)group.open=true});
     await last.click();
     assert(await last.getAttribute("aria-current")==="step","last lesson not activated");
-    const headerArrows=page.locator(".c-four-navigation > *");
+    const headerArrows=page.locator(".ss-four-navigation > *");
     assert(await headerArrows.count()===4,"four chapter/section arrows missing");
-    const prev=page.locator('.c-four-navigation button[aria-label="Previous section"]');
-    const next=page.locator('.c-four-navigation button[aria-label="Next section"]');
+    const prev=page.locator('.ss-four-navigation button[aria-label="Previous section"]');
+    const next=page.locator('.ss-four-navigation button[aria-label="Next section"]');
     assert(await next.isDisabled(),"next arrow not disabled at last lesson");
     await prev.click();
     assert(!(await prev.isDisabled())||total<=2,"previous arrow did not move lesson");
