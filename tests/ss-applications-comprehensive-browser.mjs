@@ -100,6 +100,21 @@ async function checkOne(context,item,width,mode){
     assert.ok(/Play|재생/.test(paused),item.id+" animation did not pause");
    }
   }
+  // Part D: numerical graph must redraw on a meaningful physical parameter change.
+  if(item.id.startsWith("d-")){
+   const graph=page.locator(item.id==="d-audio-filter"?"#gainplot":"#echo-plot");
+   const slider=page.locator(item.id==="d-audio-filter"?"#cutoff":"#distance");
+   const before=await graph.evaluate(c=>c.toDataURL());
+   await slider.evaluate(input=>{
+    const next=Number(input.value)===Number(input.max)?Number(input.min):Number(input.max);
+    input.value=String(next);
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+   });
+   await page.waitForTimeout(450);
+   const after=await graph.evaluate(c=>c.toDataURL());
+   assert.notEqual(after,before,item.id+" graph failed to redraw on physical control change");
+  }
   const mathState=await page.evaluate(()=>{
    window.SSMathCore?.renderNow?.();
    const root=document.querySelector("main");
