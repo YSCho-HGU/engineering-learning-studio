@@ -12,7 +12,7 @@ for(const width of [390,1280]){
  assert.equal(await page.locator("#lesson-nav button[data-lesson]").count(),6);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3),false);
  await page.goto(base+"#technology");await page.locator("#stack-choice").selectOption("2");assert.match(await page.locator("#studio-content").innerText(),/Streamlit/);
- await page.locator("#c-language").selectOption("ko");assert.equal(await page.locator("#stack-choice").inputValue(),"2");await page.locator("#c-language").selectOption("en");
+ await page.locator("#c-course-language").selectOption("ko");assert.equal(await page.locator("#stack-choice").inputValue(),"2");await page.locator("#c-course-language").selectOption("en");
  await page.goto(base+"#agents");await page.locator("#build-choice").selectOption("1");assert.match(await page.locator("#studio-content").innerText(),/calculateGpa/);
  await page.goto(base+"#toolkit");assert.ok(await page.locator('a[href="./toolkit.html#11-5"]').count());
  const paths=["01-reaction-time","02-gpa-calculator","03-sorting-visualizer","04-signal-generator","05-study-planner","06-sensor-dashboard"];
