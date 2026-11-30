@@ -16,7 +16,7 @@ const state={mode:'compare', revealed:false};
 function element(tag,attrs,parent){const e=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.appendChild(e);return e}
 function text(svg,x,y,value,anchor='start',size=12){const t=element('text',{x,y,fill:'currentColor','text-anchor':anchor,'font-size':size},svg);t.textContent=value;return t}
 function poly(svg,points,color,dash){element('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':2.5,'stroke-dasharray':dash?'6 5':'none','vector-effect':'non-scaling-stroke'},svg)}
-function plot(svg){
+function plot(svg,chart='both'){
  svg.replaceChildren();svg.setAttribute('viewBox','0 0 650 248');svg.setAttribute('role','img');svg.setAttribute('aria-label',pair(...cfg.name));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
  const p={l:56,r:632,t:22,b:198},W=576,H=176;
  let minX,maxX,minY,maxY,series=[];
@@ -34,6 +34,7 @@ function plot(svg){
   const make=omega=>Array.from({length:13},(_,n)=>({x:n,y:Math.cos(omega*n)}));
   series=[{points:make(Math.PI/3),color:'#0F766E',label:cfg.a},{points:make(13*Math.PI/3),color:'#E07934',label:cfg.b}];
  }
+ if(ch===2&&chart!=='both')series=series.filter((_,i)=>chart==='terms'?i===0:i===1);
  const X=x=>p.l+(x-minX)/(maxX-minX)*W,Y=y=>p.b-(y-minY)/(maxY-minY)*H;
  const zeroY=Y(0);
  element('line',{x1:p.l,y1:zeroY,x2:p.r,y2:zeroY,stroke:'currentColor','stroke-opacity':'.45'},svg);
@@ -42,12 +43,12 @@ function plot(svg){
  ticks.forEach(x=>{element('line',{x1:X(x),x2:X(x),y1:zeroY-3,y2:zeroY+3,stroke:'currentColor'},svg);text(svg,X(x),218,String(x),'middle',11)});
  [-1,0,1].forEach(y=>{text(svg,45,Y(y)+4,String(y),'end',11)});
  series.forEach((s,i)=>{
-  if(state.mode==='a'&&i===1||state.mode==='b'&&i===0)return;
+  if(ch!==2&&(state.mode==='a'&&i===1||state.mode==='b'&&i===0))return;
   const coords=s.points.map(q=>[X(q.x),Y(q.y)]);
   if(ch===3)poly(svg,coords,s.color,i===1);
   else s.points.forEach(q=>{element('line',{x1:X(q.x),y1:zeroY,x2:X(q.x),y2:Y(q.y),stroke:s.color,'stroke-width':i===1?1.3:2,'stroke-dasharray':i===1?'3 3':'none'},svg);element('circle',{cx:X(q.x),cy:Y(q.y),r:ch===6?(i===1?2.8:4):4,fill:i===1?'none':s.color,stroke:s.color,'stroke-width':2},svg)});
  });
- text(svg,630,238,ch===3?'t':'n','end',12);
+ text(svg,630,238,ch===3?'t':ch===2&&chart==='terms'?'k':'n','end',12);
 }
 function refresh(){
  const root=document.querySelector('.ss-ref-transfer');
@@ -71,11 +72,27 @@ function paint(panel){
  const buttons=panel.querySelectorAll('button');
  buttons[0].textContent=pair(...cfg.a);buttons[1].textContent=pair(...cfg.b);buttons[2].textContent=pair('Overlay / compare','겹쳐서 비교');
  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.transferView===state.mode)));
- plot(panel.querySelector('svg'));
+ const original=panel.querySelector('.ss-transfer-svg');
+ if(ch===2){
+  // The product sequence uses k and the output sequence uses n; never overlay unlike axes.
+  let second=panel.querySelector('[data-transfer-second]');
+  const termVisible=state.mode!=='b',outputVisible=state.mode!=='a';
+  original.hidden=!termVisible;
+  let axisLabel=panel.querySelector('[data-transfer-axis-label]');
+  if(!axisLabel){axisLabel=document.createElement('p');axisLabel.dataset.transferAxisLabel='';original.insertAdjacentElement('beforebegin',axisLabel);}
+  axisLabel.hidden=!termVisible;axisLabel.textContent=pair('Products x[k]h[1−k] — horizontal axis k','각 곱 x[k]h[1−k] — 가로축 k');
+  if(termVisible)plot(original,'terms');
+  if(!second){second=document.createElement('svg');second.dataset.transferSecond='';second.className='ss-transfer-svg';original.insertAdjacentElement('afterend',second);}
+  second.hidden=!outputVisible;
+  if(outputVisible)plot(second,'output');
+  let outputLabel=panel.querySelector('[data-transfer-output-label]');
+  if(!outputLabel){outputLabel=document.createElement('p');outputLabel.dataset.transferOutputLabel='';second.insertAdjacentElement('beforebegin',outputLabel);}
+  outputLabel.hidden=!outputVisible;outputLabel.textContent=pair('Full convolution output y[n] — horizontal axis n','전체 컨벌루션 출력 y[n] — 가로축 n');
+ }else plot(original);
  panel.querySelector('.ss-transfer-summary').textContent=pair(...cfg.summary)+' '+pair('The original experiment controls remain unchanged.','기존 실습의 조절값은 변경되지 않습니다.');
 }
 const css=document.createElement('style');
-css.textContent='.ss-transfer-plot{border:1px solid var(--els-border,#aaa);border-radius:10px;padding:10px;margin-top:12px;background:var(--els-surface,#fff);color:var(--els-ink,#173046)}.ss-transfer-plot h4{margin:0 0 5px;font-size:15px}.ss-transfer-desc,.ss-transfer-summary{font-size:13px;line-height:1.55}.ss-transfer-plot-actions{display:flex;flex-wrap:wrap;gap:7px}.ss-transfer-plot-actions button[aria-pressed="true"]{outline:2px solid var(--els-primary,#0F766E);outline-offset:1px}.ss-transfer-svg{display:block;width:100%;height:auto;max-height:310px;overflow:visible}.ss-transfer-summary{margin:6px 0 0}@media(max-width:650px){.ss-transfer-plot-actions button{flex:1 1 95px;min-height:44px}.ss-transfer-svg{max-height:260px}}';
+css.textContent='.ss-transfer-plot{border:1px solid var(--els-border,#aaa);border-radius:10px;padding:10px;margin-top:12px;background:var(--els-surface,#fff);color:var(--els-ink,#173046)}.ss-transfer-plot h4{margin:0 0 5px;font-size:15px}.ss-transfer-desc,.ss-transfer-summary{font-size:13px;line-height:1.55}.ss-transfer-plot-actions{display:flex;flex-wrap:wrap;gap:7px}.ss-transfer-plot-actions button[aria-pressed="true"]{outline:2px solid var(--els-primary,#0F766E);outline-offset:1px}.ss-transfer-svg{display:block;width:100%;height:auto;max-height:310px;overflow:visible}.ss-transfer-svg[hidden]{display:none}.ss-transfer-plot [data-transfer-axis-label],.ss-transfer-plot [data-transfer-output-label]{font-size:13px;font-weight:650;margin:10px 0 0}.ss-transfer-summary{margin:6px 0 0}@media(max-width:650px){.ss-transfer-plot-actions button{flex:1 1 95px;min-height:44px}.ss-transfer-svg{max-height:260px}}';
 document.head.appendChild(css);
 let pending=false;
 function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;refresh()})}
