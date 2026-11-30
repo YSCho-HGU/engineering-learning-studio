@@ -76,6 +76,9 @@ try{
   await p.setViewportSize({width,height});
   await theme(p).selectOption(themeName);
   for(const part of ["a","b","d"]){
+   await p.goto(url("applications.html","#part-"+part),{waitUntil:"domcontentloaded"});
+   await p.locator("#part-"+part+":not([hidden]) #topics-"+part+" .ss-app-abd-lab-row").first().waitFor({state:"visible"});
+   await theme(p).selectOption(themeName);
    const measurement=await inspectHub(part,view);
    measured.push({type:"catalog",part,view,...measurement});
   }
