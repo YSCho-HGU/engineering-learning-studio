@@ -22,4 +22,19 @@ for(const page of ['index.html',...Array.from({length:8},(_,i)=>'chapter'+(i+1)+
 }
 assert.match(read(prefix+'index.html'),/ss-common-language-select/,'Overview must use the shared language selector');
 assert.doesNotMatch(read(prefix+'index.html'),/ss-language-label-text">Language/,'Obsolete language label must not return');
+
+const graphJs=read(prefix+'assets/ss-graph-math.js');
+const graphCss=read(prefix+'assets/ss-graph-math.css');
+const formulaCss=read(prefix+'assets/ss-formula-standard.css');
+assert.match(graphJs,/function typesetCaptionText\(/,'Plot title, axis note and legend math typesetting must remain');
+assert.match(graphJs,/typesetCaptionText\(\)/,'Plot math typesetting must be invoked during enhancement');
+for(const token of ['X[k]','|H(e^{jΩ})|','Δf']) assert.ok(graphJs.includes(token),'Graph math mapping missing '+token);
+assert.match(graphCss,/\.ss-graph-caption-math/,'Math caption CSS must be present');
+assert.match(formulaCss,/@media\(max-width:700px\)/,'Mobile math overflow protection must remain');
+for(const asset of ['ss-guided-lab-contract.js','ss-guided-lab-controller.js','ss-guided-lab-shared.css']) {
+ assert.ok(fs.existsSync(prefix+'assets/'+asset),'Recent Guided Lab asset must remain: '+asset);
+}
+assert.match(read(prefix+'index.html'),/id="ss-learning-journey"/,'Integrated Learning Map must not be removed');
+assert.match(read(prefix+'index.html'),/feedback-repository" content="YSCho-HGU\/engineering-learning-studio"/,'Feedback must use integrated repository');
+
 console.log('PASS: restored S&S header contract across overview, Ch1-8 and Applications.');
