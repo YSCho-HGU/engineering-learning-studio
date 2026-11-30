@@ -140,10 +140,8 @@ try{
    assert(math?.total>=2&&math.errors===0&&math.missing===0,"FFT upload KaTeX error "+JSON.stringify(math));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Horizontal page overflow "+width);
    if(width===1366){
-    await page.locator("#ss-presentation-toggle").click();
-    assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation mode missing");
-    await page.keyboard.press("Escape");
-    assert(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation Escape missing");
+    const retired=await page.locator("#ss-presentation-toggle").count();
+    assert(retired===0,"Retired Presentation Mode should not return");
    }
    assert(errors.length===0,"JavaScript errors "+errors.join(";"));
    console.log("PASS real audio/sensor FFT",width,JSON.stringify({pure,audio}));
