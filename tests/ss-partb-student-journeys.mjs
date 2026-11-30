@@ -78,7 +78,8 @@ try{
    await page.goto(labUrl+"?lab=moving-average",{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>window.SSSystemLab?.kind==="moving-average" && !!document.querySelector("#ss-sys-ma-taps button"),null,{timeout:10000});
    await page.locator("#ss-sys-demo-one").click();await sleep(120);
-   assertThat(await page.locator("#sys-M").inputValue()==="5","MA noisy example M mismatch");
+   assertThat(await page.locator("#sys-M").inputValue()==="3","MA short-window example M mismatch");
+   assertThat(await page.evaluate(()=>window.SSSystemLab.state.shape==="step" && window.SSSystemLab.state.noise===0 && window.SSSystemLab.state.index===55),"MA short-window example settings mismatch");
    await page.locator("#ss-sys-demo-two").click();await sleep(120);
    assertThat(await page.locator("#sys-M").inputValue()==="21","MA step example M mismatch");
    assertThat(await page.locator("#ss-sys-ma-taps button").count()===21,"MA 21 tap contributions absent");
@@ -92,7 +93,7 @@ try{
    assertThat(await page.locator(".ss-sys-ma-padded").count()===20,"MA early samples not zero-padded");
    await checkLayout(page,"MovingAverage",scenario);
    await shots(page,"ma-"+viewport.width);
-   scenario.steps.push({name:"MA: noisy sensor, edge, 21 taps, sum, padding",status:"PASS"});
+   scenario.steps.push({name:"MA: same step n=55, M=3 vs M=21, 21 taps, sum, padding",status:"PASS"});
    // Journey 3: fair matched-cutoff comparison; student discovers phase and delay.
    await page.goto(BASE+"/signals-systems/applications-system-compare.html",{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>window.SSSystemCompareLab && !!document.querySelector("#cmp-phase"),null,{timeout:10000});
