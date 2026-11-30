@@ -77,7 +77,7 @@ function render(){
  review.dataset.key=key;
  const select=chosen.get(index);
  if(select!==undefined){const input=review.querySelector('input[value="'+select+'"]');if(input)input.checked=true}
- const feedback=()=>{const v=chosen.get(index),box=review.querySelector('.ss-wave1-feedback');if(v===undefined){box.hidden=true;return}box.hidden=false;box.textContent=v===lesson[4]?pair(...lesson[5]):pair('Not yet. Revisit the equation and compare the alternatives.','다시 생각해 보세요. 수식과 선택지를 비교해 보세요.')};
+ const feedback=()=>{const v=chosen.get(index),box=review.querySelector('.ss-wave1-feedback');if(v===undefined){box.hidden=true;return}box.hidden=false;box.textContent=v===lesson[4]?pair(...lesson[5]):pair('Review this principle: ','다음 원리를 다시 확인하세요: ')+pair(...lesson[1])};
  review.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{chosen.set(index,Number(input.value));feedback()}));
  feedback();
 }
