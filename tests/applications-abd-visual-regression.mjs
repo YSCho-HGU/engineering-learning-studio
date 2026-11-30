@@ -52,7 +52,9 @@ try{
  const hrefs=await p.locator("#topics-a .ss-app-abd-lab-row").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
  assert.deepEqual(hrefs,labs.map(l=>"./applications-lab.html?lab="+l));
  for(const part of ["b"]){
-  if(part==="b")await p.locator("#topics-b .ss-app-future summary").first().click();
+  await p.locator('a[href="#part-b"][data-part-link="b"]').click();
+  await p.locator("#part-b:not([hidden])").waitFor();
+  await p.locator("#topics-b .ss-app-future summary").first().click();
   assert.equal(await p.locator("#topics-"+part+" .ss-app-abd-planned[open]").count(),0);
   assert.equal(await p.locator("#topics-"+part+" .ss-app-abd-planned-summary a").count(),0,"Planned topic must not be a fake lab link");
   await p.locator("#topics-"+part+" .ss-app-abd-planned-summary").first().click();
