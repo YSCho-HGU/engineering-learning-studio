@@ -1,0 +1,29 @@
+name: S&S Applications navigation contract
+on:
+  pull_request:
+    paths:
+      - 'signals-systems/index.html'
+      - 'signals-systems/applications.html'
+      - 'signals-systems/chapter*.html'
+      - 'signals-systems/assets/ss-common-header.js'
+      - 'tests/ss-applications-navigation-contract.mjs'
+      - '.github/workflows/ss-applications-navigation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'signals-systems/index.html'
+      - 'signals-systems/applications.html'
+      - 'signals-systems/chapter*.html'
+      - 'signals-systems/assets/ss-common-header.js'
+      - 'tests/ss-applications-navigation-contract.mjs'
+  workflow_dispatch:
+jobs:
+  navigation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Applications navigation
+        run: node tests/ss-applications-navigation-contract.mjs
