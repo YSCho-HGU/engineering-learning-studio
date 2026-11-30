@@ -51,7 +51,7 @@ for(const width of [390,1280]){
  await page.goto('http://127.0.0.1:8765/c-programming/dynamic-memory/',{waitUntil:'networkidle'});
  const heap=page.locator('.dm-heap');
  await heap.waitFor();
- if(await page.locator('.dm-nav-group').count()!==2)problems.push(width+' core / optional split missing');
+ if(await page.locator('#lesson-nav details[data-group="core"]').count()!==1 || await page.locator('#lesson-nav details[data-group="advanced"]').count()!==1)problems.push(width+' core / optional groups missing');
  await heap.locator('[data-phase=used]').click();
  if(!(await heap.locator('#dm-detail').innerText()).includes('값 10'))problems.push(width+' selected cell value wrong');
  await heap.locator('#dm-cells .dm-cell').nth(3).click();
@@ -85,7 +85,9 @@ for(const width of [390,1280]){
  await page.screenshot({path:'qa-c-practice-'+width+'.png',fullPage:true});
  await page.goto('http://127.0.0.1:8765/c-programming/admin/',{waitUntil:'networkidle'});
  if(await page.locator('#chapters').isVisible())problems.push(width+' administrator settings shown without authentication');
- if(!await page.locator('#token').isVisible())problems.push(width+' admin token field missing');
+ await page.waitForURL(/\/admin\//,{timeout:10000});
+ if(await page.locator('#admin-access').count()!==1)problems.push(width+' integrated owner sign-in missing');
+ if(await page.locator('#editor:visible').count())problems.push(width+' protected editor visible before authentication');
 
  // AI Coding's current six-module experience has its own dedicated browser contract.
  // The retired #11-2/#11-5/#11-7 content is not part of the current Chapter 21 UI.
