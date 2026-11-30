@@ -1,0 +1,25 @@
+name: S&S pre-migration header regression
+on:
+  pull_request:
+    paths:
+      - 'signals-systems/index.html'
+      - 'signals-systems/chapter*.html'
+      - 'signals-systems/applications.html'
+      - 'signals-systems/assets/ss-common-header.js'
+      - 'tests/ss-header-migration-regression.mjs'
+      - '.github/workflows/ss-header-migration-regression.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shared-header-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Protect original Studio home, SVG arrows and language icon
+        run: node tests/ss-header-migration-regression.mjs
