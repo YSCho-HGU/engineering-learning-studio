@@ -101,10 +101,8 @@ try{
    expect(math?.total>=2&&math.errors===0&&math.missing===0,"KaTeX error "+JSON.stringify(math));
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Document overflow "+width);
    if(width===1366){
-    await page.locator("#ss-presentation-toggle").click();
-    expect(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation Mode missing");
-    await page.keyboard.press("Escape");
-    expect(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation Escape failed");
+    const retired=await page.locator("#ss-presentation-toggle").count();
+    expect(retired===0,"Retired Presentation Mode should not return");
    }
    expect(errors.length===0,"JS page errors "+errors.join("; "));
    await page.screenshot({path:"tests/screenshots/sound-fingerprint-"+width+".png",fullPage:true});
