@@ -17,4 +17,7 @@ assert.doesNotMatch(overview,/Applications · planned extension|Coming later · 
 assert.match(journey,/\.\/applications-audio-filter\.html/,'Part D Audio Filtering must be reachable');
 assert.match(journey,/\.\/applications-chirp-echo\.html/,'Part D Chirp Echo must be reachable');
 assert.doesNotMatch(journey,/Part D integration labs are planned, not yet executable/,'Old Part D status must not return');
+const chapter1=fs.readFileSync(p+'chapter1.html','utf8');
+assert.match(chapter1,/https:\/\/github\.com\/YSCho-HGU\/engineering-learning-studio\/issues\/new/,'Chapter 1 issue report must target Studio');
+assert.doesNotMatch(chapter1,/https:\/\/github\.com\/YSCho-HGU\/signals-systems-visual-lab\/issues\/new/,'Chapter 1 must not report to old repository');
 console.log('PASS Learning Map, Applications, ELS feedback source contract.');
