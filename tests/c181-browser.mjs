@@ -10,21 +10,22 @@ for(const width of [390,1280]){
  await page.goto('http://127.0.0.1:8765/c-programming/',{waitUntil:'networkidle'});
  const cards=page.locator('#available-chapters .path-card');
  await page.locator('#available-count').waitFor({state:'visible'});
- await page.waitForFunction(()=>document.querySelectorAll('#available-chapters .path-card').length===8);
- if(await cards.count()!==8)problems.push(width+' expected eight available chapter cards');
  const catalogResponse=await page.request.get('http://127.0.0.1:8765/c-programming/course-catalog.json');
  const catalog=await catalogResponse.json();
- if(catalog.chapters.length!==19||catalog.chapters.filter(c=>c.published).length!==8)problems.push(width+' catalog public state mismatch');
+ const published=catalog.chapters.filter(c=>c.published);
+ await page.waitForFunction(expected=>document.querySelectorAll('#available-chapters .path-card').length===expected,published.length);
+ if(await cards.count()!==published.length)problems.push(width+' published cards do not match catalog');
+ if(catalog.chapters.length!==19||published.length!==10)problems.push(width+' catalog public state mismatch');
  if(!catalog.chapters.every(c=>/^\.\/[a-z0-9-]+\/$/.test(c.url)))problems.push(width+' invalid catalog route');
 
  const chapters=await cards.locator('.number').allTextContents();
- if(chapters.join('|')!=='13 / Chapter 13|13 / Chapter 13|13 / Chapter 13|14 / Chapter 14|15 / Chapter 15|16 / Chapter 16|17 / Chapter 17|18 / Chapter 18')problems.push(width+' order incorrect: '+chapters);
+ if(chapters.length!==published.length||!chapters.every((value,i)=>value.includes('Chapter '+published[i].chapter)))problems.push(width+' catalog card order incorrect: '+chapters);
  if(await page.getByText('세 단원을 하나의 흐름으로').count())problems.push(width+' obsolete heading');
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))problems.push(width+' home horizontal scroll');
 
  if(await page.locator('a[href*="quick-labs"]').count())problems.push(width+' unexpected Quick Labs link');
  const fullUnit=page.locator('#units a.unit-live');
- if(await fullUnit.count()!==8)problems.push(width+' expected 8 fully linked roadmap cards');
+ if(await fullUnit.count()!==published.length)problems.push(width+' published roadmap count mismatch');
  if(await fullUnit.first().getAttribute('href')!=='./arrays/')problems.push(width+' roadmap card destination incorrect');
  if(await page.locator('#course-overview-details').evaluate(e=>e.open))problems.push(width+' overview should begin collapsed');
  await page.locator('#course-overview-details > summary').click();
@@ -35,14 +36,14 @@ for(const width of [390,1280]){
  const groupCounts=await page.locator('#units .course-group .unit').count();
  if(groupCounts!==19)problems.push(width+' grouped course count mismatch');
  const liveCards=page.locator('#units a.unit-live'),pendingCards=page.locator('#units article.unit-pending');
- if(await liveCards.count()!==8)problems.push(width+' 8 published cards required');
- if(await pendingCards.count()!==11)problems.push(width+' 11 pending cards required');
+ if(await liveCards.count()!==published.length)problems.push(width+' catalog published cards required');
+ if(await pendingCards.count()!==catalog.chapters.length-published.length)problems.push(width+' catalog pending cards required');
  if(await page.locator('.course-availability .availability-item').count()!==2)problems.push(width+' status legend missing');
- if(await page.locator('#available-overview-count').innerText()!=='8개')problems.push(width+' published count mismatch');
- if(await page.locator('#pending-overview-count').innerText()!=='11개')problems.push(width+' pending count mismatch');
+ if(await page.locator('#available-overview-count').innerText()!=='10개')problems.push(width+' published count mismatch');
+ if(await page.locator('#pending-overview-count').innerText()!=='9개')problems.push(width+' pending count mismatch');
  if(await pendingCards.locator('a').count())problems.push(width+' pending cards must not contain links');
- if(await liveCards.locator('.unit-status.live').count()!==8)problems.push(width+' published badges missing');
- if(await pendingCards.locator('.unit-status.pending').count()!==11)problems.push(width+' pending badges missing');
+ if(await liveCards.locator('.unit-status.live').count()!==published.length)problems.push(width+' published badges missing');
+ if(await pendingCards.locator('.unit-status.pending').count()!==catalog.chapters.length-published.length)problems.push(width+' pending badges missing');
 
  await page.goto('http://127.0.0.1:8765/c-programming/#roadmap',{waitUntil:'networkidle'});
  if(!await page.locator('#course-overview-details').evaluate(e=>e.open))problems.push(width+' direct #roadmap link did not open overview');
@@ -86,33 +87,8 @@ for(const width of [390,1280]){
  if(await page.locator('#chapters').isVisible())problems.push(width+' administrator settings shown without authentication');
  if(!await page.locator('#token').isVisible())problems.push(width+' admin token field missing');
 
- // Independent capstone renderer: test the direct preview before publication.
- await page.goto('http://127.0.0.1:8765/c-programming/ai-coding/#11-2',{waitUntil:'networkidle'});
- await page.locator('#sort-step').click();
- if(!(await page.locator('#activity').innerText()).includes('[2, 5, 4]'))problems.push(width+' 211 first swap');
- await page.locator('#sort-step').click();
- if(!(await page.locator('#activity').innerText()).includes('[2, 4, 5]'))problems.push(width+' 211 second swap');
- await page.locator('#c-language').selectOption('en');
- if(!(await page.locator('#activity').innerText()).includes('[2, 4, 5]'))problems.push(width+' 211 language reset trace');
- if(/[가-힣]/.test(await page.locator('#lesson').innerText()))problems.push(width+' 211 English content leak');
- await page.goto('http://127.0.0.1:8765/c-programming/ai-coding/#11-5',{waitUntil:'networkidle'});
- await page.locator('#run-tests').click();
- if(await page.getByText('FAIL',{exact:true}).count()!==1)problems.push(width+' 211 missing boundary failure');
- await page.locator('#fix-diff').click();await page.locator('#run-tests').click();
- if(await page.getByText('PASS',{exact:true}).count()!==3)problems.push(width+' 211 boundary fix');
- await page.goto('http://127.0.0.1:8765/c-programming/ai-coding/#11-7',{waitUntil:'networkidle'});
- if(!(await page.locator('.ai-stat').innerText()).includes('25'))problems.push(width+' 211 sample mean');
- await page.locator('#threshold').fill('40');
- if((await page.locator('.ai-stat strong').last().innerText())!=='0')problems.push(width+' 211 strict threshold');
- await page.locator('#sensor-csv').fill('time,value\n0,NaN');
- if(await page.locator('.ai-error').count()!==1)problems.push(width+' 211 invalid CSV accepted');
- await page.locator('#sensor-csv').fill('time,value\n0,10\n1,20\n2,40\n3,30');
- await page.locator('#c-language').selectOption('ko');
- if(await page.locator('#threshold').inputValue()!=='40')problems.push(width+' 211 language reset threshold');
- await page.locator('#theme').selectOption('white-clean');
- if(await page.evaluate(()=>document.documentElement.dataset.elsTheme)!=='white-clean')problems.push(width+' 211 theme');
- if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))problems.push(width+' 211 horizontal overflow');
- await page.screenshot({path:'qa-ai-coding-'+width+'.png',fullPage:true});
+ // AI Coding's current six-module experience has its own dedicated browser contract.
+ // The retired #11-2/#11-5/#11-7 content is not part of the current Chapter 21 UI.
 
  await ctx.close();
 }
