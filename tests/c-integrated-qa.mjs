@@ -71,10 +71,10 @@ if(process.env.C_JOURNEY_BROWSER==="1"){
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+8),kind+" reading layout does not overflow mobile viewport");
    assert(await page.locator('[data-els-theme-picker]').count()===1,kind+" exactly one theme picker");
    assert(await page.locator('#c-shared-language select').count()===1,kind+" common language control");
-   await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('#c-shared-language select').selectOption('en')]);
+   await page.locator('#c-shared-language select').selectOption('en');
    assert(await page.evaluate(()=>document.documentElement.dataset.elsLanguage)==='en',kind+" English mode retained");
    assert(!/[가-힣]/.test(await page.locator('#hero-summary').innerText()),kind+" English hero translation");
-   await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('#c-shared-language select').selectOption('mixed')]);
+   await page.locator('#c-shared-language select').selectOption('mixed');
    assert(await page.evaluate(()=>document.documentElement.dataset.elsLanguage)==='mixed',kind+" mixed mode retained");
    const conceptIndex=course[kind].lessons[0].quiz.correct;
    await page.locator("#lesson .question label").nth(conceptIndex).click();
@@ -133,7 +133,7 @@ if(process.env.C_JOURNEY_BROWSER==="1"){
    assert(await page.locator(".c-ss-shell > .c-ss-sidebar").count()===1,slug+" left chapter sidebar");
    assert(await page.locator(".c-ss-shell > .c-ss-workspace").count()===1,slug+" right learning workspace");
    assert(await page.locator(".ss-common-menu .ss-common-links a").count()===9,slug+" eight chapter links plus home");
-   assert(await page.locator(".c-four-navigation > *").count()===4,slug+" four chapter/section arrows");
+   assert(await page.locator(".ss-four-navigation > *").count()===4,slug+" four chapter/section arrows");
    assert(await page.locator("#lesson-nav button").count()>0,slug+" section TOC preserved");
    assert(await page.locator("#c-language").count()===1,slug+" common language picker");
    assert(await page.locator("[data-els-theme-picker]").count()===1,slug+" one common theme picker");
@@ -141,7 +141,7 @@ if(process.env.C_JOURNEY_BROWSER==="1"){
    assert(shellErrors.length===0,slug+" no shell runtime errors "+shellErrors.join(";"));
    if(slug==="pointer"){
     const before=await page.locator("#lesson h2").innerText();
-    await page.locator(".c-four-navigation button").last().click();
+    await page.locator(".ss-four-navigation button").last().click();
     assert((await page.locator("#lesson h2").innerText())!==before,slug+" header next-section navigation");
     await page.locator(".c-sidebar-toggle").click();
     assert(await page.evaluate(()=>document.documentElement.dataset.cSidebar)==="collapsed",slug+" collapsible sidebar");
