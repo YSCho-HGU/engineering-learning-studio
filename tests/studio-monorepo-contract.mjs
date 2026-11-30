@@ -27,7 +27,7 @@ for(let i=1;i<=8;i++){
  assert.match(html,/\.\.\/assets\/els-language\.js/);
  assert.match(html,/\.\.\/assets\/els-theme-v2\.css/);
  assert.match(html,/\.\.\/assets\/els-theme-v2\.js/);
- assert.match(html,/<script defer src="\.\.\/shared\/els-instructional-dom\.js\?v=/,'translator must be deferred until language module');
+ assert.match(html,/\.\/assets\/ss-language\.js/,'S&S chapter must load the existing language adapter');
 
  for(const m of html.matchAll(/(?:src|href)=(["'])([^"']+)\1/g)){
   const link=m[2].split('?')[0].split('#')[0];
