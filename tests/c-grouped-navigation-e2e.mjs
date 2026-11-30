@@ -77,11 +77,13 @@ try{
     assert(await headerArrows.count()===4,"four chapter/section arrows missing");
     const prev=page.locator('.ss-four-navigation button[aria-label="Previous section"]');
     const next=page.locator('.ss-four-navigation button[aria-label="Next section"]');
+    await page.waitForFunction(()=>document.querySelector('button[aria-label="Next section"]')?.disabled===true,{timeout:5000});
     assert(await next.isDisabled(),"next arrow not disabled at last lesson");
     await prev.click();
     assert(!(await prev.isDisabled())||total<=2,"previous arrow did not move lesson");
     await lessonButtons.first().evaluate(b=>{const group=b.closest("details");if(group)group.open=true});
     await lessonButtons.first().click();
+    await page.waitForFunction(()=>document.querySelector('button[aria-label="Previous section"]')?.disabled===true,{timeout:5000});
     assert(await prev.isDisabled(),"previous arrow not disabled at first lesson");
     const activeBefore=await lessonButtons.first().getAttribute("aria-current");
     assert(activeBefore==="step","first lesson not selected");
