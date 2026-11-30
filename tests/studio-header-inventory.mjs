@@ -17,7 +17,7 @@ for(const path of cPaths)verify(path,[["C shell",/c-ss-shell\.js/],["shared ELS 
 for(const path of ssPaths){
  const restored=/^signals-systems\/(?:index|chapter[1-8])\.html$/.test(path);
  verify(path,restored?
-  [["S&S header stylesheet",/ss-common-header\.css/],["S&S header controller",/ss-common-header\.js/],["shared SVG geometry",/els-course-header\.css/],["restored static navigation",/ss-four-navigation/]]:
+  [["S&S header stylesheet",/ss-common-header\.css/],["S&S header controller",/ss-common-header\.js/],["shared SVG geometry",/els-course-header\.css/],["restored header and map",path.endsWith("/index.html")?/ss-learning-journey/:/ss-four-navigation/]]:
   [["S&S header stylesheet",/ss-common-header\.css/],["S&S header controller",/ss-common-header\.js/],["shared header stylesheet",/els-header-controls\.css/],["shared header controller",/els-header-controls\.js/]]);
 }
 for(const path of projectPaths)verify(path,[["shared header stylesheet",/els-header-controls\.css/],["shared header controller",/els-header-controls\.js/]]);
