@@ -29,7 +29,7 @@ const localize=(original,m)=>{
  if(!hangul.test(raw))return raw;
  const pair=authored[raw.trim()];
  if(pair)return m==="en"?pair[0]:m==="ko"?pair[1]:pair[0]+"\n"+pair[1];
- if(m==="en"&&/^\s*CHECK YOUR UNDERSTANDING\s*\/\s*개념 확인/.test(raw))return raw.replace(/\/\s*개념 확인/g,"");
+ if(m==="en"&&/^\s*CHECK YOUR UNDERSTANDING\s*\/\s*개념 확인/.test(raw))return localize(raw.replace(/\/\s*개념 확인/g,""),m);
  const lines=raw.match(/^(\s*)(.*?)(\s*(?:\/|·)\s*)(.*?)(\s*)$/s);
  if(lines&&!hangul.test(lines[2])&&hangul.test(lines[4])&&lines[2].trim()){
   const en=lines[2],ko=lines[4];
