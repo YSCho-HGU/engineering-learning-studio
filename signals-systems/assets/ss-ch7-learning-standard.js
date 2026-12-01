@@ -18,6 +18,13 @@ function init(){
  concept.innerHTML='<strong>From x(t) to x[n]</strong><p>Sample the analog signal at t = nTₛ. The discrete-time frequency depends on the ratio f/fₛ.</p><div class="ss-learning-concept-equation" role="math" aria-label="Sampling relation">Tₛ = 1/fₛ　 ·　 x[n] = cos(Ωn)　 ·　 Ω = 2πf/fₛ</div><div class="ss7-sampling-metrics" aria-live="polite"></div><p class="ss7-sampling-guidance">Change f with fₛ fixed: the discrete-time frequency changes although the index spacing stays at one sample. Change fₛ with f fixed: the sampling instants and x[n] change together. Compare frequencies that differ by an integer multiple of fₛ to investigate aliasing.</p>';
  // This concept belongs to an independent card, never inside Change controls.
  layout.insertBefore(concept,layout.querySelector('.ss7-stage-explain'));
+ // Render the separated relation as mathematics; preserve the readable
+ // text above if KaTeX is not available in an offline classroom.
+ var equation=concept.querySelector('.ss-learning-concept-equation');
+ if(equation&&window.katex?.render){
+  try{window.katex.render(String.raw`T_s=\\frac{1}{f_s},\\qquad x[n]=\\cos(\\Omega n),\\qquad \\Omega=\\frac{2\\pi f}{f_s}`,equation,{displayMode:true,throwOnError:true,strict:'ignore',trust:false})}
+  catch(e){console.warn('Sampling relation fallback retained',e)}
+ }
  // Periodicity demonstration: identical DT samples for Ω and Ω+2πk.
  var periodic=node('section','ss7-periodicity');
  periodic.innerHTML='<div class="ss7-periodicity-title">Discrete-time frequency periodicity</div><label for="ss7-period-k">Integer frequency shift k</label><select id="ss7-period-k"><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1" selected>+1</option><option value="2">+2</option></select><div class="ss7-period-equation" aria-live="polite"></div><div class="ss7-ct-compare"><div class="ss7-ct-title">Continuous-time signals: f, f + fₛ, f − fₛ</div><div class="ss7-ct-plot"></div><div class="ss7-ct-legend"><span>● f</span><span>● f + fₛ</span><span>● f − fₛ</span><span>◆ sampled values</span></div></div><div class="ss7-period-plot"></div><p class="ss7-period-note">The orange circles (Ω) and teal crosses (Ω + 2πk) coincide at every integer n. This is discrete-time frequency periodicity, not an assertion that the underlying continuous-time frequencies are identical.</p>';
