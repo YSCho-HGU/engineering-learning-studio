@@ -16,7 +16,7 @@ const author=(entry,tag='p')=>M.authored(entry.en,entry.ko,M.mode(),tag);
    const html=author(entry,['P','SPAN','SMALL'].includes(el.tagName)?'span':'p');
    el.innerHTML=html.replace(/\\\((.+?)\\\)/gs,(match,tex)=>{
      if(typeof w.katex?.renderToString!=='function')return match;
-     try{return w.katex.renderToString(tex,{throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'})}
+     try{return w.katex.renderToString(tex.replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&'),{throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'})}
      catch{return match}
    });
  };
