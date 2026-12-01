@@ -281,8 +281,8 @@ function refreshFlow(){
  var data=lookup(active),overview=document.querySelector(".ss6-sequence-overview");
  if(overview){
   var heading=overview.querySelector(".ss6-lesson-title"),purpose=overview.querySelector(".ss6-lesson-purpose");
-  var number=data.title[0].match(/^\\d{2}/)?.[0]||"";
-  var cleanTitle=value=>value.replace(/^\\d{2}\\s*[·.\\-]\\s*/,"");
+  var number=data.title[0].match(/^\d{2}/)?.[0]||"";
+  var cleanTitle=value=>value.replace(/^\d{2}\s*[·.\-]\s*/,"");
   heading.innerHTML='<span class="ss6-lesson-number" aria-hidden="true">'+number+'</span> '
     +authored(cleanTitle(data.title[0]),cleanTitle(data.title[1]),"span","inline");
   purpose.innerHTML=authored(data.goal[0],data.goal[1],"span","block");
