@@ -17,7 +17,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
   try{
    await page.addInitScript(()=>{localStorage.setItem('els-language','mixed');localStorage.setItem('ss-sidebar-collapsed-v1','1')});
-   const res=await page.goto(base+'chapter'+ch+'.html?authored-qa=20261129',{waitUntil:'domcontentloaded',timeout:45000});
+   const res=await page.goto(base+'chapter'+ch+'.html?authored-qa='+encodeURIComponent(process.env.GITHUB_SHA||Date.now()),{waitUntil:'domcontentloaded',timeout:45000});
    assert.equal(res?.status(),200,'Page response not 200');
    await page.waitForFunction(ch=>window.SSCh567AuthoredController?.chapter===ch,ch,{timeout:18000});
    for(const lang of ['en','ko','mixed']){
