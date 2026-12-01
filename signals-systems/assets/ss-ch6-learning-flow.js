@@ -17,7 +17,8 @@ function lang(ko,en){return window.SSContentModel.pair(en,ko)}
 function authored(ko,en,tag){
  var m=window.SSContentModel.mode(),t=tag||"span";
  function part(str,language){return "<"+t+' lang="'+language+'" data-ss-authored="'+language+'">'+str+"</"+t+">";}
- return m==="en"?part(en,"en"):m==="ko"?part(ko,"ko"):part(en,"en")+part(ko,"ko");
+ return m==="en"?part(en,"en"):m==="ko"?part(ko,"ko"):
+  part(en,"en")+(tag==="span"?'<span class="ss6-lang-separator" aria-hidden="true"> · </span>':"")+part(ko,"ko");
 }
 function lookup(id){return L[id]||L.periodic}
 function periodicDo(){
@@ -112,7 +113,7 @@ function theoryBlock(){
  section.id="ss6-core-theory";
  section.setAttribute("aria-labelledby","ss6-theory-title");
  function card(k,title,formula,description){
-  return '<article class="ss6-theory-item" data-ss-authored="section"><span class="ss6-theory-key">'+k+'</span><h4>'+title+'</h4><div class="ss6-theory-equation">'+formula+'</div><p>'+description+'</p></article>';
+  return '<article class="ss6-theory-item" data-ss-authored="section"><span class="ss6-theory-key">'+k+'</span><h4>'+title+'</h4><div class="ss6-theory-equation">'+formula+'</div>'+description+'</article>';
  }
  var header=authored("핵심 이론 · 정규화 이산시간 주파수","Core theory · Normalized discrete-time frequency","span");
  var lead=authored(
@@ -122,21 +123,22 @@ function theoryBlock(){
  );
  var a=card("A",authored("연속시간 신호","Continuous-time signal","span"),
   'x(t) = cos(2&pi; f t) <span class="ss6-unit">[f: Hz]</span>',
-  lang("f는 1초 동안의 진동 횟수입니다. t는 초 단위의 연속시간입니다.",
-       "f is the number of cycles per second, and t is physical time in seconds."));
+  authored("f는 1초 동안의 진동 횟수입니다. t는 초 단위의 연속시간입니다.",
+       "f is the number of cycles per second, and t is physical time in seconds.","p"));
  var b=card("B",authored("표본화와 표본열","Sampling to a sequence","span"),
   'T<sub>s</sub> = 1/f<sub>s</sub>, &nbsp; x[n] = x(nT<sub>s</sub>) = cos(2&pi;fn/f<sub>s</sub>)',
-  lang("f<sub>s</sub>는 초당 샘플 수입니다. n은 정수이며 샘플 간 인덱스 간격은 1입니다.",
-       "f<sub>s</sub> is samples per second; n is an integer, always advancing one sample at a time."));
+  authored("f<sub>s</sub>는 초당 샘플 수입니다. n은 정수이며 샘플 간 인덱스 간격은 1입니다.",
+       "f<sub>s</sub> is samples per second; n is an integer, always advancing one sample at a time.","p"));
  var c=card("C",authored("정규화 이산시간 주파수","Normalized discrete-time frequency","span"),
   'F = f/f<sub>s</sub> <span class="ss6-unit">[cycles/sample]</span><span class="ss6-eq-break"></span>&Omega; = 2&pi;F = 2&pi;f/f<sub>s</sub> <span class="ss6-unit">[rad/sample]</span>',
-  lang("정규화 주파수는 샘플 하나당 진동량입니다. f 또는 f<sub>s</sub>가 바뀌면 F와 Ω도 바뀝니다.",
-       "Normalized frequency measures oscillation per sample. Changing f or f<sub>s</sub> changes F and Ω."));
+  authored("정규화 주파수는 샘플 하나당 진동량입니다. f 또는 f<sub>s</sub>가 바뀌면 F와 Ω도 바뀝니다.",
+       "Normalized frequency measures oscillation per sample. Changing f or f<sub>s</sub> changes F and Ω.","p"));
  section.innerHTML='<div class="ss6-theory-heading" data-ss-authored="section"><span class="ss6-kicker">'+lang("개념 이해 · 먼저 읽기","CONCEPT FIRST")+'</span><h3 id="ss6-theory-title">'+header+'</h3>'+lead+'</div>'
   +'<div class="ss6-theory-grid">'+a+b+c+'</div>'
-  +'<p class="ss6-theory-takeaway"><strong>'+lang("핵심","Key idea")+'</strong> · '
-  +lang("같은 f라도 f<sub>s</sub>를 바꾸면 x[n]이 달라집니다. 반대로 f/f<sub>s</sub>가 같으면 이산시간 각주파수 Ω는 같습니다. 이후에 aliasing을 다룹니다.",
-        "For the same f, changing f<sub>s</sub> changes x[n]. Conversely, the same f/f<sub>s</sub> gives the same digital angular frequency Ω. Aliasing follows after this relationship is understood.")+'</p>';
+  +'<div class="ss6-theory-takeaway" data-ss-authored="section">'
+  +authored("핵심 · 같은 f라도 f<sub>s</sub>를 바꾸면 표본열이 달라집니다. 반대로 f/f<sub>s</sub>가 같으면 이산시간 각주파수 Ω도 같습니다. 다음으로 aliasing을 살펴봅니다.",
+    "Key idea · For the same f, changing f<sub>s</sub> changes the sampled sequence. The same ratio f/f<sub>s</sub> gives the same digital angular frequency Ω. We examine aliasing next.","p")
+  +'</div>';
  return section;
 }
 var predictions=Object.create(null);
@@ -277,7 +279,13 @@ function applyFlow(){
 }
 function refreshFlow(){
  var data=lookup(active),overview=document.querySelector(".ss6-sequence-overview");
- if(overview){overview.querySelector(".ss6-lesson-title").textContent=lang(data.title[0],data.title[1]);overview.querySelector(".ss6-lesson-purpose").textContent=lang(data.goal[0],data.goal[1]);}
+ if(overview){
+  var heading=overview.querySelector(".ss6-lesson-title"),purpose=overview.querySelector(".ss6-lesson-purpose");
+  var koTitle=data.title[0].replace(/^\\d{2}\\s*[·.\\-]\\s*/,"");
+  heading.innerHTML=authored(koTitle,data.title[1],"span");
+  purpose.innerHTML=authored(data.goal[0],data.goal[1],"span").replace('class="ss6-lang-separator" aria-hidden="true"> · ','class="ss6-lang-separator" aria-hidden="true"> ');
+  heading.dataset.ssAuthored="section";purpose.dataset.ssAuthored="section";
+}
  var instruct=document.getElementById("ss6-compact-instruction");
  if(instruct)instruct.textContent=(active==="periodic"?periodicDo():lang(data.do[0],data.do[1]));
  var cue=document.getElementById("ss6-reading-cue");
