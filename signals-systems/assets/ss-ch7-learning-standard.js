@@ -125,7 +125,7 @@ function init(){
  }
  shiftSelect.addEventListener('change',syncSampling);
  function syncSampling(){
-  var isFirst=/^7\.1(?:\D|$)/.test((document.getElementById('title')||{}).textContent||'');
+  var isFirst=window.SSChapter7?.currentExperiment===1;
   if(!isFirst)pauseFrame();
   layout.classList.toggle('ss7-sampling-active',isFirst);
   if(!isFirst)return;
