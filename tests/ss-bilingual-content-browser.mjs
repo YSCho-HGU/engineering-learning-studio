@@ -41,18 +41,31 @@ try{
       const lead=[...(theory?.querySelectorAll('.ss6-theory-heading > p[data-ss-authored]')||[])];
       const title=document.querySelector('.ss6-lesson-title');
       const purpose=document.querySelector('.ss6-lesson-purpose');
+      const cards=[...document.querySelectorAll('.ss6-theory-item')].map(card=>({
+       title:[...card.querySelectorAll('h4 > [data-ss-authored]')].map(x=>x.lang),
+       description:[...card.querySelectorAll('p[data-ss-authored]')].map(x=>({lang:x.lang,text:x.textContent}))
+      }));
       return {heading:heading?.textContent||'',title:title?.textContent||'',
         titleLanguages:[...(title?.querySelectorAll('[data-ss-authored]')||[])].map(x=>x.lang),
         paragraphLanguages:lead.map(x=>x.lang),
         paragraphText:lead.map(x=>x.textContent),
-        purposeLanguages:[...(purpose?.querySelectorAll('[data-ss-authored]')||[])].map(x=>x.lang)};
+        purposeLanguages:[...(purpose?.querySelectorAll('[data-ss-authored]')||[])].map(x=>x.lang),cards};
      });
      const expected=mode==='mixed'?['en','ko']:[mode];
      try {
       assert.deepEqual(details.paragraphLanguages,expected,'Ch6 theory paragraph languages');
       assert.deepEqual(details.titleLanguages,expected,'Ch6 overview title languages');
       assert.deepEqual(details.purposeLanguages,expected,'Ch6 overview goal languages');
-      assert.equal((details.title.match(/01\s*[·.]/g)||[]).length,1,'Ch6 lesson number once');
+      assert.equal(details.cards.length,3,'Three theory cards A/B/C');
+      for(const card of details.cards){
+       assert.deepEqual(card.title,expected,'Theory card title language sequence');
+       assert.deepEqual(card.description.map(x=>x.lang),expected,'Theory card paragraph language sequence');
+       for(const entry of card.description){
+        assert.ok(entry.text.length>20,'Unfragmented description text');
+        assert.doesNotMatch(entry.text,/\\bto\\s+[^.]*[가-힣]|[가-힣]\\s+The\\s/,'Mixed language fragments');
+       }
+      }
+      assert.equal((details.title.match(/01/g)||[]).length,1,'Ch6 lesson number once');
       if(mode==='mixed'){
        assert.ok(details.paragraphText[0].includes('cycles/sample or rad/sample'),'English phrase remains one continuous authored sentence');
        assert.ok(details.paragraphText[1].includes('cycles/sample 또는 rad/sample'),'Korean sentence remains complete');
