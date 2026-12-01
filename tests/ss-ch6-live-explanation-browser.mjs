@@ -26,14 +26,15 @@ try{
     assert.deepEqual(paragraphs.map(p=>p.lang),mode==='mixed'?['en','ko']:[mode]);
     for(const p of paragraphs){
       assert.equal(p.authored,p.lang,'Do not feed an authored paragraph back into generic localization');
+      assert.doesNotMatch(p.text,/x\(t\)x\(t\)|x\[n\]x\[n\]/,'No duplicated math tokens');
       assert.equal(p.text.split('Ideal low-pass reconstruction yields').length<=2,true);
       if(p.lang==='en') {
-       assert.match(p.text,/The current x\(t\) is a/);
+       assert.match(p.text,/continuous-time cosine is sampled at/);
        assert.doesNotMatch(p.text,/[가-힣]/);
       }else{
-       assert.match(p.text,/현재 x\(t\)는/);
+       assert.match(p.text,/현재 연속시간 코사인 신호의 주파수는/);
        assert.match(p.text,/저역통과 복원 주파수는/);
-       assert.doesNotMatch(p.text,/The current|Ideal low-pass/);
+       assert.doesNotMatch(p.text,/A [0-9]+ Hz continuous-time cosine|Ideal low-pass/);
        assert.equal((p.text.match(/저역통과 복원 주파수는/g)||[]).length,1,'Korean statement must not repeat');
       }
     }
