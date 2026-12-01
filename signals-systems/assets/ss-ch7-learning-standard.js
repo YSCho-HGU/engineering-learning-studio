@@ -15,7 +15,7 @@ function init(){
  if(!layout||!change||!observe||!controls||!prompt)return;
  if(!document.querySelector('#title')?.textContent.trim())return;
  var concept=node('div','ss7-sampling-concepts');
- concept.innerHTML='<strong>From x(t) to x[n]</strong><p>Sample at t = nTₛ, where Tₛ = 1/fₛ. Then x[n] = cos(Ωn), Ω = 2πf/fₛ rad/sample.</p><div class="ss7-sampling-metrics" aria-live="polite"></div><p class="ss7-sampling-guidance">Change f with fₛ fixed: the discrete-time frequency changes although the index spacing stays at one sample. Change fₛ with f fixed: the sampling instants and x[n] change together. Compare frequencies that differ by an integer multiple of fₛ to investigate aliasing.</p>';
+ concept.innerHTML='<strong>From x(t) to x[n]</strong><p>Sample the analog signal at t = nTₛ, with Tₛ = 1/fₛ. The resulting sequence is x[n] = cos(Ωn), where Ω = 2πf/fₛ rad/sample.</p><div class="ss7-sampling-metrics" aria-live="polite"></div><p class="ss7-sampling-guidance">Change f with fₛ fixed: the discrete-time frequency changes although the index spacing stays at one sample. Change fₛ with f fixed: the sampling instants and x[n] change together. Compare frequencies that differ by an integer multiple of fₛ to investigate aliasing.</p>';
  change.appendChild(concept);
  // Periodicity demonstration: identical DT samples for Ω and Ω+2πk.
  var periodic=node('section','ss7-periodicity');
@@ -53,7 +53,7 @@ function init(){
  function updateLanguageCards(){
   var fields=[
    [concept,'strong','From x(t) to x[n]','x(t)에서 x[n]으로'],
-   [concept,'p','Sample at t = nTₛ, where Tₛ = 1/fₛ. Then x[n] = cos(Ωn), Ω = 2πf/fₛ rad/sample.','t = nTₛ에서 표본화합니다. 여기서 Tₛ = 1/fₛ입니다. 그러면 x[n] = cos(Ωn), Ω = 2πf/fₛ rad/sample이 됩니다.'],
+   [concept,'p','Sample the analog signal at t = nTₛ, with Tₛ = 1/fₛ. The resulting sequence is x[n] = cos(Ωn), where Ω = 2πf/fₛ rad/sample.','아날로그 신호를 t = nTₛ 시각에 표본화합니다. 표본 간격은 Tₛ = 1/fₛ이며, 얻어진 수열은 x[n] = cos(Ωn)입니다. 이때 Ω = 2πf/fₛ rad/sample입니다.'],
    [concept,'.ss7-sampling-guidance','Change f with fₛ fixed: the discrete-time frequency changes although the index spacing stays at one sample. Change fₛ with f fixed: the sampling instants and x[n] change together. Compare frequencies that differ by an integer multiple of fₛ to investigate aliasing.','fₛ를 고정하고 f를 바꾸면 표본 인덱스 간격은 1이지만 이산시간 주파수는 달라집니다. f를 고정하고 fₛ를 바꾸면 표본화 시각과 x[n]이 함께 달라집니다. fₛ의 정수배만큼 차이 나는 주파수를 비교하여 에일리어싱을 확인하세요.'],
    [periodic,'.ss7-periodicity-title','Discrete-time frequency periodicity','이산시간 주파수의 주기성'],
    [periodic,'label[for="ss7-period-k"]','Integer frequency shift k','정수 주파수 이동 k'],
