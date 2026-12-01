@@ -32,11 +32,17 @@ function microCue(parent){
 function eqLabel(){
  const el=document.querySelector(panels[chapter].formula);
  if(!el)return;
- const host=el.closest(".hero-callout,.formula,.ss7-key-formula,.ss8-key-formula")||el.parentElement;
- if(!host||host.querySelector(":scope > .ss-learning-equation-label")||host.matches(".ss7-key-formula,.ss8-key-formula"))return;
- const label=document.createElement("div");label.className="ss-learning-equation-label";
+ // Do not insert labels into #formula itself: numerical renderers own it.
+ const host=el.closest(".hero-callout")||
+   (el.parentElement?.matches(".formula")?el.parentElement:null);
+ if(el.closest(".ss7-key-formula,.ss8-key-formula"))return;
+ let label=host?.querySelector(":scope > .ss-learning-equation-label")||
+   (el.previousElementSibling?.matches(".ss-learning-equation-label")?el.previousElementSibling:null);
+ if(!label){
+  label=document.createElement("div");label.className="ss-learning-equation-label";
+  if(host)host.insertBefore(label,host.firstChild);else el.before(label);
+ }
  label.textContent=name("Key relation","핵심 관계식");
- host.insertBefore(label,host.firstChild);
 }
 function expandBackground(){
  const el=document.querySelector(panels[chapter].heading);
