@@ -10,7 +10,16 @@ const ids5=['weight','roc','pairs','props','inverse','stability','rc','second'];
 const ids6=['periodic','pairs','phase','phasor','filter','fft'];
 const $=s=>document.querySelector(s);
 const author=(entry,tag='p')=>M.authored(entry.en,entry.ko,M.mode(),tag);
-const put=(el,entry)=>{if(el&&entry)el.innerHTML=author(entry,['P','SPAN','SMALL'].includes(el.tagName)?'span':'p')};
+// Render math authored as \( ... \) without altering native lab equations.
+ const put=(el,entry)=>{
+   if(!el||!entry)return;
+   const html=author(entry,['P','SPAN','SMALL'].includes(el.tagName)?'span':'p');
+   el.innerHTML=html.replace(/\\\((.+?)\\\)/gs,(match,tex)=>{
+     if(typeof w.katex?.renderToString!=='function')return match;
+     try{return w.katex.renderToString(tex.replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&'),{throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'})}
+     catch{return match}
+   });
+ };
 const localized=(en,ko)=>M.mode()==='en'?en:M.mode()==='ko'?ko:en+' / '+ko;
 const observations7=[
  ['Notice how sample spacing changes on the fixed time axis. The digital sequence depends on the tone-to-sampling-rate ratio, not on tone frequency alone.','시간축을 고정한 상태에서 표본 간격이 어떻게 달라지는지 관찰하세요. 디지털 수열은 입력 주파수만이 아니라 입력 주파수와 표본화율의 비율에 의해 결정됩니다.'],
@@ -44,12 +53,9 @@ function update(){
   put($('.quiz > p'),item.question);
   put($('.quiz .answer'),item.answer);
   const predict=$('.ss5-predict');
-  if(predict){
-   let slot=predict.querySelector('.ss-authored-predict-question');
-   if(!slot){slot=document.createElement('div');slot.className='ss-authored-predict-question';predict.querySelector('label')?.before(slot)}
-   put(slot,item.question);
-  }
-  const target=$('.ss5-predict .ss5-flow-label strong');
+   // Keep the quiz question once in Check, not again in Predict.
+   predict?.querySelector('.ss-authored-predict-question')?.remove();
+   const target=$('.ss5-predict .ss5-flow-label strong');
   if(target)target.textContent=localized('Predict','예측');
   const note=$('.ss5-predict > p:not(.ss-authored-predict-question)');
   if(note)note.textContent=localized('Predict the effect before changing a variable.','변수를 바꾸기 전에 결과를 예측하세요.');
@@ -61,10 +67,8 @@ function update(){
   put($('.question .answer'),item.answer);
   const controls=$('.controls');
   if(controls){
-   let block=controls.querySelector('.ss-authored-predict-question');
-   if(!block){block=document.createElement('div');block.className='ss-authored-predict-question';controls.querySelector('.notice')?.before(block)}
-   put(block,item.question);
-   const notice=controls.querySelector('.notice');
+   controls.querySelector('.ss-authored-predict-question')?.remove();
+    const notice=controls.querySelector('.notice');
    if(notice)notice.textContent=localized('Predict, then change one variable and compare the plots.','먼저 예측한 뒤 변수 하나를 바꾸고 그래프를 비교하세요.');
   }
   const heading=$('.question h3');if(heading)heading.textContent=localized('Check your understanding','이해도 확인');

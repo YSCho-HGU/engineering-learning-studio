@@ -7,12 +7,12 @@
         "ko": "지수 가중은 라플라스 적분의 수렴 여부를 바꿉니다. x(t)=u(t)를 고정하고 σ를 바꾸면서 가중 신호와 누적 적분을 비교하세요."
       },
       "question": {
-        "en": "For σ = 0, does the accumulated integral converge as T increases?",
+        "en": "For \\(\\sigma=0\\), does the accumulated integral converge as \\(T\\) increases?",
         "ko": "σ=0에서 T가 증가할 때 누적 적분이 수렴할까요?"
       },
       "answer": {
-        "en": "No. At σ=0 and ω=0 the integral of 1 over t≥0 diverges. For u(t), the ROC of X(s)=1/s is Re(s)>0.",
-        "ko": "아닙니다. σ=0, ω=0에서 t≥0에 대한 1의 적분은 발산합니다. u(t)의 X(s)=1/s에서 ROC는 Re(s)>0입니다."
+        "en": "No. At \\(\\sigma=0\\) and \\(\\omega=0\\), the integral \\(\\int_0^{\\infty}1\\,dt\\) diverges. For \\(u(t)\\), \\(X(s)=1/s\\) has ROC \\(\\operatorname{Re}(s)>0\\).",
+        "ko": "아닙니다. \\(\\sigma=0,\\omega=0\\)에서 \\(\\int_0^{\\infty}1\\,dt\\)는 발산합니다. \\(u(t)\\)의 \\(X(s)=1/s\\)에 대한 ROC는 \\(\\operatorname{Re}(s)>0\\)입니다."
       },
       "derivation": [
         {
@@ -63,8 +63,8 @@
         "ko": "같은 라플라스 변환식도 ROC에 따라 다른 시간 신호를 나타낼 수 있습니다. 오른쪽·왼쪽 수열을 선택해 시간영역 지지, 극점, ROC를 비교하세요."
       },
       "question": {
-        "en": "Does X(s)=1/(s+1) uniquely determine x(t) without an ROC?",
-        "ko": "ROC가 없어도 X(s)=1/(s+1)만으로 x(t)가 유일하게 결정될까요?"
+        "en": "Does \\(X(s)=1/(s+1)\\) uniquely determine \\(x(t)\\) without an ROC?",
+        "ko": "ROC가 없어도 \\(X(s)=1/(s+1)\\)만으로 \\(x(t)\\)가 유일하게 결정될까요?"
       },
       "answer": {
         "en": "No. An exterior ROC gives a right-sided exponential; an interior ROC gives a left-sided exponential.",
@@ -175,12 +175,12 @@
         "ko": "선형성, 시간 이동 등 라플라스 변환 성질을 시간 신호 및 s-영역의 변화와 연결해 확인하세요."
       },
       "question": {
-        "en": "How does delaying x(t) by t₀ affect X(s)?",
+        "en": "How does delaying \\(x(t)\\) by \\(t_0\\) affect \\(X(s)\\)?",
         "ko": "x(t)를 t₀만큼 지연시키면 X(s)는 어떻게 변할까요?"
       },
       "answer": {
-        "en": "A time delay multiplies the transform by e^(−st₀), within the applicable ROC.",
-        "ko": "시간 지연은 해당 ROC에서 변환식에 e^(−st₀)를 곱합니다."
+        "en": "A time delay multiplies the transform by \\(e^{-st_0}\\), within the applicable ROC.",
+        "ko": "시간 지연은 해당 ROC에서 변환식에 \\(e^{-st_0}\\)를 곱합니다."
       },
       "derivation": [
         {
@@ -231,7 +231,7 @@
         "ko": "역 라플라스 변환은 ROC에 따라 달라집니다. 동일한 유리식에서 오른쪽·왼쪽·양쪽 시간 신호를 비교하세요."
       },
       "question": {
-        "en": "How can one rational X(s) produce three different time-domain sequences?",
+        "en": "How can one rational \\(X(s)\\) produce three different time-domain sequences?",
         "ko": "하나의 유리식 X(s)에서 세 가지 시간영역 신호가 나오는 이유는 무엇일까요?"
       },
       "answer": {
@@ -457,12 +457,12 @@
         "ko": "디지털 주파수는 2π 주기성을 가집니다. 두 아날로그 코사인의 표본과 그 표본으로 계산한 유한 길이 DTFT를 비교하세요."
       },
       "question": {
-        "en": "Why do Ω and Ω+2π describe the same discrete-time exponential?",
-        "ko": "Ω와 Ω+2π가 동일한 이산시간 복소지수를 나타내는 이유는 무엇일까요?"
+        "en": "Why do \\(\\Omega\\) and \\(\\Omega+2\\pi\\) describe the same discrete-time exponential?",
+        "ko": "\\(\\Omega\\)와 \\(\\Omega+2\\pi\\)가 동일한 이산시간 복소지수를 나타내는 이유는 무엇일까요?"
       },
       "answer": {
-        "en": "For integer n, e^(j(Ω+2π)n)=e^(jΩn)e^(j2πn)=e^(jΩn).",
-        "ko": "정수 n에 대해 e^(j2πn)=1이므로 두 복소지수는 같습니다."
+        "en": "For integer \\(n\\), \\(e^{j(\\Omega+2\\pi)n}=e^{j\\Omega n}e^{j2\\pi n}=e^{j\\Omega n}\\), since \\(e^{j2\\pi n}=1\\).",
+        "ko": "정수 \\(n\\)에 대해 \\(e^{j2\\pi n}=1\\)이므로 두 복소지수는 같습니다."
       },
       "derivation": [
         {
@@ -481,8 +481,8 @@
             "ko": "디지털 주파수 계산하기"
           },
           "body": {
-            "en": "Use Ω=2πf/fₛ and keep units in rad/sample.",
-            "ko": "Ω=2πf/fₛ를 사용하고 단위를 rad/sample로 표시하세요."
+            "en": "Use \\(\\Omega=2\\pi f/f_s\\) and keep units in rad/sample.",
+            "ko": "\\(\\Omega=2\\pi f/f_s\\)를 사용하고 단위를 rad/sample로 표시하세요."
           }
         },
         {
@@ -513,12 +513,12 @@
         "ko": "DTFT 정의에서 출발해 기본 시간 수열과 크기·위상 스펙트럼의 관계를 비교하세요."
       },
       "question": {
-        "en": "Why is X(e^(j0)) a sum of samples rather than automatically their average?",
-        "ko": "X(e^(j0))가 자동으로 평균이 아니라 표본의 합이 되는 이유는 무엇일까요?"
+        "en": "Why is \\(X(e^{j0})\\) the sum of samples, rather than automatically their average?",
+        "ko": "\\(X(e^{j0})\\)가 자동으로 평균이 아니라 표본의 합이 되는 이유는 무엇일까요?"
       },
       "answer": {
-        "en": "At Ω=0 the exponential factor equals 1, so X(e^(j0))=Σx[n]. An average additionally divides by the sample count.",
-        "ko": "Ω=0에서는 지수 인자가 1이므로 X(e^(j0))=Σx[n]입니다. 평균을 구하려면 표본 개수로 한 번 더 나누어야 합니다."
+        "en": "At \\(\\Omega=0\\), the exponential factor is 1, so \\(X(e^{j0})=\\sum_n x[n]\\). An average additionally divides by the sample count.",
+        "ko": "\\(\\Omega=0\\)에서는 지수 인자가 1이므로 \\(X(e^{j0})=\\sum_n x[n]\\)입니다. 평균을 구하려면 표본 개수로 한 번 더 나누어야 합니다."
       },
       "derivation": [
         {
@@ -629,7 +629,7 @@
         "ko": "4탭 이동평균이 교대 부호 수열을 제거하는 이유는 무엇일까요?"
       },
       "answer": {
-        "en": "At Ω=π, the four phasors are +1, −1, +1, −1, and their sum is zero.",
+        "en": "At \\(\\Omega=\\pi\\), the four phasors are \\(+1,-1,+1,-1\\), and their sum is zero.",
         "ko": "Ω=π에서 네 페이저가 +1, −1, +1, −1이므로 합이 0입니다."
       },
       "derivation": [
@@ -871,7 +871,7 @@
         "ko": "100 Hz로 표본화한 90 Hz 코사인이 10 Hz 코사인처럼 보이는 이유는 무엇일까요?"
       },
       "answer": {
-        "en": "Their sample phases differ by integer multiples of 2π (and cosine is even), so their sample values are identical.",
+        "en": "Their sample phases differ by integer multiples of \\(2\\pi\\) (and cosine is even), so their sample values are identical.",
         "ko": "표본 위상의 차이가 2π의 정수배이고 코사인은 짝함수이므로 표본값이 동일합니다."
       },
       "stepsEn": [
