@@ -64,7 +64,10 @@ try{
     const menu=h.querySelector(".els-header-left,.ss-common-menu");
     const actions=h.querySelector(".ss-common-actions,.els-course-header-actions");
     const nr=nav.getBoundingClientRect(),mr=menu?.getBoundingClientRect(),ar=actions?.getBoundingClientRect();
-    const overlap=(x,y)=>x&&y?Math.max(0,Math.min(x.right,y.right)-Math.max(x.left,y.left)):0;
+    const overlap=(x,y)=>x&&y
+      ? Math.max(0,Math.min(x.right,y.right)-Math.max(x.left,y.left)) *
+        Math.max(0,Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top))
+      : 0;
     return {layout:getComputedStyle(h).display,count:a.length,
       sameRow:a.every(x=>Math.abs(x.top-a[0].top)<=2),
       fits:a.every(x=>x.width>=29&&x.height>=29&&x.left>=0&&x.right<=innerWidth+2),
