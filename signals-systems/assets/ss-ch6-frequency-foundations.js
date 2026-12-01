@@ -237,11 +237,11 @@
     // re-translating fragments or duplicating the Korean sentence.
     var en,ko;
     if(s.mode==="alias"){
-      en="The "+f+" Hz and "+other+" Hz continuous-time cosines produce identical samples x[n]. Ideal baseband reconstruction yields "+clean(rec,3)+" Hz.";
-      ko=f+" Hz와 "+other+" Hz인 두 연속시간 코사인 신호는 동일한 표본 x[n]을 만듭니다. 이상적인 기저대역 복원 주파수는 "+clean(rec,3)+" Hz입니다.";
+      en="The "+f+" Hz and "+other+" Hz continuous-time cosines produce identical discrete-time samples. Ideal baseband reconstruction yields "+clean(rec,3)+" Hz.";
+      ko=f+" Hz와 "+other+" Hz인 두 연속시간 코사인 신호는 동일한 표본열을 만듭니다. 이상적인 기저대역 복원 주파수는 "+clean(rec,3)+" Hz입니다.";
     }else{
-      en="The current x(t) is a "+f+" Hz cosine. Sampling at "+fs+" Hz gives a digital frequency of "+clean(F,4)+" cycles/sample. Ideal low-pass reconstruction yields "+clean(rec,3)+" Hz.";
-      ko="현재 x(t)는 "+f+" Hz 코사인 신호입니다. "+fs+" Hz로 표본화한 x[n]의 디지털 주파수는 "+clean(F,4)+" cycles/sample입니다. 이상적인 저역통과 복원 주파수는 "+clean(rec,3)+" Hz입니다.";
+      en="A "+f+" Hz continuous-time cosine is sampled at "+fs+" Hz. The resulting discrete-time frequency is "+clean(F,4)+" cycles/sample. Ideal low-pass reconstruction yields "+clean(rec,3)+" Hz.";
+      ko="현재 연속시간 코사인 신호의 주파수는 "+f+" Hz이며, 샘플링 주파수는 "+fs+" Hz입니다. 표본열의 디지털 주파수는 "+clean(F,4)+" cycles/sample이고, 이상적인 저역통과 복원 주파수는 "+clean(rec,3)+" Hz입니다.";
     }
     var language="mixed";
     try{language=window.parent.ELSLanguage?.get?.()||window.ELSLanguage?.get?.()||"mixed";}catch(e){}
