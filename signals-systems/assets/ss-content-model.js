@@ -49,6 +49,15 @@
   const koreanText='<'+validTag+' lang="ko" data-ss-authored="ko">'+encode(koText)+'</'+validTag+'>';
   return m==='en'?english:m==='ko'?koreanText:english+koreanText;
  }
+ // Trusted internal lesson markup (e.g. <sub> and <em>) is authored once,
+ // never reconstructed from translated text nodes. Do not pass user input here.
+ function authoredMarkup(en,ko,m=mode(),tag='p',display='block'){
+  const element=['p','div','span','small'].includes(tag)?tag:'p';
+  const part=(value,language)=>'<'+element+' lang="'+language+'" data-ss-authored="'+language+'">'+String(value??'')+'</'+element+'>';
+  if(m==='en')return part(en,'en');
+  if(m==='ko')return part(ko,'ko');
+  return part(en,'en')+(display==='inline'?' · ':'')+part(ko,'ko');
+ }
  function authoredText(content,m=mode()){
   if(!content||typeof content!=='object'||!Object.hasOwn(content,'en')||!Object.hasOwn(content,'ko'))
    return text(content,m);
@@ -118,5 +127,5 @@
   }
   return out;
  }
- window.SSContentModel=Object.freeze({text,html,model,graph,pair,authored,authoredText,mode,translations,version:'20261129-authored-v1'});
+ window.SSContentModel=Object.freeze({text,html,model,graph,pair,authored,authoredMarkup,authoredText,mode,translations,version:'20261201-authored-markup-v2'});
 })(window);
