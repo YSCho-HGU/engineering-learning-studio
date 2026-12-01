@@ -47,10 +47,10 @@ try{
        overflow:document.documentElement.scrollWidth>window.innerWidth+6
       };
      },selectLabels);
-     result.pages.push({chapter:ch,lesson:lesson+1,language,labels:data.labels.length,graphs:data.graphs,overflow:data.overflow});
+     result.pages.push({chapter:ch,lesson:lesson+1,language,labels:data.labels.length,graphs:data.graphs,overflow:data.overflow,visibleCopy:language==='ko'?data.labels:undefined});
      if(language==='ko'){
        for(const item of data.labels){
-        if(item.type==='control'&&!/[가-힣]/.test(item.text)&&/[A-Za-z]{3}/.test(item.text))
+        if(!/[가-힣]/.test(item.text)&&/[A-Za-z]{3}/.test(item.text))
          result.untranslated.push({chapter:ch,lesson:lesson+1,language,kind:item.type,text:item.text});
        }
      }
