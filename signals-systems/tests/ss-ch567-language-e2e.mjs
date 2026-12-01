@@ -84,8 +84,14 @@ try{
       const concept=await page.evaluate(()=>{
        const host=document.querySelector('.ss7-sampling-concepts');
        const block=host?.querySelector('p');
+       const metric=host?.querySelector('.ss7-sampling-metrics');
        return {lines:[...(block?.querySelectorAll('.ss7-localized-line')||[])].map(x=>({lang:x.lang,text:x.textContent})),
-        text:block?.textContent||'',metrics:host?.querySelector('.ss7-sampling-metrics')?.textContent||''};
+        text:block?.textContent||'',metrics:metric?.textContent||'',
+        values:metric?{f:Number(metric.dataset.samplingF),fs:Number(metric.dataset.samplingFs),
+          ts:Number(metric.dataset.samplingTs),cycles:Number(metric.dataset.samplingCycles),
+          omega:Number(metric.dataset.samplingOmega)}:null,
+        liveMath:!!metric?.querySelector('.katex,.ss7-prose-math'),
+        graphCount:document.querySelectorAll('#plots svg').length};
       });
       const wanted=lang==='mixed'?['en','ko']:[lang];
       assert.deepEqual(concept.lines.map(x=>x.lang),wanted,'Chapter 7.1 concept language structure');
@@ -93,7 +99,34 @@ try{
       assert.ok(concept.lines.filter(x=>x.lang==='en').every(x=>!/[가-힣]/.test(x.text)),'English concept contains Korean');
       assert.ok(concept.lines.filter(x=>x.lang==='ko').every(x=>/[가-힣]/.test(x.text)),'Korean concept missing');
       assert.equal((concept.text.match(/이산시간 주파수는/g)||[]).length,lang==='en'?0:1,'Korean paragraph duplicated');
-      assert.ok(concept.metrics.includes('fₛ'), 'Sampling metrics disappeared: '+JSON.stringify(concept));
+      // KaTeX can replace the literal fₛ glyph with MathML/HTML; verify the
+      // numerical state rather than a font-dependent textContent substring.
+      assert.ok(concept.values&&concept.graphCount>0, 'Sampling metrics or plots disappeared: '+JSON.stringify(concept));
+      const {f,fs,ts,cycles,omega}=concept.values;
+      assert.ok(Number.isFinite(f)&&Number.isFinite(fs)&&fs>0, 'Invalid sampling controls');
+      assert.ok(Math.abs(ts-1/fs)<1e-12, 'Sampling interval mismatch');
+      assert.ok(Math.abs(cycles-f/fs)<1e-12, 'Cycles/sample mismatch');
+      assert.ok(Math.abs(omega-2*Math.PI*f/fs)<1e-12, 'Normalized angular frequency mismatch');
+      assert.ok(concept.metrics.trim().length>20, 'Sampling metrics visually empty');
+      // Check that a real control change propagates into the semantic values.
+      const updated=await page.evaluate(()=>{
+       const input=document.querySelector('#controls input[type="range"]');
+       if(!input)return null;
+       const original=input.value;
+       const start=Number(original),step=Number(input.step||1);
+       const next=start+step<=Number(input.max)?start+step:start-step;
+       input.value=String(next);
+       input.dispatchEvent(new Event('input',{bubbles:true}));
+       const metric=document.querySelector('.ss7-sampling-metrics');
+       const value=metric?{f:Number(metric.dataset.samplingF),fs:Number(metric.dataset.samplingFs),
+        ts:Number(metric.dataset.samplingTs),cycles:Number(metric.dataset.samplingCycles),
+        omega:Number(metric.dataset.samplingOmega)}:null;
+       input.value=original;
+       input.dispatchEvent(new Event('input',{bubbles:true}));
+       return value;
+      });
+      assert.ok(updated&&updated.f!==f,'Sampling parameter did not update metrics');
+      assert.ok(Math.abs(updated.omega-2*Math.PI*updated.f/updated.fs)<1e-12,'Changed sampling metric inconsistent');
      }
      if(ch===7&&idx===1){
       await page.locator('#next').evaluate(el=>el.click());
