@@ -26,7 +26,7 @@ const panels={
 function microCue(parent){
  if(!parent)return;
  let cue=parent.querySelector(":scope > .ss-learning-action-cue");
- if(!cue){cue=document.createElement("p");cue.className="ss-learning-action-cue";parent.insertBefore(cue,parent.firstChild)}
+ if(!cue){cue=document.createElement("p");cue.className="ss-learning-action-cue";const head=parent.querySelector(":scope > .ss7-stage-head,:scope > .ss8-stage-head");if(head)head.after(cue);else parent.prepend(cue)}
  cue.textContent=local("Change one value, then compare the adjacent graphs.","값 하나만 바꾼 뒤 옆 그래프를 비교하세요.");
 }
 function eqLabel(){
@@ -90,7 +90,7 @@ function apply(){
  eqLabel();expandBackground();noteToDisclosure();moveChapter8Context();closeChapter7Guidance();
  const change=chapter===7?document.querySelector(".ss7-stage-change"):
   chapter===8?document.querySelector(".ss8-stage-change"):null;
- if(change&&!change.querySelector(".ss-learning-action-cue"))microCue(change);
+ if(change)microCue(change);
  const more=document.querySelector("details.ss-learning-more > summary");
  if(more&&chapter===7)more.textContent=name("Try another comparison","다른 조건도 비교해 보기");
 }
