@@ -232,19 +232,35 @@
     if(!panel)return;
     var f=Number(s.f),fs=Number(s.fs),F=f/fs,rec=foldedFrequency(f,fs);
     var other=fs-f;
-    var explanation=s.mode==="alias"
-      ?lang("두 CT 코사인 "+f+" Hz와 "+other+" Hz는 동일한 이산 신호 x[n]을 만듭니다. 이상적 기저대역 복원 결과는 "+clean(rec,3)+" Hz입니다.",
-        "The "+f+" Hz and "+other+" Hz CT cosines create identical x[n]. Ideal baseband reconstruction yields "+clean(rec,3)+" Hz.")
-      :lang("현재 x(t)는 "+f+" Hz 코사인입니다. "+fs+" Hz로 표본화한 x[n]의 주파수는 "+clean(F,4)+" cycles/sample입니다. 이상적 저역통과 복원 결과는 "+clean(rec,3)+" Hz입니다.",
-        "The current x(t) is a "+f+" Hz cosine. At sampling rate "+fs+" Hz its digital frequency is "+clean(F,4)+" cycles/sample. Ideal low-pass reconstruction yields "+clean(rec,3)+" Hz.");
+    // Render authored language blocks, not a single mixed text node.
+    // The native copy-localizer skips data-ss-authored paragraphs to avoid
+    // re-translating fragments or duplicating the Korean sentence.
+    var en,ko;
+    if(s.mode==="alias"){
+      en="The "+f+" Hz and "+other+" Hz continuous-time cosines produce identical samples x[n]. Ideal baseband reconstruction yields "+clean(rec,3)+" Hz.";
+      ko=f+" Hz와 "+other+" Hz인 두 연속시간 코사인 신호는 동일한 표본 x[n]을 만듭니다. 이상적인 기저대역 복원 주파수는 "+clean(rec,3)+" Hz입니다.";
+    }else{
+      en="The current x(t) is a "+f+" Hz cosine. Sampling at "+fs+" Hz gives a digital frequency of "+clean(F,4)+" cycles/sample. Ideal low-pass reconstruction yields "+clean(rec,3)+" Hz.";
+      ko="현재 x(t)는 "+f+" Hz 코사인 신호입니다. "+fs+" Hz로 표본화한 x[n]의 디지털 주파수는 "+clean(F,4)+" cycles/sample입니다. 이상적인 저역통과 복원 주파수는 "+clean(rec,3)+" Hz입니다.";
+    }
+    var language="mixed";
+    try{language=window.parent.ELSLanguage?.get?.()||window.ELSLanguage?.get?.()||"mixed";}catch(e){}
     panel.innerHTML='<div class="ss6-live-values">'
       +'<span>f = <b>'+clean(f,3)+' Hz</b></span>'
       +'<span>f<sub>s</sub> = <b>'+clean(fs,3)+' Hz</b></span>'
       +'<span>T<sub>s</sub> = <b>'+clean(1000/fs,3)+' ms</b></span>'
       +'<span>F = f/f<sub>s</sub> = <b>'+clean(F,4)+' cycles/sample</b></span>'
       +'<span>Ω = <b>'+clean(TAU*F,4)+' rad/sample</b></span>'
-      +'<span>f<sub>rec</sub> = <b>'+clean(rec,3)+' Hz</b></span></div>'
-      +'<p>'+explanation+'</p>';
+      +'<span>f<sub>rec</sub> = <b>'+clean(rec,3)+' Hz</b></span></div>';
+    function addParagraph(text,code){
+      var paragraph=document.createElement("p");
+      paragraph.lang=code;
+      paragraph.dataset.ssAuthored=code;
+      paragraph.textContent=text;
+      panel.appendChild(paragraph);
+    }
+    if(language!=="ko")addParagraph(en,"en");
+    if(language!=="en")addParagraph(ko,"ko");
   }
   // Typeset the frequency experiment as mathematics, with an offline MathML fallback.
   function renderFrequencyMath(s){
