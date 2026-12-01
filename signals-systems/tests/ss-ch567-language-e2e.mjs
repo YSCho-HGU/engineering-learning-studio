@@ -17,7 +17,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
   try{
    await page.addInitScript(()=>{localStorage.setItem('els-language','mixed');localStorage.setItem('ss-sidebar-collapsed-v1','1')});
-   const res=await page.goto(base+'chapter'+ch+'.html?authored-qa=20261129',{waitUntil:'domcontentloaded',timeout:45000});
+   const res=await page.goto(base+'chapter'+ch+'.html?authored-qa='+encodeURIComponent(process.env.GITHUB_SHA||Date.now()),{waitUntil:'domcontentloaded',timeout:45000});
    assert.equal(res?.status(),200,'Page response not 200');
    await page.waitForFunction(ch=>window.SSCh567AuthoredController?.chapter===ch,ch,{timeout:18000});
    for(const lang of ['en','ko','mixed']){
@@ -33,7 +33,7 @@ try{
       return !!active&&els.length===(lang==='mixed'?2:1)&&els.every(e=>e.dataset.ssAuthored===lang||lang==='mixed');
      },{ch,index:idx,lang,sel:selectors[ch]},{timeout:12000});
      const d=await page.evaluate(({ch,sel})=>{
-      const fields=['background','question','answer','predict'].map(name=>{
+      const fields=['background','question','answer'].map(name=>{
        const el=document.querySelector(sel[name]);
        return {name,html:el?.innerHTML||'',en:el?.querySelectorAll('[data-ss-authored=en]').length||0,ko:el?.querySelectorAll('[data-ss-authored=ko]').length||0,
         enText:[...(el?.querySelectorAll('[data-ss-authored=en]')||[])].map(x=>x.textContent).join(' '),

@@ -488,3 +488,14 @@ html.ss6-compact-workspace .ss6-control-plot-workspace[data-ss6-module] .ss6-ste
   grid-column:auto!important
  }
 }
+
+/* Authored bilingual lesson text: independent, naturally wrapping paragraphs. */
+.ss6-lesson-purpose > span[data-ss-authored]{display:block}
+.ss6-lesson-purpose > span[data-ss-authored]+span[data-ss-authored]{margin-top:4px}
+.ss6-core-theory [data-ss-authored="en"],
+.ss6-core-theory [data-ss-authored="ko"]{
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:normal;
+}
+.ss6-core-theory .ss6-theory-heading > p[data-ss-authored]+p[data-ss-authored]{margin-top:6px}
