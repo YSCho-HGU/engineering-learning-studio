@@ -25,6 +25,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
+      - name: Require the successful Studio release gate from this exact CI run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          jobs="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}/jobs?per_page=100" --jq '.jobs[] | [.name, .conclusion] | @tsv')"
+          echo "$jobs" | grep -Fx "$(printf 'Studio release gate\tsuccess')" || {
+            echo "::error::Studio release gate absent or failed for CI run ${CI_RUN_ID}";
+            exit 1;
+          }
+          echo "Verified Studio release gate in CI run ${CI_RUN_ID}" >> "$GITHUB_STEP_SUMMARY"
       - name: Checkout exact release commit
         uses: actions/checkout@v4
         with:
