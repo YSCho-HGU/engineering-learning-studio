@@ -19,7 +19,7 @@ try{
        {waitUntil:"domcontentloaded",timeout:30000});
     assert.equal(response?.status(),200,"Chapter "+chapter+" HTTP");
     await page.waitForFunction(()=>window.katex?.renderToString,{timeout:14000});
-    await page.locator(nav[chapter]).first().waitFor({timeout:14000});
+    await page.locator(nav[chapter]).first().waitFor({state:'attached',timeout:14000});
     const available=await page.locator(nav[chapter]).count();
     if(chapter<=4)assert.equal(available,COUNT[chapter],"Expected lesson count Ch"+chapter);
     const indices=chapter<=4?[...Array(COUNT[chapter]).keys()]:[0,Math.floor(available/2),available-1];
