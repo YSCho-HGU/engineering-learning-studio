@@ -41,6 +41,32 @@ try{
       const stage=await page.locator('.ss8-stage-predict .ss8-stage-head > span:last-child').innerText();
       assert.ok(language==='en'?stage.startsWith('Predict'):language==='ko'?stage.startsWith('예측'):stage.startsWith('Predict / 예측'),'Predict heading is not localized');
     }
+    if(chapter===7){
+      for(let lab=1;lab<=7;lab++){
+        await page.evaluate(n=>window.SSChapter7.openExperiment(n),lab);
+        await page.waitForFunction(({lab,language})=>{
+          if(window.SSChapter7?.currentExperiment!==lab)return false;
+          const name=document.querySelector('.ss7-stage-change .ss7-stage-head > span:last-child');
+          const label=document.querySelector('#controls .control > label');
+          if(!name||!label)return false;
+          return language==='ko'?name.textContent.includes('변경')&&/[가-힣]/.test(label.textContent):
+            language==='en'?name.textContent.includes('Change')&&!/[가-힣]/.test(name.textContent+label.textContent):
+            name.textContent.includes('Change')&&name.textContent.includes('변경')&&/[가-힣]/.test(label.textContent);
+        },{lab,language},{timeout:7000});
+        const details=await page.evaluate(()=>({
+          controls:[...document.querySelectorAll('#controls .control > label')].map(e=>e.textContent),
+          heading:document.querySelector('.ss7-stage-change .ss7-stage-head')?.textContent,
+          plotCount:document.querySelectorAll('#plots svg').length,
+          sliderValues:[...document.querySelectorAll('#controls input[type=range]')].map(x=>x.value)
+        }));
+        assert.ok(details.controls.length>0&&details.plotCount>0,'Ch7 lab '+lab+' controls or plots missing');
+        assert.ok(details.sliderValues.every(x=>Number.isFinite(Number(x))),'Ch7 lab '+lab+' slider state broken');
+        if(language==='ko')assert.ok(details.controls.every(x=>/[가-힣]/.test(x)),'Ch7 lab '+lab+' untranslated control label');
+        if(language==='en')assert.ok(details.controls.every(x=>!/[가-힣]/.test(x)),'Ch7 lab '+lab+' Korean label leaked');
+        checks.push({chapter,language,lab,kind:'detail-control-localization'});
+      }
+      await page.evaluate(()=>window.SSChapter7.openExperiment(1));
+    }
     assert.equal(await page.evaluate(()=>window.SSGuidedLabContract?.snapshot()?.chapter),chapter,'Chapter changed with language');
     if(chapter===8){
       for(let lab=1;lab<=8;lab++){
