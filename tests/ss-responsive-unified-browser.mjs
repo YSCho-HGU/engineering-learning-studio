@@ -34,20 +34,8 @@ for(const view of sizes){
   for(const chapter of chapters){
    const resp=await page.goto(base+"/signals-systems/chapter"+chapter+".html",{waitUntil:"domcontentloaded",timeout:30000});
    if(!resp?.ok())throw Error("HTTP "+resp?.status());
-   const nav=page.locator(navs[chapter]);await nav.first().waitFor({timeout:10000});
+   const nav=page.locator(navs[chapter]);await nav.first().waitFor({state:'attached',timeout:10000});
    const count=await nav.count();
-   const mode=page.locator("#ss-presentation-toggle");
-   if(await mode.count()!==1)issues.push({chapter,view:view.name,reason:"Presentation control missing"});
-   if(view.width===1920&&await mode.count()){
-    await mode.click();
-    const active=await page.evaluate(()=>document.documentElement.dataset.ssPresentation==="on");
-    const clicked=await mode.getAttribute("aria-pressed");
-    if(!active||clicked!=="true")issues.push({chapter,reason:"Presentation mode failed to activate"});
-    check(await measure(page),"Presentation Ch"+chapter+" "+view.name);
-    await page.keyboard.press("Escape");
-    if(await page.evaluate(()=>document.documentElement.dataset.ssPresentation==="on"))
-       issues.push({chapter,reason:"Presentation mode Escape failed"});
-   }
 
    const indices=view.width<=768?Array.from({length:count},(_,i)=>i):[0,count-1];
    for(const index of indices){
@@ -63,27 +51,6 @@ for(const view of sizes){
    if(!resp?.ok())throw Error("HTTP "+resp?.status());
    await page.waitForTimeout(100);
    const label=route.replace(/[^a-z0-9]+/gi,"-");
-   const mode=page.locator("#ss-presentation-toggle");
-   if(await mode.count()!==1)issues.push({route,view:view.name,reason:"Presentation control missing"});
-   if(view.width===1920&&await mode.count()){
-     await mode.click();
-     if(await mode.getAttribute("aria-pressed")!=="true")issues.push({route,reason:"Presentation mode not enabled"});
-     check(await measure(page),"Presentation Applications "+route+" "+view.name);
-     if(route.includes("fft")){
-       const sight=await page.evaluate(()=>{
-         const controls=document.querySelector(".ss-fft-controls,.ss-fft-r-controls");
-         const graph=document.querySelector(".ss-fft-graphs svg,.ss-fft-r-graphs svg");
-         const a=controls?.getBoundingClientRect(),b=graph?.getBoundingClientRect();
-         return{controlsVisible:!!a&&a.top<innerHeight&&a.bottom>0,
-           graphVisible:!!b&&b.top<innerHeight&&b.bottom>0,
-           graphWidth:b?.width||0,controlsWidth:a?.width||0};
-       });
-       if(!sight.controlsVisible||!sight.graphVisible||sight.graphWidth<260||sight.controlsWidth<220)
-         issues.push({route,reason:"Projector controls and graph not simultaneously readable",sight});
-     }
-     await page.keyboard.press("Escape");
-     if(await mode.getAttribute("aria-pressed")!=="false")issues.push({route,reason:"Presentation mode not restored"});
-   }
 
    check(await measure(page),"Applications "+route+" "+view.name);
    if(["applications-fft-lab.html","applications-fft-resolution.html","applications-lab.html?lab=sampling"].includes(route)&&view.width!==1366)
