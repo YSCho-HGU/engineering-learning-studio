@@ -14,6 +14,11 @@ var L={
  fft:{title:["06 · 유한 데이터와 FFT 누설","06 · Finite records and FFT leakage"],goal:["On-bin과 Off-bin을 비교해 누설의 원인을 찾고 Hann window, zero padding의 역할을 구분합니다.","Compare on-bin and off-bin tones, then distinguish Hann windowing from zero padding."],do:["1 On-bin → 2 Off-bin → 3 Hann → 4 Zero padding 버튼을 순서대로 실행하세요.","Run 1 On-bin → 2 Off-bin → 3 Hann → 4 Zero padding in order."],read:["원래 데이터 길이는 유지하면서 스펙트럼의 sidelobe와 bin 간격을 비교하세요.","Compare sidelobes and bin spacing without confusing padding with new measurements."]}
 };
 function lang(ko,en){return window.SSContentModel.pair(en,ko)}
+function authored(ko,en,tag){
+ var m=window.SSContentModel.mode(),t=tag||"span";
+ function part(str,language){return "<"+t+' lang="'+language+'" data-ss-authored="'+language+'">'+str+"</"+t+">";}
+ return m==="en"?part(en,"en"):m==="ko"?part(ko,"ko"):part(en,"en")+part(ko,"ko");
+}
 function lookup(id){return L[id]||L.periodic}
 function periodicDo(){
  var s=state.periodic;
@@ -107,26 +112,27 @@ function theoryBlock(){
  section.id="ss6-core-theory";
  section.setAttribute("aria-labelledby","ss6-theory-title");
  function card(k,title,formula,description){
-  return '<article class="ss6-theory-item"><span class="ss6-theory-key">'+k+'</span><h4>'+title+'</h4><div class="ss6-theory-equation">'+formula+'</div><p>'+description+'</p></article>';
+  return '<article class="ss6-theory-item" data-ss-authored="section"><span class="ss6-theory-key">'+k+'</span><h4>'+title+'</h4><div class="ss6-theory-equation">'+formula+'</div><p>'+description+'</p></article>';
  }
- var header=lang("핵심 이론 · Normalized discrete-time frequency","Core theory · Normalized discrete-time frequency");
- var lead=lang(
-  "연속시간 신호를 표본화하면 시간 간격은 T<sub>s</sub>가 되고, 이산시간 신호의 인덱스는 항상 n=0,1,2,…로 증가합니다. 주파수의 단위는 Hz에서 cycles/sample 또는 rad/sample로 바뀝니다.",
-  "Sampling converts physical time to integer sample index n. The sampling interval is T<sub>s</sub>, but sample-index spacing stays one. Frequency is then measured in cycles/sample or radians/sample."
+ var header=authored("핵심 이론 · 정규화 이산시간 주파수","Core theory · Normalized discrete-time frequency","span");
+ var lead=authored(
+   "연속시간 신호를 표본화하면 표본화 간격은 T<sub>s</sub>이고, 이산시간 인덱스 n은 0, 1, 2, …처럼 정수 단위로 증가합니다. 디지털 주파수의 단위는 cycles/sample 또는 rad/sample입니다.",
+   "Sampling converts continuous time to integer sample index n. The sampling interval is T<sub>s</sub>, while the index increases by one per sample. Digital frequency is measured in cycles/sample or rad/sample.",
+   "p"
  );
- var a=card("A",lang("연속시간 · Continuous-time","Continuous-time signal"),
+ var a=card("A",authored("연속시간 신호","Continuous-time signal","span"),
   'x(t) = cos(2&pi; f t) <span class="ss6-unit">[f: Hz]</span>',
   lang("f는 1초 동안의 진동 횟수입니다. t는 초 단위의 연속시간입니다.",
        "f is the number of cycles per second, and t is physical time in seconds."));
- var b=card("B",lang("표본화 · Sampling","Sampling to a sequence"),
+ var b=card("B",authored("표본화와 표본열","Sampling to a sequence","span"),
   'T<sub>s</sub> = 1/f<sub>s</sub>, &nbsp; x[n] = x(nT<sub>s</sub>) = cos(2&pi;fn/f<sub>s</sub>)',
   lang("f<sub>s</sub>는 초당 샘플 수입니다. n은 정수이며 샘플 간 인덱스 간격은 1입니다.",
        "f<sub>s</sub> is samples per second; n is an integer, always advancing one sample at a time."));
- var c=card("C",lang("정규화 이산시간 주파수","Normalized discrete-time frequency"),
+ var c=card("C",authored("정규화 이산시간 주파수","Normalized discrete-time frequency","span"),
   'F = f/f<sub>s</sub> <span class="ss6-unit">[cycles/sample]</span><span class="ss6-eq-break"></span>&Omega; = 2&pi;F = 2&pi;f/f<sub>s</sub> <span class="ss6-unit">[rad/sample]</span>',
   lang("정규화 주파수는 샘플 하나당 진동량입니다. f 또는 f<sub>s</sub>가 바뀌면 F와 Ω도 바뀝니다.",
        "Normalized frequency measures oscillation per sample. Changing f or f<sub>s</sub> changes F and Ω."));
- section.innerHTML='<div class="ss6-theory-heading"><span class="ss6-kicker">'+lang("개념 이해 · 먼저 읽기","CONCEPT FIRST")+'</span><h3 id="ss6-theory-title">'+header+'</h3><p>'+lead+'</p></div>'
+ section.innerHTML='<div class="ss6-theory-heading" data-ss-authored="section"><span class="ss6-kicker">'+lang("개념 이해 · 먼저 읽기","CONCEPT FIRST")+'</span><h3 id="ss6-theory-title">'+header+'</h3>'+lead+'</div>'
   +'<div class="ss6-theory-grid">'+a+b+c+'</div>'
   +'<p class="ss6-theory-takeaway"><strong>'+lang("핵심","Key idea")+'</strong> · '
   +lang("같은 f라도 f<sub>s</sub>를 바꾸면 x[n]이 달라집니다. 반대로 f/f<sub>s</sub>가 같으면 이산시간 각주파수 Ω는 같습니다. 이후에 aliasing을 다룹니다.",
