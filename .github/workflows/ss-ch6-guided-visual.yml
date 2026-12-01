@@ -20,6 +20,17 @@ on:
       - 'tests/ss-graph-label-math-browser.mjs'
       - 'tests/ss-guided-content-audit.mjs'
       - '.github/workflows/ss-ch6-guided-visual.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'signals-systems/chapter6.html'
+      - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
+      - 'signals-systems/assets/ss-ch6-math.js'
+      - 'tests/ss-ch6-learning-direction-browser.mjs'
+      - 'tests/ss-chapters-math-audit.mjs'
+      - 'tests/ss-graph-label-math-browser.mjs'
+      - 'tests/ss-guided-content-audit.mjs'
+      - '.github/workflows/ss-ch6-guided-visual.yml'
   workflow_dispatch:
 permissions:
   contents: read
