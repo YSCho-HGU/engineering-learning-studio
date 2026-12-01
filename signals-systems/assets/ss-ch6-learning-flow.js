@@ -16,14 +16,9 @@ var L={
 function lang(ko,en){return window.SSContentModel.pair(en,ko)}
 // Explicit authored variants are never passed back through the legacy
 // text-node translator. All markup is assembled once from the source language.
+// Single rendering contract shared by all eight chapters.
 function authored(ko,en,tag,variant){
- var element=tag||"p",display=variant||(element==="span"?"inline":"block"),mode=window.SSContentModel.mode();
- function part(value,language){
-  return "<"+element+' lang="'+language+'" data-ss-authored="'+language+'">'+value+"</"+element+">";
- }
- if(mode==="en")return part(en,"en");
- if(mode==="ko")return part(ko,"ko");
- return part(en,"en")+(display==="inline"?" · ":"")+part(ko,"ko");
+ return window.SSContentModel.authoredMarkup(en,ko,window.SSContentModel.mode(),tag||"p",variant||(tag==="span"?"inline":"block"));
 }
 function lookup(id){return L[id]||L.periodic}
 function periodicDo(){
