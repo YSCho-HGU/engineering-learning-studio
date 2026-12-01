@@ -15,7 +15,7 @@ function init(){
  if(!layout||!change||!observe||!controls||!prompt)return;
  if(!document.querySelector('#title')?.textContent.trim())return;
  var concept=node('div','ss7-sampling-concepts');
- concept.innerHTML='<strong>From x(t) to x[n]</strong><p>Sample at t = nTₛ, where Tₛ = 1/fₛ. Then x[n] = cos(Ωn), Ω = 2πf/fₛ rad/sample.</p><div class="ss7-sampling-metrics" aria-live="polite"></div><p class="ss7-sampling-guidance">Change f with fₛ fixed: the discrete-time frequency changes although the index spacing stays at one sample. Change fₛ with f fixed: the sampling instants and x[n] change together. Compare frequencies that differ by an integer multiple of fₛ to investigate aliasing.</p>';
+ concept.innerHTML='<strong>From x(t) to x[n]</strong><p>Sample the analog signal at t = nTₛ, with Tₛ = 1/fₛ. The resulting sequence is x[n] = cos(Ωn), where Ω = 2πf/fₛ rad/sample.</p><div class="ss7-sampling-metrics" aria-live="polite"></div><p class="ss7-sampling-guidance">Change f with fₛ fixed: the discrete-time frequency changes although the index spacing stays at one sample. Change fₛ with f fixed: the sampling instants and x[n] change together. Compare frequencies that differ by an integer multiple of fₛ to investigate aliasing.</p>';
  change.appendChild(concept);
  // Periodicity demonstration: identical DT samples for Ω and Ω+2πk.
  var periodic=node('section','ss7-periodicity');
@@ -32,10 +32,28 @@ function init(){
 
 
  function translated(en,ko,long){return window.SSContentModel.pair(en,ko,undefined,!!long)}
+ // Keep authored languages in separate DOM nodes. A newline in textContent is
+ // collapsed by normal CSS whitespace and can merge Korean prose with formulas.
+ function setLocalized(element,en,ko,long){
+  if(!element)return;
+  if(!long){element.textContent=translated(en,ko,false);return}
+  var mode=window.SSContentModel.mode();
+  var entries=mode==='en'?[['en',en]]:mode==='ko'?[['ko',ko]]:[['en',en],['ko',ko]];
+  element.replaceChildren();
+  entries.forEach(function(entry){
+   var line=document.createElement('span');
+   line.lang=entry[0];
+   line.className='ss7-localized-line';
+   line.dataset.ssAuthored=entry[0];
+   line.style.display='block';
+   line.textContent=entry[1];
+   element.appendChild(line);
+  });
+ }
  function updateLanguageCards(){
   var fields=[
    [concept,'strong','From x(t) to x[n]','x(t)에서 x[n]으로'],
-   [concept,'p','Sample at t = nTₛ, where Tₛ = 1/fₛ. Then x[n] = cos(Ωn), Ω = 2πf/fₛ rad/sample.','t = nTₛ에서 표본화합니다. 여기서 Tₛ = 1/fₛ입니다. 그러면 x[n] = cos(Ωn), Ω = 2πf/fₛ rad/sample이 됩니다.'],
+   [concept,'p','Sample the analog signal at t = nTₛ, with Tₛ = 1/fₛ. The resulting sequence is x[n] = cos(Ωn), where Ω = 2πf/fₛ rad/sample.','아날로그 신호를 t = nTₛ 시각에 표본화합니다. 표본 간격은 Tₛ = 1/fₛ이며, 얻어진 수열은 x[n] = cos(Ωn)입니다. 이때 Ω = 2πf/fₛ rad/sample입니다.'],
    [concept,'.ss7-sampling-guidance','Change f with fₛ fixed: the discrete-time frequency changes although the index spacing stays at one sample. Change fₛ with f fixed: the sampling instants and x[n] change together. Compare frequencies that differ by an integer multiple of fₛ to investigate aliasing.','fₛ를 고정하고 f를 바꾸면 표본 인덱스 간격은 1이지만 이산시간 주파수는 달라집니다. f를 고정하고 fₛ를 바꾸면 표본화 시각과 x[n]이 함께 달라집니다. fₛ의 정수배만큼 차이 나는 주파수를 비교하여 에일리어싱을 확인하세요.'],
    [periodic,'.ss7-periodicity-title','Discrete-time frequency periodicity','이산시간 주파수의 주기성'],
    [periodic,'label[for="ss7-period-k"]','Integer frequency shift k','정수 주파수 이동 k'],
@@ -47,7 +65,7 @@ function init(){
    [flow,'li:nth-child(3)','Change k below: Ω and Ω + 2πk give the same sequence at integer n.','아래에서 k를 변경하세요. 정수 n에서 Ω와 Ω + 2πk는 동일한 수열을 만듭니다.'],
    [animate,'.ss7-alias-reset','Reset','초기화']
   ];
-  for(var entry of fields){var element=entry[0].querySelector(entry[1]);if(element)element.textContent=translated(entry[2],entry[3],entry[2].length>90)}
+  for(var entry of fields){var element=entry[0].querySelector(entry[1]);setLocalized(element,entry[2],entry[3],entry[2].length>90)}
   var play=animate.querySelector('.ss7-alias-play');
   if(play)play.textContent=translated(running?'Pause':'Play',running?'일시정지':'재생');
  }
