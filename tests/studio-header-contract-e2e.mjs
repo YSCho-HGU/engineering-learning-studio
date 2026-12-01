@@ -42,7 +42,7 @@ try{
        if(n===8)assert.match(await arrows.last().getAttribute("href")||"",/applications\.html/,"Ch8 next opens Applications");
       }
       const rects=await header.evaluate(el=>[...el.querySelectorAll(".ss-four-navigation .ss-chapter-arrow,.ss-common-actions select")].map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height}}));
-      assert.ok(rects.every(x=>x.width>=20&&x.height>=20&&x.left>=-4&&x.right<=innerWidth+4),"S&S header controls must fit");
+      assert.ok(rects.every(x=>x.width>=20&&x.height>=20&&x.left>=-4&&x.right<=width+4),"S&S header controls must fit");
     }else if(isC&&view!=="c-programming/"){
       const header=page.locator(".c-ss-header,header.els-course-header").first();
       await header.waitFor({state:"attached",timeout:8000});
