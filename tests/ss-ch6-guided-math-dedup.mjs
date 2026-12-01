@@ -1,7 +1,8 @@
 /* Regression: authored Chapter 6 understanding card should typeset math, and
    the parameter card should not echo the same assessment question. */
-const fs=require('node:fs'), assert=require('node:assert/strict');
-const vm=require('node:vm');
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
 const root='signals-systems/assets/';
 const raw=fs.readFileSync(root+'ss-ch567-authored.js','utf8');
 const controller=fs.readFileSync(root+'ss-ch567-authored-controller.js','utf8');
