@@ -138,7 +138,7 @@ function theoryBlock(){
   'F = f/f<sub>s</sub> <span class="ss6-unit">[cycles/sample]</span><span class="ss6-eq-break"></span>&Omega; = 2&pi;F = 2&pi;f/f<sub>s</sub> <span class="ss6-unit">[rad/sample]</span>',
   authored("정규화 주파수는 샘플 하나당 진동량입니다. f 또는 f<sub>s</sub>가 바뀌면 F와 Ω도 바뀝니다.",
        "Normalized frequency measures oscillation per sample. Changing f or f<sub>s</sub> changes F and Ω.","p"));
- section.innerHTML='<div class="ss6-theory-heading" data-ss-authored="section"><span class="ss6-kicker">'+lang("개념 이해 · 먼저 읽기","CONCEPT FIRST")+'</span><h3 id="ss6-theory-title">'+header+'</h3>'+lead+'</div>'
+ section.innerHTML='<div class="ss6-theory-heading" data-ss-authored="section"><span class="ss6-kicker">'+authored("개념 이해 · 먼저 읽기","CONCEPT FIRST","span","inline")+'</span><h3 id="ss6-theory-title">'+header+'</h3>'+lead+'</div>'
   +'<div class="ss6-theory-grid">'+a+b+c+'</div>'
   +'<div class="ss6-theory-takeaway" data-ss-authored="section">'
   +authored("핵심 · 같은 f라도 f<sub>s</sub>를 바꾸면 표본열이 달라집니다. 반대로 f/f<sub>s</sub>가 같으면 이산시간 각주파수 Ω도 같습니다. 다음으로 aliasing을 살펴봅니다.",
