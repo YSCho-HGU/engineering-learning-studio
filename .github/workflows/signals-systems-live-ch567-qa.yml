@@ -1,14 +1,11 @@
 name: Live Studio Chapters 5–7 Language QA
 on:
+  # This workflow validates the published site, not the unmerged PR preview.
+  # PR source checks run in Studio CI and the Chapter 1–8 browser audit.
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'signals-systems/tests/ss-ch567-language-e2e.mjs'
-      - 'signals-systems/assets/ss-ch567-authored*.js'
-      - 'signals-systems/chapter5.html'
-      - 'signals-systems/chapter6.html'
-      - 'signals-systems/chapter7.html'
-      - '.github/workflows/signals-systems-live-ch567-qa.yml'
+  workflow_run:
+    workflows: ["Studio Pages - production"]
+    types: [completed]
 concurrency:
   group: ss-ch567-language-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -16,6 +13,7 @@ permissions:
   contents: read
 jobs:
   deployed:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:
@@ -23,6 +21,8 @@ jobs:
         working-directory: signals-systems
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
