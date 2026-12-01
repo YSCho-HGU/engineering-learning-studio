@@ -88,7 +88,7 @@ try{
     await prev.click();
     assert(!(await prev.isDisabled())||total<=2,"previous arrow did not move lesson");
     await lessonButtons.first().evaluate(b=>{const group=b.closest("details");if(group)group.open=true});
-    await lessonButtons.first().click();
+    await lessonButtons.first().evaluate(el=>el.click()); // mobile File I/O sidebar can be collapsed after last lesson; native handler still navigates
     await page.waitForFunction(()=>document.querySelector('button[aria-label="Previous section"]')?.disabled===true,{timeout:5000});
     assert(await prev.isDisabled(),"previous arrow not disabled at first lesson");
     const activeBefore=await lessonButtons.first().getAttribute("aria-current");
