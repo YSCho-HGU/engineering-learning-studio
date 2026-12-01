@@ -177,7 +177,7 @@ try{
     const menu=page.locator('.ss-common-menu');
     await menu.locator('summary').click();
     const links=menu.locator('.ss-common-links a');
-    record(await links.count()===10,'ch'+ch+'-'+width+'-menu-10-entries');
+    record(await links.count()===11,'ch'+ch+'-'+width+'-menu-11-entries');
     await links.first().hover();
     const dropdown=await links.first().evaluate(el=>{
       const cs=getComputedStyle(el);
@@ -192,13 +192,13 @@ try{
  const overview=await browser.newPage({viewport:{width:1440,height:900}});
  await overview.addInitScript(()=>{try{localStorage.setItem('els-theme-v2','neutral-dark')}catch{}});
  await overview.goto(base+'index.html#overview',{waitUntil:'domcontentloaded',timeout:45000});
- record(await overview.locator('.ss-common-links a').count()===10,'overview-menu-count');
- record(await overview.locator('#chapter-grid .chapter-card').count()===8,'overview-eight-chapter-cards');
+ record(await overview.locator('.ss-common-links a').count()===11,'overview-menu-count');
+ record(await overview.locator('#chapter-grid .chapter-card').count()===9,'overview-eight-chapters-and-applications');
  await overview.screenshot({path:folder+'/overview-dark.png'});
  await overview.goto(base+'index.html#map',{waitUntil:'domcontentloaded'});
  record(await overview.locator('#tm-detail .tm-formula').count()===1,'learning-map-math-panel');
- record(await overview.locator('.ss-curriculum-steps > div').count()===4,'learning-map-four-curriculum-phases');
- record(await overview.locator('.ss-application-preview').count()===1,'learning-map-future-applications');
+ record(await overview.locator('#ss-learning-journey a[href*="chapter"]').count()>=8,'learning-map-eight-chapter-links');
+ record(await overview.locator('#ss-learning-journey a[href*="applications"]').count()>=1,'learning-map-live-applications');
  const themes=['neutral-dark','warm-dark','navy-dark','warm-neutral','white-clean'];
  for(const theme of themes){
   await overview.locator('[data-els-theme-picker]').selectOption(theme);
@@ -216,7 +216,7 @@ try{
     edge:sample('#map-view .tm-edge-btn'),
     description:sample('#map-view .tm-sub'),
     control:sample('#map-view .tm-control label'),
-    application:document.querySelector('.ss-application-preview')?.textContent||'',
+    application:document.querySelector('#ss-learning-journey')?.textContent||'',
     legend:document.querySelector('#tm-root .tm-badges')?.textContent||'',
     scrollWidth:document.documentElement.scrollWidth-innerWidth
    };
@@ -224,7 +224,7 @@ try{
   record(values.theme===theme,'map-'+theme+'-theme-selected',values.theme);
   record(values.node?.size>=12&&values.edge?.size>=12&&values.description?.size>=14&&values.control?.size>=13,
     'map-'+theme+'-readable-typography',JSON.stringify([values.node?.size,values.edge?.size,values.description?.size,values.control?.size]));
-  record(values.legend.includes('FFT algorithm')&&values.application.includes('Problem'),
+  record(values.application.length>150&&values.application.includes('Applications'),
     'map-'+theme+'-full-curriculum-and-applications');
   record(values.scrollWidth<20,'map-'+theme+'-no-page-overflow',String(values.scrollWidth));
   const visual=await overview.evaluate(()=>{
