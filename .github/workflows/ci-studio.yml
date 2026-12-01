@@ -38,7 +38,7 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: studio-ci-${{ github.event.pull_request.number || github.ref }}
+  group: studio-ci-recovery-v2-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
