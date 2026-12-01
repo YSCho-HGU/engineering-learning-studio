@@ -62,7 +62,7 @@ try{
        assert.deepEqual(card.description.map(x=>x.lang),expected,'Theory card paragraph language sequence');
        for(const entry of card.description){
         assert.ok(entry.text.length>20,'Unfragmented description text');
-        assert.doesNotMatch(entry.text,/\\bto\\s+[^.]*[가-힣]|[가-힣]\\s+The\\s/,'Mixed language fragments');
+        assert.doesNotMatch(entry.text,/\bto\s+[^.]*[가-힣]|[가-힣]\s+The\s/,'Mixed language fragments');
        }
       }
       assert.equal((details.title.match(/01/g)||[]).length,1,'Ch6 lesson number once');
