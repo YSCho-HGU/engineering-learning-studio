@@ -14,11 +14,14 @@ var L={
  fft:{title:["06 · 유한 데이터와 FFT 누설","06 · Finite records and FFT leakage"],goal:["On-bin과 Off-bin을 비교해 누설의 원인을 찾고 Hann window, zero padding의 역할을 구분합니다.","Compare on-bin and off-bin tones, then distinguish Hann windowing from zero padding."],do:["1 On-bin → 2 Off-bin → 3 Hann → 4 Zero padding 버튼을 순서대로 실행하세요.","Run 1 On-bin → 2 Off-bin → 3 Hann → 4 Zero padding in order."],read:["원래 데이터 길이는 유지하면서 스펙트럼의 sidelobe와 bin 간격을 비교하세요.","Compare sidelobes and bin spacing without confusing padding with new measurements."]}
 };
 function lang(ko,en){return window.SSContentModel.pair(en,ko)}
-function authored(ko,en,tag){
+function authored(ko,en,tag,lines){
  var m=window.SSContentModel.mode(),t=tag||"span";
- function part(str,language){return "<"+t+' lang="'+language+'" data-ss-authored="'+language+'">'+str+"</"+t+">";}
+ function part(str,language){
+  var cls=lines?' class="ss6-authored-line"':"";
+  return "<"+t+cls+' lang="'+language+'" data-ss-authored="'+language+'">'+str+"</"+t+">";
+ }
  return m==="en"?part(en,"en"):m==="ko"?part(ko,"ko"):
-  part(en,"en")+(tag==="span"?'<span class="ss6-lang-separator" aria-hidden="true"> · </span>':"")+part(ko,"ko");
+  part(en,"en")+(tag==="span"&&!lines?'<span class="ss6-lang-separator" aria-hidden="true"> · </span>':"")+part(ko,"ko");
 }
 function lookup(id){return L[id]||L.periodic}
 function periodicDo(){
@@ -281,9 +284,9 @@ function refreshFlow(){
  var data=lookup(active),overview=document.querySelector(".ss6-sequence-overview");
  if(overview){
   var heading=overview.querySelector(".ss6-lesson-title"),purpose=overview.querySelector(".ss6-lesson-purpose");
-  var koTitle=data.title[0].replace(/^\\d{2}\\s*[·.\\-]\\s*/,"");
+  var koTitle=data.title[0].replace(/^\d{2}\s*[·.\-]\s*/,"");
   heading.innerHTML=authored(koTitle,data.title[1],"span");
-  purpose.innerHTML=authored(data.goal[0],data.goal[1],"span").replace('class="ss6-lang-separator" aria-hidden="true"> · ','class="ss6-lang-separator" aria-hidden="true"> ');
+  purpose.innerHTML=authored(data.goal[0],data.goal[1],"span",true);
   heading.dataset.ssAuthored="section";purpose.dataset.ssAuthored="section";
 }
  var instruct=document.getElementById("ss6-compact-instruction");
@@ -307,6 +310,14 @@ function setupToolbar(){
    if(chapter.value!=="6")location.href=chapter.value==="5"?"./chapter5.html?build=20261121-ch5-formula10":"./index.html#chapter="+chapter.value;
  });
 }
+
+var style=document.createElement("style");
+style.id="ss6-authored-bilingual-layout";
+style.textContent=".ss6-lesson-purpose .ss6-authored-line{display:block;white-space:normal}"
+ +".ss6-theory-heading p[data-ss-authored],.ss6-theory-item p[data-ss-authored],.ss6-theory-takeaway p[data-ss-authored]{white-space:normal;overflow-wrap:normal;word-break:normal}"
+ +".ss6-lang-separator{white-space:nowrap}"
+ +".ss6-theory-heading p[data-ss-authored]+p[data-ss-authored]{margin-top:6px}";
+document.head.appendChild(style);
 setupToolbar();
 renderModule();
 })();
