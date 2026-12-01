@@ -53,12 +53,9 @@ function update(){
   put($('.quiz > p'),item.question);
   put($('.quiz .answer'),item.answer);
   const predict=$('.ss5-predict');
-  if(predict){
-   let slot=predict.querySelector('.ss-authored-predict-question');
-   if(!slot){slot=document.createElement('div');slot.className='ss-authored-predict-question';predict.querySelector('label')?.before(slot)}
-   put(slot,item.question);
-  }
-  const target=$('.ss5-predict .ss5-flow-label strong');
+   // Keep the quiz question once in Check, not again in Predict.
+   predict?.querySelector('.ss-authored-predict-question')?.remove();
+   const target=$('.ss5-predict .ss5-flow-label strong');
   if(target)target.textContent=localized('Predict','예측');
   const note=$('.ss5-predict > p:not(.ss-authored-predict-question)');
   if(note)note.textContent=localized('Predict the effect before changing a variable.','변수를 바꾸기 전에 결과를 예측하세요.');
@@ -70,12 +67,8 @@ function update(){
   put($('.question .answer'),item.answer);
   const controls=$('.controls');
   if(controls){
-   let block=controls.querySelector('.ss-authored-predict-question');
-   if(!block){block=document.createElement('div');block.className='ss-authored-predict-question';controls.querySelector('.notice')?.before(block)}
-   // The check question is already presented in the comprehension card.
-   // Remove its redundant copy beside the sliders.
-   block.remove();
-   const notice=controls.querySelector('.notice');
+   controls.querySelector('.ss-authored-predict-question')?.remove();
+    const notice=controls.querySelector('.notice');
    if(notice)notice.textContent=localized('Predict, then change one variable and compare the plots.','먼저 예측한 뒤 변수 하나를 바꾸고 그래프를 비교하세요.');
   }
   const heading=$('.question h3');if(heading)heading.textContent=localized('Check your understanding','이해도 확인');
