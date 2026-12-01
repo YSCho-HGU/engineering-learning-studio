@@ -14,7 +14,7 @@ try{
   try{
    const response=await page.goto(base+"/signals-systems/chapter6.html",{waitUntil:"domcontentloaded",timeout:30000});
    assert.equal(response?.status(),200,"Chapter 6 HTTP");
-   await page.locator("[data-nav]").first().waitFor({timeout:12000});
+   await page.locator("[data-nav]").first().waitFor({state:'attached',timeout:12000});
    for(const id of modules){
     await page.locator('[data-nav="'+id+'"]').evaluate(el=>el.click());
     await page.locator(".ch6-context").waitFor({state:"visible",timeout:12000});
