@@ -1,36 +1,11 @@
 name: Studio CI - scoped quality gates
 
 on:
+  # Always run the full QA matrix: no path filter or scoped skip can hide a regression.
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'assets/**'
-      - 'shared/**'
-      - 'c-programming/**'
-      - 'signals-systems/**'
-      - 'admin/**'
-      - 'github-owner-worker/**'
-      - 'progress/**'
-      - 'textbook-viewer/**'
-      - 'tests/**'
-      - '.github/workflows/**'
-      - '.github/release-baseline.json'
   pull_request:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'assets/**'
-      - 'shared/**'
-      - 'c-programming/**'
-      - 'signals-systems/**'
-      - 'admin/**'
-      - 'github-owner-worker/**'
-      - 'progress/**'
-      - 'textbook-viewer/**'
-      - 'tests/**'
-      - '.github/workflows/**'
-      - '.github/release-baseline.json'
   workflow_dispatch:
 
 permissions:
@@ -60,7 +35,8 @@ jobs:
           script: |
             const owner = context.repo.owner, repo = context.repo.repo;
             let paths = [];
-            let full = context.eventName === 'workflow_dispatch';
+            // Release baseline policy: every PR and main change runs every course suite.
+            let full = true;
             if (context.eventName === 'pull_request') {
               const list = await github.paginate(github.rest.pulls.listFiles, {
                 owner, repo, pull_number: context.payload.pull_request.number, per_page: 100
