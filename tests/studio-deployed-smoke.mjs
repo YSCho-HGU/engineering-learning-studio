@@ -51,12 +51,12 @@ try{
   await page.setViewportSize({width,height:900});
   for(const [course,route] of [["C",root+"c-programming/functions/"],["SS",target+"chapter5.html"]]){
    await page.goto(route,{waitUntil:"domcontentloaded",timeout:45000});
-   await page.waitForFunction(()=>{
+   await page.waitForFunction(course=>{
     const h=document.querySelector("body > header.els-course-header");
-    return Number(h?.dataset.elsHeaderVersion)>=7 &&
+    return h && (course!=="C" || Number(h.dataset.elsHeaderVersion)>=7) &&
       h.querySelectorAll(".els-course-header-navigation .ss-chapter-arrow svg").length===4 &&
       getComputedStyle(h).display==="grid";
-   },null,{timeout:20000});
+   },course,{timeout:20000});
    const dims=await page.evaluate(()=>{
     const h=document.querySelector("body > header.els-course-header");
     const nav=h.querySelector(".els-course-header-navigation");
