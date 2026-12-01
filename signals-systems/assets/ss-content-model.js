@@ -13,8 +13,24 @@
  // Translate authored strings before the application inserts them into the live page.
  // An HTML fragment is handled as alternating tags and text, so formulas,
  // attributes, callbacks and chart markup remain byte-for-byte intact.
+ const uiTerms=Object.freeze({"sample index n":"표본 인덱스 n","amplitude":"진폭","time t (s)":"시간 t (초)","angular frequency ω (rad/s)":"각주파수 ω (rad/s)","frequency (Hz)":"주파수 (Hz)","output index n":"출력 인덱스 n","convolution output":"컨벌루션 출력","dummy index k":"합산 인덱스 k","products already added":"이미 합산한 항","next product (not yet added)":"다음 곱셈 항 (합산 전)","running sum at selected n":"현재 n에서의 부분합","integration variable τ (s)":"적분 변수 τ (초)","integration upper limit ξ":"적분 상한 ξ","output time t (s)":"출력 시간 t (초)","sensor value":"센서 측정값","sensor x[n]":"센서 입력 x[n]","smoothed y[n]":"평활화 출력 y[n]","tap index k":"탭 인덱스 k","moving-average taps":"이동평균 탭","step response":"계단 응답","unit-step response":"단위계단 응답","impulse response":"임펄스 응답","finite-pulse response":"유한 펄스 응답","partial absolute sum":"절댓값의 부분합","harmonic index k":"고조파 인덱스 k","1st harmonic":"기본 고조파","2nd harmonic":"두 번째 고조파","periodic rectangle":"주기 직사각형 신호","signed sinc":"부호가 있는 sinc","ideal square wave":"이상적인 구형파","periodic sequence":"주기 수열","coefficient magnitude":"계수 크기","rectangular pulse":"직사각형 펄스","periodic pulse train":"주기 펄스열","signed X(jω)":"부호가 있는 X(jω)","continuous CTFT":"연속시간 푸리에 변환","first positive zero":"첫 번째 양의 영점","magnitude |X|":"크기 |X|","input pulse x(t)":"입력 펄스 x(t)","RC output y(t)":"RC 출력 y(t)","modulated pulse":"변조 펄스","finite numerical sum":"유한 수치 합","Region of convergence":"수렴 영역","No finite signal value at this coordinate":"해당 좌표에 유한한 신호값이 없습니다","Original analog cosine":"원래 아날로그 코사인","Samples at t=n/fₛ":"t=n/fₛ에서의 표본","x[n] at integer n":"정수 n에서의 x[n]","Overlapped sampled spectrum":"겹친 표본화 스펙트럼","Identical sample values":"일치하는 표본값","Original CT signal":"원래 연속시간 신호","Finite sinc sum (101 samples)":"유한 sinc 합 (표본 101개)","Available samples":"사용 가능한 표본","After analog anti-alias filter":"아날로그 에일리어싱 방지 필터 통과 후","ADC samples":"ADC 표본","Analog input":"아날로그 입력","Ideal sampled values":"이상적 표본값","DAC ZOH staircase":"DAC 영차 유지 계단파","Finite sinc approximation":"유한 sinc 근사","Pole a":"극점 a","Sequence aⁿ":"수열 aⁿ","Select time-domain signal":"시간영역 신호 선택","Inner pole a":"안쪽 극점 a","Outer pole b":"바깥쪽 극점 b","Two-sided sequence":"양쪽 수열","Choose ROC":"ROC 선택","Result x[n]":"결과 x[n]","Impulse response":"임펄스 응답","Frequency response magnitude":"주파수 응답의 크기","Averaging length N":"평균 길이 N","Output y[n]":"출력 y[n]","Frequency response":"주파수 응답","Pole radius a":"극점 반경 a","Support direction":"수열의 시간방향","Number of terms M":"항의 개수 M","Smoothing pole a":"평활 필터 극점 a","Sensor noise level":"센서 잡음 크기","Noisy measurement x[n]":"잡음이 섞인 측정값 x[n]","Filtered y[n]":"필터 출력 y[n]","Underlying signal":"원래 신호","Noise-free filtered step":"잡음이 없는 계단 응답","Ideal step":"이상적인 계단 신호","Sampling rate f_s":"표본화 주파수 f_s","Analog tone f":"아날로그 신호 주파수 f","Visible sample count N":"화면에 표시할 표본 수 N","Decay factor a":"감쇠 계수 a","Rectangle length M":"직사각형 길이 M","Shift n0":"이동량 n0","Moving average taps M":"이동평균 탭 수 M","Digital frequency Ω / π":"디지털 주파수 Ω / π","Filter length M":"필터 길이 M","Useful frequency":"유효 신호 주파수","Noise frequency":"잡음 주파수","Noise amplitude":"잡음 진폭","Time interval":"시간 간격","Observed samples N":"관측 표본 수 N","Tone frequency":"신호 주파수","Zero padding factor":"영 채움 배수","Window":"윈도 함수","Hann":"해닝 창","Rectangular":"직사각형 창","Real part σ":"실수부 σ","Pole distance a":"극점 거리 a","ROC selection":"ROC 선택","Signal type":"신호 유형","Pulse width T":"펄스 폭 T","Oscillation ω₀":"진동 각주파수 ω₀","Operation":"연산","Delay t₀":"시간 지연 t₀","Exponential factor b":"지수 계수 b","Movable pole p":"이동 가능한 극점 p","Zero location z":"영점 위치 z","Stable":"안정","Unstable":"불안정"});
+ const uiReverse=new Map(Object.entries(uiTerms).map(([en,ko])=>[ko,en]));
+ function uiLabel(value,m){
+  const raw=String(value??'');
+  let en=Object.hasOwn(uiTerms,raw)?raw:uiReverse.get(raw);
+  if(!en){
+   for(const [key,ko] of Object.entries(uiTerms)){
+    if(raw===key+' · '+ko){en=key;break}
+   }
+  }
+  if(!en)return null;
+  const ko=uiTerms[en];
+  return m==='en'?en:m==='ko'?ko:en+' · '+ko;
+ }
  function plain(value,m=mode()){
   const source=String(value??'');
+  const direct=uiLabel(source,m);
+  if(direct!==null)return direct;
   // A presentation model may already contain an English-first multiline pair.
   // The HTML renderer must not translate and append its Korean half again.
   if(m==='mixed'&&source.includes('\n')){
@@ -127,5 +143,5 @@
   }
   return out;
  }
- window.SSContentModel=Object.freeze({text,html,model,graph,pair,authored,authoredMarkup,authoredText,mode,translations,version:'20261201-authored-markup-v2'});
+ window.SSContentModel=Object.freeze({text,html,model,graph,pair,authored,authoredMarkup,authoredText,mode,translations,version:'20261201-ui-labels-v3'});
 })(window);
