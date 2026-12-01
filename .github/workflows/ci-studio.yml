@@ -614,6 +614,8 @@ jobs:
           node-version: '22'
       - name: Test the gate against failed, skipped and missing CI jobs
         run: node tests/studio-release-gate-test.mjs
+      - name: Protect essential regression coverage and SHA-bound deployment
+        run: node tests/studio-release-coverage-test.mjs
       - name: Require every relevant CI suite to be successful
         env:
           STUDIO_GATE_NEEDS: ${{ toJSON(needs) }}
