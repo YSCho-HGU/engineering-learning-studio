@@ -16,7 +16,13 @@ function redraw(){
   document.dispatchEvent(new CustomEvent('ss:sidebar-resized',{detail:{collapsed:root.dataset.ssSidebar==='collapsed'}}));
  }));
 }
+function syncHeaderOffset(){
+ const header=document.querySelector('body > header.ss-common-header');
+ const height=header?.getBoundingClientRect().height||0;
+ if(height>24)root.style.setProperty('--ss-layout-header',Math.ceil(height)+'px');
+}
 function sync(){
+ syncHeaderOffset();
  const collapsed=root.dataset.ssSidebar==='collapsed';
  const side=findSidebar();
  if(side){
@@ -99,6 +105,10 @@ root.dataset.ssSidebar=window.matchMedia('(max-width:650px)').matches?'collapsed
 function init(){
  makeRestoreControl();
  setup();
+ syncHeaderOffset();
+ const header=document.querySelector('body > header.ss-common-header');
+ if(header&&typeof ResizeObserver!=='undefined')new ResizeObserver(syncHeaderOffset).observe(header);
+ window.addEventListener('resize',syncHeaderOffset,{passive:true});
  const app=document.getElementById('app');
  if(app)new MutationObserver(setup).observe(app,{childList:true});
 }
