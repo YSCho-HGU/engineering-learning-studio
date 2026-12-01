@@ -17,7 +17,7 @@ function lang(ko,en){return window.SSContentModel.pair(en,ko)}
 // Explicit authored variants are never passed back through the legacy
 // text-node translator. All markup is assembled once from the source language.
 function authored(ko,en,tag,variant){
- var element=tag||"p",display=variant||"block",mode=window.SSContentModel.mode();
+ var element=tag||"p",display=variant||(element==="span"?"inline":"block"),mode=window.SSContentModel.mode();
  function part(value,language){
   return "<"+element+' lang="'+language+'" data-ss-authored="'+language+'">'+value+"</"+element+">";
  }
@@ -288,7 +288,7 @@ function refreshFlow(){
   var heading=overview.querySelector(".ss6-lesson-title"),purpose=overview.querySelector(".ss6-lesson-purpose");
   var koTitle=data.title[0].replace(/^\d{2}\s*[·.\-]\s*/,"");
   heading.innerHTML=authored(koTitle,data.title[1],"span","inline");
-  purpose.innerHTML=authored(data.goal[0],data.goal[1],"span");
+  purpose.innerHTML=authored(data.goal[0],data.goal[1],"span","block");
   heading.dataset.ssAuthored="section";purpose.dataset.ssAuthored="section";
 }
  var instruct=document.getElementById("ss6-compact-instruction");
