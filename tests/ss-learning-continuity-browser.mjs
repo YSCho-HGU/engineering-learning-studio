@@ -6,7 +6,7 @@ import {chromium} from "@playwright/test";
 import {mkdir,writeFile} from "node:fs/promises";
 const base=process.env.SS_TEST_BASE||"http://127.0.0.1:8765";
 const cases=[
- {ch:5,nav:"#tabs [data-lab]",controls:".controlgrid [data-key],#controls input,#controls select",explain:"#derivationPanel,.ss5-stage-explain",plots:".figure canvas,.plot-card svg"},
+ {ch:5,nav:"#tabs [data-lab]",controls:".controlgrid [data-key],#controls input,#controls select",explain:"#insight,#derivationPanel",plots:".charts canvas,.figure canvas,.plot-card svg"},
  {ch:7,nav:"#ss7-lesson-nav button",controls:"#controls [data-param]",explain:".ss7-stage-explain",plots:".ss7-stage-observe canvas,.ss7-stage-observe svg"},
  {ch:8,nav:"#nav [data-exp]",controls:"#controls [data-param]",explain:".ss8-stage-explain",plots:".ss8-stage-observe canvas,.ss8-stage-observe svg"}
 ];
