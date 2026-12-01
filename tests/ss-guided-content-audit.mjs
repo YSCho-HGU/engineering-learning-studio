@@ -41,5 +41,6 @@ for(const ch of [5,6,7]){
 const controller=read('assets/ss-ch567-authored-controller.js');
 assert.match(controller,/katex\.renderToString/,'Render explicitly authored inline equations');
 assert.doesNotMatch(controller,/put\(block,item\.question\)/,'Do not repeat quiz in Change controls');
+assert.doesNotMatch(controller,/put\(slot,item\.question\)/,'Do not repeat quiz in Predict controls');
 assert.match(controller,/put\(\$\('\.question > p'\),item\.question\)/,'Keep single end-of-lab check');
 console.log('PASS: Chapter 1-8 Guided Lab source/content audit');
