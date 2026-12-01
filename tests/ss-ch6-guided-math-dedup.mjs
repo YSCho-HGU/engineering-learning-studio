@@ -13,6 +13,6 @@ assert.match(lesson.answer.en,/\\\(e\^\{j/,'explanation must use typeset-ready m
 assert.match(lesson.answer.ko,/\\\(e\^\{j/,'Korean answer must use typeset-ready math');
 assert.match(lesson.question.en,/\\\(\\Omega/,'question must use inline math');
 assert.ok(!controller.includes('put(block,item.question);'),'no duplicate question inside controls');
-assert.ok(controller.includes('block.remove();'),'remove stale repeated question');
+assert.ok(controller.includes("controls.querySelector('.ss-authored-predict-question')?.remove();"),'remove stale repeated question');
 assert.ok(controller.includes('katex.renderToString'),'render authored inline expressions');
 console.log('PASS: Chapter 6 authored math and question de-duplication');
