@@ -1,0 +1,66 @@
+/* Chapter 1-8 shared student-facing rhythm: formula / action / concept. */
+.ss-learning-equation-label{
+ font-size:12px;font-weight:750;letter-spacing:.025em;
+ color:var(--els-muted,#536776);margin:0 0 8px
+}
+.ss-learning-action-cue{
+ margin:0 0 10px!important;padding:7px 10px!important;
+ border-left:3px solid var(--els-accent,#0d8290);
+ background:var(--els-surface-alt,rgba(127,127,127,.08));
+ border-radius:4px;font-size:13px!important;line-height:1.5!important;
+ color:var(--els-ink,#223944)
+}
+.ss-learning-more{
+ margin:9px 0 0;border:1px solid var(--els-border,#aabac4);
+ border-radius:9px;background:var(--els-surface-alt,transparent);
+ padding:7px 10px;color:var(--els-ink,#223944);min-width:0
+}
+.ss-learning-more > summary{
+ cursor:pointer;font-size:13px;font-weight:650;line-height:1.5;
+ color:var(--els-link,var(--els-ink,#223944));
+ overflow-wrap:anywhere
+}
+.ss-learning-more > :not(summary){margin-top:9px!important;line-height:1.65!important}
+.ss-learning-condensed:not(.ss-learning-expanded){
+ display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+ overflow:hidden;max-height:5.8em
+}
+.ss-learning-expand{
+ border:0;background:transparent;color:var(--els-link,#21748b);
+ font-size:13px;font-weight:650;padding:4px 0 7px;
+ cursor:pointer;text-decoration:underline;text-underline-offset:3px
+}
+.ss-learning-expand:focus-visible,.ss-learning-more summary:focus-visible{
+ outline:2px solid var(--els-accent,#0d8290);outline-offset:3px
+}
+.ss-learning-explainer{
+ max-width:100%;background:var(--els-surface-alt,transparent);
+ border:1px solid var(--els-border,#9eafb8);border-radius:10px;
+ padding:11px 13px;margin:10px 0 0
+}
+html.ss7-standard .ss7-sampling-concepts{
+ grid-column:1/-1;margin-top:0!important;margin-bottom:12px;
+ background:var(--els-surface,var(--bg));padding:15px;
+ border:1px solid var(--els-border,#aabac4);border-radius:12px;
+ min-width:0
+}
+html.ss7-standard .ss7-sampling-concepts .ss-learning-concept-equation{
+ display:block;margin:10px 0;padding:10px 9px;
+ border:1px solid var(--els-border,#aabac4);border-radius:8px;
+ text-align:center;overflow-x:auto;white-space:nowrap;
+ font-family:"Cambria Math",serif;font-size:17px;line-height:1.55;
+ background:var(--els-page,rgba(127,127,127,.07));color:var(--els-ink,#223944)
+}
+html.ss7-standard .ss7-sampling-concepts .ss7-sampling-metrics{
+ margin:10px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+html.ss7-standard .ss7-stage-change .ss-learning-action-cue,
+html.ss8-standard .ss8-stage-change .ss-learning-action-cue{margin-top:10px!important}
+html.ss8-standard .ss8-stage-predict .ss-learning-explainer small{
+ display:block;line-height:1.55;margin-top:5px;overflow-wrap:anywhere
+}
+@media(max-width:780px){
+ .ss-learning-more{padding:8px}
+ html.ss7-standard .ss7-sampling-concepts{padding:12px}
+ html.ss7-standard .ss7-sampling-concepts .ss-learning-concept-equation{font-size:15px}
+}
