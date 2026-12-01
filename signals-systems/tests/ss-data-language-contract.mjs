@@ -25,6 +25,15 @@ for(const mode of ['en','mixed','ko']){
   assert.ok(model.title.indexOf('Harmonically')<model.title.indexOf('조화'));
  }
 }
+// Canonical labels are authored once and must not drift across language toggles.
+for(const selected of ['en','ko','mixed']){
+ const fakeWindow={ELSLanguage:{get:()=>selected}};
+ new Function('window','localStorage',source)(fakeWindow,{getItem:()=>selected});
+ const label=fakeWindow.SSContentModel.text('sample index n');
+ const expect=selected==='en'?'sample index n':selected==='ko'?'표본 인덱스 n':'sample index n · 표본 인덱스 n';
+ assert.equal(label,expect,'Canonical control label language mismatch');
+ assert.equal(fakeWindow.SSContentModel.text(label),expect,'Control label duplication on second localization pass');
+}
 // Rendering the same text through model() and html() must not duplicate
 // English or Korean prose. This used to recur in Mixed mode.
 for(const selected of ['en','mixed','ko']){
