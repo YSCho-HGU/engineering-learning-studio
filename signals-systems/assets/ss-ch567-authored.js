@@ -12,7 +12,7 @@
       },
       "answer": {
         "en": "No. At \\(\\sigma=0\\) and \\(\\omega=0\\), the integral \\(\\int_0^{\\infty}1\\,dt\\) diverges. For \\(u(t)\\), \\(X(s)=1/s\\) has ROC \\(\\operatorname{Re}(s)>0\\).",
-        "ko": "아닙니다. σ=0, ω=0에서 t≥0에 대한 1의 적분은 발산합니다. u(t)의 X(s)=1/s에서 ROC는 Re(s)>0입니다."
+        "ko": "아닙니다. \\(\\sigma=0,\\omega=0\\)에서 \\(\\int_0^{\\infty}1\\,dt\\)는 발산합니다. \\(u(t)\\)의 \\(X(s)=1/s\\)에 대한 ROC는 \\(\\operatorname{Re}(s)>0\\)입니다."
       },
       "derivation": [
         {
@@ -64,7 +64,7 @@
       },
       "question": {
         "en": "Does \\(X(s)=1/(s+1)\\) uniquely determine \\(x(t)\\) without an ROC?",
-        "ko": "ROC가 없어도 X(s)=1/(s+1)만으로 x(t)가 유일하게 결정될까요?"
+        "ko": "ROC가 없어도 \\(X(s)=1/(s+1)\\)만으로 \\(x(t)\\)가 유일하게 결정될까요?"
       },
       "answer": {
         "en": "No. An exterior ROC gives a right-sided exponential; an interior ROC gives a left-sided exponential.",
@@ -180,7 +180,7 @@
       },
       "answer": {
         "en": "A time delay multiplies the transform by \\(e^{-st_0}\\), within the applicable ROC.",
-        "ko": "시간 지연은 해당 ROC에서 변환식에 e^(−st₀)를 곱합니다."
+        "ko": "시간 지연은 해당 ROC에서 변환식에 \\(e^{-st_0}\\)를 곱합니다."
       },
       "derivation": [
         {
@@ -514,11 +514,11 @@
       },
       "question": {
         "en": "Why is \\(X(e^{j0})\\) the sum of samples, rather than automatically their average?",
-        "ko": "X(e^(j0))가 자동으로 평균이 아니라 표본의 합이 되는 이유는 무엇일까요?"
+        "ko": "\\(X(e^{j0})\\)가 자동으로 평균이 아니라 표본의 합이 되는 이유는 무엇일까요?"
       },
       "answer": {
         "en": "At \\(\\Omega=0\\), the exponential factor is 1, so \\(X(e^{j0})=\\sum_n x[n]\\). An average additionally divides by the sample count.",
-        "ko": "Ω=0에서는 지수 인자가 1이므로 X(e^(j0))=Σx[n]입니다. 평균을 구하려면 표본 개수로 한 번 더 나누어야 합니다."
+        "ko": "\\(\\Omega=0\\)에서는 지수 인자가 1이므로 \\(X(e^{j0})=\\sum_n x[n]\\)입니다. 평균을 구하려면 표본 개수로 한 번 더 나누어야 합니다."
       },
       "derivation": [
         {
