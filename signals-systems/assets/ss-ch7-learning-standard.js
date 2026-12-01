@@ -22,7 +22,7 @@ function init(){
  // text above if KaTeX is not available in an offline classroom.
  var equation=concept.querySelector('.ss-learning-concept-equation');
  if(equation&&window.katex?.render){
-  try{window.katex.render(String.raw`T_s=\\frac{1}{f_s},\\qquad x[n]=\\cos(\\Omega n),\\qquad \\Omega=\\frac{2\\pi f}{f_s}`,equation,{displayMode:true,throwOnError:true,strict:'ignore',trust:false})}
+  try{window.katex.render(String.raw`T_s=\frac{1}{f_s},\qquad x[n]=\cos(\Omega n),\qquad \Omega=\frac{2\pi f}{f_s}`,equation,{displayMode:true,throwOnError:true,strict:'ignore',trust:false})}
   catch(e){console.warn('Sampling relation fallback retained',e)}
  }
  // Periodicity demonstration: identical DT samples for Ω and Ω+2πk.
