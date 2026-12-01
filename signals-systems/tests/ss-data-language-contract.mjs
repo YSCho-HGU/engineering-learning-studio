@@ -2,6 +2,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const source=read('assets/ss-content-model.js');
+// Static coverage: every authored English-only label/short title in Ch1–8
+// must have an explicit Korean counterpart. Scientific symbols are preserved.
+const koWindow={ELSLanguage:{get:()=> 'ko'}};
+new Function('window','localStorage',source)(koWindow,{getItem:()=> 'ko'});
+for(let chapter=1;chapter<=8;chapter++){
+ const page=read('chapter'+chapter+'.html');
+ const candidates=[...page.matchAll(/(?:label|short):['"]([^'"\r\n]{2,90})['"]/g)]
+  .map(x=>x[1]).filter(x=>/[a-z]{3}/i.test(x)&&!/[가-힣]/.test(x));
+ const failures=[...new Set(candidates.filter(x=>!/[가-힣]/.test(koWindow.SSContentModel.text(x))))];
+ assert.deepEqual(failures,[],'Untranslated authored control and short labels in chapter '+chapter);
+}
 const example={id:'example',title:'Harmonically Related Sinusoids / 조화 정현파',
  desc:'CT는 모든 실수 시간 t에서 정의되고, DT는 정수 index n에서만 정의됩니다. Stem 사이의 선은 새 sample을 만들지 않습니다.',
  defaults:{frequency:30},controls:[{key:'frequency',label:'Sampling rate / 표본화율'}]};
@@ -24,6 +35,15 @@ for(const mode of ['en','mixed','ko']){
   assert.ok(model.desc.includes('\nCT는'));
   assert.ok(model.title.indexOf('Harmonically')<model.title.indexOf('조화'));
  }
+}
+// Canonical labels are authored once and must not drift across language toggles.
+for(const selected of ['en','ko','mixed']){
+ const fakeWindow={ELSLanguage:{get:()=>selected}};
+ new Function('window','localStorage',source)(fakeWindow,{getItem:()=>selected});
+ const label=fakeWindow.SSContentModel.text('sample index n');
+ const expect=selected==='en'?'sample index n':selected==='ko'?'표본 인덱스 n':'sample index n · 표본 인덱스 n';
+ assert.equal(label,expect,'Canonical control label language mismatch');
+ assert.equal(fakeWindow.SSContentModel.text(label),expect,'Control label duplication on second localization pass');
 }
 // Rendering the same text through model() and html() must not duplicate
 // English or Korean prose. This used to recur in Mixed mode.
