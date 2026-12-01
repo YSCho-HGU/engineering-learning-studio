@@ -2,6 +2,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const source=read('assets/ss-content-model.js');
+// Static coverage: every authored English-only label/short title in Ch1–8
+// must have an explicit Korean counterpart. Scientific symbols are preserved.
+const koWindow={ELSLanguage:{get:()=> 'ko'}};
+new Function('window','localStorage',source)(koWindow,{getItem:()=> 'ko'});
+for(let chapter=1;chapter<=8;chapter++){
+ const page=read('chapter'+chapter+'.html');
+ const candidates=[...page.matchAll(/(?:label|short):['"]([^'"\\n]{2,90})['"]/g)]
+  .map(x=>x[1]).filter(x=>/[a-z]{3}/i.test(x)&&!/[가-힣]/.test(x));
+ const failures=[...new Set(candidates.filter(x=>!/[가-힣]/.test(koWindow.SSContentModel.text(x))))];
+ assert.deepEqual(failures,[],'Untranslated authored control and short labels in chapter '+chapter);
+}
 const example={id:'example',title:'Harmonically Related Sinusoids / 조화 정현파',
  desc:'CT는 모든 실수 시간 t에서 정의되고, DT는 정수 index n에서만 정의됩니다. Stem 사이의 선은 새 sample을 만들지 않습니다.',
  defaults:{frequency:30},controls:[{key:'frequency',label:'Sampling rate / 표본화율'}]};
