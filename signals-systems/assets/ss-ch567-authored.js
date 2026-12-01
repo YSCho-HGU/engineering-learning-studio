@@ -457,12 +457,12 @@
         "ko": "디지털 주파수는 2π 주기성을 가집니다. 두 아날로그 코사인의 표본과 그 표본으로 계산한 유한 길이 DTFT를 비교하세요."
       },
       "question": {
-        "en": "Why do Ω and Ω+2π describe the same discrete-time exponential?",
-        "ko": "Ω와 Ω+2π가 동일한 이산시간 복소지수를 나타내는 이유는 무엇일까요?"
+        "en": "Why do \\(\\Omega\\) and \\(\\Omega+2\\pi\\) describe the same discrete-time exponential?",
+        "ko": "\\(\\Omega\\)와 \\(\\Omega+2\\pi\\)가 동일한 이산시간 복소지수를 나타내는 이유는 무엇일까요?"
       },
       "answer": {
-        "en": "For integer n, e^(j(Ω+2π)n)=e^(jΩn)e^(j2πn)=e^(jΩn).",
-        "ko": "정수 n에 대해 e^(j2πn)=1이므로 두 복소지수는 같습니다."
+        "en": "For integer \\(n\\), \\(e^{j(\\Omega+2\\pi)n}=e^{j\\Omega n}e^{j2\\pi n}=e^{j\\Omega n}\\), since \\(e^{j2\\pi n}=1\\).",
+        "ko": "정수 \\(n\\)에 대해 \\(e^{j2\\pi n}=1\\)이므로 두 복소지수는 같습니다."
       },
       "derivation": [
         {
@@ -481,8 +481,8 @@
             "ko": "디지털 주파수 계산하기"
           },
           "body": {
-            "en": "Use Ω=2πf/fₛ and keep units in rad/sample.",
-            "ko": "Ω=2πf/fₛ를 사용하고 단위를 rad/sample로 표시하세요."
+            "en": "Use \\(\\Omega=2\\pi f/f_s\\) and keep units in rad/sample.",
+            "ko": "\\(\\Omega=2\\pi f/f_s\\)를 사용하고 단위를 rad/sample로 표시하세요."
           }
         },
         {
