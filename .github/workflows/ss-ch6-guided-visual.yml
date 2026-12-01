@@ -15,6 +15,21 @@ on:
       - 'signals-systems/assets/ss-ch6-learning-flow.js'
       - 'tests/ss-ch6-guided-visual.mjs'
       - 'tests/ss-ch6-math-all-sections.mjs'
+      - 'tests/ss-ch6-learning-direction-browser.mjs'
+      - 'tests/ss-chapters-math-audit.mjs'
+      - 'tests/ss-graph-label-math-browser.mjs'
+      - 'tests/ss-guided-content-audit.mjs'
+      - '.github/workflows/ss-ch6-guided-visual.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'signals-systems/chapter6.html'
+      - 'signals-systems/assets/ss-ch6-frequency-foundations.js'
+      - 'signals-systems/assets/ss-ch6-math.js'
+      - 'tests/ss-ch6-learning-direction-browser.mjs'
+      - 'tests/ss-chapters-math-audit.mjs'
+      - 'tests/ss-graph-label-math-browser.mjs'
+      - 'tests/ss-guided-content-audit.mjs'
       - '.github/workflows/ss-ch6-guided-visual.yml'
   workflow_dispatch:
 permissions:
@@ -30,7 +45,7 @@ jobs:
           node-version: '22'
       - name: Install Chromium
         run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 @playwright/test@1.56.1
           npx playwright install --with-deps chromium
       - name: Serve repository
         run: |
@@ -40,20 +55,26 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:8765/index.html -o /dev/null
-      - name: Check focus rings and mobile geometry
-        run: node tests/ss-ch6-guided-visual.mjs
-      - name: Verify Guided Lab 2.0 reuse in 6.3 and 6.5
-        run: node tests/ss-ch6-guided-reuse.mjs
-      - name: Check equations, legends and axes in sections 6.2-6.6
-        run: node tests/ss-ch6-math-all-sections.mjs
+      # Current post-migration Guided Lab uses SSGuidedLabContract and native
+      # Chapter 6 steps, not the retired SS6GuidedLab 2.0 controller.
+      - name: Verify six native Guided Lab sections in desktop and mobile
+        run: node tests/ss-ch6-learning-direction-browser.mjs
+      - name: Check authored questions and shared math contract
+        run: |
+          node tests/ss-ch6-guided-math-dedup.mjs
+          node tests/ss-guided-content-audit.mjs
+      - name: Audit Chapter 1-8 mathematical typography in all languages
+        run: node tests/ss-chapters-math-audit.mjs
+      - name: Verify plot and axis mathematics
+        run: node tests/ss-graph-label-math-browser.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: chapter6-guided-visual
           path: |
-            qa/ch6-guided-visual/
-            qa/ch6-math-audit/
-            qa/ch6-guided-reuse/
+            qa/ch6-learning-direction/
+            qa/chapters-math-audit.json
+            qa/ss-graph-math/
           if-no-files-found: ignore
           retention-days: 14

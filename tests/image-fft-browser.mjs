@@ -87,11 +87,19 @@ try{
    check(kernel.output.maxDifference<1e-9,"Box spatial and FFT2 filtering disagree");
    const boxImage=await page.locator("#image-output-canvas").evaluate(c=>c.toDataURL());
    await page.locator("#image-kernel-choice").selectOption("gaussian");
-   await page.waitForFunction(()=>window.SSImageFFTApp.state.kernel==="gaussian"&&window.SSImageFFTApp.result?.output?.maxDifference<1e-9);
+   await page.waitForFunction(previous=>{
+      const api=window.SSImageFFTApp,canvas=document.querySelector("#image-output-canvas");
+      return api?.state.kernel==="gaussian"&&api.result?.output?.maxDifference<1e-9
+        &&canvas?.toDataURL()!==previous;
+    },boxImage);
    const gaussianImage=await page.locator("#image-output-canvas").evaluate(c=>c.toDataURL());
    check(gaussianImage!==boxImage,"Box and Gaussian kernel results must differ");
    await page.locator("#image-kernel-choice").selectOption("sharpen");
-   await page.waitForFunction(()=>window.SSImageFFTApp.state.kernel==="sharpen"&&window.SSImageFFTApp.result?.output?.maxDifference<1e-9);
+   await page.waitForFunction(previous=>{
+      const api=window.SSImageFFTApp,canvas=document.querySelector("#image-output-canvas");
+      return api?.state.kernel==="sharpen"&&api.result?.output?.maxDifference<1e-9
+        &&canvas?.toDataURL()!==previous;
+    },gaussianImage);
    const sharpImage=await page.locator("#image-output-canvas").evaluate(c=>c.toDataURL());
    check(sharpImage!==gaussianImage,"Sharpening should differ from Gaussian blur");
    await page.locator("#image-input-canvas").scrollIntoViewIfNeeded();
