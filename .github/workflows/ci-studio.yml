@@ -14,8 +14,8 @@ on:
       - 'progress/**'
       - 'textbook-viewer/**'
       - 'tests/**'
-      - '.github/workflows/ci-studio.yml'
-      - '.github/workflows/pages-deploy.yml'
+      - '.github/workflows/**'
+      - '.github/release-baseline.json'
   pull_request:
     branches: [main]
     paths:
@@ -29,8 +29,8 @@ on:
       - 'progress/**'
       - 'textbook-viewer/**'
       - 'tests/**'
-      - '.github/workflows/ci-studio.yml'
-      - '.github/workflows/pages-deploy.yml'
+      - '.github/workflows/**'
+      - '.github/release-baseline.json'
   workflow_dispatch:
 
 permissions:
@@ -624,3 +624,21 @@ jobs:
             tests/screenshots/
           if-no-files-found: ignore
           retention-days: 7
+
+  release-gate:
+    name: Studio release gate
+    needs: [changes, c-static, c-browser, chapters, apps-static, apps-labs, apps-fft, shared-static, shared-browser, admin]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the gate against failed, skipped and missing CI jobs
+        run: node tests/studio-release-gate-test.mjs
+      - name: Require every relevant CI suite to be successful
+        env:
+          STUDIO_GATE_NEEDS: ${{ toJSON(needs) }}
+        run: node tests/studio-release-gate.mjs
