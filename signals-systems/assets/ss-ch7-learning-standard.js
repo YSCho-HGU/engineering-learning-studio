@@ -32,6 +32,24 @@ function init(){
 
 
  function translated(en,ko,long){return window.SSContentModel.pair(en,ko,undefined,!!long)}
+ // Keep authored languages in separate DOM nodes. A newline in textContent is
+ // collapsed by normal CSS whitespace and can merge Korean prose with formulas.
+ function setLocalized(element,en,ko,long){
+  if(!element)return;
+  if(!long){element.textContent=translated(en,ko,false);return}
+  var mode=window.SSContentModel.mode();
+  var entries=mode==='en'?[['en',en]]:mode==='ko'?[['ko',ko]]:[['en',en],['ko',ko]];
+  element.replaceChildren();
+  entries.forEach(function(entry){
+   var line=document.createElement('span');
+   line.lang=entry[0];
+   line.className='ss7-localized-line';
+   line.dataset.ssAuthored=entry[0];
+   line.style.display='block';
+   line.textContent=entry[1];
+   element.appendChild(line);
+  });
+ }
  function updateLanguageCards(){
   var fields=[
    [concept,'strong','From x(t) to x[n]','x(t)에서 x[n]으로'],
@@ -47,7 +65,7 @@ function init(){
    [flow,'li:nth-child(3)','Change k below: Ω and Ω + 2πk give the same sequence at integer n.','아래에서 k를 변경하세요. 정수 n에서 Ω와 Ω + 2πk는 동일한 수열을 만듭니다.'],
    [animate,'.ss7-alias-reset','Reset','초기화']
   ];
-  for(var entry of fields){var element=entry[0].querySelector(entry[1]);if(element)element.textContent=translated(entry[2],entry[3],entry[2].length>90)}
+  for(var entry of fields){var element=entry[0].querySelector(entry[1]);setLocalized(element,entry[2],entry[3],entry[2].length>90)}
   var play=animate.querySelector('.ss7-alias-play');
   if(play)play.textContent=translated(running?'Pause':'Play',running?'일시정지':'재생');
  }
