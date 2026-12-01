@@ -142,6 +142,14 @@ function init(){
   var metrics=concept.querySelector('.ss7-sampling-metrics');
   if(!Number.isFinite(f)||!Number.isFinite(fs)||fs<=0){metrics.textContent=translated('Adjust the frequency and sampling-rate controls.','주파수와 표본화율 조절값을 확인하세요.');return}
   var omega=2*Math.PI*f/fs,cycles=f/fs;
+  // Semantic, renderer-independent values for regression tests and assistive UI.
+  // KaTeX replaces visible text nodes with MathML/HTML, so testing Unicode
+  // glyphs inside textContent is not a reliable assertion of live data.
+  metrics.dataset.samplingF=String(f);
+  metrics.dataset.samplingFs=String(fs);
+  metrics.dataset.samplingTs=String(1/fs);
+  metrics.dataset.samplingCycles=String(cycles);
+  metrics.dataset.samplingOmega=String(omega);
   drawPeriodicity(omega);
   pauseFrame();frame=0;drawCTAliases(f,fs);
   metrics.textContent='f = '+f+' Hz   ·   fₛ = '+fs+' Hz   ·   Tₛ = '+(1000/fs).toFixed(2)+' ms   ·   f/fₛ = '+cycles.toFixed(3)+' cycles/sample   ·   Ω = '+omega.toFixed(3)+' rad/sample';

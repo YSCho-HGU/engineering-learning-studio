@@ -7,6 +7,7 @@ on:
       - 'signals-systems/assets/**'
       - 'signals-systems/tests/ss-guided-*.mjs'
       - 'signals-systems/tests/ss-guided-language-theme-e2e.mjs'
+      - 'signals-systems/tests/ss-ch567-language-e2e.mjs'
       - 'signals-systems/tests/ss-learning-clarity-e2e.mjs'
       - 'signals-systems/tests/ss-detail-i18n-audit.mjs'
       - 'signals-systems/package.json'
@@ -52,6 +53,17 @@ jobs:
           set +e
           npm run qa:guided:i18n-theme
           language_status=$?
+          # Run the same live-language suite against the exact PR checkout
+          # before release; the deployed-site suite remains a separate check.
+          python3 -m http.server 8976 --bind 127.0.0.1 --directory .. > "$RUNNER_TEMP/ch567-http.log" 2>&1 &
+          local_server=$!
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8976/signals-systems/chapter7.html -o /dev/null && break
+            sleep 1
+          done
+          SS_BASE_URL=http://127.0.0.1:8976/signals-systems/ node tests/ss-ch567-language-e2e.mjs
+          ch567_status=$?
+          kill "$local_server" 2>/dev/null || true
           node tests/ss-detail-i18n-audit.mjs
           detail_i18n_status=$?
           node tests/ss-learning-clarity-e2e.mjs
@@ -60,8 +72,8 @@ jobs:
           details_status=$?
           npm run qa:guided:all
           contract_status=$?
-          echo "language=$language_status detail-i18n=$detail_i18n_status clarity=$clarity_status detailed=$details_status contract=$contract_status"
-          if [ "$language_status" -ne 0 ] || [ "$detail_i18n_status" -ne 0 ] || [ "$clarity_status" -ne 0 ] || [ "$details_status" -ne 0 ] || [ "$contract_status" -ne 0 ]; then
+          echo "language=$language_status ch567=$ch567_status detail-i18n=$detail_i18n_status clarity=$clarity_status detailed=$details_status contract=$contract_status"
+          if [ "$language_status" -ne 0 ] || [ "$ch567_status" -ne 0 ] || [ "$detail_i18n_status" -ne 0 ] || [ "$clarity_status" -ne 0 ] || [ "$details_status" -ne 0 ] || [ "$contract_status" -ne 0 ]; then
             exit 1
           fi
       - name: Upload QA evidence
@@ -71,6 +83,7 @@ jobs:
           name: studio-signals-guided-qa
           path: |
             signals-systems/qa-guided-language-theme/
+            signals-systems/qa-ss-ch567-language/
             signals-systems/qa-detail-i18n/
             signals-systems/qa-ss-learning-clarity/
             signals-systems/qa-guided-lab/
