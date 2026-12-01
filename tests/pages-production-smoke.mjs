@@ -123,8 +123,8 @@ try {
           await page.waitForTimeout(350);
           const section=await page.evaluate(()=>{
             const header=document.querySelector("body > header.ss-common-header");
-            const prev=header.querySelector('.ss-nav-section[aria-label="Previous section"]');
-            const next=header.querySelector('.ss-nav-section[aria-label="Next section"]');
+            const prev=header.querySelectorAll('.ss-four-navigation .ss-nav-section')[0];
+            const next=header.querySelectorAll('.ss-four-navigation .ss-nav-section')[1];
             const side=document.querySelector(".ss-layout-sidebar");
             const toc=side?.querySelector("#lesson-nav,#ss7-lesson-nav,#tabs,nav.ss8-lab-nav,nav.tabs,nav.nav,nav#nav");
             const buttons=[...toc?.querySelectorAll("button")||[]].filter(e=>!e.hidden&&!e.disabled);
@@ -143,7 +143,7 @@ try {
               const getButtons=()=>[...toc?.querySelectorAll("button")||[]].filter(e=>!e.hidden&&!e.disabled);
               const active=buttons=>buttons.findIndex(b=>b.matches('.active,.on,.selected,.current,[aria-current="step"],[aria-current="page"],[aria-current="true"]'));
               const before=active(getButtons());
-              document.querySelector('.ss-four-navigation .ss-nav-section[aria-label="Next section"]').click();
+              document.querySelectorAll('.ss-four-navigation .ss-nav-section')[1].click();
               return {before};
             });
             await page.waitForTimeout(200);
