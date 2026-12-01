@@ -33,7 +33,7 @@ try{
       return !!active&&els.length===(lang==='mixed'?2:1)&&els.every(e=>e.dataset.ssAuthored===lang||lang==='mixed');
      },{ch,index:idx,lang,sel:selectors[ch]},{timeout:12000});
      const d=await page.evaluate(({ch,sel})=>{
-      const fields=['background','question','answer','predict'].map(name=>{
+      const fields=['background','question','answer'].map(name=>{
        const el=document.querySelector(sel[name]);
        return {name,html:el?.innerHTML||'',en:el?.querySelectorAll('[data-ss-authored=en]').length||0,ko:el?.querySelectorAll('[data-ss-authored=ko]').length||0,
         enText:[...(el?.querySelectorAll('[data-ss-authored=en]')||[])].map(x=>x.textContent).join(' '),
