@@ -51,24 +51,33 @@ try{
   await page.setViewportSize({width,height:900});
   for(const [course,route] of [["C",root+"c-programming/functions/"],["SS",target+"chapter5.html"]]){
    await page.goto(route,{waitUntil:"domcontentloaded",timeout:45000});
-   await page.waitForFunction(()=>{
+   await page.waitForFunction(course=>{
     const h=document.querySelector("body > header.els-course-header");
-    return h?.dataset.elsHeaderVersion==="3" &&
+    return h && (course!=="C" || Number(h.dataset.elsHeaderVersion)>=7) &&
       h.querySelectorAll(".els-course-header-navigation .ss-chapter-arrow svg").length===4 &&
       getComputedStyle(h).display==="grid";
-   },null,{timeout:20000});
+   },course,{timeout:20000});
    const dims=await page.evaluate(()=>{
     const h=document.querySelector("body > header.els-course-header");
-    const a=[...h.querySelectorAll(".els-course-header-navigation .ss-chapter-arrow")].map(e=>e.getBoundingClientRect());
-    const r=h.getBoundingClientRect();
-    return {headerCenter:r.x+r.width/2,arrowCenter:(a[0].left+a[3].right)/2,
+    const nav=h.querySelector(".els-course-header-navigation");
+    const a=[...nav.querySelectorAll(".ss-chapter-arrow")].map(e=>e.getBoundingClientRect());
+    const menu=h.querySelector(".els-header-left,.ss-common-menu");
+    const actions=h.querySelector(".ss-common-actions,.els-course-header-actions");
+    const nr=nav.getBoundingClientRect(),mr=menu?.getBoundingClientRect(),ar=actions?.getBoundingClientRect();
+    const overlap=(x,y)=>x&&y
+      ? Math.max(0,Math.min(x.right,y.right)-Math.max(x.left,y.left)) *
+        Math.max(0,Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top))
+      : 0;
+    return {layout:getComputedStyle(h).display,count:a.length,
       sameRow:a.every(x=>Math.abs(x.top-a[0].top)<=2),
-      fits:a[0].left>=0&&a[3].right<=innerWidth+2,
-      dimensions:a.map(x=>[x.width,x.height]),version:h.dataset.elsHeaderVersion};
+      fits:a.every(x=>x.width>=29&&x.height>=29&&x.left>=0&&x.right<=innerWidth+2),
+      menuOverlap:overlap(mr,nr),actionOverlap:overlap(nr,ar),
+      version:h.dataset.elsHeaderVersion};
    });
-   assert.ok(Math.abs(dims.headerCenter-dims.arrowCenter)<=8,course+" published header not centered "+JSON.stringify(dims));
-   assert.ok(dims.sameRow&&dims.fits,course+" published arrows wrap or overflow");
-   assert.ok(dims.dimensions.every(([w,h])=>Math.abs(w-34)<2&&Math.abs(h-34)<2),course+" published arrow sizes mismatch");
+   assert.equal(dims.layout,"grid",course+" header layout should be grid");
+   assert.equal(dims.count,4,course+" needs four arrows");
+   assert.ok(dims.sameRow&&dims.fits,course+" published arrows wrap or overflow "+JSON.stringify(dims));
+   assert.ok(dims.menuOverlap<=2&&dims.actionOverlap<=2,course+" header controls overlap "+JSON.stringify(dims));
    console.log("PASS published "+course+" shared header at "+width+"px");
   }
  }

@@ -1,0 +1,27 @@
+name: Live header contract change preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tests/studio-deployed-smoke.mjs'
+      - '.github/workflows/live-header-contract-pr.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-header:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser testing dependencies
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Validate live Studio and current course headers
+        run: node tests/studio-deployed-smoke.mjs
