@@ -640,5 +640,10 @@
     +"html.ss6-compact-workspace .experiment .controls{position:static!important;top:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important}"
     +"@media(max-width:600px){html.ss6-compact-workspace .control-grid{grid-template-columns:1fr!important}html.ss6-compact-workspace .hero-callout .formula{font-size:17px!important}}";
   document.head.appendChild(css);
+  // Language-only switches must update the live explanation without resetting
+  // the active lab's parameters or navigation state.
+  window.ELSLanguage?.subscribe?.(function(){
+    if(document.getElementById("ss6-live-explanation"))explainLive(state.periodic);
+  });
   renderModule();
 })();
