@@ -80,6 +80,21 @@ try{
       }
      }
      assert.ok(d.scroll<=d.viewport+6,'Viewport overflow');
+     if(ch===7&&idx===0){
+      const concept=await page.evaluate(()=>{
+       const host=document.querySelector('.ss7-sampling-concepts');
+       const block=host?.querySelector('p');
+       return {lines:[...(block?.querySelectorAll('.ss7-localized-line')||[])].map(x=>({lang:x.lang,text:x.textContent})),
+        text:block?.textContent||'',metrics:host?.querySelector('.ss7-sampling-metrics')?.textContent||''};
+      });
+      const wanted=lang==='mixed'?['en','ko']:[lang];
+      assert.deepEqual(concept.lines.map(x=>x.lang),wanted,'Chapter 7.1 concept language structure');
+      assert.ok(concept.lines.every(x=>x.text.length>60),'Chapter 7.1 incomplete concept');
+      assert.ok(concept.lines.filter(x=>x.lang==='en').every(x=>!/[가-힣]/.test(x.text)),'English concept contains Korean');
+      assert.ok(concept.lines.filter(x=>x.lang==='ko').every(x=>/[가-힣]/.test(x.text)),'Korean concept missing');
+      assert.equal((concept.text.match(/표본 간격은/g)||[]).length,lang==='en'?0:1,'Korean paragraph duplicated');
+      assert.ok(concept.metrics.includes('fₛ'),'Sampling metrics disappeared');
+     }
      if(ch===7&&idx===1){
       await page.locator('#next').evaluate(el=>el.click());
       await page.waitForFunction(lang=>{
