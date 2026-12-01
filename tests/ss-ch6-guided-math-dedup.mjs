@@ -18,4 +18,8 @@ assert.ok(controller.includes('katex.renderToString'),'render authored inline ex
 const frequency=fs.readFileSync(root+'ss-ch6-frequency-foundations.js','utf8');
 assert.ok(!frequency.includes('"Ω = 2πF rad/sample"'),'Avoid competing inline converters in changing metric caption');
 assert.ok(frequency.includes('Converted from F to rad/sample'),'Preserve a descriptive metric explanation');
+const workflow=fs.readFileSync('.github/workflows/ss-ch6-guided-visual.yml','utf8');
+assert.ok(workflow.includes('node tests/ss-ch6-learning-direction-browser.mjs'),'Current Chapter 6 desktop/mobile coverage');
+assert.ok(workflow.includes('node tests/ss-chapters-math-audit.mjs'),'Retain full math audit');
+assert.ok(!workflow.includes('run: node tests/ss-ch6-guided-visual.mjs'),'Do not invoke legacy Guided Lab 2.0 test');
 console.log('PASS: Chapter 6 authored math and question de-duplication');
