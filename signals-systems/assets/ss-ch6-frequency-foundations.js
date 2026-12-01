@@ -354,7 +354,7 @@
     renderFrequencyMath(s);
     setMetrics([
       [clean(F,4),"f / f_s = "+f+" / "+fs+" cycles/sample"],
-      [clean(Omega,4),"Ω = 2πF rad/sample"],
+      [clean(Omega,4),lang("F를 rad/sample 단위로 환산한 값","Converted from F to rad/sample")],
       [String(N0),"smallest integer period; "+(N0>21?"longer than the 21 displayed samples":"visible within the 21-sample index range")]
     ]);
     var change=s.mode==="frequency"
