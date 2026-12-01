@@ -171,3 +171,13 @@ html[data-ss-sidebar="collapsed"] body > #ss-sidebar-restore:not([hidden]){
    chapters with older variable overrides. Keep box sizing inside grid track. */
 html[data-ss-sidebar="collapsed"] body .ss-layout-root{grid-template-columns:52px minmax(0,1fr)!important}
 html[data-ss-sidebar="collapsed"] body .ss-layout-root>.ss-layout-sidebar{box-sizing:border-box!important;width:52px!important;min-width:0!important;max-width:52px!important}
+
+/* Tablet and phone release guard: prohibit pseudo-elements and equation
+   overlays from increasing document width; formulas retain local scrolling. */
+@media (max-width:800px){
+ html:has(.ss-layout-root),body:has(.ss-layout-root){max-width:100%;overflow-x:clip!important}
+ .ss-layout-root,.ss-layout-main{min-width:0!important;max-width:100%!important}
+ .ss-layout-main :is(.formula,.deriv-math,.katex-display,.ss5-key-equation,.ss7-key-equation,.ss8-key-equation){
+  min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden
+ }
+}
