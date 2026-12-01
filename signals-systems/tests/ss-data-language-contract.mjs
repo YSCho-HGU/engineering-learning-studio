@@ -8,7 +8,7 @@ const koWindow={ELSLanguage:{get:()=> 'ko'}};
 new Function('window','localStorage',source)(koWindow,{getItem:()=> 'ko'});
 for(let chapter=1;chapter<=8;chapter++){
  const page=read('chapter'+chapter+'.html');
- const candidates=[...page.matchAll(/(?:label|short):['"]([^'"\\n]{2,90})['"]/g)]
+ const candidates=[...page.matchAll(/(?:label|short):['"]([^'"\r\n]{2,90})['"]/g)]
   .map(x=>x[1]).filter(x=>/[a-z]{3}/i.test(x)&&!/[가-힣]/.test(x));
  const failures=[...new Set(candidates.filter(x=>!/[가-힣]/.test(koWindow.SSContentModel.text(x))))];
  assert.deepEqual(failures,[],'Untranslated authored control and short labels in chapter '+chapter);
