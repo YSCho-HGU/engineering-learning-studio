@@ -60,6 +60,16 @@ try{
           sliderValues:[...document.querySelectorAll('#controls input[type=range]')].map(x=>x.value)
         }));
         assert.ok(details.controls.length>0&&details.plotCount>0,'Ch7 lab '+lab+' controls or plots missing');
+        if(lab===1){
+          const sampling=await page.evaluate(()=>{
+            const card=document.querySelector('.ss7-sampling-concepts');
+            return {visible:!!card&&getComputedStyle(card).display!=='none',
+              metrics:card?.querySelector('.ss7-sampling-metrics')?.textContent||''};
+          });
+          assert.ok(sampling.visible,'Chapter 7.1 sampling card hidden in '+language+' mode');
+          assert.ok(sampling.metrics.includes('Ω = '),'Chapter 7.1 sampling metrics missing in '+language+' mode');
+        }
+
         assert.ok(details.sliderValues.every(x=>Number.isFinite(Number(x))),'Ch7 lab '+lab+' slider state broken');
         if(language==='ko')assert.ok(details.controls.every(x=>/[가-힣]/.test(x)),'Ch7 lab '+lab+' untranslated control label');
         if(language==='en')assert.ok(details.controls.every(x=>!/[가-힣]/.test(x)),'Ch7 lab '+lab+' Korean label leaked');
