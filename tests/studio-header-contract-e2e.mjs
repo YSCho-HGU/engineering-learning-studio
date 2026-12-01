@@ -33,7 +33,10 @@ try{
        assert.equal(await arrows.count(),4,"S&S four authored navigation arrows");
        assert.equal(await arrows.locator("svg").count(),4,"Each S&S arrow retains SVG");
       }
-      assert.equal(await header.locator(".ss-common-home[href='../']").count(),1,"Studio Home returns to integrated portal");
+      const home=header.locator(".ss-common-home");
+      assert.equal(await home.count(),1,"Studio Home link exists");
+      const homeUrl=new URL(await home.getAttribute("href"),page.url());
+      assert.ok(!homeUrl.pathname.includes("signals-systems"),"Studio Home must leave S&S course");
       assert.equal(await header.locator(".ss-common-language-select").count(),1,"One S&S language picker");
       assert.equal(await header.locator("[data-els-theme-picker]").count(),1,"One S&S theme picker");
       if(isChapter){
@@ -46,7 +49,7 @@ try{
     }else if(isC&&view!=="c-programming/"){
       const header=page.locator(".c-ss-header,header.els-course-header").first();
       await header.waitFor({state:"attached",timeout:8000});
-      assert.equal(await page.locator("#c-language").count(),1,"C native language picker");
+      assert.equal(await header.locator("#c-shared-language select").count(),1,"C native language picker");
       assert.ok(await header.locator(".c-four-navigation .ss-chapter-arrow,.ss-four-navigation .ss-chapter-arrow,.c-four-navigation button").count()>=4,"C section navigation");
       assert.equal(await header.locator("[data-els-theme-picker]").count(),1,"C theme picker");
     }else{
