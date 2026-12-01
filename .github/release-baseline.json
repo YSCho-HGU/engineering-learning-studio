@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "title": "Engineering Learning Studio verified production baseline",
+  "verifiedAt": "2026-12-01",
+  "releaseCommit": "da951ec363b5c8fda8fb7fe6f15a146e632511d4",
+  "productionUrl": "https://yscho-hgu.github.io/engineering-learning-studio/",
+  "evidence": {
+    "studioCI": "https://github.com/YSCho-HGU/engineering-learning-studio/actions/runs/46568354291",
+    "pagesProduction": "https://github.com/YSCho-HGU/engineering-learning-studio/actions/runs/46568861843",
+    "postdeployQA": "https://github.com/YSCho-HGU/engineering-learning-studio/actions/runs/46568912345"
+  },
+  "acceptance": {
+    "ciJobsPassed": 10,
+    "productionSmokePassed": 54,
+    "productionSmokeFailed": 0,
+    "criticalAreas": [
+      "Studio home, routing and common header",
+      "C Programming",
+      "Signals & Systems Chapters 1-8",
+      "Guided Lab and math",
+      "Applications and FFT",
+      "English/Korean/Mixed display and themes",
+      "Responsive desktop/mobile",
+      "Production Pages exact release SHA"
+    ]
+  },
+  "policy": "Protect this reference baseline. A later verified release supersedes it only after CI release gate, Pages production and postdeployment QA pass. Branch protection must require Studio release gate to block merges."
+}

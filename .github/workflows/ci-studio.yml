@@ -1,36 +1,11 @@
 name: Studio CI - scoped quality gates
 
 on:
+  # Always run the full QA matrix: no path filter or scoped skip can hide a regression.
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'assets/**'
-      - 'shared/**'
-      - 'c-programming/**'
-      - 'signals-systems/**'
-      - 'admin/**'
-      - 'github-owner-worker/**'
-      - 'progress/**'
-      - 'textbook-viewer/**'
-      - 'tests/**'
-      - '.github/workflows/ci-studio.yml'
-      - '.github/workflows/pages-deploy.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'assets/**'
-      - 'shared/**'
-      - 'c-programming/**'
-      - 'signals-systems/**'
-      - 'admin/**'
-      - 'github-owner-worker/**'
-      - 'progress/**'
-      - 'textbook-viewer/**'
-      - 'tests/**'
-      - '.github/workflows/ci-studio.yml'
-      - '.github/workflows/pages-deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -60,7 +35,8 @@ jobs:
           script: |
             const owner = context.repo.owner, repo = context.repo.repo;
             let paths = [];
-            let full = context.eventName === 'workflow_dispatch';
+            // Release baseline policy: every PR and main change runs every course suite.
+            let full = true;
             if (context.eventName === 'pull_request') {
               const list = await github.paginate(github.rest.pulls.listFiles, {
                 owner, repo, pull_number: context.payload.pull_request.number, per_page: 100
@@ -624,3 +600,23 @@ jobs:
             tests/screenshots/
           if-no-files-found: ignore
           retention-days: 7
+
+  release-gate:
+    name: Studio release gate
+    needs: [changes, c-static, c-browser, chapters, apps-static, apps-labs, apps-fft, shared-static, shared-browser, admin]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the gate against failed, skipped and missing CI jobs
+        run: node tests/studio-release-gate-test.mjs
+      - name: Protect essential regression coverage and SHA-bound deployment
+        run: node tests/studio-release-coverage-test.mjs
+      - name: Require every relevant CI suite to be successful
+        env:
+          STUDIO_GATE_NEEDS: ${{ toJSON(needs) }}
+        run: node tests/studio-release-gate.mjs
