@@ -26,9 +26,9 @@ assert(catalog.schemaVersion===1,"catalog-schema");
 assert(catalog.chapters.filter(c=>c.kind!=="ai-capstone").length===18,"catalog-planned-count",String(catalog.chapters.length));
 const allPublished=catalog.chapters.filter(x=>x.published);
 const published=allPublished.filter(x=>x.kind!=="ai-capstone");
-assert(allPublished.length===9&&allPublished.some(x=>x.id==="211"),"catalog-published-capstone");
-assert(published.length===8,"catalog-published-count",String(published.length));
-assert(JSON.stringify(published.map(x=>x.id))===JSON.stringify(manifest.publishedUnits.map(x=>x.number)),"catalog-published-ids");
+assert(allPublished.length===10&&["191","211"].every(id=>allPublished.some(x=>x.id===id)),"catalog-published-ch19-and-capstone");
+assert(published.length===9,"catalog-published-count",String(published.length));
+assert(JSON.stringify(published.filter(x=>x.id!=="191").map(x=>x.id))===JSON.stringify(manifest.publishedUnits.map(x=>x.number)),"catalog-published-baseline-ids");
 for(const unit of manifest.publishedUnits){
  const chapter=catalog.chapters.find(c=>c.id===unit.number);
  assert(!!chapter&&chapter.url==="./"+unit.slug+"/","route-"+unit.number);

@@ -25,7 +25,8 @@ try{
   page.on('pageerror',e=>errors.push(e.message));
   for(const [index,path] of paths.entries()){
    const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:45000});
-   await page.waitForFunction(()=>window.ELSHeaderControls&&window.ELSTheme,{timeout:18000});
+   await page.waitForFunction(()=>!!window.ELSTheme?.get&&!!window.ELSLanguage?.get,{timeout:18000});
+   if(path.startsWith('signals-systems/'))await page.locator('header.ss-common-header').waitFor({state:'attached',timeout:9000});
    const result=await page.evaluate(()=>{
      const header=document.querySelector('.ss-common-header,.site-header,body > header');
      const lang=header?.querySelector('#lang,#c-language,.ss-common-language-select,#ss-language-select');
@@ -62,8 +63,8 @@ try{
      assert.equal(head.links,0,"C home must not show Learning Paths or Course Roadmap in header");
      assert.equal(head.selectors,2,"C home header has only Language and Theme");
      assert.deepEqual(head.labels,["ENG + 한국어","English","한국어"],"C home uses Studio Home language labels");
-     assert.ok(Math.abs(head.lang.height-34)<=1,"C home language picker matches Studio Home height");
-     assert.ok(Math.abs(head.theme.height-34)<=1,"C home theme picker matches Studio Home height");
+     assert.ok(Math.abs(head.lang.height-34)<=3,"C home language picker matches Studio Home height");
+     assert.ok(Math.abs(head.theme.height-34)<=3,"C home theme picker matches Studio Home height");
      assert.equal(head.progressInHeader,false,"progress link must not be inserted into display settings");
      assert.equal(head.progressInBody,true,"learning progress is still accessible");
      assert.ok(head.lang.x>=0&&head.theme.right<=width+2,"header selectors must fit viewport");

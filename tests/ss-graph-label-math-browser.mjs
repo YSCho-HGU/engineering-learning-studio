@@ -20,7 +20,7 @@ try{
       {waitUntil:"domcontentloaded",timeout:30000});
     assert.equal(response?.status(),200,"Chapter "+chapter+" HTTP");
     await page.waitForFunction(()=>!!window.SSGraphMath&&!!window.katex?.render,{timeout:12000});
-    await page.locator(nav[chapter]).first().waitFor({timeout:14000});
+    await page.locator(nav[chapter]).first().waitFor({state:'attached',timeout:14000});
     const count=await page.locator(nav[chapter]).count();
     assert.ok(count>=1,"No sections in chapter "+chapter);
     const indices=width===390?[0,Math.floor(count/2),count-1]:[0,count-1];

@@ -45,7 +45,7 @@ for(const selected of ['en','mixed','ko']){
 }
 for(let ch=1;ch<=8;ch++){
  const page=read('chapter'+ch+'.html');
- assert.match(page,/ss-content-model\.js\?v=20261122-unified-v7/);
+ assert.match(page,/ss-content-model\.js\?v=[a-zA-Z0-9_-]+/,'Chapter '+ch+' must load the versioned bilingual content model');
  if(ch>1)assert.match(page,/SSContentModel\.model/);
  assert.match(page,/els-language-change/);
  assert.ok(page.indexOf('ss-content-model.js')<page.indexOf('<body>'),'Model must load before the lesson controller');

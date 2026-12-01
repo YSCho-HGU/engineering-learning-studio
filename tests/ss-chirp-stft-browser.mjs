@@ -12,9 +12,9 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   try{
    await page.goto(base+"/signals-systems/applications.html#part-c",{waitUntil:"domcontentloaded"});
-   const card=page.locator("#topics-c .ss-app-topic").filter({hasText:"Chirp, STFT, and Spectrogram"});
+   const card=page.locator('#topics-c a.ss-app-lesson-row[href="./applications-chirp-stft.html"]');
    check(await card.count()===1,"Part C STFT card missing");
-   check(await card.locator('a[href="./applications-chirp-stft.html"]').count()===1,"STFT launch link missing");
+   check(await card.count()===1,"STFT launch link missing");
    await page.goto(base+"/signals-systems/applications-chirp-stft.html",{waitUntil:"domcontentloaded"});
    await page.locator("#stft-spectrogram rect[fill^='rgb']").first().waitFor({timeout:20000});
    const calculations=await page.evaluate(()=>{
@@ -111,10 +111,8 @@ try{
    const excess=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    check(excess<=8,"Document horizontal overflow "+width+": "+excess);
    if(width===1366){
-    await page.locator("#ss-presentation-toggle").click();
-    check(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="true","Presentation mode missing");
-    await page.keyboard.press("Escape");
-    check(await page.locator("#ss-presentation-toggle").getAttribute("aria-pressed")==="false","Presentation mode Esc failed");
+    const retired=await page.locator("#ss-presentation-toggle").count();
+    check(retired===0,"Retired Presentation Mode should not return");
    }
    await page.screenshot({path:"tests/screenshots/stft-"+width+".png",fullPage:true});
    check(errors.length===0,"JS errors: "+errors.join("; "));

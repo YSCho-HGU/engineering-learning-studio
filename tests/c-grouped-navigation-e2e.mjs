@@ -7,7 +7,7 @@ import {chromium} from "playwright";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {spawn} from "node:child_process";
 const catalog=JSON.parse(readFileSync("c-programming/course-catalog.json","utf8"));
-const entries=catalog.chapters.filter(x=>x.published&&x.kind!=="ai-capstone"); // 211 has separate TOC and browser tests.
+const entries=catalog.chapters.filter(x=>x.published&&x.kind!=="ai-capstone"&&x.id!=="191"); // 191 and 211 have dedicated lesson navigation browser suites.
 const root=process.env.C_NAV_BASE||"http://127.0.0.1:8791/";
 const out="qa-output/c-navigation";
 mkdirSync(out,{recursive:true});
@@ -73,27 +73,35 @@ try{
     await last.evaluate(b=>{const group=b.closest("details");if(group)group.open=true});
     await last.click();
     assert(await last.getAttribute("aria-current")==="step","last lesson not activated");
-    const headerArrows=page.locator(".c-four-navigation > *");
+    const headerArrows=page.locator(".ss-four-navigation > *");
     assert(await headerArrows.count()===4,"four chapter/section arrows missing");
-    const prev=page.locator('.c-four-navigation button[aria-label="Previous section"]');
-    const next=page.locator('.c-four-navigation button[aria-label="Next section"]');
-    assert(await next.isDisabled(),"next arrow not disabled at last lesson");
+    const prev=page.locator('.ss-four-navigation button[aria-label="Previous section"]');
+    const next=page.locator('.ss-four-navigation button[aria-label="Next section"]');
+    const hasFollowingSection=await page.evaluate(isFile=>{
+      const selector=isFile?"#lesson-nav button[data-nav]":"#lesson-nav button[data-lesson], #lesson-nav a[href^='#lab-']";
+      const steps=[...document.querySelectorAll(selector)];
+      const active=steps.findIndex(node=>isFile?node.classList.contains("current"):node.getAttribute("aria-current")==="step");
+      return active>=0&&active<steps.length-1;
+    },isFile);
+    await page.waitForFunction(expected=>document.querySelector('button[aria-label="Next section"]')?.disabled===!expected,hasFollowingSection,{timeout:5000});
+    assert((await next.isDisabled())!==hasFollowingSection,"next arrow must match remaining guided lessons");
     await prev.click();
     assert(!(await prev.isDisabled())||total<=2,"previous arrow did not move lesson");
     await lessonButtons.first().evaluate(b=>{const group=b.closest("details");if(group)group.open=true});
-    await lessonButtons.first().click();
+    await lessonButtons.first().evaluate(el=>el.click()); // mobile File I/O sidebar can be collapsed after last lesson; native handler still navigates
+    await page.waitForFunction(()=>document.querySelector('button[aria-label="Previous section"]')?.disabled===true,{timeout:5000});
     assert(await prev.isDisabled(),"previous arrow not disabled at first lesson");
     const activeBefore=await lessonButtons.first().getAttribute("aria-current");
     assert(activeBefore==="step","first lesson not selected");
     await next.click();
     assert(await lessonButtons.nth(1).getAttribute("aria-current")==="step","next arrow failed to move to step 2");
-    assert(await page.locator("#c-language").count()===1,"language selector missing");
-    await page.locator("#c-language").selectOption("en");
+    assert(await page.locator("#c-course-language").count()===1,"language selector missing");
+    await page.locator("#c-course-language").selectOption("en");
     await page.waitForTimeout(100);
-    assert(await page.locator("#c-language").inputValue()==="en","English selection failed");
-    await page.locator("#c-language").selectOption("mixed");
+    assert(await page.locator("#c-course-language").inputValue()==="en","English selection failed");
+    await page.locator("#c-course-language").selectOption("mixed");
     await page.waitForTimeout(100);
-    assert(await page.locator("#c-language").inputValue()==="mixed","mixed language selection failed");
+    assert(await page.locator("#c-course-language").inputValue()==="mixed","mixed language selection failed");
     const theme=page.locator('[data-els-theme-picker]').last();
     assert(await theme.count()===1,"theme selector missing");
     assert(await theme.locator("option").count()===5,"five theme options missing");

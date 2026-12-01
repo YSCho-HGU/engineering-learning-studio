@@ -19,8 +19,9 @@ for(let chapter=1;chapter<=8;chapter++){
  try{
   const response=await page.goto(base+"/signals-systems/chapter"+chapter+".html",{waitUntil:"domcontentloaded",timeout:30000});
   if(!response?.ok())throw Error("HTTP "+response?.status());
+  await page.addScriptTag({url:'/signals-systems/assets/ss-chapters-math-audit.js'});
   await page.waitForFunction(()=>!!window.SSChaptersMathAudit,{timeout:18000});
-  await page.locator(navSelector[chapter]).first().waitFor({timeout:12000});
+  await page.locator(navSelector[chapter]).first().waitFor({state:'attached',timeout:12000});
   await page.waitForTimeout(450);
   const count=await page.locator(navSelector[chapter]).count();
   if(!count||count>35)throw Error("Invalid section count "+count);

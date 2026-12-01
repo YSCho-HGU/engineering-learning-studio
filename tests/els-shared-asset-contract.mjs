@@ -20,7 +20,9 @@ for(const script of ['assets/els-theme-v2.js','assets/els-header-controls.js','a
 }
 for(const page of ['index.html','c-programming/index.html','signals-systems/index.html',...Array.from({length:8},(_,i)=>'signals-systems/chapter'+(i+1)+'.html')]){
  const content=read(page);
- assert.ok(content.includes('els-header-controls.js'),page+' shared header missing');
+ if(/^signals-systems\/(?:index|chapter[1-8])\.html$/.test(page)){
+  assert.ok(content.includes('ss-common-header.js')&&content.includes('els-course-header.css'),page+' restored S&S header missing');
+ }else assert.ok(content.includes('els-header-controls.js'),page+' shared header missing');
  if(page.startsWith('signals-systems/')){
   for(const asset of ['els-theme-v2.js','els-language.js','els-theme-v2.css','design-system.css']){
    const re=new RegExp('(?:src|href)=[\\x22\\x27]\\.\\.\\/assets\\/'+asset.replace(/\\./g,'\\.') );

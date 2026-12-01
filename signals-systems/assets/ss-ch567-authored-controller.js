@@ -13,7 +13,7 @@ const author=(entry,tag='p')=>M.authored(entry.en,entry.ko,M.mode(),tag);
 const put=(el,entry)=>{if(el&&entry)el.innerHTML=author(entry,['P','SPAN','SMALL'].includes(el.tagName)?'span':'p')};
 const localized=(en,ko)=>M.mode()==='en'?en:M.mode()==='ko'?ko:en+' / '+ko;
 const observations7=[
- ['Notice how sample spacing changes on the fixed time axis. The digital sequence depends on f/fₛ, not just f.','시간축을 고정한 상태에서 표본 간격이 어떻게 달라지는지 관찰하세요. 디지털 수열은 f만이 아니라 f/fₛ에 의해 결정됩니다.'],
+ ['Notice how sample spacing changes on the fixed time axis. The digital sequence depends on the tone-to-sampling-rate ratio, not on tone frequency alone.','시간축을 고정한 상태에서 표본 간격이 어떻게 달라지는지 관찰하세요. 디지털 수열은 입력 주파수만이 아니라 입력 주파수와 표본화율의 비율에 의해 결정됩니다.'],
  ['When sampling rate decreases, neighboring spectral copies move closer. Check for overlap.','샘플링률이 감소하면 인접한 복제 스펙트럼이 가까워집니다. 서로 겹치는지 확인하세요.'],
  ['Compare the two continuous-time curves at the sample dots. Different curves may pass through the same samples.','두 연속시간 곡선을 표본 위치에서 비교하세요. 서로 다른 곡선이 동일한 표본을 지날 수 있습니다.'],
  ['Compare the sinc interpolation with the original curve, including the approximation error near the record ends.','sinc 보간 결과를 원래 곡선과 비교하고, 관측 구간 끝부분의 근사 오차도 확인하세요.'],

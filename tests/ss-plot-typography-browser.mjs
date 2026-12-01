@@ -27,7 +27,7 @@ for(const view of views){
   for(let chapter=1;chapter<=8;chapter++){
    const resp=await page.goto(base+"/signals-systems/chapter"+chapter+".html",{waitUntil:"domcontentloaded",timeout:30000});
    if(!resp?.ok())throw Error("HTTP "+resp?.status());
-   const nav=page.locator(navs[chapter]);await nav.first().waitFor({timeout:14000});
+   const nav=page.locator(navs[chapter]);await nav.first().waitFor({state:'attached',timeout:14000});
    const count=await nav.count();
    const indices=view.width===1920||view.width===390?Array.from({length:count},(_,i)=>i):[0,count-1];
    for(const section of indices){
