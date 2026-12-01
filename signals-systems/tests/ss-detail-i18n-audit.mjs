@@ -13,7 +13,7 @@ if(server)await new Promise(resolve=>setTimeout(resolve,1000));
 const browser=await chromium.launch({headless:true});
 const out='qa-detail-i18n';mkdirSync(out,{recursive:true});
 const result={chapters:8,modes:['en','ko','mixed'],pages:[],untranslated:[],errors:[]};
-const selectLabels='.control label,.controls label,#controls label,.ss-found-controls label,.ss7-stage-head,.ss8-stage-head,.ss-found-stage,.plot-title,.legend,.axis-key,.ss7-stage-observe .hint';
+const selectLabels='.control label,.controls label,#controls label,.ss-found-controls label,.ss7-stage-head,.ss8-stage-head,.ss-found-stage,.plot-title,.figure h3,.figure > p,.legend,.axis-key,.axis-note,.metric .k,.plot-card svg text,.ss7-stage-observe .hint';
 try{
  for(let ch=1;ch<=8;ch++){
   const page=await browser.newPage({viewport:{width:1100,height:800}});
@@ -41,7 +41,7 @@ try{
      const data=await page.evaluate(selector=>{
       const roots=[...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length>0);
       return {
-       labels:roots.map(e=>({type:e.matches('label')?'control':e.className?.toString().includes('plot')?'plot':'card',text:(e.textContent||'').trim().slice(0,220)})).filter(e=>e.text),
+       labels:roots.map(e=>({type:e.matches('label')?'control':e.className?.toString().includes('plot')?'plot':'card',text:(e.textContent||'').trim().slice(0,220)})).filter(e=>e.text&&/[A-Za-z가-힣]/.test(e.text)),
        sliders:[...document.querySelectorAll('#controls input[type=range]')].map(e=>e.value),
        graphs:document.querySelectorAll('svg,canvas').length,
        overflow:document.documentElement.scrollWidth>window.innerWidth+6
