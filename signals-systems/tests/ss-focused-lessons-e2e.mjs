@@ -23,8 +23,8 @@ async function selectLesson(page,ch,i){
  await page.waitForFunction(({ch,i})=>{
   const pane=document.querySelector('.ss-learning-focus');
   const expected=window.SSFocusedLessons?.get(ch,i);
-  return !!expected&&pane?.querySelectorAll('.ss-learning-focus-step').length===2 &&
-   pane.textContent.includes(expected[0]||'') || !!expected&&pane?.textContent.includes(expected[1]||'');
+  return !!expected&&!!pane&&pane.querySelectorAll('.ss-learning-focus-step').length===2&&
+   (pane.textContent.includes(expected[0])||pane.textContent.includes(expected[1]));
  },{ch,i},{timeout:9500});
 }
 try{
@@ -32,15 +32,18 @@ try{
   for(let ch=1;ch<=8;ch++){
    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
    page.on('pageerror',e=>errors.push({ch,width,error:'Browser: '+e.message}));
+   let currentLesson=0,currentMode='ko';
    try{
     await page.addInitScript(()=>{localStorage.setItem('els-language','ko');localStorage.setItem('ss-sidebar-collapsed-v1','1')});
     const response=await page.goto(base+'chapter'+ch+'.html',{waitUntil:'domcontentloaded',timeout:35000});
     assert.equal(response.status(),200,'Chapter page not served');
     await page.waitForFunction(()=>!!window.ELSLanguage?.get&&!!window.SSFocusedLessons,{timeout:12000});
     for(let i=0;i<counts[ch-1];i++){
+     currentLesson=i+1;
      // Exercise all lesson navigation with Korean first; then language mode switches.
      await selectLesson(page,ch,i);
      for(const language of ['ko','en','mixed']){
+      currentMode=language;
       await page.evaluate(mode=>window.ELSLanguage.set(mode),language);
       const want=await page.evaluate(({ch,i,language})=>{
        const d=window.SSFocusedLessons.get(ch,i);
@@ -63,7 +66,16 @@ try{
       results.push({ch,lesson:i+1,width,language});
      }
     }
-   }catch(e){errors.push({ch,width,error:e.message});try{await page.screenshot({path:'qa-ss-focused-lessons/ch'+ch+'-'+width+'.png',fullPage:true})}catch{}}
+   }catch(e){
+    const snapshot=await page.evaluate(()=>({
+     language:window.ELSLanguage?.get?.(),
+     active:[...document.querySelectorAll('[data-exp].active,[data-nav].active,[data-lab].on')].slice(0,2).map(x=>x.outerHTML.slice(0,130)),
+     focus:document.querySelector('.ss-learning-focus')?.textContent?.slice(0,450)||null,
+     mapCount:window.SSFocusedLessons?.counts||null
+    })).catch(()=>null);
+    errors.push({ch,width,lesson:currentLesson,mode:currentMode,error:e.message,snapshot});
+    try{await page.screenshot({path:'qa-ss-focused-lessons/ch'+ch+'-'+width+'.png',fullPage:true})}catch{}
+   }
    finally{await page.close()}
   }
  }
