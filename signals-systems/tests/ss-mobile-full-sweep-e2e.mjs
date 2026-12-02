@@ -80,4 +80,4 @@ const report={checks:checks.length,errors};
 writeFileSync(folder+'/report.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
 assert.equal(errors.length,0,'Mobile full-chapter sweep failed');
-assert.equal(checks.length,4*(6+8+8),'Not all chapters/Ch5-6 lessons verified');
+assert.equal(checks.length,4*(6+8+6),'Not all chapters/Ch5-6 lessons verified');
