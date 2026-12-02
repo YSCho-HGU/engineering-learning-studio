@@ -23,8 +23,9 @@ async function selectLesson(page,ch,i){
  await page.waitForFunction(({ch,i})=>{
   const pane=document.querySelector('.ss-learning-focus');
   const expected=window.SSFocusedLessons?.get(ch,i);
+  const authored=[...(pane?.querySelectorAll('[data-focus-source]')||[])].map(x=>x.dataset.focusSource);
   return !!expected&&!!pane&&pane.querySelectorAll('.ss-learning-focus-step').length===2&&
-   (pane.textContent.includes(expected[0])||pane.textContent.includes(expected[1]));
+   (authored.includes(expected[0])||authored.includes(expected[1]));
  },{ch,i},{timeout:9500});
 }
 try{
@@ -51,7 +52,9 @@ try{
       },{ch,i,language});
       await page.waitForFunction(expected=>{
        const e=document.querySelector('.ss-learning-focus');
-       return !!e&&expected.every(t=>e.textContent.includes(t));
+       const spans=[...(e?.querySelectorAll('[data-focus-source]')||[])];
+       // Verify authored text by its source; KaTeX may replace formula glyphs.
+       return !!e&&expected.every(t=>spans.some(span=>span.dataset.focusSource===t));
       },want,{timeout:6500});
       const info=await page.evaluate(()=>({
        text:document.querySelector('.ss-learning-focus')?.textContent||'',
@@ -61,6 +64,7 @@ try{
        viewport:innerWidth,scroll:document.documentElement.scrollWidth
       }));
       assert.equal(info.rows,2,'Missing focused steps');
+      assert.ok(info.text.length>32,'Rendered instructional text missing');
       assert.ok(info.math>0,'Existing equation region lost');
       assert.ok(info.scroll<=info.viewport+8,'Horizontal overflow');
       results.push({ch,lesson:i+1,width,language});
