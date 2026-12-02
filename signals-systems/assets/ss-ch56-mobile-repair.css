@@ -1,0 +1,80 @@
+/* Fix the legacy mobile breakpoints in Ch5 (.shell{display:block})
+ * and Ch6 (.app{display:block}) without touching chapter calculations.
+ * Loaded last, after the canonical sidebar and theme styles. */
+@media (max-width:800px){
+ html:has(.ss-layout-root) .ss-layout-root.ss5-native,
+ html:has(.ss-layout-root) .ss-layout-root.ss6-native{min-width:0}
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root){
+   display:grid!important;
+   grid-template-columns:52px minmax(0,1fr)!important;
+   min-width:0!important;max-width:100%!important;width:100%!important;
+   overflow:visible!important;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) > .ss-layout-main{
+   grid-column:2!important;grid-row:1!important;min-width:0!important;
+   width:100%!important;max-width:100%!important;margin:0!important;
+   padding:14px 10px 34px!important;overflow:visible!important
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) > .ss-layout-sidebar{
+   grid-column:1!important;grid-row:1!important;min-width:0!important;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.heading,.top,.topline,.hero-callout,.formula,.lab,.experiment,.panel,.controls,.outputs,.body-col,.plots,.charts,.figure,.compare-wrap,.compare-grid,.compare-card,.metrics,.metric,.reading-grid,.derivation-panel,.reading-panel,.fft-guide){
+   min-width:0!important;max-width:100%;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.lab,.experiment){
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.plots,.charts,.charts.three,.compare-grid,.reading-grid){
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+   gap:11px!important;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.figure.wide,.compare-card:last-child){
+   grid-column:auto!important;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.panel,.controls){
+   position:static!important;top:auto!important;min-width:0!important;
+   width:100%!important;padding:12px!important;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.controlgrid,.control-grid){
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.figure,.compare-wrap,.derivation-panel,.reading-panel){
+   padding:12px!important
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.formula,.math,.deriv-math,.mathline,.ss5-key-equation,.hero-callout .formula,.katex-display){
+   min-width:0!important;max-width:100%!important;overflow-x:auto!important;
+   overflow-y:hidden;box-sizing:border-box;overscroll-behavior-x:contain
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.figure canvas,.compare-card canvas){
+   display:block;width:100%!important;max-width:100%!important;height:235px;
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.heading h2,.figure h3,.ctrl label,.metric .k,.metric .v,.legend,.hint,.smallnote){
+   overflow-wrap:anywhere;word-break:normal
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.top,.topline){
+   flex-wrap:wrap!important;gap:6px 9px!important
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.guide-actions,.btnline,.btnrow,.preset-row){
+   flex-wrap:wrap!important;min-width:0
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.guide-actions button,.btnline button,.btnrow button){
+   min-width:0;flex:1 1 112px
+ }
+}
+@media(max-width:480px){
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) .ss-layout-main{
+   padding:11px 8px 28px!important
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.metrics,.reading-grid){
+   grid-template-columns:minmax(0,1fr)!important
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.heading h2){
+   font-size:clamp(21px,6vw,27px)!important;line-height:1.25
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) .figure canvas{
+   height:215px!important
+ }
+ html:has(.ss-layout-root) :is(.shell.ss-layout-root,.app.ss-layout-root) :is(.metric,.learning,.question,.insight,.quiz){
+   padding:11px!important
+ }
+}
