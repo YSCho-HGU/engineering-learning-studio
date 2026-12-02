@@ -172,6 +172,10 @@ function start(){
    if(records.some(r=>r.type==="childList"&&r.target===root))schedule();
   }).observe(root,{childList:true});
  }
+ document.addEventListener("click",event=>{
+  if(event.target.closest?.("[data-exp],[data-nav],[data-lab]"))schedule();
+ });
+ window.ELSLanguage?.subscribe?.(schedule);
  document.addEventListener("els-language-change",schedule);
  document.addEventListener("ss-ch7-experiment-change",schedule);
  document.addEventListener("ss-ch8-experiment-change",schedule);
