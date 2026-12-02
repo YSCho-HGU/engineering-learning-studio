@@ -71,6 +71,7 @@ try{
      await activate(page,ch,i);
      await page.waitForTimeout(160);
      checks.push(await audit(page,ch,width,lesson));
+     if(width===390&&(ch===5||ch===6))await page.screenshot({path:folder+'/ch'+ch+'-lesson'+lesson+'-390.png',fullPage:true});
     }
    }catch(e){
     errors.push({ch,width,lesson,error:String(e.message)});
