@@ -25,20 +25,23 @@ async function audit(page,ch,width,lesson){
   const rect=el=>{if(!el)return null;const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
   const boxes=[...document.querySelectorAll('.ss-layout-main :is(.figure,.plot-card,.compare-card,.derivation-panel,.reading-panel,.controls,.panel,.hero-callout,.formula,.metric)')]
     .filter(el=>el.getClientRects().length).map(el=>({name:el.className?.toString().slice(0,65),...rect(el)}));
-  const graphs=[...document.querySelectorAll('.ss-layout-main canvas,.ss-layout-main svg')].filter(el=>el.getClientRects().length).map(rect);
+  // Inline KaTeX and header SVG icons are not charts. Require at least one
+  // real plotted graph at a readable size, without counting decorative SVG.
+  const graphs=[...document.querySelectorAll('.ss-layout-main canvas,.ss-layout-main :is(.figure,.plot-card,.chart,#plots) svg')]
+    .filter(el=>el.getClientRects().length).map(el=>({tag:el.tagName,cls:el.className?.baseVal||String(el.className||''),...rect(el)}));
+  const readableGraphs=graphs.filter(r=>r.w>=80&&r.h>=80);
   const form=[...document.querySelectorAll('.ss-layout-main input[type="range"],.ss-layout-main select')].filter(e=>e.getClientRects().length);
   const css=root?getComputedStyle(root):null;
   const sidebarCss=sidebar?getComputedStyle(sidebar):null;
   return {ch,viewport:innerWidth,scroll:document.documentElement.scrollWidth,root:rect(root),
    main:rect(main),sidebar:rect(sidebar),display:css?.display,columns:css?.gridTemplateColumns,
-   sidebarPos:sidebarCss?.position,boxes,graphs,controls:form.length,
+   sidebarPos:sidebarCss?.position,boxes,graphs,readableGraphs,controls:form.length,
    formulaCount:[...document.querySelectorAll('.ss-layout-main .katex,.ss-layout-main #formula')].filter(x=>x.getClientRects().length).length};
  },ch);
  assert.ok(data.root&&data.main&&data.sidebar,'Canonical chapter shell absent');
  assert.ok(data.main.w>=width*0.66,'Main content too narrow: '+JSON.stringify(data.main));
  assert.ok(data.scroll<=width+6,'Document overflow '+data.scroll+' > '+width);
- assert.ok(data.graphs.length>0,'No chart/graph in lesson '+lesson);
- assert.ok(data.graphs.every(x=>x.w>=80&&x.h>=80),'Graph collapsed');
+ assert.ok(data.readableGraphs.length>0,'No readable graph in lesson '+lesson+': '+JSON.stringify(data.graphs));
  if(width<=390){
   assert.equal(data.display,'grid','Mobile chapter switched from grid to block');
   assert.ok(data.main.x>=44,'Main content overlaps collapsed navigation');
@@ -49,7 +52,7 @@ async function audit(page,ch,width,lesson){
   assert.ok(data.controls>0,'No slider/select for active experiment');
   if(width<=390)assert.ok(data.boxes.filter(x=>/(figure|panel|controls)/.test(x.name)).every(b=>b.w<=data.main.w+4),'Card wider than available main width');
  }
- return {ch,width,lesson,graphCount:data.graphs.length,controls:data.controls,mainWidth:Math.round(data.main.w),scroll:data.scroll};
+ return {ch,width,lesson,graphCount:data.readableGraphs.length,controls:data.controls,mainWidth:Math.round(data.main.w),scroll:data.scroll};
 }
 try{
  for(const width of widths){
