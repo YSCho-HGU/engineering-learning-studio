@@ -10,6 +10,7 @@ on:
       - 'signals-systems/tests/ss-ch567-language-e2e.mjs'
       - 'signals-systems/tests/ss-learning-clarity-e2e.mjs'
       - 'signals-systems/tests/ss-mobile-full-sweep-e2e.mjs'
+      - 'signals-systems/tests/ss-unified-responsive-e2e.mjs'
       - 'signals-systems/tests/ss-detail-i18n-audit.mjs'
       - 'signals-systems/package.json'
       - '.github/workflows/signals-systems-guided-qa.yml'
@@ -71,12 +72,14 @@ jobs:
           clarity_status=$?
           node tests/ss-mobile-full-sweep-e2e.mjs
           mobile_status=$?
+          node tests/ss-unified-responsive-e2e.mjs
+          unified_status=$?
           npm run qa:guided
           details_status=$?
           npm run qa:guided:all
           contract_status=$?
-          echo "language=$language_status ch567=$ch567_status detail-i18n=$detail_i18n_status clarity=$clarity_status mobile=$mobile_status detailed=$details_status contract=$contract_status"
-          if [ "$language_status" -ne 0 ] || [ "$ch567_status" -ne 0 ] || [ "$detail_i18n_status" -ne 0 ] || [ "$clarity_status" -ne 0 ] || [ "$mobile_status" -ne 0 ] || [ "$details_status" -ne 0 ] || [ "$contract_status" -ne 0 ]; then
+          echo "language=$language_status ch567=$ch567_status detail-i18n=$detail_i18n_status clarity=$clarity_status mobile=$mobile_status unified=$unified_status detailed=$details_status contract=$contract_status"
+          if [ "$language_status" -ne 0 ] || [ "$ch567_status" -ne 0 ] || [ "$detail_i18n_status" -ne 0 ] || [ "$clarity_status" -ne 0 ] || [ "$mobile_status" -ne 0 ] || [ "$unified_status" -ne 0 ] || [ "$details_status" -ne 0 ] || [ "$contract_status" -ne 0 ]; then
             exit 1
           fi
       - name: Upload QA evidence
@@ -90,6 +93,7 @@ jobs:
             signals-systems/qa-detail-i18n/
             signals-systems/qa-ss-learning-clarity/
             signals-systems/qa-ss-mobile-sweep/
+            signals-systems/qa-ss-unified-responsive/
             signals-systems/qa-guided-lab/
             signals-systems/qa-guided-contract/
           if-no-files-found: ignore

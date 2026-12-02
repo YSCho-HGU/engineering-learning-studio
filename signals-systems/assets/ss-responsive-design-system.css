@@ -1,0 +1,125 @@
+/* Engineering Learning Studio / Signals & Systems — shared responsive card system.
+ * Applies to native Chapters 1–8, not Applications or C Programming.
+ * Owns spacing, widths, and safe stacking; does NOT own chart mathematics,
+ * graph viewBoxes, canvas intrinsic sizes, colors, or lesson state.
+ * Preserve chapter-specific behavior when more narrowly scoped.
+ */
+html:has(.ss-layout-root){
+ --ss-card-gap:clamp(10px,1.2vw,16px);
+ --ss-card-pad:clamp(11px,1.3vw,18px);
+ --ss-card-radius:13px;
+ --ss-graph-min:320px;
+ --ss-control-min:215px;
+ --ss-workspace-break:900px;
+}
+html:has(.ss-layout-root) .ss-layout-main{
+ min-width:0;max-width:100%;box-sizing:border-box;
+}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .ss-found-four-step,.ss-found-23,.ss-found-controls,.ss-found-observe,
+ .ss-standard-workspace,.ss-standard-controls,.ss-standard-observe,
+ .ss5-predict,.ss5-followup,.ss6-control-plot-workspace,.lab,.experiment,
+ .ss7-standard-layout,.ss8-standard-layout,.ss7-stage-pair,.ss8-stage-pair,
+ .plots,.charts,.charts.three,.ss6-step-graphs,.plot-grid,#plots,
+ .figure,.plot-card,.compare-grid,.compare-card,.reading-grid,
+ .panel,.controls,.body-col,.outputs,.metrics,.metric,.derivation-panel,.reading-panel
+){
+ min-width:0;box-sizing:border-box;
+}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .ss-found-23,.ss-standard-workspace,.ss7-stage-pair,.ss8-stage-pair,
+ .ss6-control-plot-workspace,.lab,.experiment
+){column-gap:var(--ss-card-gap);row-gap:var(--ss-card-gap);align-items:start}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .plots,.charts,.charts.three,.plot-grid,#plots,.compare-grid,.reading-grid
+){column-gap:var(--ss-card-gap);row-gap:var(--ss-card-gap)}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .ss-found-controls,.ss-found-observe,.ss-standard-stage,
+ .ss7-card,.ss8-card,.figure,.plot-card,.panel,.controls,.reading-panel,.derivation-panel
+){
+ min-width:0;max-width:100%;border-radius:var(--ss-card-radius);
+}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .figure,.plot-card,.compare-card,.ss-found-observe,.ss-standard-observe
+) :is(canvas,svg){
+ max-width:100%;min-width:0;display:block;
+}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .formula,.math,.mathline,.deriv-math,.ss5-key-equation,
+ .ss7-key-equation,.ss8-key-equation,.katex-display
+){
+ min-width:0;max-width:100%;box-sizing:border-box;
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .legend,.axis-key,.plot-title,.figure h3,.figure p,
+ .ss-found-controls label,.controls label,.control label
+){overflow-wrap:anywhere;word-break:normal}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .controlgrid,.control-grid,.ss-found-controls .control-grid
+){min-width:0;max-width:100%}
+html:has(.ss-layout-root) .ss-layout-main :is(
+ .ctrl input[type="range"],.control input[type="range"],
+ .controlgrid select,.control-grid select
+){max-width:100%;min-width:0}
+@media(min-width:901px){
+ /* Wide layouts retain the existing 2/3 parallel learning rhythm. */
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .ss-found-23,.ss-standard-workspace,.ss7-stage-pair,.ss8-stage-pair,
+  .ss6-control-plot-workspace
+ ){
+  display:grid;grid-template-columns:minmax(var(--ss-control-min),.32fr) minmax(0,.68fr);
+ }
+ html.ss5-native .ss-layout-main>.lab,
+ html.ss5-native #page>.lab{
+  display:grid;grid-template-columns:minmax(var(--ss-control-min),250px) minmax(0,1fr);
+ }
+}
+@media(max-width:900px){
+ /* The page width belongs to the graph, never to a legacy fixed sidebar. */
+ html:has(.ss-layout-root) .ss-layout-root{display:grid!important;min-width:0!important}
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .ss-found-23,.ss-standard-workspace,.ss7-stage-pair,.ss8-stage-pair,
+  .ss6-control-plot-workspace,.lab,.experiment
+ ){
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ }
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .plots,.charts,.charts.three,.ss6-step-graphs,.plot-grid,#plots,
+  .compare-grid,.reading-grid
+ ){
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ }
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .figure.wide,.compare-card:last-child
+ ){grid-column:auto!important}
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .panel,.controls,.ss-found-controls,.ss-standard-controls
+ ){position:static!important;top:auto!important}
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .controlgrid,.control-grid
+ ){grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:650px){
+ html:has(.ss-layout-root) .ss-layout-main{
+  min-width:0!important;max-width:100%!important;
+  padding-inline:clamp(8px,2vw,12px)!important;
+ }
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .ss7-card,.ss8-card,.ss-found-controls,.ss-found-observe,
+  .ss-standard-stage,.panel,.controls,.figure,.plot-card,
+  .derivation-panel,.reading-panel
+ ){padding:var(--ss-card-pad)!important}
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .metrics,.reading-grid
+ ){display:grid;grid-template-columns:minmax(0,1fr)!important}
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .btnline,.btnrow,.btnline button,.guide-actions,.preset-row
+ ){max-width:100%;flex-wrap:wrap}
+ html:has(.ss-layout-root) .ss-layout-main :is(
+  .btnline button,.btnrow button,.guide-actions button
+ ){min-width:0;flex:1 1 112px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(.ss-layout-root) .ss-layout-main *{scroll-behavior:auto}
+}
