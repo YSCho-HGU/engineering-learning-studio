@@ -140,7 +140,7 @@ function updateFocusedDirections(){
   if(p.dataset.focusSignature===JSON.stringify(items))return;
   p.dataset.focusSignature=JSON.stringify(items);
   p.replaceChildren(...items.map(([lang,body])=>{
-   const line=document.createElement('span');line.lang=lang;line.className='ss-learning-focus-lang';line.textContent=body;return line;
+   const line=document.createElement('span');line.lang=lang;line.className='ss-learning-focus-lang';line.dataset.focusSource=body;line.textContent=body;return line;
   }));
  });
  // A generic hero hint duplicates this focused task across chapters 2–4.
@@ -166,12 +166,16 @@ function apply(){
 let queued=false;
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}
 function start(){
- const root=document.querySelector(ROOTS[chapter]);
- if(root){
-  new MutationObserver(records=>{
-   if(records.some(r=>r.type==="childList"&&r.target===root))schedule();
-  }).observe(root,{childList:true});
- }
+ // Some chapters construct the entire shell after DOMContentLoaded.
+ // Observe root creation as well as replacement of a lesson inside it.
+ new MutationObserver(records=>{
+  if(records.some(r=>r.type==="childList"&&(
+   r.target.matches?.("#nav,#content,#page,#controls")||
+   [...r.addedNodes].some(n=>n.nodeType===1&&
+    (n.matches?.("#nav,#content,#page,#controls")||
+     n.querySelector?.("#nav,#content,#page,#controls")))
+  )))schedule();
+ }).observe(document.body,{childList:true,subtree:true});
  document.addEventListener("click",event=>{
   if(event.target.closest?.("[data-exp],[data-nav],[data-lab]"))schedule();
  });
