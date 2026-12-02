@@ -92,23 +92,94 @@ function closeChapter7Guidance(){
  const summary=document.createElement("summary");summary.textContent=name("Try another comparison","다른 조건도 비교해 보기");
  el.before(wrapper);wrapper.append(summary,el);
 }
+/* A short, authored change/observe pair for the *current* experiment.
+ * Predict, derivations and mathematical details retain their original homes.
+ * In particular do not alter any original equation, control input or plot node.
+ */
+function activeLesson(){
+ let el;
+ if(chapter===1){el=document.querySelector('[data-exp].active');return Number(el?.dataset.exp||1)-1}
+ if(chapter>=2&&chapter<=4){el=document.querySelector('[data-nav].active');return Number(el?.dataset.nav||0)}
+ if(chapter===5){el=document.querySelector('[data-lab].on');const order=['weight','roc','pairs','props','inverse','stability','rc','second'];return Math.max(0,order.indexOf(el?.dataset.lab))}
+ if(chapter===6){el=document.querySelector('[data-nav].active');const order=['periodic','pairs','phase','phasor','filter','fft'];return Math.max(0,order.indexOf(el?.dataset.nav))}
+ if(chapter===7)return (window.SSChapter7?.currentExperiment||1)-1;
+ if(chapter===8)return (window.SSChapter8?.currentExperiment||1)-1;
+ return 0;
+}
+function focusHost(){
+ if(chapter===1)return document.querySelector('#controls');
+ if(chapter>=2&&chapter<=4)return document.querySelector('#labControls');
+ if(chapter===5)return document.querySelector('#page .lab > aside.panel');
+ if(chapter===6)return document.querySelector('#content .experiment > aside.controls');
+ if(chapter===7)return document.querySelector('.ss7-stage-change');
+ if(chapter===8)return document.querySelector('.ss8-stage-change');
+ return null;
+}
+function updateFocusedDirections(){
+ const host=focusHost();if(!host)return;
+ const directions=window.SSFocusedLessons?.get(chapter,activeLesson());
+ if(!directions)return;
+ let panel=host.querySelector(':scope > .ss-learning-focus');
+ if(!panel){
+  panel=document.createElement('section');
+  panel.className='ss-learning-focus';panel.setAttribute('aria-label','Focused lab directions');
+  panel.innerHTML='<div class="ss-learning-focus-step"><strong></strong><p></p></div><div class="ss-learning-focus-step"><strong></strong><p></p></div>';
+  const head=host.querySelector(':scope > .ss7-stage-head,:scope > .ss8-stage-head');
+  const ctl=host.querySelector(':scope > .control-grid,:scope > #controls,:scope > .controls,:scope > .panel-head');
+  if(chapter===5&&host.querySelector(':scope > .controlgrid'))host.querySelector(':scope > .controlgrid').before(panel);
+  else if(head)head.after(panel);else if(ctl)ctl.before(panel);else host.prepend(panel);
+ }
+ const modeNow=mode(),bilingual=modeNow==='mixed';
+ const lines=panel.querySelectorAll('.ss-learning-focus-step');
+ const pairs=[[directions[0],directions[1]],[directions[2],directions[3]]];
+ lines.forEach((line,i)=>{
+  line.querySelector('strong').textContent=i===0?local('Change','변경'):local('Observe','관찰');
+  const p=line.querySelector('p');
+  // Separate language lines rather than blending duplicate sentences.
+  const items=modeNow==='en'?[['en',pairs[i][0]]]:modeNow==='ko'?[['ko',pairs[i][1]]]:[['en',pairs[i][0]],['ko',pairs[i][1]]];
+  if(p.dataset.focusSignature===JSON.stringify(items))return;
+  p.dataset.focusSignature=JSON.stringify(items);
+  p.replaceChildren(...items.map(([lang,body])=>{
+   const line=document.createElement('span');line.lang=lang;line.className='ss-learning-focus-lang';line.dataset.focusSource=body;line.textContent=body;return line;
+  }));
+ });
+ // A generic hero hint duplicates this focused task across chapters 2–4.
+ if(chapter>=2&&chapter<=4){
+  const repeated=document.querySelector('#content .hero-callout > .hint');
+  if(repeated&&/Fixed axes.*Change one variable.*Compare the graphs/.test(repeated.textContent||''))repeated.hidden=true;
+ }
+ // De-duplicate generic directions only when a specific authored instruction is visible.
+ for(const el of host.querySelectorAll(':scope > .notice,:scope > .smallnote,:scope > .ss-learning-action-cue')){
+  if(el===panel||el.closest('.ss-learning-focus'))continue;
+  const t=el.textContent||'';
+  if(/Change one variable, compare the graphs|Fixed axes.*Compare the graphs|Change one value, then compare|값 하나만 바꾼 뒤 옆 그래프를 비교/.test(t))el.hidden=true;
+ }
+}
 function apply(){
- eqLabel();expandBackground();noteToDisclosure();moveChapter8Context();closeChapter7Guidance();
+ eqLabel();expandBackground();noteToDisclosure();moveChapter8Context();closeChapter7Guidance();updateFocusedDirections();
  const change=chapter===7?document.querySelector(".ss7-stage-change"):
   chapter===8?document.querySelector(".ss8-stage-change"):null;
- if(change)microCue(change);
+ // The authored, experiment-specific cues replace generic one-size-fits-all text.
  const more=document.querySelector("details.ss-learning-more > summary");
  if(more&&chapter===7)more.textContent=name("Try another comparison","다른 조건도 비교해 보기");
 }
 let queued=false;
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}
 function start(){
- const root=document.querySelector(ROOTS[chapter]);
- if(root){
-  new MutationObserver(records=>{
-   if(records.some(r=>r.type==="childList"&&r.target===root))schedule();
-  }).observe(root,{childList:true});
- }
+ // Some chapters construct the entire shell after DOMContentLoaded.
+ // Observe root creation as well as replacement of a lesson inside it.
+ new MutationObserver(records=>{
+  if(records.some(r=>r.type==="childList"&&(
+   r.target.matches?.("#nav,#content,#page,#controls")||
+   [...r.addedNodes].some(n=>n.nodeType===1&&
+    (n.matches?.("#nav,#content,#page,#controls")||
+     n.querySelector?.("#nav,#content,#page,#controls")))
+  )))schedule();
+ }).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener("click",event=>{
+  if(event.target.closest?.("[data-exp],[data-nav],[data-lab]"))schedule();
+ });
+ window.ELSLanguage?.subscribe?.(schedule);
  document.addEventListener("els-language-change",schedule);
  document.addEventListener("ss-ch7-experiment-change",schedule);
  document.addEventListener("ss-ch8-experiment-change",schedule);
