@@ -126,7 +126,8 @@ function updateFocusedDirections(){
   panel.innerHTML='<div class="ss-learning-focus-step"><strong></strong><p></p></div><div class="ss-learning-focus-step"><strong></strong><p></p></div>';
   const head=host.querySelector(':scope > .ss7-stage-head,:scope > .ss8-stage-head');
   const ctl=host.querySelector(':scope > .control-grid,:scope > #controls,:scope > .controls,:scope > .panel-head');
-  if(head)head.after(panel);else if(ctl)ctl.before(panel);else host.prepend(panel);
+  if(chapter===5&&host.querySelector(':scope > .controlgrid'))host.querySelector(':scope > .controlgrid').before(panel);
+  else if(head)head.after(panel);else if(ctl)ctl.before(panel);else host.prepend(panel);
  }
  const modeNow=mode(),bilingual=modeNow==='mixed';
  const lines=panel.querySelectorAll('.ss-learning-focus-step');
@@ -142,6 +143,11 @@ function updateFocusedDirections(){
    const line=document.createElement('span');line.lang=lang;line.className='ss-learning-focus-lang';line.textContent=body;return line;
   }));
  });
+ // A generic hero hint duplicates this focused task across chapters 2–4.
+ if(chapter>=2&&chapter<=4){
+  const repeated=document.querySelector('#content .hero-callout > .hint');
+  if(repeated&&/Fixed axes.*Change one variable.*Compare the graphs/.test(repeated.textContent||''))repeated.hidden=true;
+ }
  // De-duplicate generic directions only when a specific authored instruction is visible.
  for(const el of host.querySelectorAll(':scope > .notice,:scope > .smallnote,:scope > .ss-learning-action-cue')){
   if(el===panel||el.closest('.ss-learning-focus'))continue;
