@@ -28,7 +28,7 @@ try{
    await page.locator("#ss-app-language").selectOption("mixed");
    await page.screenshot({path:"tests/screenshots/fft-catalog-"+width+".png"});
    await page.goto(base+"/signals-systems/applications-fft-lab.html",{waitUntil:"domcontentloaded"});
-   await page.locator("#fft-table tbody tr").first().waitFor();
+   await page.locator("#fft-table tbody tr").first().waitFor({state:"attached"});
    check(!(await page.locator("#fft-time-plot").isVisible()),"FFT 01 should conceal plots before prediction");
    await page.locator("#fft01-answer").selectOption("1");
    await page.locator(".fft01-verify").click();
@@ -174,7 +174,7 @@ try{
    check(overflowAudit.excess<=6,"Resolution lab horizontal overflow: "+JSON.stringify(overflowAudit));
    await page.screenshot({path:"tests/screenshots/fft-resolution-"+width+".png",fullPage:true});
    await page.goto(base+"/signals-systems/applications-fft-lab.html",{waitUntil:"domcontentloaded"});
-   await page.locator("#fft-table tbody tr").first().waitFor();
+   await page.locator("#fft-table tbody tr").first().waitFor({state:"attached"});
    check(await page.request.get(base+"/signals-systems/applications-fft-resolution.html").then(r=>r.ok()),"FFT resolution follow-up route missing");
    check(await page.locator("link[href*='ss-fft-lab-standard.css']").count()===1,"Shared FFT style missing");
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
