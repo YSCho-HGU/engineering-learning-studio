@@ -26,8 +26,8 @@ assert.equal(suites.length,19);
 const browser=await chromium.launch({headless:true});
 mkdirSync("qa/applications-mobile-flow",{recursive:true});
 const report=[];
-for(const vp of [{width:390,height:844},{width:768,height:900}]){
- for(const spec of suites){
+for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,height:900}]){
+ for(const spec of (vp.width===1280?suites.filter(x=>x.id==="C-samples"):suites)){
   const page=await browser.newPage({viewport:vp});
   const pageErrors=[];
   page.on("pageerror",e=>pageErrors.push(e.message));
@@ -120,5 +120,5 @@ for(const vp of [{width:390,height:844},{width:768,height:900}]){
 }
 await browser.close();
 writeFileSync("qa/applications-mobile-flow/report.json",JSON.stringify(report,null,2));
-console.log("Mobile reading-flow audit",report.filter(x=>x.ok).length+"/"+report.length);
+console.log("Applications reading-flow audit",report.filter(x=>x.ok).length+"/"+report.length);
 if(report.some(x=>!x.ok))process.exitCode=1;
