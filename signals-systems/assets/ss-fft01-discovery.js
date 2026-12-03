@@ -32,7 +32,7 @@ const steps=[
  {name:["05 · Independent challenge","05 · 독립 탐구"],lead:["Now use the 32-sample two-tone record without fs. Find the two dominant FFT bin indices. Enter the smaller and larger k.","이제 fs가 없는 32개 표본의 두 정현파 데이터를 분석하세요. 주요 피크 두 개의 Bin 번호를 작은 것부터 입력하세요."],pair:[3,7]}
 ];
 function showResults(visible){
- root.classList.toggle("fft01-results-hidden",!visible);
+ root.classList.toggle("fft01-revealed",visible);
  // The result data are initially hidden; calculations remain available to the existing engine.
 }
 function build(){
