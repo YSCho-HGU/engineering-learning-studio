@@ -80,6 +80,22 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 .fft02-journey .fft02-primary{border-color:var(--els-link)}
 .fft02-feedback{white-space:pre-line;color:var(--els-ink);font-size:14px;min-height:1.5em}
 @media(max-width:560px){.fft02-journey{padding:13px}.fft02-actions{display:grid}.fft02-actions button{width:100%}}
+
+/* Before/After frequency spectra share fixed physical axes; responsive stacking. */
+.fft02-compare-section{margin:0 0 12px;padding:14px;border:1px solid var(--els-border);background:var(--els-surface);border-radius:12px}
+.fft02-compare-section[hidden]{display:none!important}
+.fft02-compare-section h3,.fft02-compare-section h4,.fft02-compare-section p{margin:0 0 8px}
+.fft02-compare-section h3{font-size:17px}
+.fft02-compare-section p{color:var(--els-muted);font-size:13px;white-space:pre-line}
+.fft02-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fft02-compare-card{padding:12px;border:1px solid var(--els-border);background:var(--els-surface-alt);border-radius:10px;min-width:0}
+.fft02-compare-card h4{font-size:15px}
+.fft02-compare-card svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.fft02-grid{stroke:var(--els-border);stroke-width:1}
+.fft02-tick{fill:var(--els-muted);font-size:12px}
+.fft02-stem{stroke:var(--els-link)}
+.fft02-dot{fill:var(--els-link)}
+@media(max-width:690px){.fft02-compare-grid{grid-template-columns:1fr}.fft02-compare-section{padding:12px}}
 </style>
 <link rel="stylesheet" href="./assets/ss-four-step-standard.css?v=1">
 <link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1">
@@ -141,6 +157,6 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 <script src="./assets/ss-app-fft-resolution.js?v=20261127-copyqa1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
-<script defer src="./assets/ss-fft02-discovery.js?v=20261204-a"></script>
+<script defer src="./assets/ss-fft02-discovery.js?v=20261204-beforeafter"></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
