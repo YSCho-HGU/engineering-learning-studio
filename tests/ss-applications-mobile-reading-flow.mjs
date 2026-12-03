@@ -84,7 +84,41 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
        await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
        assert.equal(await page.locator(".ss-fft-r-results").isVisible(),true,"FFT 02 must reveal plots after prediction");
        assert.ok((await page.locator("#fft-r-spectrum").locator("path").count())>0,"FFT spectrum has plotted data");
+       if(i===0){
+         const before=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await before.count(),1,"one baseline chart before comparing");
+         const n=await page.locator("#fft-r-separation").inputValue();
+         assert.equal(Number(n),3.5,"close-tone separation must be 3.5 Hz");
+         assert.equal(await page.locator("#fft02-comparison").isVisible(),true,"comparison should appear after predicting");
+       }
        await page.getByRole("button",{name:/Increase observed N|관측 표본 N|Move the tone off-bin|정현파를 Bin|Add 4×|4배 Zero-padding/}).click();
+       if(i===0){
+         const charts=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await charts.count(),2,"both comparison charts visible after extending N");
+         const measured=await page.evaluate(()=>{
+           const svgs=[...document.querySelectorAll("#fft02-comparison .fft02-compare-card svg")];
+           const bars=svgs.map(el=>[...el.querySelectorAll(".fft02-stem")].map(node=>({
+             x:+node.getAttribute("x1"),height:+node.getAttribute("y1")-(+node.getAttribute("y2"))
+           })));
+           const boxes=svgs.map(el=>el.getBoundingClientRect());
+           return {viewboxes:svgs.map(el=>el.getAttribute("viewBox")),bars,boxes:boxes.map(b=>({top:b.top,left:b.left,width:b.width}))};
+         });
+         assert.deepEqual(measured.viewboxes,["0 0 460 240","0 0 460 240"],"identical axes/viewBox");
+         assert(measured.bars[0].length>0&&measured.bars[1].length>0,"both computed FFT spectra must render");
+         if(vp.width===390)assert(measured.boxes[1].top>measured.boxes[0].top+50,"phone comparison must stack");
+         if(vp.width===1280)assert(Math.abs(measured.boxes[1].top-measured.boxes[0].top)<8,"desktop comparison must be side-by-side");
+         const bins=await page.evaluate(()=>{
+           const core=window.SSFFTResolution;
+           const short=core.analyze({fs:256,N:64,experiment:"resolution",separation:3.5,window:"rect",padding:1});
+           const longer=core.analyze({fs:256,N:128,experiment:"resolution",separation:3.5,window:"rect",padding:1});
+           const get=(a,hz)=>a.bins.find(b=>Math.abs(b.hz-hz)<1e-9).amplitude;
+           return {short48:get(short,48),short52:get(short,52),long48:get(longer,48),long50:get(longer,50),long52:get(longer,52)};
+         });
+         assert(bins.long50<bins.long48*.5&&bins.long50<bins.long52*.5,
+           "long observation should reveal a trough between peaks: "+JSON.stringify(bins));
+         assert(bins.short48>bins.short52*.7,"short observation should show adjacent bins without clear intervening valley");
+       }
+
        await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
        await page.locator(".fft02-choice").selectOption("0");
        await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
