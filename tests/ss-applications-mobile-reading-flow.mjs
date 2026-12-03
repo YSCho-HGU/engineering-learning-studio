@@ -36,6 +36,43 @@ for(const vp of [{width:390,height:844},{width:768,height:900}]){
    const res=await page.goto(base+"/signals-systems/"+spec.path,{waitUntil:"load",timeout:35000});
    assert(res?.ok(),label+" HTTP error");
    await page.waitForTimeout(240);
+   // FFT 01 deliberately hides its graph until an independent prediction.
+   // Exercise the whole five-step discovery before measuring mobile geometry.
+   if(spec.id==="C-samples"){
+     const graph=page.locator(".ss-fft-graphs");
+     assert.equal(await graph.isVisible(),false,"FFT 01 should start with hidden graphs");
+     assert.equal(await page.locator("#ss-fft-path-top").count(),0,"legacy study path must not mount");
+     assert.equal(await page.locator(".fft01-journey").count(),1,"only one FFT discovery flow");
+     const answer=page.locator("#fft01-answer");
+     await answer.selectOption("1");
+     await page.locator(".fft01-verify").click();
+     assert.match(await page.locator("#fft01-feedback").innerText(),/Correct|정답/);
+     await page.locator(".fft01-next").click();
+     assert.equal(await graph.isVisible(),true,"prediction should unlock the FFT graph");
+     // Step 2: dominant bin k=3, 16 samples, unknown fs.
+     await page.locator(".fft01-experiment").click();
+     await answer.fill("3");await page.locator(".fft01-verify").click();
+     assert.equal(await page.locator(".fft01-next").isVisible(),true,"bin discovery validated");
+     await page.locator(".fft01-next").click();
+     // Step 3: fs=8000, k=3 -> 1500 Hz.
+     await page.locator(".fft01-experiment").click();
+     await answer.fill("1500");await page.locator(".fft01-verify").click();
+     assert.equal(await page.locator(".fft01-next").isVisible(),true,"Hz conversion validated");
+     await page.locator(".fft01-next").click();
+     // Step 4: same samples and fs=16000 -> 3000 Hz.
+     await page.locator(".fft01-experiment").click();
+     await answer.fill("3000");await page.locator(".fft01-verify").click();
+     assert.equal(await page.locator(".fft01-next").isVisible(),true,"transfer validated");
+     await page.locator(".fft01-next").click();
+     // Step 5: two-tone sample data with unknown fs yields k=3,7.
+     await page.locator(".fft01-experiment").click();
+     await answer.fill("3,7");await page.locator(".fft01-verify").click();
+     assert.equal(await page.locator(".fft01-next").isVisible(),true,"independent challenge validated");
+     await page.locator(".fft01-next").click();
+     assert.match(await page.locator("#fft01-feedback").innerText(),/Completed|완료/);
+     assert.equal(await page.locator(".ss-fft-practice").isVisible(),false,"duplicate practice hidden");
+     assert.equal(await page.locator(".ss-fft-checkpoint").isVisible(),false,"duplicate checkpoint hidden");
+   }
    // DTMF deliberately hides the FFT until the student clicks Analyze FFT.
    if(spec.id==="C-dtmf"){
      await page.locator("#dtmf-fft").click();
