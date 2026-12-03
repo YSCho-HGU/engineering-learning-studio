@@ -27,7 +27,7 @@ const browser=await chromium.launch({headless:true});
 mkdirSync("qa/applications-mobile-flow",{recursive:true});
 const report=[];
 for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,height:900}]){
- for(const spec of (vp.width===1280?suites.filter(x=>x.id==="C-samples"):suites)){
+ for(const spec of (vp.width===1280?suites.filter(x=>["C-samples","C-resolution"].includes(x.id)):suites)){
   const page=await browser.newPage({viewport:vp});
   const pageErrors=[];
   page.on("pageerror",e=>pageErrors.push(e.message));
