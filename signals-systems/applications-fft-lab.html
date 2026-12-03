@@ -24,6 +24,23 @@
 #fft-checkpoint-feedback{white-space:pre-line}
 #fft-checkpoint-feedback[data-result="correct"]{border-left:3px solid var(--els-link);padding-left:10px}
 #fft-checkpoint-feedback[data-result="incorrect"]{border-left:3px solid var(--els-accent,var(--els-link));padding-left:10px}
+
+/* FFT 01: do not reveal a computed spectrum before independent prediction. */
+#ss-fft-root:not(.fft01-revealed) .ss-fft-results{display:none}
+.fft01-journey{margin:18px 0;padding:20px;border:1px solid var(--els-border);background:var(--els-surface);border-radius:14px;scroll-margin-top:90px}
+.fft01-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fft01-heading h2{margin:0;font-size:clamp(20px,2.1vw,26px)}
+.fft01-heading span{color:var(--els-muted);font-size:14px}
+.fft01-answer{display:grid;gap:12px;max-width:790px}
+.fft01-answer label{display:grid;gap:7px;font-weight:700}
+.fft01-answer input,.fft01-answer select{min-height:43px;width:100%;font:inherit;border:1px solid var(--els-border);background:var(--els-surface-alt);color:var(--els-ink);border-radius:9px;padding:8px 12px}
+.fft01-actions{display:flex;flex-wrap:wrap;gap:10px}
+.fft01-actions button,.fft01-next{min-height:43px;padding:9px 16px;border-radius:9px;border:1px solid var(--els-border);font:inherit;font-weight:700;cursor:pointer;background:var(--els-surface-alt);color:var(--els-ink)}
+.fft01-verify,.fft01-next{border-color:var(--els-link)!important}
+.fft01-feedback{white-space:pre-line;margin:0}
+.fft01-feedback[data-result="correct"]{border-left:3px solid var(--els-link);padding-left:12px}
+.fft01-next{margin-top:12px}
+@media(max-width:650px){.fft01-journey{padding:14px}.fft01-actions button{width:100%}}
 </style>
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
@@ -122,5 +139,6 @@
 <script src="./assets/ss-app-fft-foundations.js?v=20261127-copyqa1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
+<script defer src="./assets/ss-fft01-discovery.js?v=20261203-discovery1"></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
