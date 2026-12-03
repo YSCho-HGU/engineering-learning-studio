@@ -38,6 +38,17 @@ try{
   await p.setViewportSize({width:1366,height:850});
   await p.goto(pathToFileURL(path.join(root,"signals-systems",file)).href,{waitUntil:"domcontentloaded"});
   await p.locator("#ss-fft-path").waitFor({state:"visible"});
+  if(file==="applications-fft-lab.html"){
+   assert.equal(await p.locator("#fft-time-plot").isVisible(),false,"FFT 01 prediction concealment");
+   await p.locator("#fft01-answer").selectOption("1");
+   await p.locator(".fft01-verify").click();
+   await p.locator(".fft01-next").click();
+  }
+  if(file==="applications-fft-resolution.html"){
+   assert.equal(await p.locator("#fft-r-time").isVisible(),false,"FFT 02 prediction concealment");
+   await p.locator(".fft02-choice").selectOption("0");
+   await p.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+  }
   await p.locator(cardSelector).first().waitFor({state:"visible"});
   if(file==="applications-fft-image.html")await p.locator(".ss-image-advanced summary").click(); // Optional math is intentionally collapsed until requested.
   assert.equal(await p.locator('link[href*="ss-app-fft-visual-standard.css"]').count(),1,slug+": shared stylesheet not linked");
