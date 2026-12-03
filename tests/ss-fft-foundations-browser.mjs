@@ -29,6 +29,10 @@ try{
    await page.screenshot({path:"tests/screenshots/fft-catalog-"+width+".png"});
    await page.goto(base+"/signals-systems/applications-fft-lab.html",{waitUntil:"domcontentloaded"});
    await page.locator("#fft-table tbody tr").first().waitFor();
+   check(!(await page.locator("#fft-time-plot").isVisible()),"FFT 01 should conceal plots before prediction");
+   await page.locator("#fft01-answer").selectOption("1");
+   await page.locator(".fft01-verify").click();
+   await page.locator(".fft01-next").click();
    check(await page.locator("#fft-table tbody tr").count()===9,"N16 real FFT should have 9 nonnegative bins");
    const api=await page.evaluate(()=>{
     const a=window.SSFFTFoundations;
@@ -42,22 +46,12 @@ try{
    check((await page.locator("#fft-spectrum-note").innerText()).includes("unknown"),"Unknown fs teaching note missing");
    check(await page.locator("#fft-table thead th").count()===4,"Without fs there should be no Hz table column");
    check(await page.locator("#fft-time-plot line.stem").count()===16,"Time-domain sample stems missing");
-   await page.locator("#fft-practice-task").selectOption("bins");
    await page.locator("#fft-preset").selectOption("two");
-   await page.locator("#fft-practice-check").click();
-   check(await page.locator("#fft-practice-feedback").getAttribute("data-result")==="correct","Unknown-fs graph mission failed");
-   await page.locator("#fft-practice-task").selectOption("hz");
+   check(await page.locator("#fft-table tbody tr").count()===17,"Two-tone dataset should yield 17 nonnegative bins");
    await page.locator("#fft-preset").selectOption("one");
-   await page.locator("#fft-checkpoint-answer").selectOption("0");
-   await page.locator("#fft-checkpoint-check").click();
-   check(await page.locator("#fft-checkpoint-feedback").getAttribute("data-result")==="correct","Unknown-fs concept check failed");
    await page.locator("#fft-known").check();
-   await page.locator("#fft-practice-check").click();
-   check(await page.locator("#fft-practice-feedback").getAttribute("data-result")==="correct","1500Hz graph mission failed");
-   check(!(await page.locator("#fft-fs").isDisabled()),"Known fs field did not activate");
-   await page.locator("#fft-checkpoint-answer").selectOption("1");
-   await page.locator("#fft-checkpoint-check").click();
-   check(await page.locator("#fft-checkpoint-feedback").getAttribute("data-result")==="correct","Known-fs concept check failed");
+   await page.locator("#fft-fs").fill("8000");
+   await page.locator("#fft-run").click();
    check((await page.locator("#fft-table thead").innerText()).includes("f (Hz)"),"Hz table column not enabled");
    check((await page.locator("#fft-metrics").innerText()).includes("1,500"),"Expected k3 => 1500 Hz");
    await page.locator("#fft-fs").fill("16000");
@@ -100,6 +94,9 @@ try{
    }
    // Follow-up FFT lesson: acquisition duration, leakage, windows and padding.
    await page.goto(base+"/signals-systems/applications-fft-resolution.html",{waitUntil:"domcontentloaded"});
+   check(!(await page.locator("#fft-r-spectrum").isVisible()),"FFT 02 should conceal plots before prediction");
+   await page.locator(".fft02-choice").selectOption("0");
+   await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
    await page.locator("#fft-r-spectrum path.curve").waitFor();
    await page.waitForFunction(()=>window.SSMathCore?.report?.total>=2);
    const resolutionMath=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
@@ -108,7 +105,7 @@ try{
      await page.waitForFunction(()=>window.SSMathCore?.auditVisible?.().rendered===window.SSMathCore?.auditVisible?.().total);
      check(await page.locator(".ss-fft-r-theory .katex").count()===2,"Resolution KaTeX formulas not rendered");
    }
-   check(await page.locator("#fft-r-challenge-title").isVisible(),"Graph-driven challenge invisible");
+   check(await page.locator(".fft02-journey").count()===1,"Guided resolution discovery missing");
 
    const v=await page.evaluate(()=>{
      const a=window.SSFFTResolution;
@@ -127,32 +124,26 @@ try{
    check(almost(v.paddedDf,4)&&almost(v.paddedGrid,1)&&almost(v.paddedT,.25)&&v.paddedM===256,"Padding changes only FFT grid, not observation");
    check(await page.locator("#fft-r-spectrum line.true-frequency-guide").count()===2,"Resolution graph needs two true-frequency guides");
    check(await page.locator("#fft-r-spectrum line.fft-bin-guide").count()>0,"FFT bin guides missing");
-   await page.locator("#fft-r-quiz-answers").selectOption("0");
-   await page.locator("#fft-r-quiz-check").click();
-   check(await page.locator("#fft-r-quiz-feedback").getAttribute("data-result")==="correct","Resolution understanding check failed");
-   await page.locator("#fft-r-challenge-check").click();
-   check(await page.locator("#fft-r-challenge-feedback").getAttribute("data-result")==="incorrect","Resolution default mission must fail");
-   await page.locator("#fft-r-n").selectOption("128");
-   await page.locator("#fft-r-separation").fill("4");
-   await page.locator("#fft-r-separation").dispatchEvent("input");
-   await page.locator("#fft-r-challenge-check").click();
-   check(await page.locator("#fft-r-challenge-feedback").getAttribute("data-result")==="correct","Resolution mission failed");
-   await page.locator("#fft-r-experiment").selectOption("leakage");
-   check(await page.locator("#fft-r-spectrum line.true-frequency-guide").count()===1,"Leakage graph requires one true-tone guide");
-   await page.locator("#fft-r-quiz-answers").selectOption("0");
-   await page.locator("#fft-r-quiz-check").click();
-   check(await page.locator("#fft-r-quiz-feedback").getAttribute("data-result")==="correct","Leakage concept check failed");
-   await page.locator("#fft-r-n").selectOption("64");
-   await page.locator("#fft-r-window").selectOption("hann");
-   await page.locator("#fft-r-challenge-check").click();
-   check(await page.locator("#fft-r-challenge-feedback").getAttribute("data-result")==="correct","Leakage mission failed");
-   await page.locator("#fft-r-experiment").selectOption("padding");
-   await page.locator("#fft-r-padding").selectOption("4");
-   await page.locator("#fft-r-challenge-check").click();
-   check(await page.locator("#fft-r-challenge-feedback").getAttribute("data-result")==="correct","Padding mission failed");
-   await page.locator("#fft-r-quiz-answers").selectOption("1");
-   await page.locator("#fft-r-quiz-check").click();
-   check(await page.locator("#fft-r-quiz-feedback").getAttribute("data-result")==="correct","Zero-padding concept check failed");
+   // Validate the complete student-facing sequence, instead of hidden old quiz controls.
+   await page.getByRole("button",{name:/Increase observed N|관측 표본 N/}).click();
+   await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
+   await page.locator(".fft02-choice").selectOption("0");
+   await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
+   await page.getByRole("button",{name:/Continue to next discovery|다음 발견/}).click();
+   await page.locator(".fft02-choice").selectOption("0");
+   await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+   await page.getByRole("button",{name:/Move the tone off-bin|정현파를 Bin/}).click();
+   await page.getByRole("button",{name:/Apply Hann|Hann 창 적용/}).click();
+   await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
+   await page.locator(".fft02-choice").selectOption("0");
+   await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
+   await page.getByRole("button",{name:/Continue to next discovery|다음 발견/}).click();
+   await page.locator(".fft02-choice").selectOption("0");
+   await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+   await page.getByRole("button",{name:/Add 4×|4배 Zero-padding/}).click();
+   await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
+   await page.locator(".fft02-choice").selectOption("0");
+   await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
    check((await page.locator("#fft-r-stats").innerText()).includes("1 Hz"),"Padding grid metric failed");
    for(const theme of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
      await page.locator('[data-els-theme-picker]').selectOption(theme);
