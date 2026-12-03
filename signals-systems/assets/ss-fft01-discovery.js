@@ -3,6 +3,8 @@
 "use strict";
 const root=document.getElementById("ss-fft-root");
 if(!root)return;
+// The legacy study-path script executes during defer before DOMContentLoaded.
+root.removeAttribute("data-fft-path-lesson");
 const $=id=>document.getElementById(id);
 const lang=()=>window.ELSLanguage?.get?.()||"mixed";
 const tr=(en,ko)=>lang()==="en"?en:lang()==="ko"?ko:en+"\n"+ko;
@@ -116,7 +118,6 @@ function build(){
 function updateFeedback(){const el=$("fft01-feedback");if(el)el.textContent=feedback;}
 function init(){
  // The old separate learning bridge and duplicate quizzes must not appear for FFT 01.
- root.removeAttribute("data-fft-path-lesson");
  ["fft-practice-title","fft-checkpoint-title"].forEach(id=>$(id)?.closest("section")?.setAttribute("hidden",""));
  const workspace=root.querySelector(".ss-fft-workspace"),graphs=$("fft-graphs"),results=root.querySelector(".ss-fft-results");
  if(workspace&&graphs&&results)results.prepend(graphs);
