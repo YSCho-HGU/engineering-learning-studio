@@ -30,6 +30,18 @@ async function checkOne(context,item,width,mode){
  try{
   const response=await page.goto(base+"/signals-systems/"+item.path,{waitUntil:"domcontentloaded",timeout:30000});
   assert.equal(response?.status(),200,item.id+" HTTP");
+  // FFT 01 and 02 intentionally conceal the spectrum until an independent prediction.
+  if(item.id==="c-fft-basics"){
+    assert.equal(await page.locator("#fft-time-plot").isVisible(),false,"FFT 01 pre-prediction graph must be hidden");
+    await page.locator("#fft01-answer").selectOption("1");
+    await page.locator(".fft01-verify").click();
+    await page.locator(".fft01-next").click();
+  }
+  if(item.id==="c-resolution"){
+    assert.equal(await page.locator("#fft-r-time").isVisible(),false,"FFT 02 pre-prediction graph must be hidden");
+    await page.locator(".fft02-choice").selectOption("0");
+    await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+  }
   await page.locator(item.expected).first().waitFor({state:"visible",timeout:15000});
   await page.waitForTimeout(350);
   const initial=await page.evaluate(()=>{

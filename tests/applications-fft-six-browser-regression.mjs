@@ -62,6 +62,18 @@ try{
   check(await page.locator("#ss-presentation-toggle").count()===0,lesson.slug+": Presentation mode must be removed");
   check(await page.locator("header.ss-common-header").isVisible(),lesson.slug+": standard header missing");
   check(await page.locator("#"+lesson.title).isVisible(),lesson.slug+": heading not visible");
+  // Student-facing FFT 01/02 hide the original graphs until a prediction is submitted.
+  if(lesson.slug==="samples"){
+   check(!(await page.locator("#fft-time-plot").isVisible()),"FFT 01 must conceal initial graph");
+   await page.locator("#fft01-answer").selectOption("1");
+   await page.locator(".fft01-verify").click();
+   await page.locator(".fft01-next").click();
+  }
+  if(lesson.slug==="resolution"){
+   check(!(await page.locator("#fft-r-time").isVisible()),"FFT 02 must conceal initial graph");
+   await page.locator(".fft02-choice").selectOption("0");
+   await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+  }
   for(const id of lesson.plots)await svgNonblank(page,id);
   check(await page.locator(".katex-error").count()===0,lesson.slug+": invalid equation syntax");
   await page.locator("#"+lesson.lang).selectOption("en");
@@ -91,8 +103,7 @@ try{
    check(await page.locator("#fft-error").isVisible(),"samples: invalid data not rejected");
    await page.locator("#fft-reset").click();
    check(await page.locator("#fft-error").isHidden(),"samples: reset did not recover input");
-   await page.locator("#fft-checkpoint-answer").selectOption("0");await page.locator("#fft-checkpoint-check").click();
-   check((await page.locator("#fft-checkpoint-feedback").innerText()).length>0,"samples: checkpoint gave no feedback");
+   check(await page.locator(".fft01-journey").count()===1,"samples: guided discovery missing");
   }else if(lesson.slug==="resolution"){
    check((await page.locator("#fft-r-stats").innerText()).includes("Hz"),"resolution: no frequency metrics");
    await page.locator("#fft-r-experiment").selectOption("leakage");
@@ -102,8 +113,7 @@ try{
    await page.locator("#fft-r-experiment").selectOption("padding");
    await page.locator("#fft-r-padding").selectOption("4");
    check((await page.locator("#fft-r-stats").innerText()).includes("Hz"),"resolution: missing padded-grid metrics");
-   await page.locator("#fft-r-quiz-answers").selectOption("0");await page.locator("#fft-r-quiz-check").click();
-   check((await page.locator("#fft-r-quiz-feedback").innerText()).length>0,"resolution: quiz gave no feedback");
+   check(await page.locator(".fft02-journey").count()===1,"resolution: guided discovery missing");
   }else if(lesson.slug==="dtmf"){
    await page.locator("#dtmf-fft").click();
    check(await page.locator("#dtmf-spectrum").isVisible(),"dtmf: spectrum hidden after FFT");

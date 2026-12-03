@@ -1,0 +1,38 @@
+name: FFT 02 guided discovery browser QA
+on:
+  pull_request:
+    paths:
+      - 'signals-systems/applications-fft-resolution.html'
+      - 'signals-systems/assets/ss-fft02-discovery.js'
+      - 'tests/ss-applications-mobile-reading-flow.mjs'
+  push:
+    branches: [main]
+    paths:
+      - 'signals-systems/applications-fft-resolution.html'
+      - 'signals-systems/assets/ss-fft02-discovery.js'
+      - 'tests/ss-applications-mobile-reading-flow.mjs'
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Serve and verify 39 browser scenarios
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/fft02-server.log 2>&1 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break
+            sleep 1
+          done
+          node tests/ss-applications-mobile-reading-flow.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fft02-browser-evidence
+          path: qa/applications-mobile-flow
+          if-no-files-found: ignore

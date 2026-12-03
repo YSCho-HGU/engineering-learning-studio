@@ -73,6 +73,29 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
      assert.equal(await page.locator(".ss-fft-practice").isVisible(),false,"duplicate practice hidden");
      assert.equal(await page.locator(".ss-fft-checkpoint").isVisible(),false,"duplicate checkpoint hidden");
    }
+   // FFT 02 must hide its answer until prediction and complete three discoveries.
+   if(spec.id==="C-resolution"){
+     assert.equal(await page.locator(".ss-fft-r-results").isVisible(),false,"FFT 02 must hide plots before prediction");
+     assert.equal(await page.locator("#ss-fft-path-top").count(),0,"FFT 02 duplicate guided path");
+     assert.equal(await page.locator(".fft02-journey").count(),1,"FFT 02 unique guided path");
+     for(let i=0;i<3;i++){
+       const predict=page.locator(".fft02-choice");
+       await predict.selectOption("0");
+       await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+       assert.equal(await page.locator(".ss-fft-r-results").isVisible(),true,"FFT 02 must reveal plots after prediction");
+       assert.ok((await page.locator("#fft-r-spectrum").locator("path").count())>0,"FFT spectrum has plotted data");
+       await page.getByRole("button",{name:/Increase observed N|관측 표본 N|Move the tone off-bin|정현파를 Bin|Add 4×|4배 Zero-padding/}).click();
+       await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
+       await page.locator(".fft02-choice").selectOption("0");
+       await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
+       assert.match(await page.locator("#fft02-feedback").innerText(),/Longer observation|Off-bin|Zero-padding|긴 관측|유한 관측|Zero-padding/);
+       await page.getByRole("button",{name:/Continue to next discovery|다음 발견|Finish FFT 02|FFT 02 완료/}).click();
+       if(i<2)assert.equal(await page.locator(".ss-fft-r-results").isVisible(),false,"next discovery hides prior plots");
+     }
+     assert.ok(await page.getByRole("link",{name:/FFT 03|DFT vs FFT/}).count(),"FFT 03 onward link");
+     assert.equal(await page.locator(".ss-fft-r-challenge").isVisible(),false,"old challenge hidden");
+     assert.equal(await page.locator(".ss-fft-r-quiz").isVisible(),false,"old quiz hidden");
+   }
    // DTMF deliberately hides the FFT until the student clicks Analyze FFT.
    if(spec.id==="C-dtmf"){
      await page.locator("#dtmf-fft").click();
