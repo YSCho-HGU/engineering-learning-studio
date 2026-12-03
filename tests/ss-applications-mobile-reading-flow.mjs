@@ -122,7 +122,7 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
        await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
        await page.locator(".fft02-choice").selectOption("0");
        await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
-       assert.match(await page.locator("#fft02-feedback").innerText(),/Longer observation|Off-bin|Zero-padding|긴 관측|유한 관측|Zero-padding/);
+       assert.match(await page.locator("#fft02-feedback").innerText(),/At N=64|Longer observation|Off-bin|Zero-padding|N=64에서는|긴 관측|유한 관측/);
        await page.getByRole("button",{name:/Continue to next discovery|다음 발견|Finish FFT 02|FFT 02 완료/}).click();
        if(i<2)assert.equal(await page.locator(".ss-fft-r-results").isVisible(),false,"next discovery hides prior plots");
      }
