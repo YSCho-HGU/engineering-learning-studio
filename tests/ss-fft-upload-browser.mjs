@@ -72,6 +72,16 @@ try{
    await page.locator("#fft-upload-fs").dispatchEvent("input");
    const normalized=await page.evaluate(()=>({unit:window.SSRealFFT.analysis.freqUnit,peak:window.SSRealFFT.analysis.peakFreq}));
    assert(normalized.unit==="cycles/sample"&&near(normalized.peak,96/512,1e-9),"Unknown fs normalization failed");
+   assert(await page.locator("#fft-upload-theory").isHidden(),"Theory should be concealed until student answers");
+   await page.locator("#fft-upload-unit-choice").selectOption("hz");
+   await page.locator("#fft-upload-fundamental-choice").selectOption("yes");
+   await page.locator("#fft-upload-verify").click();
+   assert(await page.locator("#fft-upload-verify-feedback").getAttribute("data-result")==="retry","Wrong interpretation accepted");
+   await page.locator("#fft-upload-unit-choice").selectOption("normalized");
+   await page.locator("#fft-upload-fundamental-choice").selectOption("no");
+   await page.locator("#fft-upload-verify").click();
+   assert(await page.locator("#fft-upload-verify-feedback").getAttribute("data-result")==="correct","Correct unknown-fs interpretation rejected");
+   assert(await page.locator("#fft-upload-theory").isVisible(),"Verified learner should see explanation");
    await page.locator("#fft-upload-answer").click();
    assert((await page.locator("#fft-upload-feedback").innerText()).includes("cycles/sample"),"Unknown fs explanation missing");
    await page.locator("#fft-upload-file").setInputFiles({name:"speech.wav",mimeType:"audio/wav",buffer:makeWav()});
@@ -136,6 +146,11 @@ try{
     await page.locator("[data-els-theme-picker]").selectOption(theme);
     assert(await page.locator("html").getAttribute("data-els-theme")===theme,"Theme failed "+theme);
    }
+   assert(await page.locator("#fft-upload-theory").isHidden(),"Changing data should invalidate previous interpretation");
+   await page.locator("#fft-upload-unit-choice").selectOption("hz");
+   await page.locator("#fft-upload-fundamental-choice").selectOption("no");
+   await page.locator("#fft-upload-verify").click();
+   assert(await page.locator("#fft-upload-theory").isVisible(),"Known fs interpretation did not unlock math");
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
    assert(math?.total>=2&&math.errors===0&&math.missing===0,"FFT upload KaTeX error "+JSON.stringify(math));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Horizontal page overflow "+width);
