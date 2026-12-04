@@ -185,7 +185,6 @@ function localize(){
  "dtmf-prediction-one":["One tone","정현파 1개"],
  "dtmf-prediction-two":["Two tones (row + column)","정현파 2개(행 + 열)"],
  "dtmf-prediction-check":["Check prediction","예측 확인"],
- "dtmf-steps":["1. Predict → 2. Listen and run FFT → 3. Find low/high peaks → 4. Choose row and column → 5. Decode the key","1. 예측 → 2. 듣고 FFT 실행 → 3. 저·고주파 피크 찾기 → 4. 행·열 선택 → 5. 버튼 해독"],
  "dtmf-restore":["Restore FFT defaults","FFT 기본값 복원"],
  "dtmf-title":["DTMF Mystery Decoder · Find the Hidden Number","DTMF 비밀 숫자 해독 · 소리 속 숫자 찾기"],
  "dtmf-intro":["Listen to a mystery telephone key. Predict its frequency structure before inspecting the FFT, then use evidence to decode the key.","전화기 버튼의 비밀 소리를 들어 보세요. FFT를 보기 전에 주파수 구조를 예측한 뒤, 관찰 근거를 이용해 버튼을 해독하세요."],
