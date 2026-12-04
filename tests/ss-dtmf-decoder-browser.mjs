@@ -39,6 +39,8 @@ for(const width of [1366,390]){
   await page.locator("#dtmf-fft").click();
   assert(await page.locator("#dtmf-spectrum").isVisible(),"FFT spectrum missing "+JSON.stringify(await page.evaluate(()=>({hidden:document.querySelector("#dtmf-spectrum").hidden,html:document.querySelector("#dtmf-spectrum").innerHTML.slice(0,100),result:!!window.SSDTMF.result,css:getComputedStyle(document.querySelector("#dtmf-spectrum")).display,errors:null})))+" JS errors="+jsErrors.join("; "));
   assert(await page.locator("#dtmf-peaks .ss-dtmf-peak").count()===2,"Two frequency peaks missing");
+  assert(await page.locator("#dtmf-explain-panel").isHidden(),"Explanation must not reveal before decode");
+  assert(await page.locator("#dtmf-bin-lab").isHidden(),"Optional comparison must follow decoding");
   let correct=await page.evaluate(()=>window.SSDTMF.result.decoded);
   const pair=await page.evaluate(()=>{const api=window.SSDTMF;return api.tones(api.result.decoded)});
   await page.locator("#dtmf-evidence-low").selectOption("697");
@@ -49,6 +51,13 @@ for(const width of [1366,390]){
   await page.locator("#dtmf-evidence-high").selectOption(String(pair.high));
   await page.locator("#dtmf-evidence-check").click();
   assert(await page.locator("#dtmf-evidence-feedback").getAttribute("data-result")==="correct","Correct frequency pair rejected");
+  assert(await page.locator("#dtmf-keypad button:enabled").count()===12,"Verified evidence should unlock keypad");
+  const otherLow=pair.low===697?"770":"697";
+  await page.locator("#dtmf-evidence-low").selectOption(otherLow);
+  assert(await page.locator("#dtmf-keypad button:enabled").count()===0,"Changing evidence must lock keypad");
+  await page.locator("#dtmf-evidence-low").selectOption(String(pair.low));
+  await page.locator("#dtmf-evidence-check").click();
+  assert(await page.locator("#dtmf-keypad button:enabled").count()===12,"Reverification should unlock keypad");
   const incorrect=correct==="1"?"2":"1";
   await page.locator('#dtmf-keypad button[data-digit="'+incorrect+'"]').click();
   await page.locator("#dtmf-check").click();
@@ -58,6 +67,32 @@ for(const width of [1366,390]){
   await page.locator("#dtmf-check").click();
   assert(await page.locator("#dtmf-feedback").getAttribute("data-result")==="correct","Correct answer rejected");
   assert(await page.locator("#dtmf-next").isVisible(),"Challenge next step missing");
+  assert(await page.locator("#dtmf-next").isDisabled(),"Next must require explanation");
+  assert(await page.locator("#dtmf-explain-panel").isVisible(),"Explanation should reveal after decoding");
+  assert(await page.locator("#dtmf-bin-lab").isVisible(),"Optional comparison should reveal after decoding");
+  assert(await page.locator("#dtmf-bin-results").isHidden(),"Comparison should be hidden until requested");
+  await page.locator("#dtmf-bin-predict").selectOption("smaller");
+  await page.locator("#dtmf-bin-compare").click();
+  assert(await page.locator("#dtmf-bin-results").isVisible(),"Two N comparison panels missing");
+  assert((await page.locator("#dtmf-bin-value-256").innerText()).includes("31.250"),"N256 bin spacing incorrect");
+  assert((await page.locator("#dtmf-bin-value-2048").innerText()).includes("3.906"),"N2048 bin spacing incorrect");
+  assert(await page.locator("#dtmf-bin-plot-256 path.ss-dtmf-trace").count()===1,"N256 spectrum missing");
+  assert(await page.locator("#dtmf-bin-plot-2048 path.ss-dtmf-trace").count()===1,"N2048 spectrum missing");
+  await page.locator("#dtmf-bin-reason").selectOption("truth");
+  await page.locator("#dtmf-bin-reason-check").click();
+  assert(await page.locator("#dtmf-bin-reason-feedback").getAttribute("data-result")==="retry","Incorrect bin reasoning accepted");
+  await page.locator("#dtmf-bin-reason").selectOption("spacing");
+  await page.locator("#dtmf-bin-reason-check").click();
+  assert(await page.locator("#dtmf-bin-reason-feedback").getAttribute("data-result")==="correct","Correct bin reasoning rejected");
+
+  assert(await page.locator("#dtmf-reflection").isVisible(),"Explanation check missing after correct decode");
+  await page.locator("#dtmf-reflection-answer").selectOption("wave");
+  await page.locator("#dtmf-reflection-check").click();
+  assert(await page.locator("#dtmf-reflection-feedback").getAttribute("data-result")==="retry","Incorrect explanation accepted");
+  await page.locator("#dtmf-reflection-answer").selectOption("peaks");
+  await page.locator("#dtmf-reflection-check").click();
+  assert(await page.locator("#dtmf-reflection-feedback").getAttribute("data-result")==="correct","Correct explanation rejected");
+  assert(await page.locator("#dtmf-next").isEnabled(),"Next should unlock after explanation");
   await page.locator("#dtmf-next").click();
   assert((await page.locator("#dtmf-feedback").innerText()).includes("Decoded"),"Single digit challenge did not finish");
   await page.locator("#dtmf-mode").selectOption("sequence");
@@ -74,6 +109,10 @@ for(const width of [1366,390]){
    await page.locator('#dtmf-keypad button[data-digit="'+correct+'"]').click();
    await page.locator("#dtmf-check").click();
    assert(await page.locator("#dtmf-feedback").getAttribute("data-result")==="correct","Sequence digit "+j+" check failed");
+   assert(await page.locator("#dtmf-next").isDisabled(),"Sequence next should require independent explanation");
+   await page.locator("#dtmf-reflection-answer").selectOption("peaks");
+   await page.locator("#dtmf-reflection-check").click();
+   assert(await page.locator("#dtmf-next").isEnabled(),"Sequence explanation should unlock next");
    await page.locator("#dtmf-next").click();
   }
   const result=await page.evaluate(()=>window.SSDTMF.state);
@@ -88,6 +127,14 @@ for(const width of [1366,390]){
   for(const theme of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
    await page.locator("[data-els-theme-picker]").selectOption(theme);
    assert(await page.locator("html").getAttribute("data-els-theme")===theme,"Theme failed "+theme);
+   const colors=await page.evaluate(()=>{
+    const value=selector=>getComputedStyle(document.querySelector(selector)).backgroundColor;
+    return {panel:value(".ss-dtmf-panel"),expected:getComputedStyle(document.documentElement).getPropertyValue("--els-surface").trim(),
+      primary:value("#dtmf-fft"),primaryExpected:getComputedStyle(document.documentElement).getPropertyValue("--els-primary").trim()};
+   });
+   const rgb=hex=>{const h=hex.replace("#","");return "rgb("+[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(", ")+")"};
+   assert(colors.panel===rgb(colors.expected),"Panel theme token not applied "+theme+" "+JSON.stringify(colors));
+   assert(colors.primary===rgb(colors.primaryExpected),"Primary theme token not applied "+theme+" "+JSON.stringify(colors));
   }
   const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
   assert(math?.total>=2&&math.errors===0&&math.missing===0,"DTMF KaTeX failed "+JSON.stringify(math));

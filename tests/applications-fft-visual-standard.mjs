@@ -50,6 +50,18 @@ try{
    await p.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
   }
   await p.locator(cardSelector).first().waitFor({state:"visible"});
+  if(file==="applications-fft-dtmf.html"){
+   // The math explanation is intentionally concealed until a key is decoded.
+   assert.equal(await p.locator("#dtmf-explain-panel").isVisible(),false,"DTMF explanation should initially be concealed");
+   await p.locator("#dtmf-fft").click();
+   const evidence=await p.evaluate(()=>{const api=window.SSDTMF, digit=api.result.decoded;return {digit,...api.tones(digit)}});
+   await p.locator("#dtmf-evidence-low").selectOption(String(evidence.low));
+   await p.locator("#dtmf-evidence-high").selectOption(String(evidence.high));
+   await p.locator("#dtmf-evidence-check").click();
+   await p.locator('#dtmf-keypad button[data-digit="'+evidence.digit+'"]').click();
+   await p.locator("#dtmf-check").click();
+   assert.equal(await p.locator("#dtmf-explain-panel").isVisible(),true,"DTMF explanation must appear after decoding");
+  }
   if(file==="applications-fft-image.html")await p.locator(".ss-image-advanced summary").click(); // Optional math is intentionally collapsed until requested.
   assert.equal(await p.locator('link[href*="ss-app-fft-visual-standard.css"]').count(),1,slug+": shared stylesheet not linked");
   assert.ok(await p.locator("header.ss-common-header").isVisible(),slug+": standard header missing");
