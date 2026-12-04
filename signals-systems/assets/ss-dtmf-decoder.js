@@ -6,6 +6,7 @@ const $=id=>document.getElementById(id),TAU=2*Math.PI,FS=8000,COUNT=3680;
 const LOW=[697,770,852,941],HIGH=[1209,1336,1477],KEYS=["123","456","789","*0#"];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const tr=(a,b)=>W.ELSLanguage?.get?.()==="en"?a:W.ELSLanguage?.get?.()==="ko"?b:a+"\n"+b;
+const plotLabel=(en,ko)=>W.ELSLanguage?.get?.()==="ko"?ko:en; // Keep axis labels compact in Mixed mode.
 function tones(key){for(let r=0;r<4;r++)for(let c=0;c<3;c++)if(KEYS[r][c]===key)return{low:LOW[r],high:HIGH[c],key};throw Error("Unsupported key")}
 function synth(key){const p=tones(key);return Float64Array.from({length:COUNT},(_,n)=>Math.min(1,n/100,(COUNT-1-n)/100)*(.43*Math.sin(TAU*p.low*n/FS)+.4*Math.sin(TAU*p.high*n/FS)))}
 function fft(re,im){
@@ -55,29 +56,29 @@ function axes(w,h,{xMax,yMin,yMax,xTitle,yTitle}){
 }
 function drawWave(){
  if(st.done)return;
- const data=synth(current()),N=Number($("dtmf-fft-n").value),start=Math.round((COUNT-N)*Number($("dtmf-start").value)/100),g=axes(850,200,{xMax:460,yMin:-1,yMax:1,xTitle:"Time (ms)",yTitle:"x[n]"});
+ const data=synth(current()),N=Number($("dtmf-fft-n").value),start=Math.round((COUNT-N)*Number($("dtmf-start").value)/100),g=axes(850,200,{xMax:460,yMin:-1,yMax:1,xTitle:plotLabel("Time (ms)","시간 (ms)"),yTitle:"x[n]"});
  const X=n=>g.l+n/(COUNT-1)*g.W,Y=v=>g.t+(1-v)*g.H/2;
  const path=[];for(let n=0;n<COUNT;n+=2)path.push((n?"L":"M")+X(n).toFixed(2)+" "+Y(data[n]).toFixed(2));
  $("dtmf-wave").innerHTML=g.html+'<rect class="ss-dtmf-region" x="'+X(start)+'" y="'+g.t+'" width="'+(X(start+N)-X(start))+'" height="'+g.H+'"/><path class="ss-dtmf-trace" fill="none" d="'+path.join(" ")+'"/>';
  $("dtmf-start-value").textContent=(start/8).toFixed(1)+"–"+((start+N)/8).toFixed(1)+" ms";
 }
 function drawSpectrum(){
- const a=st.result,max=Math.max(...a.spectrum,1e-9),g=axes(850,290,{xMax:2000,yMin:0,yMax:max*1.12,xTitle:"Frequency (Hz)",yTitle:"Amplitude"});
+ const a=st.result,max=Math.max(...a.spectrum,1e-9),g=axes(850,290,{xMax:2000,yMin:0,yMax:max*1.12,xTitle:plotLabel("Frequency (Hz)","주파수 (Hz)"),yTitle:plotLabel("Amplitude","진폭")});
  const path=[];for(let k=0;k<=Math.floor(2000/a.delta);k++){const x=g.l+k*a.delta/2000*g.W,y=g.t+g.H*(1-a.spectrum[k]/(max*1.12));path.push((k?"L":"M")+x.toFixed(2)+" "+y.toFixed(2))}
  let out=g.html+'<path class="ss-dtmf-trace" fill="none" d="'+path.join(" ")+'"/>';
- for(const [p,name,offset] of [[a.low,"Low",18],[a.high,"High",34]]){
+ for(const [p,name,offset] of [[a.low,plotLabel("Low","저주파"),18],[a.high,plotLabel("High","고주파"),34]]){
   const x=g.l+p.center/2000*g.W;
   out+='<line class="ss-dtmf-peakmark" x1="'+x+'" x2="'+x+'" y1="'+g.t+'" y2="'+(g.t+g.H)+'"/>';
   out+='<text class="ss-dtmf-peaktext" x="'+Math.min(760,x+5)+'" y="'+(g.t+offset)+'">'+name+' '+p.frequency.toFixed(1)+' Hz</text>';
  }
  $("dtmf-spectrum").innerHTML=out;$("dtmf-spectrum").removeAttribute("hidden");$("dtmf-spectrum-placeholder").hidden=true;
  $("dtmf-peaks").hidden=false;
- $("dtmf-peaks").innerHTML=[["Low group",a.low],["High group",a.high]].map(([n,p])=>'<div class="ss-dtmf-peak"><small>'+n+'</small><strong>'+p.frequency.toFixed(1)+' Hz</strong><small>k='+p.bin+' · bin '+p.center.toFixed(1)+' Hz</small></div>').join("");
+ $("dtmf-peaks").innerHTML=[[plotLabel("Low-frequency peak","저주파 피크"),a.low],[plotLabel("High-frequency peak","고주파 피크"),a.high]].map(([n,p])=>'<div class="ss-dtmf-peak"><small>'+n+'</small><strong>'+p.frequency.toFixed(1)+' Hz</strong><small>k='+p.bin+' · bin '+p.center.toFixed(1)+' Hz</small></div>').join("");
  $("dtmf-bin-note").textContent=tr("FFT bin spacing "+a.delta.toFixed(2)+" Hz · sub-bin peak interpolation","FFT Bin 간격 "+a.delta.toFixed(2)+" Hz · 피크 Bin 사이 보간");
 }
 function drawMap(){
  const holder=$("dtmf-frequency-map");holder.replaceChildren();
- const cells=[["Low / High",true],...HIGH.map(x=>[String(x),true])];
+ const cells=[[plotLabel("Row / Col","행 / 열"),true],...HIGH.map(x=>[String(x),true])];
  for(let r=0;r<4;r++){cells.push([String(LOW[r]),true]);for(let c=0;c<3;c++)cells.push([KEYS[r][c],false])}
  for(const [v,head] of cells){const el=document.createElement("div");el.className="ss-dtmf-map-cell"+(head?" ss-dtmf-map-head":"")+(v===st.guess?" ss-dtmf-map-chosen":"")+(evidenceReady&&(v===$("dtmf-evidence-low").value||v===$("dtmf-evidence-high").value)?" ss-dtmf-map-evidence":"");el.textContent=v;holder.append(el)}
 }
@@ -222,11 +223,12 @@ function init(){
  $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();evidenceReady=false;$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
  for(const id of ["dtmf-fft-n","dtmf-window","dtmf-start"])$(id).addEventListener("input",()=>{
   drawWave();st.result=null;st.guess=null;$("dtmf-current-guess").textContent="—";resetEvidence();keypad();drawMap();
-  $("dtmf-check").disabled=true;$("dtmf-spectrum").setAttribute("hidden","");$("dtmf-peaks").hidden=true;$("dtmf-spectrum-placeholder").hidden=false;
+  $("dtmf-check").disabled=true;$("dtmf-spectrum").setAttribute("hidden","");$("dtmf-spectrum").replaceChildren();$("dtmf-peaks").hidden=true;$("dtmf-peaks").replaceChildren();$("dtmf-spectrum-placeholder").hidden=false;
+  $("dtmf-spectrum-placeholder").textContent=tr("FFT settings changed · Run FFT again.","FFT 설정이 변경되었습니다 · FFT를 다시 실행하세요.");$("dtmf-bin-note").textContent="";
  });
  $("dtmf-evidence-check").addEventListener("click",validateEvidence);
  $("dtmf-check").addEventListener("click",check);$("dtmf-next").addEventListener("click",next);
- W.ELSLanguage?.subscribe?.(()=>{localize();$("dtmf-evidence-feedback").textContent="";delete $("dtmf-evidence-feedback").dataset.result;});newMystery();localize();W.SSMathCore?.renderNow?.();
+ W.ELSLanguage?.subscribe?.(()=>{localize();drawMap();if(!st.done)drawWave();if(st.result&&!$("dtmf-spectrum").hidden)drawSpectrum();if(!st.result)$("dtmf-spectrum-placeholder").textContent=tr("FFT hidden · Listen and run FFT.","FFT 숨김 · 소리를 듣고 FFT를 실행하세요.");});newMystery();localize();W.SSMathCore?.renderNow?.();
 }
 W.SSDTMF=Object.freeze({tones,synth,fft,analyze,get state(){return{index:st.index,length:st.secret.length,correct:st.correct,attempts:st.tries,done:st.done}},get result(){return st.result}});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
