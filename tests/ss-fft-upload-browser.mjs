@@ -72,6 +72,18 @@ try{
    await page.locator("#fft-upload-fs").dispatchEvent("input");
    const normalized=await page.evaluate(()=>({unit:window.SSRealFFT.analysis.freqUnit,peak:window.SSRealFFT.analysis.peakFreq}));
    assert(normalized.unit==="cycles/sample"&&near(normalized.peak,96/512,1e-9),"Unknown fs normalization failed");
+   assert(await page.locator("#fft-upload-theory").isHidden(),"Theory should be concealed until student answers");
+   await page.locator("#fft-upload-unit-choice").selectOption("hz");
+   await page.locator("#fft-upload-fundamental-choice").selectOption("yes");
+   await page.locator("#fft-upload-verify").click();
+   assert(await page.locator("#fft-upload-verify-feedback").getAttribute("data-result")==="retry","Wrong interpretation accepted");
+   await page.locator("#fft-upload-unit-choice").selectOption("normalized");
+   await page.locator("#fft-upload-fundamental-choice").selectOption("no");
+   await page.locator("#fft-upload-verify").click();
+   assert(await page.locator("#fft-upload-verify-feedback").getAttribute("data-result")==="correct","Correct unknown-fs interpretation rejected");
+   assert(await page.locator("#fft-upload-theory").isVisible(),"Verified learner should see explanation");
+   await page.locator("#fft-upload-fs").dispatchEvent("change");
+   assert(await page.locator("#fft-upload-theory").isVisible(),"Redundant change event erased the student's verified explanation");
    await page.locator("#fft-upload-answer").click();
    assert((await page.locator("#fft-upload-feedback").innerText()).includes("cycles/sample"),"Unknown fs explanation missing");
    await page.locator("#fft-upload-file").setInputFiles({name:"speech.wav",mimeType:"audio/wav",buffer:makeWav()});
@@ -126,16 +138,35 @@ try{
    assert((await page.locator("#fft-upload-harmonic-result").innerText()).includes("128"),
       "Manual f0 hypothesis not applied");
    await page.locator("#fft-upload-harmonic-mode").selectOption("auto");
+   await page.locator("#fft-upload-reset-settings").click();
+   assert(await page.locator("#fft-upload-n").inputValue()==="1024","Default FFT length not restored");
+   assert(await page.locator("#fft-upload-window").inputValue()==="hann","Hann window not restored");
+   assert(await page.locator("#fft-upload-fs").inputValue()==="","Source sampling rate should be restored");
+   assert((await page.locator("#fft-upload-meta").innerText()).includes("speech.wav")===false,"Harmonic demo metadata should replace audio source");
+   assert(await page.locator("#fft-upload-theory").isHidden(),"Reset must invalidate earlier explanation");
+
    assert(await page.locator("#fft-upload-manual-row").isHidden(),"Manual input did not hide");
+   await page.locator("#fft-upload-unit-choice").selectOption("hz");
+   await page.locator("#fft-upload-fundamental-choice").selectOption("no");
+   await page.locator("#fft-upload-verify").click();
+   assert(await page.locator("#fft-upload-theory").isVisible(),"Verified theory not open before language change");
    for(const language of ["en","ko","mixed"]){
     await page.locator("#fft-upload-language").selectOption(language);
     const label=await page.locator("#fft-upload-title").innerText();
     assert(language==="en"?!/[가-힣]/.test(label):/[가-힣]/.test(label),"Language failed "+language);
+    assert(await page.locator("#fft-upload-theory").isVisible(),"Language switch must not reset completed reasoning");
    }
    for(const theme of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
     await page.locator("[data-els-theme-picker]").selectOption(theme);
     assert(await page.locator("html").getAttribute("data-els-theme")===theme,"Theme failed "+theme);
    }
+   await page.locator("#fft-upload-window").selectOption("rect");
+   assert(await page.locator("#fft-upload-theory").isHidden(),"Changing FFT window should invalidate previous interpretation");
+   await page.locator("#fft-upload-window").selectOption("hann");
+   await page.locator("#fft-upload-unit-choice").selectOption("hz");
+   await page.locator("#fft-upload-fundamental-choice").selectOption("no");
+   await page.locator("#fft-upload-verify").click();
+   assert(await page.locator("#fft-upload-theory").isVisible(),"Known fs interpretation did not unlock math");
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
    assert(math?.total>=2&&math.errors===0&&math.missing===0,"FFT upload KaTeX error "+JSON.stringify(math));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Horizontal page overflow "+width);
