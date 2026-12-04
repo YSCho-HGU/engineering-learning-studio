@@ -152,7 +152,7 @@ try{
      const p=document.querySelector("#dtmf-mystery");
      const fg=getComputedStyle(el).color,bg=getComputedStyle(el).backgroundColor;
      const panel=getComputedStyle(p).backgroundColor;
-     const c=v=>{const x=v.match(/\\d+(?:\\.\\d+)?/g).slice(0,3).map(Number).map(y=>y/255);return x.map(y=>y<=.04045?y/12.92:((y+.055)/1.055)**2.4)};
+     const c=v=>{const x=v.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(y=>y/255);return x.map(y=>y<=.04045?y/12.92:((y+.055)/1.055)**2.4)};
      const lum=v=>{const q=c(v);return .2126*q[0]+.7152*q[1]+.0722*q[2]};
      const u=lum(fg),v=lum(bg),ratio=(Math.max(u,v)+.05)/(Math.min(u,v)+.05);
      return {theme:document.documentElement.dataset.elsTheme,fg,bg,panel,ratio};
