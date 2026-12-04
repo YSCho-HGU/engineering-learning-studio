@@ -211,6 +211,23 @@ try{
    assert(await page.locator("#fft-upload-theory").isVisible(),"Known fs interpretation did not unlock math");
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
    assert(math?.total>=2&&math.errors===0&&math.missing===0,"FFT upload KaTeX error "+JSON.stringify(math));
+   await page.locator("#fft-upload-segment-demo").click();
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"New demo must conceal old result");
+   await page.locator("#fft-upload-segment-predict").selectOption("different");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Built-in changing-frequency demo should demonstrate different peaks");
+   const intervalDemo=await page.evaluate(()=>({a:document.querySelector("#fft-upload-segment-a-value").textContent,
+     b:document.querySelector("#fft-upload-segment-b-value").textContent}));
+   assert(intervalDemo.a.includes("64.00 Hz")&&intervalDemo.b.includes("96.00 Hz"),"Changing-frequency demo FFT mismatch "+JSON.stringify(intervalDemo));
+   await page.locator("#fft-upload-fs").fill("0");
+   await page.locator("#fft-upload-segment-predict").selectOption("different");
+   await page.locator("#fft-upload-segment-run").click();
+   const normalizedIntervals=await page.locator("#fft-upload-segment-delta").innerText();
+   assert(normalizedIntervals.includes("cycles/sample")&&!normalizedIntervals.includes("Hz"),"Unknown fs must not invent physical frequency");
+   await page.locator("#fft-upload-demo").click();
+   await page.locator("#fft-upload-segment-predict").selectOption("same");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Stationary dominant tone should permit matching FFT peaks");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Horizontal page overflow "+width);
    if(width===1366){
     const retired=await page.locator("#ss-presentation-toggle").count();
