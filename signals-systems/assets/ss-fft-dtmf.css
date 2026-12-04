@@ -165,3 +165,6 @@ html[data-ss-presentation=on] .ss-dtmf-layout{grid-template-columns:minmax(260px
 .ss-dtmf-bin-card svg{display:block;width:100%;height:auto;max-height:180px;background:transparent}
 .ss-dtmf-bin-card p{margin:0}
 @media(max-width:650px){.ss-dtmf-bin-results{grid-template-columns:minmax(0,1fr)}.ss-dtmf-bin-card{padding:9px}}
+
+/* Hidden steps must remain hidden even when CSS Grid is used for the panel. */
+.ss-dtmf-bin-lab[hidden],#dtmf-explain-panel[hidden]{display:none!important}
