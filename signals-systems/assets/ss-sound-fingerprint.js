@@ -287,6 +287,7 @@ function init(){
   if(!revealed){evidenceVerified=false;$("finger-reveal-btn").disabled=true;$("finger-evidence-feedback").textContent="";delete $("finger-evidence-feedback").dataset.result;}
   render();
  });
+ $("finger-evidence-choice").addEventListener("change",()=>{if(revealed)return;evidenceVerified=false;$("finger-reveal-btn").disabled=true;$("finger-evidence-feedback").textContent="";delete $("finger-evidence-feedback").dataset.result;render();});
  $("finger-evidence-check").addEventListener("click",checkEvidence);
  $("finger-guess-check").addEventListener("click",evaluateGuess);
  $("finger-guess").addEventListener("change",()=>{if(revealed)return;studentPrediction=null;evidenceVerified=false;$("finger-reveal-btn").disabled=true;$("finger-evidence-choice").value="";$("finger-evidence-feedback").textContent="";$("finger-guess-feedback").textContent=tr("Hypothesis changed. Save it to inspect the FFT.","가설이 변경되었습니다. FFT를 확인하려면 다시 저장하세요.");render();});
