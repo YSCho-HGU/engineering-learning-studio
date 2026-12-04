@@ -100,6 +100,7 @@ function resetEvidence(){
  const feedback=$("dtmf-evidence-feedback");
  feedback.textContent="";delete feedback.dataset.result;
 }
+function invalidateEvidence(){if(!evidenceReady)return;evidenceReady=false;st.guess=null;$("dtmf-current-guess").textContent="—";$("dtmf-check").disabled=true;const f=$("dtmf-evidence-feedback");f.textContent=tr("Evidence changed. Verify the new pair before decoding.","근거가 변경되었습니다. 해독하기 전에 주파수 쌍을 다시 검증하세요.");f.dataset.result="retry";keypad();drawMap();}
 function validateEvidence(){
  const feedback=$("dtmf-evidence-feedback");
  if(!st.result){
@@ -136,6 +137,7 @@ function validatePrediction(){
   tr("Try again: a telephone key must identify one row AND one column.","다시 생각해 보세요. 전화기 버튼을 알아내려면 행과 열을 모두 결정해야 합니다.");
 }
 function resetView(){
+ $("dtmf-reflection").hidden=true;$("dtmf-reflection-answer").value="";$("dtmf-reflection-feedback").textContent="";
  st.result=null;st.guess=null;st.solved=false;evidenceReady=false;resetEvidence();
  $("dtmf-current-guess").textContent="—";$("dtmf-check").disabled=true;$("dtmf-fft").disabled=false;$("dtmf-play").disabled=false;$("dtmf-next").hidden=true;
  $("dtmf-spectrum").setAttribute("hidden","");$("dtmf-spectrum").replaceChildren();$("dtmf-peaks").hidden=true;$("dtmf-peaks").replaceChildren();$("dtmf-spectrum-placeholder").hidden=false;
@@ -151,7 +153,7 @@ function check(){
  if(st.guess===current()){
   st.correct++;st.solved=true;const p=tones(current());
   $("dtmf-feedback").textContent=tr("Correct! "+p.low+" Hz + "+p.high+" Hz → "+current(),"정답! "+p.low+"Hz + "+p.high+"Hz → "+current());
-  $("dtmf-feedback").dataset.result="correct";$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;keypad();
+  $("dtmf-feedback").dataset.result="correct";$("dtmf-reflection").hidden=false;$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;keypad();
   $("dtmf-next").textContent=st.index+1===st.secret.length?tr("Finish Challenge","도전 결과 확인"):tr("Next Mystery","다음 비밀 숫자");
  }else{
   $("dtmf-feedback").textContent=tr("Try again: compare both FFT peaks with the table.","다시 시도하세요. 두 FFT 피크와 주파수 표를 비교해 보세요.");
@@ -159,6 +161,7 @@ function check(){
  }
  progress();
 }
+function checkReflection(){const v=$("dtmf-reflection-answer").value,el=$("dtmf-reflection-feedback");el.dataset.result=v==="peaks"?"correct":"retry";el.textContent=!v?tr("Choose an explanation first.","먼저 설명을 선택하세요."):v==="peaks"?tr("Exactly. The FFT separates the two frequency components, allowing a row-column match.","맞습니다. FFT가 두 주파수 성분을 분리해 보여주므로 행과 열을 대응시킬 수 있습니다."):tr("Look again at the two peaks and the DTMF frequency table. What identifies the row and column?","두 피크와 DTMF 주파수 표를 다시 보세요. 행과 열을 구별하는 정보는 무엇인가요?");}
 function next(){
  if(st.index+1<st.secret.length){st.index++;resetView();return}
  st.done=true;$("dtmf-next").hidden=true;$("dtmf-play").disabled=true;$("dtmf-fft").disabled=true;$("dtmf-check").disabled=true;
@@ -189,6 +192,15 @@ function localize(){
  "dtmf-restore":["Restore FFT defaults","FFT 기본값 복원"],
  "dtmf-title":["DTMF Mystery Decoder · Find the Hidden Number","DTMF 비밀 숫자 해독 · 소리 속 숫자 찾기"],
  "dtmf-intro":["Listen to a mystery telephone key. Predict its frequency structure before inspecting the FFT, then use evidence to decode the key.","전화기 버튼의 비밀 소리를 들어 보세요. FFT를 보기 전에 주파수 구조를 예측한 뒤, 관찰 근거를 이용해 버튼을 해독하세요."],
+ "dtmf-sound-action":["Action · Play the sound, then run FFT. The answer stays hidden until you submit it.","실습 · 소리를 듣고 FFT를 실행하세요. 정답은 제출하기 전까지 숨겨집니다."],
+ "dtmf-spectrum-action":["Action · Read both peak frequencies (Hz). Choose the nearest row and column in the panel below.","실습 · 두 피크의 주파수(Hz)를 읽고 아래에서 가장 가까운 행과 열을 선택하세요."],
+ "dtmf-decode-action":["Action · Verify the pair first, then select its intersection on the keypad.","실습 · 주파수 쌍을 먼저 검증하고 교차하는 키패드 버튼을 선택하세요."],
+ "dtmf-reflection-question":["Explain · What makes the hidden digit identifiable?","설명 · 비밀 숫자를 알아낼 수 있었던 핵심 근거는 무엇인가요?"],
+ "dtmf-reflection-placeholder":["Choose an explanation","설명을 선택하세요"],
+ "dtmf-reflection-wave":["The time waveform directly reveals the digit","시간 파형만 보면 숫자를 바로 알 수 있다"],
+ "dtmf-reflection-peaks":["Two FFT peaks identify the frequency row and column","두 FFT 피크가 주파수 행과 열을 알려준다"],
+ "dtmf-reflection-loud":["The loudness alone determines the digit","소리의 크기만으로 숫자를 결정할 수 있다"],
+ "dtmf-reflection-check":["Check explanation","설명 확인"],
  "dtmf-mystery-title":["1 · Mystery Sound","1 · 비밀 소리"],"dtmf-mystery-help":["Listen first. Can you guess the keypad digit without an FFT?","FFT 없이 소리를 먼저 들어 보세요. 어느 전화기 숫자일까요?"],
  "dtmf-mode-label":["Challenge","도전 유형"],"dtmf-challenge-label":["Mystery key","비밀 숫자"],
  "dtmf-play":["▶ Play Mystery Sound","▶ 비밀 소리 듣기"],"dtmf-new":["New Mystery","새 문제"],
@@ -218,9 +230,11 @@ function localize(){
 function init(){
  W.ELSLanguage?.bindSelect?.("#dtmf-language");
  $("dtmf-prediction-check").addEventListener("click",validatePrediction);
+ $("dtmf-reflection-check").addEventListener("click",checkReflection);
+ for(const id of ["dtmf-evidence-low","dtmf-evidence-high"])$(id).addEventListener("change",invalidateEvidence);
  $("dtmf-restore").addEventListener("click",restoreSettings);
  $("dtmf-mode").addEventListener("change",newMystery);$("dtmf-new").addEventListener("click",newMystery);$("dtmf-play").addEventListener("click",play);
- $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();evidenceReady=false;$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
+ $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();resetEvidence();st.guess=null;$("dtmf-current-guess").textContent="—";drawMap();$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
  for(const id of ["dtmf-fft-n","dtmf-window","dtmf-start"])$(id).addEventListener("input",()=>{
   drawWave();st.result=null;st.guess=null;$("dtmf-current-guess").textContent="—";resetEvidence();keypad();drawMap();
   $("dtmf-check").disabled=true;$("dtmf-spectrum").setAttribute("hidden","");$("dtmf-spectrum").replaceChildren();$("dtmf-peaks").hidden=true;$("dtmf-peaks").replaceChildren();$("dtmf-spectrum-placeholder").hidden=false;
