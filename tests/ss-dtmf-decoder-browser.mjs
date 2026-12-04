@@ -49,6 +49,13 @@ for(const width of [1366,390]){
   await page.locator("#dtmf-evidence-high").selectOption(String(pair.high));
   await page.locator("#dtmf-evidence-check").click();
   assert(await page.locator("#dtmf-evidence-feedback").getAttribute("data-result")==="correct","Correct frequency pair rejected");
+  assert(await page.locator("#dtmf-keypad button:enabled").count()===12,"Verified evidence should unlock keypad");
+  const otherLow=pair.low===697?"770":"697";
+  await page.locator("#dtmf-evidence-low").selectOption(otherLow);
+  assert(await page.locator("#dtmf-keypad button:enabled").count()===0,"Changing evidence must lock keypad");
+  await page.locator("#dtmf-evidence-low").selectOption(String(pair.low));
+  await page.locator("#dtmf-evidence-check").click();
+  assert(await page.locator("#dtmf-keypad button:enabled").count()===12,"Reverification should unlock keypad");
   const incorrect=correct==="1"?"2":"1";
   await page.locator('#dtmf-keypad button[data-digit="'+incorrect+'"]').click();
   await page.locator("#dtmf-check").click();
@@ -58,6 +65,13 @@ for(const width of [1366,390]){
   await page.locator("#dtmf-check").click();
   assert(await page.locator("#dtmf-feedback").getAttribute("data-result")==="correct","Correct answer rejected");
   assert(await page.locator("#dtmf-next").isVisible(),"Challenge next step missing");
+  assert(await page.locator("#dtmf-reflection").isVisible(),"Explanation check missing after correct decode");
+  await page.locator("#dtmf-reflection-answer").selectOption("wave");
+  await page.locator("#dtmf-reflection-check").click();
+  assert(await page.locator("#dtmf-reflection-feedback").getAttribute("data-result")==="retry","Incorrect explanation accepted");
+  await page.locator("#dtmf-reflection-answer").selectOption("peaks");
+  await page.locator("#dtmf-reflection-check").click();
+  assert(await page.locator("#dtmf-reflection-feedback").getAttribute("data-result")==="correct","Correct explanation rejected");
   await page.locator("#dtmf-next").click();
   assert((await page.locator("#dtmf-feedback").innerText()).includes("Decoded"),"Single digit challenge did not finish");
   await page.locator("#dtmf-mode").selectOption("sequence");
