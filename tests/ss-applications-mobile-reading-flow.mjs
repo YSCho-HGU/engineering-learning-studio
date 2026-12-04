@@ -83,6 +83,36 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
        await predict.selectOption("0");
        await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
        assert.equal(await page.locator(".ss-fft-r-results").isVisible(),true,"FFT 02 must reveal plots after prediction");
+       // Student QA: edit settings, restore this stage's defaults, and keep
+       // the current discovery available without exposing old comparisons.
+       const defaults=[
+         {name:"resolution",N:"64",separation:"3.5",fs:"256",window:"rect",padding:"1",offset:"0.35"},
+         {name:"leakage",N:"64",separation:"4",fs:"256",window:"rect",padding:"1",offset:"0"},
+         {name:"padding",N:"64",separation:"4",fs:"256",window:"rect",padding:"1",offset:"0.35"}
+       ][i];
+       const reset=page.locator("#fft02-reset-settings");
+       assert.equal(await reset.isVisible(),true,"restore defaults must be visible in controls");
+       await page.locator("#fft-r-fs").selectOption("512");
+       await page.locator("#fft-r-n").selectOption("128");
+       if(i===0)await page.locator("#fft-r-separation").evaluate(el=>{el.value="9";el.dispatchEvent(new Event("input",{bubbles:true}))});
+       if(i===1)await page.locator("#fft-r-window").selectOption("hann");
+       if(i===2)await page.locator("#fft-r-padding").selectOption("4");
+       await reset.click();
+       const restored=await page.evaluate(()=>({
+         experiment:document.querySelector("#fft-r-experiment").value,
+         N:document.querySelector("#fft-r-n").value,fs:document.querySelector("#fft-r-fs").value,
+         separation:document.querySelector("#fft-r-separation").value,
+         offset:document.querySelector("#fft-r-offset").value,
+         window:document.querySelector("#fft-r-window").value,
+         padding:document.querySelector("#fft-r-padding").value,
+         count:document.querySelectorAll("#fft02-comparison .fft02-compare-card").length,
+         phase:document.querySelector(".fft02-journey h2")?.textContent
+       }));
+       for(const key of ["N","fs","separation","offset","window","padding"])assert.equal(restored[key],defaults[key],
+         "default restore "+key+" in discovery "+(i+1));
+       assert.equal(restored.experiment,defaults.name,"current discovery must remain selected");
+       assert.equal(restored.count,1,"reset should show baseline only, not stale comparison panels");
+       assert.match(await page.locator("#fft02-feedback").innerText(),/Default settings restored|기본 설정을 복원/);
        // Guided learning should stay close to the controls and the evidence.
        const flow=await page.evaluate(()=>{
          const r=id=>document.querySelector(id)?.getBoundingClientRect();
