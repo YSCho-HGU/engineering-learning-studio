@@ -83,6 +83,20 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
        await predict.selectOption("0");
        await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
        assert.equal(await page.locator(".ss-fft-r-results").isVisible(),true,"FFT 02 must reveal plots after prediction");
+       // Guided learning should stay close to the controls and the evidence.
+       const flow=await page.evaluate(()=>{
+         const r=id=>document.querySelector(id)?.getBoundingClientRect();
+         const guide=r(".fft02-journey"),ctl=r(".ss-fft-r-controls"),cmp=r("#fft02-comparison");
+         return {guide:guide&&{top:guide.top,bottom:guide.bottom},ctl:ctl&&{top:ctl.top,bottom:ctl.bottom},cmp:cmp&&{top:cmp.top,bottom:cmp.bottom},
+          visible:[...document.querySelectorAll(".ss-fft-r-controls label")].filter(e=>getComputedStyle(e).display!=="none").map(e=>e.querySelector("input,select")?.id)};
+       });
+       assert(flow.guide.bottom<=flow.ctl.top+12,"guide must precede experiment controls: "+JSON.stringify(flow));
+       if(vp.width<=768)assert(flow.ctl.bottom<=flow.cmp.top+12,"controls must precede comparison on mobile: "+JSON.stringify(flow));
+       const expectedControls=i===0?["fft-r-fs","fft-r-n","fft-r-separation"]:i===1?
+          ["fft-r-fs","fft-r-n","fft-r-offset","fft-r-window"]:
+          ["fft-r-fs","fft-r-n","fft-r-offset","fft-r-padding"];
+       assert.deepEqual(flow.visible,expectedControls,"only relevant experiment settings should be shown");
+
        assert.ok((await page.locator("#fft-r-spectrum").locator("path").count())>0,"FFT spectrum has plotted data");
        if(i===0){
          const before=page.locator("#fft02-comparison .fft02-compare-card");
@@ -158,7 +172,10 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
          assert(data.plottedBins[1]>data.plottedBins[0],"4x padding must display more evaluated bins");
          assert.deepEqual(data.axes,["0 0 460 240","0 0 460 240"]);
        }
-       await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
+       await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();       const review=page.getByRole("button",{name:/Review the Before|결과 다시 보기/});
+
+       assert.equal(await review.count(),1,"evidence review control must appear near the explanation");
+       assert.equal(await page.locator("#fft02-comparison .fft02-return").count(),1,"return to explanation link must appear alongside evidence");
        await page.locator(".fft02-choice").selectOption("0");
        await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
        assert.match(await page.locator("#fft02-feedback").innerText(),/At N=64|Longer observation|Off-bin|Zero-padding|N=64에서는|긴 관측|유한 관측/);
