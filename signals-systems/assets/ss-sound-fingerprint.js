@@ -111,9 +111,11 @@ function render(){
  const a=analyzed,type=reverse(),start=a.offset/FS;
  $("finger-position-value").textContent=fmt(start*1000,1)+"–"+fmt((start+a.N/FS)*1000,1)+" ms";
  const cells=[[recordings[type]?tr("Assumed f₀ (not estimated)","가정한 f₀ (자동 추정 아님)"):tr("Reference f₀","기준 f₀"),a.f0+" Hz"],[tr("FFT bin spacing","FFT Bin 간격"),fmt(a.binHz,2)+" Hz"],
- [tr("Strongest partial","최대 고조파"),"h = "+a.dominant.h]];
+ [tr("Strongest partial","최대 고조파"),evidenceVerified||revealed?"h = "+a.dominant.h:tr("Find from spectrum","스펙트럼에서 직접 찾기")]];
  $("finger-data").innerHTML=cells.map(([label,value])=>'<div>'+label+'<strong>'+value+'</strong></div>').join("");
  for(let i=0;i<3;i++)$("finger-play-"+LETTERS[i].toLowerCase()).setAttribute("aria-pressed",String(selected===i));
+ const unlocked=revealed||!!(studentPrediction&&studentPrediction.source===type);
+ $("finger-spectrum").hidden=!unlocked;$("finger-spectrum-locked").hidden=unlocked;$("finger-data").hidden=!unlocked;
  if(revealed)renderCompare();
 }
 function smallBars(type){
@@ -157,7 +159,8 @@ function evaluateGuess(){
  attempts++;studentPrediction={type:val,source:reverse(),letter:LETTERS[selected]};evidenceVerified=false;
  $("finger-reveal-btn").disabled=true;$("finger-evidence-choice").value="";
  $("finger-evidence-feedback").textContent="";
- $("finger-guess-feedback").textContent=tr("Prediction saved. Inspect its strongest FFT harmonic and verify the evidence before revealing.","예측이 저장됐습니다. FFT의 가장 강한 고조파를 찾고 근거를 검증한 뒤 정체를 공개하세요.");
+ $("finger-guess-feedback").textContent=tr("Hypothesis saved. The FFT is visible. Find the strongest harmonic, then verify your evidence.","가설을 저장했습니다. FFT가 공개되었습니다. 가장 큰 고조파를 직접 찾은 뒤 근거를 검증하세요.");
+ render();if(W.matchMedia?.("(max-width: 880px)").matches)$("finger-observe").scrollIntoView({block:"start"});
 }
 function checkEvidence(){
  const output=$("finger-evidence-feedback");
@@ -180,17 +183,20 @@ function checkEvidence(){
   tr("Reinspect the tallest FFT harmonic; its order h is shown in the readout. Revise your observation.",
   "FFT에서 가장 높은 고조파 피크를 다시 살펴보세요. h 값은 측정 정보에도 표시됩니다. 선택을 수정하세요.");
  $("finger-reveal-btn").disabled=!evidenceVerified;
+ render();
 }
 function reveal(){
  if(!studentPrediction||!evidenceVerified)return;
- revealed=true;$("finger-reveal-content").hidden=false;$("finger-reveal-btn").disabled=true;
+ revealed=true;$("finger-reveal-content").hidden=false;$("finger-conclude").hidden=false;$("finger-reveal-btn").disabled=true;
  renderCompare();
  const correct=studentPrediction.type===studentPrediction.source;
  $("finger-guess-feedback").textContent=(correct?tr("Correct! ","정답! "):tr("Discovery: ","발견! "))+
  studentPrediction.letter+" = "+name(studentPrediction.source)+". "+tr("Compare the harmonic fingerprints to explain the difference.","고조파 분포를 비교하고 이유를 설명해 보세요.");
  $("finger-guess-feedback").dataset.result=correct?"correct":"wrong";
+ if(W.matchMedia?.("(max-width: 880px)").matches)$("finger-reveal-content").scrollIntoView({block:"start"});
 }
 function reset(){
+ $("finger-conclude").hidden=true;
  revealed=false;selected=0;attempts=0;studentPrediction=null;evidenceVerified=false;$("finger-reveal-content").hidden=true;$("finger-reveal-btn").disabled=true;
  $("finger-evidence-choice").value="";$("finger-evidence-feedback").textContent="";delete $("finger-evidence-feedback").dataset.result;
  $("finger-guess").value="";$("finger-quiz").value="";$("finger-guess-feedback").textContent="";$("finger-quiz-feedback").textContent="";
@@ -235,15 +241,19 @@ function localize(){
  "finger-piano-file-label":["Piano recording","피아노 녹음"],"finger-guitar-file-label":["Guitar recording","기타 녹음"],"finger-voice-file-label":["Voice recording","목소리 녹음"],
  "finger-clear-files":["Use synthetic models again","합성 모델로 돌아가기"],
  "finger-predict-title":["1 · Listen, Then Make a Prediction","1 · 듣고 예측하기"],
- "finger-predict-help":["Keep the reference note fixed and listen to A, B and C first. Predict the selected sound, then reveal the FFT: which harmonic peaks support your guess?","기준 음높이를 고정하고 A·B·C를 먼저 들으세요. 선택한 소리를 예측한 뒤 FFT를 공개하여 어떤 고조파 피크가 추측을 뒷받침하는지 확인하세요."],
+ "finger-predict-help":["Listen to A, B and C at the same reference pitch. Choose one sound and save your hypothesis before seeing its FFT.","같은 기준 음높이로 A·B·C를 들어보세요. 한 소리를 선택하고 FFT를 보기 전에 정체를 예측하세요."],
+ "finger-predict-action":["Do · Listen to A/B/C, select one sound, and save your hypothesis.","실습 · A/B/C를 듣고 분석할 소리를 선택한 후 가설을 저장하세요."],
+ "finger-observe-action":["Do · Find the strongest harmonic in the FFT before checking its order.","실습 · FFT에서 가장 강한 고조파를 직접 찾은 뒤 해당 차수를 검증하세요."],
+ "finger-evidence-action":["Do · Select the observed harmonic range, verify it, and reveal the source labels.","실습 · 관찰한 고조파 범위를 선택하고 검증한 뒤 소리의 정체를 공개하세요."],
+ "finger-spectrum-locked":["FFT hidden · Save a hypothesis above to reveal the spectrum.","FFT 숨김 · 위에서 소리의 정체를 예측하고 가설을 저장하면 스펙트럼이 공개됩니다."],
  "finger-guess-label":["Selected sound identity","현재 소리의 정체"],
- "finger-guess-check":["Check my prediction","예측 확인"],
+ "finger-guess-check":["Save hypothesis · Show FFT","가설 저장 · FFT 공개"],
  "finger-synthesis-note":["Initial examples are instrument-like and vowel-like harmonic models, NOT real piano/guitar/human recordings.","기본 예제는 악기·모음 특성을 모사한 합성 모델이며 실제 피아노·기타·사람 목소리 녹음이 아닙니다."],
  "finger-observe-title":["2 · Observe Waveform and FFT","2 · 시간 파형과 FFT 관찰"],
- "finger-observe-help":["The selected A/B/C sound is shown below. Vertical markers show integer multiples of the common reference frequency, not automatically estimated peaks.","선택한 A·B·C 소리의 그래프입니다. 세로선은 자동으로 추정한 피크가 아니라 공통 기준주파수의 정수배 위치입니다."],
+ "finger-observe-help":["Observe the waveform first. FFT markers show multiples of the reference f₀, not automatically estimated peaks.","시간 파형을 먼저 관찰하세요. FFT 세로선은 자동 추정 피크가 아니라 기준 f₀의 정수배입니다."],
  "finger-wave-title":["Selected waveform","선택한 시간 파형"],"finger-spectrum-title":["Actual FFT magnitude","실제 FFT 크기"],
  "finger-reveal-title":["3 · Reveal the Sound Fingerprints","3 · 소리의 주파수 지문 공개"],
- "finger-reveal-help":["First predict; then reveal the identities and compare relative harmonic magnitudes using the SAME FFT length and window.","먼저 예상한 뒤 정체를 공개하세요. 동일한 FFT 길이와 Window로 계산한 고조파 상대 크기를 비교합니다."],
+ "finger-reveal-help":["Verify a dominant harmonic first. Then reveal A/B/C and compare normalized harmonic magnitudes using the same settings.","가장 큰 고조파를 먼저 검증하세요. 이후 A/B/C의 정체를 공개하고 동일한 설정으로 정규화한 고조파 크기를 비교합니다."],
 "finger-evidence-title":["3 · Support your claim with FFT evidence","3 · FFT의 근거로 가설을 뒷받침하기"],
  "finger-evidence-label":["Which harmonic range contains the dominant FFT peak of your predicted sound?","예측한 소리에서 FFT의 가장 큰 피크는 몇 번째 고조파 부근인가요?"],
  "finger-evidence-check":["Verify spectral evidence","스펙트럼 근거 확인"],
