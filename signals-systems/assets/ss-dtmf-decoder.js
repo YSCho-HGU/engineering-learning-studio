@@ -172,7 +172,7 @@ function validatePrediction(){
 function resetView(){
  $("dtmf-explain-panel").hidden=true;$("dtmf-bin-lab").hidden=true;
  resetBinLab();
- $("dtmf-reflection").hidden=true;$("dtmf-reflection-answer").value="";$("dtmf-reflection-feedback").textContent="";
+ $("dtmf-reflection").hidden=true;$("dtmf-reflection-answer").value="";$("dtmf-reflection-feedback").textContent="";$("dtmf-next").disabled=true;
  st.result=null;st.guess=null;st.solved=false;evidenceReady=false;resetEvidence();
  $("dtmf-current-guess").textContent="—";$("dtmf-check").disabled=true;$("dtmf-fft").disabled=false;$("dtmf-play").disabled=false;$("dtmf-next").hidden=true;
  $("dtmf-spectrum").setAttribute("hidden","");$("dtmf-spectrum").replaceChildren();$("dtmf-peaks").hidden=true;$("dtmf-peaks").replaceChildren();$("dtmf-spectrum-placeholder").hidden=false;
@@ -188,7 +188,7 @@ function check(){
  if(st.guess===current()){
   st.correct++;st.solved=true;const p=tones(current());
   $("dtmf-feedback").textContent=tr("Correct! "+p.low+" Hz + "+p.high+" Hz → "+current(),"정답! "+p.low+"Hz + "+p.high+"Hz → "+current());
-  $("dtmf-feedback").dataset.result="correct";$("dtmf-explain-panel").hidden=false;$("dtmf-bin-lab").hidden=false;$("dtmf-reflection").hidden=false;$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;keypad();
+  $("dtmf-feedback").dataset.result="correct";$("dtmf-explain-panel").hidden=false;$("dtmf-bin-lab").hidden=false;$("dtmf-reflection").hidden=false;$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;$("dtmf-next").disabled=true;keypad();
   $("dtmf-next").textContent=st.index+1===st.secret.length?tr("Finish Challenge","도전 결과 확인"):tr("Next Mystery","다음 비밀 숫자");
  }else{
   $("dtmf-feedback").textContent=tr("Try again: compare both FFT peaks with the table.","다시 시도하세요. 두 FFT 피크와 주파수 표를 비교해 보세요.");
@@ -196,7 +196,7 @@ function check(){
  }
  progress();
 }
-function checkReflection(){const v=$("dtmf-reflection-answer").value,el=$("dtmf-reflection-feedback");el.dataset.result=v==="peaks"?"correct":"retry";el.textContent=!v?tr("Choose an explanation first.","먼저 설명을 선택하세요."):v==="peaks"?tr("Exactly. The FFT separates the two frequency components, allowing a row-column match.","맞습니다. FFT가 두 주파수 성분을 분리해 보여주므로 행과 열을 대응시킬 수 있습니다."):tr("Look again at the two peaks and the DTMF frequency table. What identifies the row and column?","두 피크와 DTMF 주파수 표를 다시 보세요. 행과 열을 구별하는 정보는 무엇인가요?");}
+function checkReflection(){const v=$("dtmf-reflection-answer").value,el=$("dtmf-reflection-feedback");const ok=v==="peaks";el.dataset.result=ok?"correct":"retry";$("dtmf-next").disabled=!ok;el.textContent=!v?tr("Choose an explanation first.","먼저 설명을 선택하세요."):ok?tr("Exactly. The FFT separates the two frequency components, allowing a row-column match. You can continue.","맞습니다. FFT가 두 주파수 성분을 분리하므로 행과 열을 대응시킬 수 있습니다. 이제 다음 단계로 진행하세요."):tr("Look again at the two peaks and the DTMF frequency table. What identifies the row and column?","두 피크와 DTMF 주파수 표를 다시 보세요. 행과 열을 구별하는 정보는 무엇인가요?");}
 function next(){
  if(st.index+1<st.secret.length){st.index++;resetView();return}
  st.done=true;$("dtmf-next").hidden=true;$("dtmf-play").disabled=true;$("dtmf-fft").disabled=true;$("dtmf-check").disabled=true;
@@ -267,7 +267,7 @@ function localize(){
  "dtmf-guess-label":["Your answer","나의 답"],"dtmf-check":["Check Answer","정답 확인"],
  "dtmf-explain-title":["5 · Explain Why FFT Worked","5 · FFT로 해독한 원리 설명"],
  "dtmf-explain":["FFT reveals two frequency components that overlap in the waveform. Their intersection in the DTMF table identifies a key.","FFT는 시간 파형에 겹쳐 있던 두 주파수 성분을 보여줍니다. DTMF 표에서 두 주파수의 교차점이 버튼을 결정합니다."],
- "dtmf-challenge-conclusion":["Next · Compare FFT sizes below or start another mystery.","다음 · 아래에서 FFT 길이를 비교하거나 새로운 문제를 시작해 보세요."],
+ "dtmf-challenge-conclusion":["Check your explanation to unlock the next mystery. The FFT-size comparison below is optional.","원리를 확인하면 다음 문제로 넘어갈 수 있습니다. 아래 FFT 길이 비교는 선택 실습입니다."],
  };
  for(const [id,[en,ko]] of Object.entries(labels))$(id).textContent=tr(en,ko);
  [...$("dtmf-mode").options].forEach((o,i)=>o.textContent=i===0?tr("One hidden key","비밀 숫자 1개"):tr("Three hidden keys","비밀 숫자 3개"));
@@ -284,6 +284,7 @@ function init(){
  W.ELSLanguage?.bindSelect?.("#dtmf-language");
  $("dtmf-prediction-check").addEventListener("click",validatePrediction);
  $("dtmf-reflection-check").addEventListener("click",checkReflection);
+ $("dtmf-reflection-answer").addEventListener("change",()=>{$("dtmf-next").disabled=true;$("dtmf-reflection-feedback").textContent="";});
  $("dtmf-bin-compare").addEventListener("click",compareBins);
  $("dtmf-bin-predict").addEventListener("change",()=>{$("dtmf-bin-results").hidden=true;$("dtmf-bin-conclusion").hidden=true;$("dtmf-bin-feedback").textContent="";$("dtmf-bin-reason-feedback").textContent="";$("dtmf-bin-reason").value="";});
  $("dtmf-bin-reason-check").addEventListener("click",checkBinReason);
