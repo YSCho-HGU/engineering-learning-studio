@@ -39,6 +39,58 @@ try{
     await page.addInitScript(l=>localStorage.setItem('els-language',l),language);
     const response=await page.goto(base+'/signals-systems/'+lesson.page,{waitUntil:'load',timeout:50000});
     assert.ok(response?.ok(),'Page HTTP '+response?.status());
+    // FFT 01/02 use independent discovery rather than the old common study bridge.
+    if(lesson.key==='samples'||lesson.key==='resolution'){
+     const isSample=lesson.key==='samples';
+     const container=page.locator(isSample?'.fft01-journey':'.fft02-journey');
+     await container.waitFor({state:'visible',timeout:17000});
+     assert.equal(await page.locator('#ss-fft-path-top').count(),0,
+      'Legacy study bridge must not duplicate the new independent learning path');
+     if(isSample){
+      assert.equal(await page.locator('#fft-time-plot').isVisible(),false);
+      await page.locator('#fft01-answer').selectOption('1');
+      await page.locator('.fft01-verify').click();
+      await page.locator('.fft01-next').click();
+      for(const value of ['3','1500','3000','3,7']){
+       await page.locator('.fft01-experiment').click();
+       await page.locator('#fft01-answer').fill(value);
+       await page.locator('.fft01-verify').click();
+       assert.equal(await page.locator('.fft01-next').isVisible(),true,'FFT01 evidence verified');
+       await page.locator('.fft01-next').click();
+      }
+      assert.match(await page.locator('#fft01-feedback').innerText(),/Completed|완료/);
+     }else{
+      assert.equal(await page.locator('#fft-r-spectrum').isVisible(),false);
+      for(let step=0;step<3;step++){
+       await page.locator('.fft02-choice').selectOption('0');
+       await page.getByRole('button',{name:/Submit prediction|예측 제출/}).click();
+       assert.equal(await page.locator('.ss-fft-r-results').isVisible(),true);
+       const change=[
+        /Increase observed N|관측 표본 N/,
+        /Move the tone off-bin|정현파를 Bin/,
+        /Add 4×|4배 Zero-padding/
+       ][step];
+       await page.getByRole('button',{name:change}).click();
+       if(step===1)await page.getByRole('button',{name:/Apply Hann|Hann 창 적용/}).click();
+       assert.equal(await page.locator('#fft02-comparison .fft02-compare-card').count(),
+        step===1?3:2,'FFT02 computed Before/After evidence');
+       await page.getByRole('button',{name:/I observed both|두 결과를 관찰/}).click();
+       await page.locator('.fft02-choice').selectOption('0');
+       await page.getByRole('button',{name:/Check my explanation|내 설명 확인/}).click();
+       await page.getByRole('button',{name:/Continue to next discovery|다음 발견|Finish FFT 02|FFT 02 완료/}).click();
+      }
+      assert.ok(await page.getByRole('link',{name:/FFT 03|DFT vs FFT/}).count());
+     }
+     const visible=await container.innerText();
+     if(language==='en')assert.doesNotMatch(visible,/[가-힣]/,'Korean in English discovery');
+     if(language==='ko')assert.match(visible,/[가-힣]/,'Korean discovery missing');
+     if(language==='mixed'){assert.match(visible,/[가-힣]/);assert.match(visible,/[A-Za-z]{4}/)}
+     const layout=await checkLayout(page,[isSample?'.fft01-journey':'.fft02-journey']);
+     assert.ok(layout.every(x=>!x.missing&&!x.overflow),'Modern journey overflow: '+JSON.stringify(layout));
+     assert.deepEqual(pageErrors.slice(0,3),[],'Unexpected modern discovery JS error');
+     results.push({...meta,result:'pass',rendered:'guided'});
+     continue;
+    }
     await page.waitForSelector('#ss-fft-path-top',{timeout:17000});
     await page.waitForSelector('#ss-fft-path-bridge',{timeout:17000});
     const theory=page.locator('#ss-fft-path-top .ss-fft-path-theory');
