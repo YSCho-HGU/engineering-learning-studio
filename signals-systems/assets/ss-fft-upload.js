@@ -445,7 +445,7 @@ function segmentDemo(){
   const frequency=n<length/2?64:96;
   return .75*Math.sin(PI2*frequency*n/fs);
  });
- loadSource({samples,fs,name:tr("Changing-frequency discovery example","주파수 변화 발견 예제"),kind:"demo",
+ loadSource({samples,fs,name:tr("Two-interval mystery signal","두 구간 비밀 신호"),kind:"demo",
   metadata:tr("Two consecutive intervals; discover their frequencies from FFT","연속된 두 구간 · FFT로 주파수를 직접 발견하세요")});
  $("fft-upload-segment-b").value="1000";
  resetSegmentComparison({clearPrediction:true});updateSegmentPosition();
