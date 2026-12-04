@@ -267,7 +267,8 @@ function verifyInterpretation(){
 }
 
 let segmentSignature=null;
-function resetSegmentComparison(){
+function resetSegmentComparison({clearPrediction=false}={}){
+ if(clearPrediction)$("fft-upload-segment-predict").value="";
  $("fft-upload-segment-results").hidden=true;
  $("fft-upload-segment-feedback").textContent="";
  delete $("fft-upload-segment-feedback").dataset.result;
@@ -368,7 +369,7 @@ function refresh({preserveInterpretation=false}={}){
   const signature=[sourceRevision,N,analysis.fs===null?"unknown":analysis.fs,analysis.start,analysis.window].join("|");
   if(!preserveInterpretation&&interpretationSignature!==signature)resetInterpretation();
   interpretationSignature=signature;
-  if(segmentSignature!==signature){resetSegmentComparison();segmentSignature=signature}
+  if(segmentSignature!==signature){resetSegmentComparison({clearPrediction:true});segmentSignature=signature}
   updateSegmentPosition();
   $("fft-upload-status").textContent=tr("Ready · processed locally in your browser","준비 완료 · 브라우저 내부에서만 처리");
  }catch(error){
@@ -528,7 +529,7 @@ function init(){
   $("fft-upload-fs").value="";$("fft-upload-n").value=source.samples.length>=1024?"1024":String(2**Math.floor(Math.log2(source.samples.length)));
   $("fft-upload-window").value="hann";$("fft-upload-location").value="0";$("fft-upload-harmonic-mode").value="auto";$("fft-upload-manual-f0").value="";refresh();
  });
- $("fft-upload-segment-b").addEventListener("input",()=>{resetSegmentComparison();updateSegmentPosition()});
+ $("fft-upload-segment-b").addEventListener("input",()=>{resetSegmentComparison({clearPrediction:true});updateSegmentPosition()});
  $("fft-upload-segment-predict").addEventListener("change",resetSegmentComparison);
  $("fft-upload-segment-run").addEventListener("click",compareSegments);
  $("fft-upload-segment-check").addEventListener("click",checkSegmentReason);
