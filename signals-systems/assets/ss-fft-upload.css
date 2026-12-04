@@ -24,3 +24,17 @@
 .ss-fft-harmonic-number{fill:var(--els-ink);font:700 12px Arial,"Malgun Gothic",sans-serif}
 .ss-fft-harmonic-f0{stroke:var(--els-link);stroke-width:2.6}
 @media(max-width:600px){.ss-fft-harmonic-row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 52px;gap:4px;font-size:11px;padding:5px 4px}.ss-fft-harmonic-toolbar label{min-width:100%}}
+
+/* FFT06 evidence-first interpretation: compact, visible action immediately after the plot. */
+.ss-fft-upload-root [hidden]{display:none!important}
+.ss-fft-upload-action{padding:9px 11px;border-left:3px solid var(--els-link);border-radius:6px;background:var(--els-surface-alt);color:var(--els-ink)!important;white-space:pre-line}
+.ss-fft-upload-quiz{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:12px 0}
+.ss-fft-upload-quiz label{font-weight:700;font-size:13px}
+.ss-fft-upload-quiz select{width:100%;min-height:44px;max-width:630px;background:var(--els-surface-alt);color:var(--els-ink);border:1px solid var(--els-border);border-radius:8px;padding:8px;font:inherit}
+.ss-fft-upload-quiz button{justify-self:start;min-height:44px}
+#fft-upload-verify-feedback{white-space:pre-line;font-size:13px!important;color:var(--els-ink)!important}
+#fft-upload-verify-feedback[data-result="correct"]{border-left:3px solid var(--els-link);padding-left:9px}
+#fft-upload-verify-feedback[data-result="retry"]{border-left:3px solid var(--els-border);padding-left:9px}
+#fft-upload-theory{border-top:1px solid var(--els-border);margin-top:12px;padding-top:11px}
+#fft-upload-interpret{scroll-margin-top:84px}
+@media(max-width:900px){.ss-fft-upload-controls{position:static;max-height:none;overflow:visible}}
