@@ -263,6 +263,7 @@ function verifyInterpretation(){
  "맞습니다. "+(analysis.fs===null?"fs를 모르면 cycles/sample 단위로만 해석합니다.":"fs를 알면 Hz 단위로 해석할 수 있습니다.")+" 최대 피크가 반드시 f₀는 아닙니다. 다른 피크도 살펴 고조파 계열을 검증하세요."
  ):tr("Check both ideas: can Hz be determined without fs, and must the strongest peak always equal the fundamental?","두 가지를 다시 판단하세요. fs 없이 Hz를 결정할 수 있나요? 가장 큰 피크가 항상 기본주파수인가요?");
  $("fft-upload-theory").hidden=!correct;
+ if(correct)global.SSMathCore?.renderNow?.();
 }
 function refresh({preserveInterpretation=false}={}){
  if(!source)return;
