@@ -286,6 +286,9 @@ function refresh({preserveInterpretation=false}={}){
    '<div class="ss-fft-upload-peak"><strong>#'+(i+1)+'</strong><span>k = '+p.bin+'</span><span>'+fmt(p.frequency,analysis.fs?2:5)+' '+analysis.freqUnit+'</span><span>A = '+fmt(p.amplitude,4)+'</span></div>').join("");
   renderHarmonics();
   $("fft-upload-spectrum-help").textContent=tr("Inspect the peak and the frequency axis. Before reading the theory, decide which unit is justified by the available sampling information.","피크와 주파수 축을 관찰하세요. 원리 설명을 읽기 전에 주어진 샘플링 정보로 정당화되는 단위를 판단하세요.");
+  $("fft-upload-unit-label").textContent=analysis.fs===null?
+   tr("Sampling rate unknown: which frequency unit can be determined without fs?","fs를 모를 때 어떤 주파수 단위를 결정할 수 있나요?"):
+   tr("Sampling rate known: which unit directly expresses physical frequency?","fs를 알 때 물리적 주파수를 직접 나타내는 단위는 무엇인가요?");
   $("fft-upload-explain").textContent=tr(
    "The FFT describes the selected N samples, not the whole file. Move the selection to compare intervals. A Hann window limits leakage, but changes peak shape. Removing the selected segment mean reduces the DC component. No STFT or spectrogram is computed.",
    "FFT는 파일 전체가 아니라 선택한 N개 표본을 분석합니다. 구간을 이동해 결과를 비교하세요. Hann 창은 누설을 줄이지만 피크 형태도 바뀝니다. 선택 구간의 평균을 제거해 DC 성분을 억제합니다. STFT나 Spectrogram은 계산하지 않습니다.");
