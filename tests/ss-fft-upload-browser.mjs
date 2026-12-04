@@ -89,11 +89,11 @@ try{
    assert(await page.locator("#fft-upload-segment-results").isHidden(),"New prediction should hide old comparison");
    await page.locator("#fft-upload-segment-run").click();
    assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Correct prediction rejected");
-   await page.locator("#fft-upload-segment-b").fill("0");
+   await page.locator("#fft-upload-segment-b").evaluate(el=>{el.value="0";el.dispatchEvent(new Event("input",{bubbles:true}))});
    assert(await page.locator("#fft-upload-segment-results").isHidden(),"Moving B must invalidate old evidence");
    await page.locator("#fft-upload-segment-run").click();
    assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Overlapping segments should be rejected");
-   await page.locator("#fft-upload-segment-b").fill("1000");
+   await page.locator("#fft-upload-segment-b").evaluate(el=>{el.value="1000";el.dispatchEvent(new Event("input",{bubbles:true}))});
 
    assert(await page.locator("#fft-upload-column-row").isVisible(),"Multi-column sensor chooser not shown");
    await page.locator("#fft-upload-to-spectrum").click();
