@@ -109,6 +109,7 @@ try{
      await page.locator('#dtmf-keypad [data-digit="'+pair.key+'"]').click();
      await page.locator('#dtmf-check').click();
      assert.equal(await page.locator('#dtmf-feedback').getAttribute('data-result'),'correct');
+     await page.locator('.ss-dtmf-options summary').click(); // Open optional FFT settings before interacting.
      await page.locator('#dtmf-window').selectOption('rect');
      await page.locator('#dtmf-fft-n').selectOption('512');
      await page.locator('#dtmf-restore').click();
