@@ -180,8 +180,8 @@ function checkEvidence(){
  output.dataset.result=evidenceVerified?"correct":"retry";
  output.textContent=evidenceVerified?tr("Supported by the FFT: the dominant harmonic has order h="+h+". Now reveal and compare all three sources.",
   "FFT 근거 확인: 가장 큰 고조파는 h="+h+"입니다. 이제 정체를 공개하고 세 소리를 비교하세요."):
-  tr("Reinspect the tallest FFT harmonic; its order h is shown in the readout. Revise your observation.",
-  "FFT에서 가장 높은 고조파 피크를 다시 살펴보세요. h 값은 측정 정보에도 표시됩니다. 선택을 수정하세요.");
+  tr("Reinspect the FFT peaks and the reference harmonic markers. Revise your observation.",
+  "FFT 피크와 고조파 기준선을 다시 살펴보고 관찰 결과를 수정하세요.");
  $("finger-reveal-btn").disabled=!evidenceVerified;
  render();
 }
@@ -289,8 +289,10 @@ function init(){
  });
  $("finger-evidence-check").addEventListener("click",checkEvidence);
  $("finger-guess-check").addEventListener("click",evaluateGuess);
+ $("finger-guess").addEventListener("change",()=>{if(revealed)return;studentPrediction=null;evidenceVerified=false;$("finger-reveal-btn").disabled=true;$("finger-evidence-choice").value="";$("finger-evidence-feedback").textContent="";$("finger-guess-feedback").textContent=tr("Hypothesis changed. Save it to inspect the FFT.","가설이 변경되었습니다. FFT를 확인하려면 다시 저장하세요.");render();});
  $("finger-reveal-btn").addEventListener("click",reveal);
  $("finger-quiz-check").addEventListener("click",()=>{
+  if(!revealed)return;
   const yes=$("finger-quiz").value==="harmonics";
   $("finger-quiz-feedback").textContent=yes?tr("Correct. Pitch and timbre describe different features of sound.","정답! 음높이와 음색은 서로 다른 소리의 특징입니다."):
    tr("Try again: focus on the amplitudes of the harmonic peaks and how they evolve.","다시 생각해 보세요. 고조파의 상대 진폭과 시간에 따른 변화를 확인하세요.");
