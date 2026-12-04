@@ -61,8 +61,31 @@ function updateControls(){
   if(label)label.hidden=id==="fft-r-experiment"||!available.includes(id);
  });
  controls.dataset.lesson=String(index+1);
+ let reset=$("fft02-reset-settings");
+ if(!reset){
+  reset=document.createElement("button");
+  reset.type="button";reset.id="fft02-reset-settings";reset.className="fft02-reset-settings";
+  controls.append(reset);
+  reset.addEventListener("click",restoreStageDefaults);
+ }
+ reset.textContent=t("Restore default settings","기본값 복원");
+ reset.setAttribute("aria-label",t("Restore default settings for this discovery","현재 실습의 기본 설정 복원"));
  const note=$("fft-r-controls-note");
  if(note)note.textContent=t("These settings are applied automatically by each experiment button. You can inspect them here; use the buttons above to keep the comparison evidence consistent.","각 실험 버튼을 누르면 설정이 자동 적용됩니다. 여기에서 설정값을 확인하고, 비교 결과가 일관되도록 위의 단계별 버튼을 사용하세요.");
+}
+function restoreStageDefaults(){
+ const spec=steps[index];
+ // Preserve the current discovery, but invalidate evidence produced with
+ // experimental values that are no longer active.
+ setup(spec.baseline);
+ compared=false;thirdSeen=false;done=false;reflection="";
+ if(phase==="explain"||phase==="complete"||phase==="finished")phase="observe";
+ lastFeedback=t(
+  "Default settings restored for this discovery. Previous comparisons were cleared; rerun the experiment to create new evidence.",
+  "현재 실습의 기본 설정을 복원했습니다. 기존 비교 결과는 초기화되었으므로 실험을 다시 실행하여 확인하세요."
+ );
+ setVisibility(phase!=="predict");
+ draw();focusSection(controls);
 }
 function setVisibility(show){
  root.classList.toggle("fft02-results-open",show);
