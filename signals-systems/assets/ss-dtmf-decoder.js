@@ -273,6 +273,10 @@ function localize(){
  $("dtmf-evidence-low").options[0].textContent=tr("Select row","행 선택");
  $("dtmf-evidence-high").options[0].textContent=tr("Select column","열 선택");
  document.documentElement.lang=W.ELSLanguage?.get?.()==="ko"?"ko":"en";
+ if(!$("dtmf-bin-results").hidden){
+  $("dtmf-bin-note-256").textContent=tr("Shorter observation · wider bin spacing","짧은 관측 구간 · 넓은 Bin 간격");
+  $("dtmf-bin-note-2048").textContent=tr("Longer observation · narrower bin spacing","긴 관측 구간 · 좁은 Bin 간격");
+ }
  if(st.secret.length)progress();
 }
 function init(){
@@ -280,6 +284,7 @@ function init(){
  $("dtmf-prediction-check").addEventListener("click",validatePrediction);
  $("dtmf-reflection-check").addEventListener("click",checkReflection);
  $("dtmf-bin-compare").addEventListener("click",compareBins);
+ $("dtmf-bin-predict").addEventListener("change",()=>{$("dtmf-bin-results").hidden=true;$("dtmf-bin-conclusion").hidden=true;$("dtmf-bin-feedback").textContent="";$("dtmf-bin-reason-feedback").textContent="";$("dtmf-bin-reason").value="";});
  $("dtmf-bin-reason-check").addEventListener("click",checkBinReason);
  for(const id of ["dtmf-evidence-low","dtmf-evidence-high"])$(id).addEventListener("change",invalidateEvidence);
  $("dtmf-restore").addEventListener("click",restoreSettings);
