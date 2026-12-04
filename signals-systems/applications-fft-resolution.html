@@ -98,6 +98,23 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 @media(min-width:1100px){.fft02-compare-grid:has(> .fft02-compare-card:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fft02-dot{fill:var(--els-link)}
 @media(max-width:690px){.fft02-compare-grid{grid-template-columns:1fr}.fft02-compare-section{padding:12px}}
+
+/* Guided sequence: one prompt, relevant settings, and evidence in a single reading flow. */
+#fft02-journey,#fft02-comparison,.ss-fft-r-controls{scroll-margin-top:86px}
+.ss-fft-r-controls label[hidden],.ss-fft-r-controls [hidden]{display:none!important}
+.ss-fft-r-controls{border-color:var(--els-link);border-width:1px}
+.fft02-compare-section{margin-bottom:0}
+.fft02-compare-grid{align-items:start}
+.fft02-compare-card{display:grid;gap:6px;align-content:start}
+.fft02-compare-card p{margin:0;font-variant-numeric:tabular-nums}
+.fft02-return,.fft02-review{min-height:42px;font:inherit;font-weight:700;padding:8px 13px;border-radius:8px;border:1px solid var(--els-border);background:var(--els-surface-alt);color:var(--els-ink);cursor:pointer}
+.fft02-return{margin-top:12px}
+.fft02-journey p{white-space:pre-line}
+@media(max-width:820px){
+ .ss-fft-r-controls{position:static;max-height:none;overflow:visible}
+ .ss-fft-r-layout{gap:10px}
+ .ss-fft-r-results{gap:10px}
+}
 </style>
 <link rel="stylesheet" href="./assets/ss-four-step-standard.css?v=1">
 <link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1">
@@ -159,6 +176,6 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 <script src="./assets/ss-app-fft-resolution.js?v=20261127-copyqa1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
-<script defer src="./assets/ss-fft02-discovery.js?v=20261204-allthree"></script>
+<script defer src="./assets/ss-fft02-discovery.js?v=20261204-flow"></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
