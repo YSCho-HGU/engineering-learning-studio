@@ -119,6 +119,45 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
          assert(bins.short48>bins.short52*.7,"short observation should show adjacent bins without clear intervening valley");
        }
 
+       if(i===1){
+         const charts=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await charts.count(),2,"on-bin and off-bin Rectangular plots shown");
+         const data=await page.evaluate(()=>{
+           const a=window.SSFFTResolution;
+           const base=a.analyze({experiment:"leakage",fs:256,N:64,offset:0,window:"rect"});
+           const off=a.analyze({experiment:"leakage",fs:256,N:64,offset:.35,window:"rect"});
+           return {base:base.f1,off:off.f1,offNeighbor:off.bins.find(x=>x.hz===44).amplitude,
+             baseNeighbor:base.bins.find(x=>x.hz===44).amplitude};
+         });
+         assert.equal(data.base,40,"on-bin baseline tone");
+         assert.equal(data.off,41.4,"off-bin experiment tone");
+         assert(data.offNeighbor>data.baseNeighbor+.05,"off-bin spectral leakage must spread energy");
+         await page.getByRole("button",{name:/Apply Hann|Hann 창 적용/}).click();
+         assert.equal(await charts.count(),3,"Hann comparison must appear beside Rectangular result");
+         const modes=await charts.evaluateAll(nodes=>nodes.map(n=>n.dataset.window));
+         assert.deepEqual(modes,["rect","rect","hann"],"Hann experiment must retain same off-bin source");
+         const done=await page.evaluate(()=>[...document.querySelectorAll("#fft02-comparison svg")].map(el=>el.getAttribute("viewBox")));
+         assert.deepEqual(done,["0 0 460 240","0 0 460 240","0 0 460 240"],"equal axes for leakage/Hann panels");
+       }
+       if(i===2){
+         const charts=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await charts.count(),2,"padding must expose two spectra");
+         const data=await page.evaluate(()=>{
+           const a=window.SSFFTResolution;
+           const b=a.analyze({experiment:"padding",fs:256,N:64,offset:.35,padding:1});
+           const c=a.analyze({experiment:"padding",fs:256,N:64,offset:.35,padding:4});
+           const plots=[...document.querySelectorAll("#fft02-comparison svg")];
+           return {sameSamples:b.raw.every((v,j)=>v===c.raw[j]),T1:b.duration,T2:c.duration,
+             N1:b.N,N2:c.N,M1:b.M,M2:c.M,grid1:b.grid,grid2:c.grid,df1:b.df,df2:c.df,
+             plottedBins:plots.map(el=>el.querySelectorAll(".fft02-stem").length),
+             axes:plots.map(el=>el.getAttribute("viewBox"))};
+         });
+         assert.equal(data.sameSamples,true,"zero padding must not change measured data");
+         assert.equal(data.N1,data.N2);assert.equal(data.T1,data.T2);
+         assert.deepEqual([data.M1,data.M2,data.grid1,data.grid2,data.df1,data.df2],[64,256,4,1,4,4]);
+         assert(data.plottedBins[1]>data.plottedBins[0],"4x padding must display more evaluated bins");
+         assert.deepEqual(data.axes,["0 0 460 240","0 0 460 240"]);
+       }
        await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
        await page.locator(".fft02-choice").selectOption("0");
        await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
