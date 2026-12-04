@@ -62,6 +62,14 @@ try{
    await p.locator("#finger-reveal-btn").click();
    assert.equal(await p.locator("#finger-conclude").isVisible(),true,"Concept formula should follow reveal");
   }
+  if(file==="applications-fft-upload.html"){
+   assert.equal(await p.locator("#fft-upload-theory").isVisible(),false,"FFT06 theory should start concealed");
+   await p.locator("#fft-upload-demo").click();
+   await p.locator("#fft-upload-unit-choice").selectOption("hz");
+   await p.locator("#fft-upload-fundamental-choice").selectOption("no");
+   await p.locator("#fft-upload-verify").click();
+   assert.equal(await p.locator("#fft-upload-theory").isVisible(),true,"FFT06 theory should follow correct interpretation");
+  }
   if(file==="applications-fft-dtmf.html"){
    // The math explanation is intentionally concealed until a key is decoded.
    assert.equal(await p.locator("#dtmf-explain-panel").isVisible(),false,"DTMF explanation should initially be concealed");
