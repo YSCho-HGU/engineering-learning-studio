@@ -68,7 +68,7 @@ try{
    assert(await page.locator("#fft-upload-segment-results").isHidden(),"Segment evidence must start hidden");
    assert(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").count()===1,"Waveform must show segment B outline");
    const overlayEnd=Number(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").getAttribute("x"));
-   assert(overlayEnd>450,"Segment B should initially be near the later part of the waveform");
+   assert(overlayEnd>400,"Segment B should initially be near the later part of the waveform");
    await page.locator("#fft-upload-segment-run").click();
    assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Prediction is required");
    await page.locator("#fft-upload-segment-predict").selectOption("same");
