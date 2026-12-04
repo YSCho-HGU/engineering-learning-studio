@@ -276,10 +276,24 @@ function resetSegmentComparison({clearPrediction=false}={}){
  delete $("fft-upload-segment-conclusion").dataset.result;
  $("fft-upload-segment-reason").value="";
 }
+function updateSegmentOverlay(){
+ const svg=$("fft-upload-wave");
+ svg.querySelectorAll(".ss-fft-upload-wave-region-b,.ss-fft-upload-wave-label-b").forEach(el=>el.remove());
+ if(!source||!analysis)return;
+ const maxStart=Math.max(0,source.samples.length-analysis.N);
+ const bStart=Math.round(Number($("fft-upload-segment-b").value)/1000*maxStart);
+ const width=850-57-15,lo=57+bStart/Math.max(1,source.samples.length-1)*width;
+ const hi=57+(bStart+analysis.N-1)/Math.max(1,source.samples.length-1)*width;
+ const ns="http://www.w3.org/2000/svg",rect=document.createElementNS(ns,"rect"),label=document.createElementNS(ns,"text");
+ for(const [k,v]of Object.entries({class:"ss-fft-upload-wave-region-b",x:lo,y:16,width:Math.max(1,hi-lo),height:240-16-38}))rect.setAttribute(k,String(v));
+ label.setAttribute("class","ss-fft-upload-wave-label-b");label.setAttribute("x",String(lo+4));label.setAttribute("y","29");label.textContent="B";
+ svg.append(rect,label);
+}
 function updateSegmentPosition(){
  if(!source||!analysis){$("fft-upload-segment-b-pos").textContent="";return}
  const b=Math.round(Number($("fft-upload-segment-b").value)/1000*Math.max(0,source.samples.length-analysis.N));
  $("fft-upload-segment-b-pos").textContent=tr("Start sample ","시작 표본 ")+b;
+ updateSegmentOverlay();
 }
 function segmentPlot(svgId,a,maxAmplitude){
  const svg=$(svgId),p=axes(520,220,{xMax:a.nyquist,yMin:0,yMax:maxAmplitude*1.08,
