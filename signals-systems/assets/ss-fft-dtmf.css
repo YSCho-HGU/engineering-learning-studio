@@ -75,7 +75,6 @@ html[data-ss-presentation=on] .ss-dtmf-layout{grid-template-columns:minmax(260px
 #dtmf-prediction-feedback{grid-column:1/-1;white-space:pre-line;color:var(--els-ink)!important}
 #dtmf-prediction-feedback[data-result=correct]{padding-left:9px;border-left:3px solid var(--els-success)}
 #dtmf-prediction-feedback[data-result=retry]{padding-left:9px;border-left:3px solid var(--els-border)}
-.ss-dtmf-steps{padding:9px 11px;background:var(--els-surface-alt);border:1px solid var(--els-border);border-radius:9px;white-space:pre-line}
 #dtmf-restore{min-height:42px;width:100%;font:700 13px Arial,"Malgun Gothic",sans-serif}
 .ss-dtmf-controls{scroll-margin-top:80px}
 #dtmf-spectrum-panel,#dtmf-decode{scroll-margin-top:80px}
