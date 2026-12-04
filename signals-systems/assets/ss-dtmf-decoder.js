@@ -179,7 +179,7 @@ async function play(){
 function localize(){
  const labels={
  "dtmf-learning-title":["Explore · Predict → Analyze → Decode → Explain","탐구 · 예측 → 분석 → 해독 → 설명"],
- "dtmf-learning-guide":["Before FFT, predict how many sinusoidal components a DTMF key contains. Then reveal the spectrum, identify the low-frequency row and high-frequency column, and independently choose the keypad key.","FFT 전에 DTMF 버튼의 정현파 성분 개수를 예측하세요. FFT 결과를 확인하고 저주파 행과 고주파 열을 찾아 키패드 버튼을 스스로 결정하세요."],
+ "dtmf-learning-guide":["Predict first, then test your idea with FFT. Read the dominant spectral peaks, match them to the frequency table, and choose a key only after checking the evidence.","먼저 예측하고 FFT로 확인하세요. 주요 피크를 읽고 주파수 표와 비교한 다음 근거를 확인한 후에 키패드 버튼을 선택하세요."],
  "dtmf-prediction-label":["Predict · How many tones are needed to identify a telephone key?","예측 · 전화기 버튼을 구별하려면 몇 개의 주파수 성분이 필요할까요?"],
  "dtmf-prediction-placeholder":["Choose your prediction","예측을 선택하세요"],
  "dtmf-prediction-one":["One tone","정현파 1개"],
@@ -188,7 +188,7 @@ function localize(){
  "dtmf-steps":["1. Predict → 2. Listen and run FFT → 3. Find low/high peaks → 4. Choose row and column → 5. Decode the key","1. 예측 → 2. 듣고 FFT 실행 → 3. 저·고주파 피크 찾기 → 4. 행·열 선택 → 5. 버튼 해독"],
  "dtmf-restore":["Restore FFT defaults","FFT 기본값 복원"],
  "dtmf-title":["DTMF Mystery Decoder · Find the Hidden Number","DTMF 비밀 숫자 해독 · 소리 속 숫자 찾기"],
- "dtmf-intro":["Listen to a hidden telephone key, use FFT to reveal two frequencies, then decode the number. The secret remains hidden until you guess correctly.","전화기 버튼의 비밀 소리를 듣고 FFT로 두 주파수를 찾은 뒤 숫자를 해독하세요. 정답을 맞힐 때까지 비밀 번호는 공개되지 않습니다."],
+ "dtmf-intro":["Listen to a mystery telephone key. Predict its frequency structure before inspecting the FFT, then use evidence to decode the key.","전화기 버튼의 비밀 소리를 들어 보세요. FFT를 보기 전에 주파수 구조를 예측한 뒤, 관찰 근거를 이용해 버튼을 해독하세요."],
  "dtmf-mystery-title":["1 · Mystery Sound","1 · 비밀 소리"],"dtmf-mystery-help":["Listen first. Can you guess the keypad digit without an FFT?","FFT 없이 소리를 먼저 들어 보세요. 어느 전화기 숫자일까요?"],
  "dtmf-mode-label":["Challenge","도전 유형"],"dtmf-challenge-label":["Mystery key","비밀 숫자"],
  "dtmf-play":["▶ Play Mystery Sound","▶ 비밀 소리 듣기"],"dtmf-new":["New Mystery","새 문제"],
