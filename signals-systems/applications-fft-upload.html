@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./assets/ss-common-header.css?v=direct-final-20261124"><link rel="stylesheet" href="../assets/els-header-controls.css?v=mobile-return-v2">
 <link rel="stylesheet" href="./assets/ss-formula-standard.css?v=3"><link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
-<link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-fft-upload.css?v=2">
+<link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-fft-upload.css?v=20261205-inquiry1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261123-v1">
@@ -55,10 +55,21 @@
  <div class="ss-fft-harmonic-table" id="fft-upload-harmonic-table"></div>
  <p class="ss-fft-harmonic-warning" id="fft-upload-harmonic-warning"></p>
 </div></section>
-<section class="ss-fft-upload-panel"><h2 id="fft-upload-step3"></h2><p id="fft-upload-explain"></p><div class="ss-fft-upload-formulas">
+<section class="ss-fft-upload-panel" id="fft-upload-interpret">
+<h2 id="fft-upload-step3"></h2>
+<p id="fft-upload-interpret-guide" class="ss-fft-upload-action"></p>
+<div class="ss-fft-upload-quiz">
+<label for="fft-upload-unit-choice" id="fft-upload-unit-label"></label>
+<select id="fft-upload-unit-choice"><option value="" id="fft-upload-unit-empty"></option><option value="hz" id="fft-upload-unit-hz"></option><option value="normalized" id="fft-upload-unit-norm"></option></select>
+<label for="fft-upload-fundamental-choice" id="fft-upload-fundamental-label"></label>
+<select id="fft-upload-fundamental-choice"><option value="" id="fft-upload-fundamental-empty"></option><option value="yes" id="fft-upload-fundamental-yes"></option><option value="no" id="fft-upload-fundamental-no"></option></select>
+<button type="button" id="fft-upload-verify"></button>
+<p id="fft-upload-verify-feedback" role="status" aria-live="polite"></p>
+</div>
+<div id="fft-upload-theory" hidden><p id="fft-upload-explain"></p><div class="ss-fft-upload-formulas">
 <div><div data-ss-math="X[k]=\sum_{n=0}^{N-1}(x[n]-\bar{x})w[n]e^{-j2\pi kn/N}" data-ss-math-display="block"></div></div>
 <div><div data-ss-math="f_k=\frac{k f_s}{N},\qquad \nu_k=\frac{k}{N}" data-ss-math-display="block"></div></div></div>
-<h3 id="fft-upload-question"></h3><div class="ss-fft-upload-actions"><button type="button" id="fft-upload-answer"></button></div><p id="fft-upload-feedback" role="status"></p>
+</div><h3 id="fft-upload-question"></h3><div class="ss-fft-upload-actions"><button type="button" id="fft-upload-answer"></button></div><p id="fft-upload-feedback" role="status"></p>
 </section>
 </div></div>
 </main>
@@ -66,7 +77,7 @@
 <script src="./assets/ss-common-header.js?v=els-course-v3-20261124" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script>
 <script src="./assets/ss-math-core.js?v=1" defer></script><script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-fft-harmonics.js?v=1" defer></script><script src="./assets/ss-fft-upload.js?v=20261127-copyqa1" defer></script>
+<script src="./assets/ss-fft-harmonics.js?v=1" defer></script><script src="./assets/ss-fft-upload.js?v=20261205-inquiry1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script><script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
