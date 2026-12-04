@@ -44,28 +44,55 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
      assert.equal(await page.locator("#ss-fft-path-top").count(),0,"legacy study path must not mount");
      assert.equal(await page.locator(".fft01-journey").count(),1,"only one FFT discovery flow");
      const answer=page.locator("#fft01-answer");
+     const reset=page.locator("#fft-reset");
+     assert.equal(await reset.isVisible(),true,"FFT 01 restore defaults must be visible");
+     assert.match(await reset.innerText(),/Restore default settings|기본값 복원/);
+     // First-step restoration must not reveal the spectrum before prediction.
+     await page.locator("#fft-known").check();
+     await page.locator("#fft-fs").fill("1234");
+     await reset.click();
+     assert.equal(await graph.isVisible(),false,"initial restore cannot reveal hidden FFT");
+     assert.equal(await page.locator("#fft-known").isChecked(),false,"step 1 fs must be unknown");
+     assert.equal(await page.locator("#fft-fs").inputValue(),"8000","numeric default fs stored for later");
+     const restoreStage=async(expectedStep,preset,fs)=>{
+       // Edit signal, sampling information, and an already verified answer,
+       // then confirm stage-specific restoration invalidates the old evidence.
+       await page.locator("#fft-samples").fill(Array.from({length:16},()=>0).join(", "));
+       await page.locator("#fft-known").check();
+       await page.locator("#fft-fs").fill("1234");
+       await reset.click();
+       assert.match(await page.locator(".fft01-heading h2").innerText(),new RegExp(expectedStep),"reset must retain learning stage");
+       assert.equal(await page.locator("#fft-preset").inputValue(),preset,"restore must select step's dataset");
+       assert.equal(await page.locator("#fft-known").isChecked(),fs!==null,"restore must select proper known fs");
+       if(fs!==null)assert.equal(await page.locator("#fft-fs").inputValue(),String(fs));
+       assert.equal(await page.locator("#fft01-answer").inputValue(),"","stale answer must clear");
+       assert.equal(await page.locator(".fft01-next").isVisible(),false,"previously verified completion must clear");
+       assert.match(await page.locator("#fft01-feedback").innerText(),/Default settings restored|기본 설정을 복원/);
+       assert.equal(await graph.isVisible(),true,"FFT stays visible after prediction");
+       await page.locator(".fft01-experiment").click();
+     };
      await answer.selectOption("1");
      await page.locator(".fft01-verify").click();
      assert.match(await page.locator("#fft01-feedback").innerText(),/Correct|정답/);
      await page.locator(".fft01-next").click();
      assert.equal(await graph.isVisible(),true,"prediction should unlock the FFT graph");
      // Step 2: dominant bin k=3, 16 samples, unknown fs.
-     await page.locator(".fft01-experiment").click();
+     await restoreStage("02", "one", null);
      await answer.fill("3");await page.locator(".fft01-verify").click();
      assert.equal(await page.locator(".fft01-next").isVisible(),true,"bin discovery validated");
      await page.locator(".fft01-next").click();
      // Step 3: fs=8000, k=3 -> 1500 Hz.
-     await page.locator(".fft01-experiment").click();
+     await restoreStage("03", "one", 8000);
      await answer.fill("1500");await page.locator(".fft01-verify").click();
      assert.equal(await page.locator(".fft01-next").isVisible(),true,"Hz conversion validated");
      await page.locator(".fft01-next").click();
      // Step 4: same samples and fs=16000 -> 3000 Hz.
-     await page.locator(".fft01-experiment").click();
+     await restoreStage("04", "one", 16000);
      await answer.fill("3000");await page.locator(".fft01-verify").click();
      assert.equal(await page.locator(".fft01-next").isVisible(),true,"transfer validated");
      await page.locator(".fft01-next").click();
      // Step 5: two-tone sample data with unknown fs yields k=3,7.
-     await page.locator(".fft01-experiment").click();
+     await restoreStage("05", "two", null);
      await answer.fill("3,7");await page.locator(".fft01-verify").click();
      assert.equal(await page.locator(".fft01-next").isVisible(),true,"independent challenge validated");
      await page.locator(".fft01-next").click();
