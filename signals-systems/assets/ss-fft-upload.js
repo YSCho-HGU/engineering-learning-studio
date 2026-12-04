@@ -424,6 +424,19 @@ async function ingest(file){
   }finally{await ctx.close()}
  }
 }
+function segmentDemo(){
+ csvText=null;csvFileName="";$("fft-upload-column-row").hidden=true;
+ const fs=512,length=4096;
+ const samples=Float64Array.from({length},(_,n)=>{
+  const frequency=n<length/2?64:96;
+  return .75*Math.sin(PI2*frequency*n/fs);
+ });
+ loadSource({samples,fs,name:tr("Changing-frequency discovery example","주파수 변화 발견 예제"),kind:"demo",
+  metadata:tr("Two consecutive intervals; discover their frequencies from FFT","연속된 두 구간 · FFT로 주파수를 직접 발견하세요")});
+ $("fft-upload-segment-b").value="1000";
+ resetSegmentComparison({clearPrediction:true});updateSegmentPosition();
+ if(global.matchMedia?.("(max-width: 900px)").matches)moveToStep("fft-upload-segments");
+}
 function demo(){
  csvText=null;csvFileName="";$("fft-upload-column-row").hidden=true;
  const fs=512,N=4096;
@@ -438,6 +451,7 @@ function localize(){
  "fft-upload-file-label":["Audio or sensor file","오디오 또는 센서 파일"],
  "fft-upload-file-help":["Audio: WAV, MP3, OGG and browser-supported codecs. Sensor: CSV/TXT with one value column or time,value columns. Maximum 25 MB. Local only.","오디오: WAV·MP3·OGG 등 브라우저 지원 코덱. 센서: 값 한 열 또는 time,value CSV/TXT. 최대 25 MB. 브라우저에서만 처리."],
  "fft-upload-demo":["Load example signal","예제 신호 사용"],
+ "fft-upload-segment-demo":["Demo · Compare two time intervals","예제 · 두 시간 구간 비교"],
  "fft-upload-harmonic-demo":["Demo: strongest peak ≠ f₀","예제: 최대 피크 ≠ 기본주파수"],
  "fft-upload-harmonics-title":["Fundamental vs Harmonics · Investigate","기본주파수와 고조파 · 비교 분석"],
  "fft-upload-harmonics-help":["A harmonic series has components near f₀, 2f₀, 3f₀… Compare the detected candidate with the strongest spectral peak.","고조파 계열은 f₀, 2f₀, 3f₀… 근처에 성분이 나타납니다. 추정된 f₀ 후보와 최대 크기 피크를 비교하세요."],
@@ -511,6 +525,7 @@ function init(){
  $("fft-upload-to-spectrum").addEventListener("click",()=>{if(!analysis){$("fft-upload-status").textContent=tr("Load a signal first.","먼저 신호를 불러오세요.");moveToStep("fft-upload-controls-panel");return}moveToStep("fft-upload-spectrum-panel")});
  $("fft-upload-to-interpret").addEventListener("click",()=>moveToStep("fft-upload-interpret"));
  $("fft-upload-harmonic-demo").addEventListener("click",harmonicDemo);
+ $("fft-upload-segment-demo").addEventListener("click",segmentDemo);
  $("fft-upload-harmonic-mode").addEventListener("change",renderHarmonics);
  $("fft-upload-manual-f0").addEventListener("input",renderHarmonics);
  $("fft-upload-column").addEventListener("change",useCsvColumn);
