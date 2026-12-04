@@ -82,6 +82,8 @@ try{
    await page.locator("#fft-upload-verify").click();
    assert(await page.locator("#fft-upload-verify-feedback").getAttribute("data-result")==="correct","Correct unknown-fs interpretation rejected");
    assert(await page.locator("#fft-upload-theory").isVisible(),"Verified learner should see explanation");
+   await page.locator("#fft-upload-fs").dispatchEvent("change");
+   assert(await page.locator("#fft-upload-theory").isVisible(),"Redundant change event erased the student's verified explanation");
    await page.locator("#fft-upload-answer").click();
    assert((await page.locator("#fft-upload-feedback").innerText()).includes("cycles/sample"),"Unknown fs explanation missing");
    await page.locator("#fft-upload-file").setInputFiles({name:"speech.wav",mimeType:"audio/wav",buffer:makeWav()});
