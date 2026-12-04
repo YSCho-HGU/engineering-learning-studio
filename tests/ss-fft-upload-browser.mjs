@@ -66,6 +66,9 @@ try{
    assert(near(first.peak,64,1e-5)&&first.points===1,"CSV first segment spectrum wrong "+JSON.stringify(first));
    assert(await page.locator("#fft-upload-peaks .ss-fft-upload-peak").count()>0,"Top peaks table missing");
    assert(await page.locator("#fft-upload-segment-results").isHidden(),"Segment evidence must start hidden");
+   assert(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").count()===1,"Waveform must show segment B outline");
+   const overlayEnd=Number(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").getAttribute("x"));
+   assert(overlayEnd>450,"Segment B should initially be near the later part of the waveform");
    await page.locator("#fft-upload-segment-run").click();
    assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Prediction is required");
    await page.locator("#fft-upload-segment-predict").selectOption("same");
@@ -90,6 +93,8 @@ try{
    await page.locator("#fft-upload-segment-run").click();
    assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Correct prediction rejected");
    await page.locator("#fft-upload-segment-b").evaluate(el=>{el.value="0";el.dispatchEvent(new Event("input",{bubbles:true}))});
+   const overlayStart=Number(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").getAttribute("x"));
+   assert(overlayStart<overlayEnd-200,"Segment B outline did not follow slider");
    assert(await page.locator("#fft-upload-segment-results").isHidden(),"Moving B must invalidate old evidence");
    await page.locator("#fft-upload-segment-run").click();
    assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Overlapping segments should be rejected");
