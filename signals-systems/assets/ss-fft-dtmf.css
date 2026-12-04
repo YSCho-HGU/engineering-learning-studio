@@ -79,3 +79,61 @@ html[data-ss-presentation=on] .ss-dtmf-layout{grid-template-columns:minmax(260px
 .ss-dtmf-controls{scroll-margin-top:80px}
 #dtmf-spectrum-panel,#dtmf-decode{scroll-margin-top:80px}
 @media(max-width:600px){.ss-dtmf-thinking{grid-template-columns:minmax(0,1fr)}.ss-dtmf-thinking button{width:100%}}
+
+
+/* FFT04 theme isolation: explicit module tokens win over inherited legacy cards.
+   Keep the SVG graph transparent so each theme has a consistent plot surface. */
+:root[data-els-theme] .ss-dtmf-root {
+  background:var(--els-page)!important;
+  color:var(--els-ink)!important;
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel {
+  background:var(--els-surface)!important;
+  border-color:var(--els-border)!important;
+  color:var(--els-ink)!important;
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel :is(p,small) {
+  color:var(--els-muted);
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel :is(h1,h2,h3,label,strong) {
+  color:var(--els-ink);
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel :is(select,input,button:not(.ss-dtmf-primary)) {
+  background:var(--els-surface-alt)!important;
+  color:var(--els-ink)!important;
+  border-color:var(--els-border)!important;
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel button.ss-dtmf-primary,
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-keypad button[aria-pressed="true"] {
+  background:var(--els-primary)!important;
+  color:var(--els-primary-text)!important;
+  border-color:var(--els-primary)!important;
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel :is(.ss-dtmf-options,.ss-c-reason,.ss-dtmf-peak,.ss-dtmf-map-cell,.ss-dtmf-formulas>div) {
+  background:var(--els-surface-alt)!important;
+  border-color:var(--els-border)!important;
+  color:var(--els-ink)!important;
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel .ss-dtmf-map-evidence {
+  border-color:var(--els-link)!important;
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel .ss-dtmf-placeholder {
+  background:var(--els-surface-alt);
+  color:var(--els-muted)!important;
+}
+:root[data-els-theme] .ss-dtmf-root :is(#dtmf-wave,#dtmf-spectrum) {
+  background:transparent!important;
+}
+:root[data-els-theme] .ss-dtmf-root #dtmf-feedback,
+:root[data-els-theme] .ss-dtmf-root #dtmf-evidence-feedback,
+:root[data-els-theme] .ss-dtmf-root #dtmf-prediction-feedback {
+  color:var(--els-ink)!important;
+}
+:root[data-els-theme] .ss-dtmf-root .ss-dtmf-panel button:disabled {
+  opacity:.48;
+}
+@media(max-width:600px){
+ .ss-dtmf-peaks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ss-dtmf-root .ss-dtmf-panel{padding:11px}
+ .ss-dtmf-root .ss-dtmf-peak{padding:7px}
+}
