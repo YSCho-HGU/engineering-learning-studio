@@ -168,3 +168,7 @@ html[data-ss-presentation=on] .ss-dtmf-layout{grid-template-columns:minmax(260px
 
 /* Hidden steps must remain hidden even when CSS Grid is used for the panel. */
 .ss-dtmf-bin-lab[hidden],#dtmf-explain-panel[hidden]{display:none!important}
+
+/* Keep the newly revealed result below the sticky Studio header after mobile actions. */
+#dtmf-spectrum-panel,#dtmf-explain-panel,#dtmf-bin-lab{scroll-margin-top:84px}
+@media(max-width:900px){.ss-dtmf-root .ss-dtmf-controls{position:static;max-height:none;overflow:visible}.ss-dtmf-bin-action button,.ss-dtmf-bin-conclusion button{min-height:44px}}
