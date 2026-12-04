@@ -76,6 +76,39 @@ function drawSpectrum(){
  $("dtmf-peaks").innerHTML=[[plotLabel("Low-frequency peak","저주파 피크"),a.low],[plotLabel("High-frequency peak","고주파 피크"),a.high]].map(([n,p])=>'<div class="ss-dtmf-peak"><small>'+n+'</small><strong>'+p.frequency.toFixed(1)+' Hz</strong><small>k='+p.bin+' · bin '+p.center.toFixed(1)+' Hz</small></div>').join("");
  $("dtmf-bin-note").textContent=tr("FFT bin spacing "+a.delta.toFixed(2)+" Hz · sub-bin peak interpolation","FFT Bin 간격 "+a.delta.toFixed(2)+" Hz · 피크 Bin 사이 보간");
 }
+function drawBinPlot(svg,a){
+ const width=360,height=154,left=36,right=11,top=12,bottom=28;
+ const w=width-left-right,h=height-top-bottom,df=a.delta;
+ const max=Math.max(1e-8,...a.spectrum.slice(0,Math.floor(1800/df)+1));
+ const plot=[];for(let k=0;k<=Math.floor(1800/df);k++){const x=left+(k*df/1800)*w,y=top+h*(1-a.spectrum[k]/max);plot.push((k?"L":"M")+x.toFixed(2)+" "+y.toFixed(2));}
+ const ticks=[0,600,1200,1800].map(f=>'<text class="ss-dtmf-tick" x="'+(left+f/1800*w).toFixed(1)+'" y="'+(height-8)+'" text-anchor="middle">'+f+'</text>').join("");
+ svg.innerHTML='<line class="ss-dtmf-axis" x1="'+left+'" y1="'+(top+h)+'" x2="'+(left+w)+'" y2="'+(top+h)+'"/><path class="ss-dtmf-trace" d="'+plot.join(" ")+'" fill="none"/>'+ticks+'<text class="ss-dtmf-axis-title" x="190" y="153" text-anchor="middle">Hz</text>';
+}
+function resetBinLab(){
+ $("dtmf-bin-results").hidden=true;$("dtmf-bin-conclusion").hidden=true;$("dtmf-bin-feedback").textContent="";$("dtmf-bin-reason-feedback").textContent="";
+ $("dtmf-bin-predict").value="";$("dtmf-bin-reason").value="";$("dtmf-bin-compare").disabled=true;
+}
+function compareBins(){
+ if(!st.result)return;
+ const choice=$("dtmf-bin-predict").value,feedback=$("dtmf-bin-feedback");
+ if(!choice){feedback.dataset.result="retry";feedback.textContent=tr("Predict first: what happens to the bin spacing when N increases?","먼저 예측하세요. N이 커질 때 Bin 간격은 어떻게 될까요?");return}
+ const samples=synth(current()),results=[256,2048].map(N=>analyze(samples,{N,window:"hann",offset:.4}));
+ for(let i=0;i<2;i++){const n=[256,2048][i],a=results[i];
+  $("dtmf-bin-value-"+n).textContent="Δf = "+a.delta.toFixed(3)+" Hz";
+  $("dtmf-bin-note-"+n).textContent=tr(n===256?"Shorter observation · wider bin spacing":"Longer observation · narrower bin spacing",n===256?"짧은 관측 구간 · 넓은 Bin 간격":"긴 관측 구간 · 좁은 Bin 간격");
+  drawBinPlot($("dtmf-bin-plot-"+n),a);
+ }
+ $("dtmf-bin-results").hidden=false;$("dtmf-bin-conclusion").hidden=false;
+ const yes=choice==="smaller";feedback.dataset.result=yes?"correct":"retry";
+ feedback.textContent=tr((yes?"Your prediction matches. ":"Compare the two measured values. ")+"At fs = 8000 Hz: 31.25 Hz → 3.90625 Hz (8× narrower). Same sound and sampling rate.",(yes?"예측이 맞았습니다. ":"두 측정값을 비교하세요. ")+"fs=8000 Hz에서 31.25 Hz → 3.90625 Hz로 Bin 간격이 8배 좁아집니다. 소리와 샘플링 주파수는 동일합니다.");
+}
+function checkBinReason(){
+ const value=$("dtmf-bin-reason").value,f=$("dtmf-bin-reason-feedback"),ok=value==="spacing";
+ f.dataset.result=ok?"correct":"retry";
+ f.textContent=!value?tr("Choose an explanation.","설명을 먼저 선택하세요."):ok?
+  tr("Correct: Δf = fs/N, so larger N gives denser frequency bins. This does not automatically guarantee identification of arbitrarily close tones; observation time, window and leakage also matter.","맞습니다. Δf=fs/N이므로 N이 커질수록 주파수 Bin 간격이 좁아집니다. 다만 가까운 두 성분의 실제 구분 가능 여부는 관측 시간, Window, Leakage에도 영향을 받습니다."):
+  tr("Try again. Did we change fs or the original sound? Compare fs/N for each result.","다시 생각해 보세요. fs나 원래 소리를 변경했나요? 두 경우의 fs/N을 비교해 보세요.");
+}
 function drawMap(){
  const holder=$("dtmf-frequency-map");holder.replaceChildren();
  const cells=[[plotLabel("Row / Col","행 / 열"),true],...HIGH.map(x=>[String(x),true])];
@@ -137,6 +170,7 @@ function validatePrediction(){
   tr("Try again: a telephone key must identify one row AND one column.","다시 생각해 보세요. 전화기 버튼을 알아내려면 행과 열을 모두 결정해야 합니다.");
 }
 function resetView(){
+ resetBinLab();
  $("dtmf-reflection").hidden=true;$("dtmf-reflection-answer").value="";$("dtmf-reflection-feedback").textContent="";
  st.result=null;st.guess=null;st.solved=false;evidenceReady=false;resetEvidence();
  $("dtmf-current-guess").textContent="—";$("dtmf-check").disabled=true;$("dtmf-fft").disabled=false;$("dtmf-play").disabled=false;$("dtmf-next").hidden=true;
@@ -201,6 +235,20 @@ function localize(){
  "dtmf-reflection-peaks":["Two FFT peaks identify the frequency row and column","두 FFT 피크가 주파수 행과 열을 알려준다"],
  "dtmf-reflection-loud":["The loudness alone determines the digit","소리의 크기만으로 숫자를 결정할 수 있다"],
  "dtmf-reflection-check":["Check explanation","설명 확인"],
+ "dtmf-bin-title":["Discover · What changes when FFT size N grows?","발견 실습 · FFT 길이 N이 커지면 무엇이 달라질까요?"],
+ "dtmf-bin-guide":["Use the same hidden sound and fs = 8000 Hz. First predict, then compare two actual FFT results side by side. This optional experiment does not change your keypad answer.","같은 비밀 소리와 fs=8000 Hz를 사용합니다. 먼저 예측한 다음, 두 FFT 결과를 나란히 비교하세요. 이 추가 실습은 키패드 정답에 영향을 주지 않습니다."],
+ "dtmf-bin-predict-label":["Predict · As N goes from 256 to 2048, the frequency bin spacing will…","예측 · N이 256에서 2048로 증가하면 주파수 Bin 간격은…"],
+ "dtmf-bin-predict-empty":["Choose your prediction","예측 선택"],
+ "dtmf-bin-predict-smaller":["Become narrower","좁아진다"],
+ "dtmf-bin-predict-same":["Stay the same","변하지 않는다"],
+ "dtmf-bin-predict-larger":["Become wider","넓어진다"],
+ "dtmf-bin-compare":["Compare two FFTs","두 FFT 비교 실행"],
+ "dtmf-bin-reason-label":["Explain · What did the comparison demonstrate?","설명 · 비교 결과가 보여주는 의미는 무엇인가요?"],
+ "dtmf-bin-reason-empty":["Choose an explanation","설명 선택"],
+ "dtmf-bin-reason-spacing":["At fixed fs, larger N reduces fs/N","fs가 일정하면 N 증가로 fs/N이 작아진다"],
+ "dtmf-bin-reason-fs":["The sampling rate increased eightfold","샘플링 주파수가 8배 증가했다"],
+ "dtmf-bin-reason-truth":["A larger N always distinguishes any two nearby tones","N을 키우면 가까운 모든 성분을 반드시 구분한다"],
+ "dtmf-bin-reason-check":["Check conclusion","결론 확인"],
  "dtmf-mystery-title":["1 · Mystery Sound","1 · 비밀 소리"],"dtmf-mystery-help":["Listen first. Can you guess the keypad digit without an FFT?","FFT 없이 소리를 먼저 들어 보세요. 어느 전화기 숫자일까요?"],
  "dtmf-mode-label":["Challenge","도전 유형"],"dtmf-challenge-label":["Mystery key","비밀 숫자"],
  "dtmf-play":["▶ Play Mystery Sound","▶ 비밀 소리 듣기"],"dtmf-new":["New Mystery","새 문제"],
@@ -231,12 +279,14 @@ function init(){
  W.ELSLanguage?.bindSelect?.("#dtmf-language");
  $("dtmf-prediction-check").addEventListener("click",validatePrediction);
  $("dtmf-reflection-check").addEventListener("click",checkReflection);
+ $("dtmf-bin-compare").addEventListener("click",compareBins);
+ $("dtmf-bin-reason-check").addEventListener("click",checkBinReason);
  for(const id of ["dtmf-evidence-low","dtmf-evidence-high"])$(id).addEventListener("change",invalidateEvidence);
  $("dtmf-restore").addEventListener("click",restoreSettings);
  $("dtmf-mode").addEventListener("change",newMystery);$("dtmf-new").addEventListener("click",newMystery);$("dtmf-play").addEventListener("click",play);
- $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();resetEvidence();st.guess=null;$("dtmf-current-guess").textContent="—";drawMap();$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
+ $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();$("dtmf-bin-compare").disabled=false;resetEvidence();st.guess=null;$("dtmf-current-guess").textContent="—";drawMap();$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
  for(const id of ["dtmf-fft-n","dtmf-window","dtmf-start"])$(id).addEventListener("input",()=>{
-  drawWave();st.result=null;st.guess=null;$("dtmf-current-guess").textContent="—";resetEvidence();keypad();drawMap();
+  resetBinLab();drawWave();st.result=null;st.guess=null;$("dtmf-current-guess").textContent="—";resetEvidence();keypad();drawMap();
   $("dtmf-check").disabled=true;$("dtmf-spectrum").setAttribute("hidden","");$("dtmf-spectrum").replaceChildren();$("dtmf-peaks").hidden=true;$("dtmf-peaks").replaceChildren();$("dtmf-spectrum-placeholder").hidden=false;
   $("dtmf-spectrum-placeholder").textContent=tr("FFT settings changed · Run FFT again.","FFT 설정이 변경되었습니다 · FFT를 다시 실행하세요.");$("dtmf-bin-note").textContent="";
  });
