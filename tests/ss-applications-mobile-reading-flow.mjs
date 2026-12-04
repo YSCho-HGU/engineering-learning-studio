@@ -27,7 +27,7 @@ const browser=await chromium.launch({headless:true});
 mkdirSync("qa/applications-mobile-flow",{recursive:true});
 const report=[];
 for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,height:900}]){
- for(const spec of (vp.width===1280?suites.filter(x=>x.id==="C-samples"):suites)){
+ for(const spec of (vp.width===1280?suites.filter(x=>["C-samples","C-resolution"].includes(x.id)):suites)){
   const page=await browser.newPage({viewport:vp});
   const pageErrors=[];
   page.on("pageerror",e=>pageErrors.push(e.message));
@@ -83,12 +83,102 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
        await predict.selectOption("0");
        await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
        assert.equal(await page.locator(".ss-fft-r-results").isVisible(),true,"FFT 02 must reveal plots after prediction");
+       // Guided learning should stay close to the controls and the evidence.
+       const flow=await page.evaluate(()=>{
+         const r=id=>document.querySelector(id)?.getBoundingClientRect();
+         const guide=r(".fft02-journey"),ctl=r(".ss-fft-r-controls"),cmp=r("#fft02-comparison");
+         return {guide:guide&&{top:guide.top,bottom:guide.bottom},ctl:ctl&&{top:ctl.top,bottom:ctl.bottom},cmp:cmp&&{top:cmp.top,bottom:cmp.bottom},
+          visible:[...document.querySelectorAll(".ss-fft-r-controls label")].filter(e=>getComputedStyle(e).display!=="none").map(e=>e.querySelector("input,select")?.id)};
+       });
+       assert(flow.guide.bottom<=flow.ctl.top+12,"guide must precede experiment controls: "+JSON.stringify(flow));
+       if(vp.width<=768)assert(flow.ctl.bottom<=flow.cmp.top+12,"controls must precede comparison on mobile: "+JSON.stringify(flow));
+       const expectedControls=i===0?["fft-r-fs","fft-r-n","fft-r-separation"]:i===1?
+          ["fft-r-fs","fft-r-n","fft-r-offset","fft-r-window"]:
+          ["fft-r-fs","fft-r-n","fft-r-offset","fft-r-padding"];
+       assert.deepEqual(flow.visible,expectedControls,"only relevant experiment settings should be shown");
+
        assert.ok((await page.locator("#fft-r-spectrum").locator("path").count())>0,"FFT spectrum has plotted data");
+       if(i===0){
+         const before=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await before.count(),1,"one baseline chart before comparing");
+         const n=await page.locator("#fft-r-separation").inputValue();
+         assert.equal(Number(n),3.5,"close-tone separation must be 3.5 Hz");
+         assert.equal(await page.locator("#fft02-comparison").isVisible(),true,"comparison should appear after predicting");
+       }
        await page.getByRole("button",{name:/Increase observed N|관측 표본 N|Move the tone off-bin|정현파를 Bin|Add 4×|4배 Zero-padding/}).click();
-       await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
+       if(i===0){
+         const charts=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await charts.count(),2,"both comparison charts visible after extending N");
+         const measured=await page.evaluate(()=>{
+           const svgs=[...document.querySelectorAll("#fft02-comparison .fft02-compare-card svg")];
+           const bars=svgs.map(el=>[...el.querySelectorAll(".fft02-stem")].map(node=>({
+             x:+node.getAttribute("x1"),height:+node.getAttribute("y1")-(+node.getAttribute("y2"))
+           })));
+           const boxes=svgs.map(el=>el.getBoundingClientRect());
+           return {viewboxes:svgs.map(el=>el.getAttribute("viewBox")),bars,boxes:boxes.map(b=>({top:b.top,left:b.left,width:b.width}))};
+         });
+         assert.deepEqual(measured.viewboxes,["0 0 460 240","0 0 460 240"],"identical axes/viewBox");
+         assert(measured.bars[0].length>0&&measured.bars[1].length>0,"both computed FFT spectra must render");
+         if(vp.width===390)assert(measured.boxes[1].top>measured.boxes[0].top+50,"phone comparison must stack");
+         if(vp.width===1280)assert(Math.abs(measured.boxes[1].top-measured.boxes[0].top)<8,"desktop comparison must be side-by-side");
+         const bins=await page.evaluate(()=>{
+           const core=window.SSFFTResolution;
+           const short=core.analyze({fs:256,N:64,experiment:"resolution",separation:3.5,window:"rect",padding:1});
+           const longer=core.analyze({fs:256,N:128,experiment:"resolution",separation:3.5,window:"rect",padding:1});
+           const get=(a,hz)=>a.bins.find(b=>Math.abs(b.hz-hz)<1e-9).amplitude;
+           return {short48:get(short,48),short52:get(short,52),long48:get(longer,48),long50:get(longer,50),long52:get(longer,52)};
+         });
+         assert(bins.long50<bins.long48*.5&&bins.long50<bins.long52*.5,
+           "long observation should reveal a trough between peaks: "+JSON.stringify(bins));
+         assert(bins.short48>bins.short52*.7,"short observation should show adjacent bins without clear intervening valley");
+       }
+
+       if(i===1){
+         const charts=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await charts.count(),2,"on-bin and off-bin Rectangular plots shown");
+         const data=await page.evaluate(()=>{
+           const a=window.SSFFTResolution;
+           const base=a.analyze({experiment:"leakage",fs:256,N:64,offset:0,window:"rect"});
+           const off=a.analyze({experiment:"leakage",fs:256,N:64,offset:.35,window:"rect"});
+           return {base:base.f1,off:off.f1,offNeighbor:off.bins.find(x=>x.hz===44).amplitude,
+             baseNeighbor:base.bins.find(x=>x.hz===44).amplitude};
+         });
+         assert.equal(data.base,40,"on-bin baseline tone");
+         assert.equal(data.off,41.4,"off-bin experiment tone");
+         assert(data.offNeighbor>data.baseNeighbor+.05,"off-bin spectral leakage must spread energy");
+         await page.getByRole("button",{name:/Apply Hann|Hann 창 적용/}).click();
+         assert.equal(await charts.count(),3,"Hann comparison must appear beside Rectangular result");
+         const modes=await charts.evaluateAll(nodes=>nodes.map(n=>n.dataset.window));
+         assert.deepEqual(modes,["rect","rect","hann"],"Hann experiment must retain same off-bin source");
+         const done=await page.evaluate(()=>[...document.querySelectorAll("#fft02-comparison svg")].map(el=>el.getAttribute("viewBox")));
+         assert.deepEqual(done,["0 0 460 240","0 0 460 240","0 0 460 240"],"equal axes for leakage/Hann panels");
+       }
+       if(i===2){
+         const charts=page.locator("#fft02-comparison .fft02-compare-card");
+         assert.equal(await charts.count(),2,"padding must expose two spectra");
+         const data=await page.evaluate(()=>{
+           const a=window.SSFFTResolution;
+           const b=a.analyze({experiment:"padding",fs:256,N:64,offset:.35,padding:1});
+           const c=a.analyze({experiment:"padding",fs:256,N:64,offset:.35,padding:4});
+           const plots=[...document.querySelectorAll("#fft02-comparison svg")];
+           return {sameSamples:b.raw.every((v,j)=>v===c.raw[j]),T1:b.duration,T2:c.duration,
+             N1:b.N,N2:c.N,M1:b.M,M2:c.M,grid1:b.grid,grid2:c.grid,df1:b.df,df2:c.df,
+             plottedBins:plots.map(el=>el.querySelectorAll(".fft02-stem").length),
+             axes:plots.map(el=>el.getAttribute("viewBox"))};
+         });
+         assert.equal(data.sameSamples,true,"zero padding must not change measured data");
+         assert.equal(data.N1,data.N2);assert.equal(data.T1,data.T2);
+         assert.deepEqual([data.M1,data.M2,data.grid1,data.grid2,data.df1,data.df2],[64,256,4,1,4,4]);
+         assert(data.plottedBins[1]>data.plottedBins[0],"4x padding must display more evaluated bins");
+         assert.deepEqual(data.axes,["0 0 460 240","0 0 460 240"]);
+       }
+       await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();       const review=page.getByRole("button",{name:/Review the Before|결과 다시 보기/});
+
+       assert.equal(await review.count(),1,"evidence review control must appear near the explanation");
+       assert.equal(await page.locator("#fft02-comparison .fft02-return").count(),1,"return to explanation link must appear alongside evidence");
        await page.locator(".fft02-choice").selectOption("0");
        await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
-       assert.match(await page.locator("#fft02-feedback").innerText(),/Longer observation|Off-bin|Zero-padding|긴 관측|유한 관측|Zero-padding/);
+       assert.match(await page.locator("#fft02-feedback").innerText(),/At N=64|Longer observation|Off-bin|Zero-padding|N=64에서는|긴 관측|유한 관측/);
        await page.getByRole("button",{name:/Continue to next discovery|다음 발견|Finish FFT 02|FFT 02 완료/}).click();
        if(i<2)assert.equal(await page.locator(".ss-fft-r-results").isVisible(),false,"next discovery hides prior plots");
      }

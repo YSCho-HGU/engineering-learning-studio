@@ -80,6 +80,41 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 .fft02-journey .fft02-primary{border-color:var(--els-link)}
 .fft02-feedback{white-space:pre-line;color:var(--els-ink);font-size:14px;min-height:1.5em}
 @media(max-width:560px){.fft02-journey{padding:13px}.fft02-actions{display:grid}.fft02-actions button{width:100%}}
+
+/* Before/After frequency spectra share fixed physical axes; responsive stacking. */
+.fft02-compare-section{margin:0 0 12px;padding:14px;border:1px solid var(--els-border);background:var(--els-surface);border-radius:12px}
+.fft02-compare-section[hidden]{display:none!important}
+.fft02-compare-section h3,.fft02-compare-section h4,.fft02-compare-section p{margin:0 0 8px}
+.fft02-compare-section h3{font-size:17px}
+.fft02-compare-section p{color:var(--els-muted);font-size:13px;white-space:pre-line}
+.fft02-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fft02-compare-card{padding:12px;border:1px solid var(--els-border);background:var(--els-surface-alt);border-radius:10px;min-width:0}
+.fft02-compare-card h4{font-size:15px}
+.fft02-compare-card svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.fft02-grid{stroke:var(--els-border);stroke-width:1}
+.fft02-tick{fill:var(--els-muted);font-size:12px}
+.fft02-stem{stroke:var(--els-link)}
+.fft02-tone-guide{stroke:#36b6a8;stroke-width:1.7;stroke-dasharray:5 4;opacity:.9}
+@media(min-width:1100px){.fft02-compare-grid:has(> .fft02-compare-card:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fft02-dot{fill:var(--els-link)}
+@media(max-width:690px){.fft02-compare-grid{grid-template-columns:1fr}.fft02-compare-section{padding:12px}}
+
+/* Guided sequence: one prompt, relevant settings, and evidence in a single reading flow. */
+#fft02-journey,#fft02-comparison,.ss-fft-r-controls{scroll-margin-top:86px}
+.ss-fft-r-controls label[hidden],.ss-fft-r-controls [hidden]{display:none!important}
+.ss-fft-r-controls{border-color:var(--els-link);border-width:1px}
+.fft02-compare-section{margin-bottom:0}
+.fft02-compare-grid{align-items:start}
+.fft02-compare-card{display:grid;gap:6px;align-content:start}
+.fft02-compare-card p{margin:0;font-variant-numeric:tabular-nums}
+.fft02-return,.fft02-review{min-height:42px;font:inherit;font-weight:700;padding:8px 13px;border-radius:8px;border:1px solid var(--els-border);background:var(--els-surface-alt);color:var(--els-ink);cursor:pointer}
+.fft02-return{margin-top:12px}
+.fft02-journey p{white-space:pre-line}
+@media(max-width:820px){
+ .ss-fft-r-controls{position:static;max-height:none;overflow:visible}
+ .ss-fft-r-layout{gap:10px}
+ .ss-fft-r-results{gap:10px}
+}
 </style>
 <link rel="stylesheet" href="./assets/ss-four-step-standard.css?v=1">
 <link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1">
@@ -105,7 +140,7 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 <label><span id="fft-r-experiment-label"></span><select id="fft-r-experiment"><option value="resolution">1 · Two nearby tones</option><option value="leakage">2 · Off-bin tone</option><option value="padding">3 · Zero padding</option></select></label>
 <label><span id="fft-r-fs-label"></span><select id="fft-r-fs"><option value="256">256 Hz</option><option value="512">512 Hz</option><option value="1024">1024 Hz</option></select></label>
 <label><span id="fft-r-n-label"></span><select id="fft-r-n"><option value="32">32 samples</option><option value="64" selected>64 samples</option><option value="128">128 samples</option><option value="256">256 samples</option></select></label>
-<label><span id="fft-r-separation-label"></span><input id="fft-r-separation" type="range" min="2" max="40" step="1" value="12"><output id="fft-r-separation-output"></output></label>
+<label><span id="fft-r-separation-label"></span><input id="fft-r-separation" type="range" min="2" max="40" step="0.5" value="12"><output id="fft-r-separation-output"></output></label>
 <label><span id="fft-r-offset-label"></span><input id="fft-r-offset" type="range" min="0" max="0.5" step="0.05" value="0.35"><output id="fft-r-offset-output"></output></label>
 <label><span id="fft-r-window-label"></span><select id="fft-r-window"><option value="rect">Rectangular</option><option value="hann">Hann</option></select></label>
 <label><span id="fft-r-padding-label"></span><select id="fft-r-padding"><option value="1">No padding</option><option value="4">4× FFT display</option></select></label>
@@ -141,6 +176,6 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 <script src="./assets/ss-app-fft-resolution.js?v=20261127-copyqa1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
-<script defer src="./assets/ss-fft02-discovery.js?v=20261204-a"></script>
+<script defer src="./assets/ss-fft02-discovery.js?v=20261204-flow"></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>

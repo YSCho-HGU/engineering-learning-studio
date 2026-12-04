@@ -106,14 +106,35 @@ try{
    check(await page.locator(".fft01-journey").count()===1,"samples: guided discovery missing");
   }else if(lesson.slug==="resolution"){
    check((await page.locator("#fft-r-stats").innerText()).includes("Hz"),"resolution: no frequency metrics");
-   await page.locator("#fft-r-experiment").selectOption("leakage");
-   await page.locator("#fft-r-window").selectOption("hann");
-   await setRange(page,"fft-r-offset","0.4");
-   await svgNonblank(page,"fft-r-spectrum");
-   await page.locator("#fft-r-experiment").selectOption("padding");
-   await page.locator("#fft-r-padding").selectOption("4");
-   check((await page.locator("#fft-r-stats").innerText()).includes("Hz"),"resolution: missing padded-grid metrics");
-   check(await page.locator(".fft02-journey").count()===1,"resolution: guided discovery missing");
+   // Stage-based UI hides the free-form experiment selector.
+    // Use the same sequence as students rather than operating a hidden input.
+    for(const [i,change] of [
+     [0,/Increase observed N|관측 표본 N/],
+     [1,/Move the tone off-bin|정현파를 Bin/],
+     [2,/Add 4×|4배 Zero-padding/]
+    ]){
+     if(i>0){
+      await page.locator(".fft02-choice").selectOption("0");
+      await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+     }
+     await page.getByRole("button",{name:change}).click();
+     if(i===1){
+      await page.getByRole("button",{name:/Apply Hann|Hann 창 적용/}).click();
+      check(await page.locator("#fft02-comparison .fft02-compare-card").count()===3,
+       "resolution: Hann evidence missing");
+     }
+     if(i===2){
+      check((await page.locator("#fft-r-stats").innerText()).includes("Hz"),
+       "resolution: missing padded-grid metrics");
+      check(await page.locator("#fft02-comparison .fft02-compare-card").count()===2,
+       "resolution: zero-padding comparison missing");
+     }
+     await page.getByRole("button",{name:/I observed both|두 결과를 관찰/}).click();
+     await page.locator(".fft02-choice").selectOption("0");
+     await page.getByRole("button",{name:/Check my explanation|내 설명 확인/}).click();
+     await page.getByRole("button",{name:/Continue to next discovery|다음 발견|Finish FFT 02|FFT 02 완료/}).click();
+    }
+    check(await page.locator(".fft02-journey").count()===1,"resolution: guided discovery missing");
   }else if(lesson.slug==="dtmf"){
    await page.locator("#dtmf-fft").click();
    check(await page.locator("#dtmf-spectrum").isVisible(),"dtmf: spectrum hidden after FFT");
