@@ -170,6 +170,7 @@ function validatePrediction(){
   tr("Try again: a telephone key must identify one row AND one column.","다시 생각해 보세요. 전화기 버튼을 알아내려면 행과 열을 모두 결정해야 합니다.");
 }
 function resetView(){
+ $("dtmf-explain-panel").hidden=true;$("dtmf-bin-lab").hidden=true;
  resetBinLab();
  $("dtmf-reflection").hidden=true;$("dtmf-reflection-answer").value="";$("dtmf-reflection-feedback").textContent="";
  st.result=null;st.guess=null;st.solved=false;evidenceReady=false;resetEvidence();
@@ -187,7 +188,7 @@ function check(){
  if(st.guess===current()){
   st.correct++;st.solved=true;const p=tones(current());
   $("dtmf-feedback").textContent=tr("Correct! "+p.low+" Hz + "+p.high+" Hz → "+current(),"정답! "+p.low+"Hz + "+p.high+"Hz → "+current());
-  $("dtmf-feedback").dataset.result="correct";$("dtmf-reflection").hidden=false;$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;keypad();
+  $("dtmf-feedback").dataset.result="correct";$("dtmf-explain-panel").hidden=false;$("dtmf-bin-lab").hidden=false;$("dtmf-reflection").hidden=false;$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;keypad();
   $("dtmf-next").textContent=st.index+1===st.secret.length?tr("Finish Challenge","도전 결과 확인"):tr("Next Mystery","다음 비밀 숫자");
  }else{
   $("dtmf-feedback").textContent=tr("Try again: compare both FFT peaks with the table.","다시 시도하세요. 두 FFT 피크와 주파수 표를 비교해 보세요.");
@@ -217,7 +218,7 @@ async function play(){
 function localize(){
  const labels={
  "dtmf-learning-title":["Explore · Predict → Analyze → Decode → Explain","탐구 · 예측 → 분석 → 해독 → 설명"],
- "dtmf-learning-guide":["Predict first, then test your idea with FFT. Read the dominant spectral peaks, match them to the frequency table, and choose a key only after checking the evidence.","먼저 예측하고 FFT로 확인하세요. 주요 피크를 읽고 주파수 표와 비교한 다음 근거를 확인한 후에 키패드 버튼을 선택하세요."],
+ "dtmf-learning-guide":["Predict first. Use the FFT peaks to uncover the mystery key.","먼저 예측하고 FFT 피크를 근거로 비밀 숫자를 찾아보세요."],
  "dtmf-prediction-label":["Predict · How many tones are needed to identify a telephone key?","예측 · 전화기 버튼을 구별하려면 몇 개의 주파수 성분이 필요할까요?"],
  "dtmf-prediction-placeholder":["Choose your prediction","예측을 선택하세요"],
  "dtmf-prediction-one":["One tone","정현파 1개"],
@@ -226,7 +227,7 @@ function localize(){
  "dtmf-restore":["Restore FFT defaults","FFT 기본값 복원"],
  "dtmf-title":["DTMF Mystery Decoder · Find the Hidden Number","DTMF 비밀 숫자 해독 · 소리 속 숫자 찾기"],
  "dtmf-intro":["Listen to a mystery telephone key. Predict its frequency structure before inspecting the FFT, then use evidence to decode the key.","전화기 버튼의 비밀 소리를 들어 보세요. FFT를 보기 전에 주파수 구조를 예측한 뒤, 관찰 근거를 이용해 버튼을 해독하세요."],
- "dtmf-sound-action":["Action · Play the sound, then run FFT. The answer stays hidden until you submit it.","실습 · 소리를 듣고 FFT를 실행하세요. 정답은 제출하기 전까지 숨겨집니다."],
+ "dtmf-sound-action":["Action · Play the sound, then run FFT.","실습 · 소리를 듣고 FFT를 실행하세요."],
  "dtmf-spectrum-action":["Action · Read both peak frequencies (Hz). Choose the nearest row and column in the panel below.","실습 · 두 피크의 주파수(Hz)를 읽고 아래에서 가장 가까운 행과 열을 선택하세요."],
  "dtmf-decode-action":["Action · Verify the pair first, then select its intersection on the keypad.","실습 · 주파수 쌍을 먼저 검증하고 교차하는 키패드 버튼을 선택하세요."],
  "dtmf-reflection-question":["Explain · What makes the hidden digit identifiable?","설명 · 비밀 숫자를 알아낼 수 있었던 핵심 근거는 무엇인가요?"],
@@ -235,8 +236,8 @@ function localize(){
  "dtmf-reflection-peaks":["Two FFT peaks identify the frequency row and column","두 FFT 피크가 주파수 행과 열을 알려준다"],
  "dtmf-reflection-loud":["The loudness alone determines the digit","소리의 크기만으로 숫자를 결정할 수 있다"],
  "dtmf-reflection-check":["Check explanation","설명 확인"],
- "dtmf-bin-title":["Discover · What changes when FFT size N grows?","발견 실습 · FFT 길이 N이 커지면 무엇이 달라질까요?"],
- "dtmf-bin-guide":["Use the same hidden sound and fs = 8000 Hz. First predict, then compare two actual FFT results side by side. This optional experiment does not change your keypad answer.","같은 비밀 소리와 fs=8000 Hz를 사용합니다. 먼저 예측한 다음, 두 FFT 결과를 나란히 비교하세요. 이 추가 실습은 키패드 정답에 영향을 주지 않습니다."],
+ "dtmf-bin-title":["Optional extension · What changes when N grows?","선택 확장 · FFT 길이 N이 커지면?"],
+ "dtmf-bin-guide":["Optional after decoding: compare N=256 and N=2048 for the same sound at fs=8000 Hz.","해독 후 선택 실습: 같은 소리와 fs=8000 Hz에서 N=256과 N=2048을 비교하세요."],
  "dtmf-bin-predict-label":["Predict · As N goes from 256 to 2048, the frequency bin spacing will…","예측 · N이 256에서 2048로 증가하면 주파수 Bin 간격은…"],
  "dtmf-bin-predict-empty":["Choose your prediction","예측 선택"],
  "dtmf-bin-predict-smaller":["Become narrower","좁아진다"],
@@ -261,12 +262,12 @@ function localize(){
  "dtmf-evidence-high-label":["High-frequency column","고주파 열"],
  "dtmf-evidence-check":["Verify peak pair","주파수 쌍 검증"],
  "dtmf-wave-title":["Time waveform · What is hidden?","시간 파형 · 무엇이 숨어 있나요?"],"dtmf-wave-help":["The shaded samples are used for FFT.","음영으로 표시된 표본 구간만 FFT에 사용됩니다."],
- "dtmf-spectrum-title":["2 · FFT Spectrum","2 · FFT 스펙트럼"],"dtmf-spectrum-help":["After running FFT, identify the tallest peak in the low-frequency group and another in the high-frequency group. Their pair gives the key row and column.","FFT 실행 후 저주파군과 고주파군에서 각각 하나씩 주요 피크를 찾으세요. 두 피크의 조합이 버튼의 행과 열을 결정합니다."],
- "dtmf-decode-title":["4 · Decode the Key from the Two Peaks","4 · 두 주파수로 숫자 해독"],"dtmf-decode-help":["Match the low-frequency row and high-frequency column to find the keypad digit.","저주파의 행과 고주파의 열을 교차하여 숫자를 알아내세요."],
+ "dtmf-spectrum-title":["2 · FFT Spectrum","2 · FFT 스펙트럼"],"dtmf-spectrum-help":["Find a peak in each frequency group.","두 주파수 그룹에서 피크를 하나씩 찾으세요."],
+ "dtmf-decode-title":["4 · Decode the Key from the Two Peaks","4 · 두 주파수로 숫자 해독"],"dtmf-decode-help":["Use the table to locate the hidden key.","주파수 표에서 비밀 숫자를 찾으세요."],
  "dtmf-guess-label":["Your answer","나의 답"],"dtmf-check":["Check Answer","정답 확인"],
  "dtmf-explain-title":["5 · Explain Why FFT Worked","5 · FFT로 해독한 원리 설명"],
- "dtmf-explain":["DTMF combines two sinusoids. The time waveform mixes them; FFT separates the two frequencies. Increasing N reduces bin spacing fs/N. A sequence of keys must be divided into segments before decoding its order.","DTMF는 두 정현파의 합입니다. 시간 파형에는 두 성분이 섞여 있지만 FFT는 각 주파수를 보여줍니다. N을 늘리면 Bin 간격 fs/N이 작아집니다. 여러 숫자의 순서를 알려면 신호를 구간별로 나누어 분석해야 합니다."],
- "dtmf-challenge-conclusion":["Reflection · What did FFT reveal that the waveform did not?","성찰 · 시간 파형에 비해 FFT에서 어떤 정보를 발견했나요?"],
+ "dtmf-explain":["FFT reveals two frequency components that overlap in the waveform. Their intersection in the DTMF table identifies a key.","FFT는 시간 파형에 겹쳐 있던 두 주파수 성분을 보여줍니다. DTMF 표에서 두 주파수의 교차점이 버튼을 결정합니다."],
+ "dtmf-challenge-conclusion":["Next · Compare FFT sizes below or start another mystery.","다음 · 아래에서 FFT 길이를 비교하거나 새로운 문제를 시작해 보세요."],
  };
  for(const [id,[en,ko]] of Object.entries(labels))$(id).textContent=tr(en,ko);
  [...$("dtmf-mode").options].forEach((o,i)=>o.textContent=i===0?tr("One hidden key","비밀 숫자 1개"):tr("Three hidden keys","비밀 숫자 3개"));
