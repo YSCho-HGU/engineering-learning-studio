@@ -369,6 +369,7 @@ function localize(){
  "fft-upload-n-label":["FFT observation length N","FFT 관측 표본 수 N"],
  "fft-upload-window-label":["Analysis window","분석 창 함수"],
  "fft-upload-location-label":["Move selected sample segment","선택 구간 이동"],
+ "fft-upload-reset-settings":["Restore default settings","설정 기본값 복원"],
  "fft-upload-prev":["← Earlier segment","← 이전 구간"],
  "fft-upload-next":["Later segment →","다음 구간 →"],
  "fft-upload-step1":["2 · Observe the waveform","2 · 시간 파형 관찰"],
@@ -417,6 +418,11 @@ function init(){
  }
  $("fft-upload-prev").addEventListener("click",()=>move(-1));
  $("fft-upload-next").addEventListener("click",()=>move(1));
+ $("fft-upload-reset-settings").addEventListener("click",()=>{
+  if(!source){$("fft-upload-status").textContent=tr("Load a signal first.","먼저 신호를 불러오세요.");return}
+  $("fft-upload-fs").value="";$("fft-upload-n").value=source.samples.length>=1024?"1024":String(2**Math.floor(Math.log2(source.samples.length)));
+  $("fft-upload-window").value="hann";$("fft-upload-location").value="0";$("fft-upload-harmonic-mode").value="auto";$("fft-upload-manual-f0").value="";refresh();
+ });
  $("fft-upload-verify").addEventListener("click",verifyInterpretation);
  $("fft-upload-answer").addEventListener("click",()=>{
   $("fft-upload-feedback").textContent=!analysis?tr("Load samples first.","먼저 표본을 불러오세요."):
