@@ -264,7 +264,7 @@ function verifyInterpretation(){
  ):tr("Check both ideas: can Hz be determined without fs, and must the strongest peak always equal the fundamental?","두 가지를 다시 판단하세요. fs 없이 Hz를 결정할 수 있나요? 가장 큰 피크가 항상 기본주파수인가요?");
  $("fft-upload-theory").hidden=!correct;
 }
-function refresh(){
+function refresh({preserveInterpretation=false}={}){
  if(!source)return;
  const N=Number($("fft-upload-n").value),fs=currentRate(),position=Number($("fft-upload-location").value)/1000;
  try{
@@ -290,7 +290,7 @@ function refresh(){
    "The FFT describes the selected N samples, not the whole file. Move the selection to compare intervals. A Hann window limits leakage, but changes peak shape. Removing the selected segment mean reduces the DC component. No STFT or spectrogram is computed.",
    "FFT는 파일 전체가 아니라 선택한 N개 표본을 분석합니다. 구간을 이동해 결과를 비교하세요. Hann 창은 누설을 줄이지만 피크 형태도 바뀝니다. 선택 구간의 평균을 제거해 DC 성분을 억제합니다. STFT나 Spectrogram은 계산하지 않습니다.");
   $("fft-upload-feedback").textContent="";
-  resetInterpretation();
+  if(!preserveInterpretation)resetInterpretation();
   $("fft-upload-status").textContent=tr("Ready · processed locally in your browser","준비 완료 · 브라우저 내부에서만 처리");
  }catch(error){
   analysis=null;$("fft-upload-status").textContent=tr("Cannot analyze: ","분석 불가: ")+String(error.message);
@@ -395,7 +395,7 @@ function localize(){
  options[0].textContent=tr("Automatic candidate","자동 후보 추정");
  options[1].textContent=tr("Specify f₀ candidate","f₀ 후보 직접 입력");
  document.documentElement.lang=mode()==="ko"?"ko":"en";
- if(source){refresh()}else{$("fft-upload-status").textContent=tr("Choose a file or load the example.","파일을 선택하거나 예제를 불러오세요.")}
+ if(source){refresh({preserveInterpretation:true})}else{$("fft-upload-status").textContent=tr("Choose a file or load the example.","파일을 선택하거나 예제를 불러오세요.")}
 }
 function init(){
  language?.bindSelect?.("#fft-upload-language");
