@@ -88,6 +88,14 @@ for(const width of [1366,390]){
   for(const theme of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
    await page.locator("[data-els-theme-picker]").selectOption(theme);
    assert(await page.locator("html").getAttribute("data-els-theme")===theme,"Theme failed "+theme);
+   const colors=await page.evaluate(()=>{
+    const value=selector=>getComputedStyle(document.querySelector(selector)).backgroundColor;
+    return {panel:value(".ss-dtmf-panel"),expected:getComputedStyle(document.documentElement).getPropertyValue("--els-surface").trim(),
+      primary:value("#dtmf-fft"),primaryExpected:getComputedStyle(document.documentElement).getPropertyValue("--els-primary").trim()};
+   });
+   const rgb=hex=>{const h=hex.replace("#","");return "rgb("+[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(", ")+")"};
+   assert(colors.panel===rgb(colors.expected),"Panel theme token not applied "+theme+" "+JSON.stringify(colors));
+   assert(colors.primary===rgb(colors.primaryExpected),"Primary theme token not applied "+theme+" "+JSON.stringify(colors));
   }
   const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
   assert(math?.total>=2&&math.errors===0&&math.missing===0,"DTMF KaTeX failed "+JSON.stringify(math));
