@@ -45,3 +45,6 @@ This lesson fits after DTMF Mystery Decoder and before FFT upload in Part C.
 - Changing a hypothesis invalidates earlier evidence and hides the FFT again until resubmission.
 - The comparison, formulas, and conclusion quiz open only after Reveal.
 - The mobile action cues stay close to the step they describe.
+
+## Evidence-based harmonic comparison (December 2026)
+After revealing identities, learners select any two A/B/C sounds and a harmonic order h=1..10. They independently predict which sound has a larger **normalized magnitude share**, verify it against the actual currently computed FFT analyses, and receive the two numeric shares and their difference in percentage points. Inputs or FFT setting changes clear stale comparison evidence. Near-equal shares (<0.2 percentage points) prompt comparison at a different harmonic instead of an arbitrary winner. Changing the reference fundamental, observation window, N, or position is supported; the activity is comparative, not an automated instrument classifier.
