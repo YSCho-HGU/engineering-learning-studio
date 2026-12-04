@@ -47,9 +47,23 @@ const steps=[
 let index=0,phase="predict",done=false,lastFeedback="",prediction="",reflection="",compared=false,thirdSeen=false;
 const card=document.createElement("section");card.className="fft02-journey";card.id="fft02-journey";
 root.querySelector(".ss-fft-r-intro").after(card);
-const comparison=document.createElement("section");comparison.className="fft02-compare-section";comparison.id="fft02-comparison";comparison.hidden=true;card.after(comparison);
+const comparison=document.createElement("section");comparison.className="fft02-compare-section";comparison.id="fft02-comparison";comparison.hidden=true;const resultsHost=root.querySelector(".ss-fft-r-results");
+resultsHost.prepend(comparison);
 const controls=$("fft-r-controls-title").closest("aside");
 const results=$("fft-r-stats").closest(".ss-fft-r-results");
+const controlFields=["fft-r-experiment","fft-r-fs","fft-r-n","fft-r-separation","fft-r-offset","fft-r-window","fft-r-padding"];
+const fieldVisibility=[["fft-r-fs","fft-r-n","fft-r-separation"],["fft-r-fs","fft-r-n","fft-r-offset","fft-r-window"],["fft-r-fs","fft-r-n","fft-r-offset","fft-r-padding"]];
+function focusSection(el){if(el&&el.getClientRects().length)el.scrollIntoView({behavior:"smooth",block:"start"});}
+function updateControls(){
+ const available=fieldVisibility[index];
+ controlFields.forEach(id=>{
+  const el=$(id),label=el&&el.closest("label");
+  if(label)label.hidden=id==="fft-r-experiment"||!available.includes(id);
+ });
+ controls.dataset.lesson=String(index+1);
+ const note=$("fft-r-controls-note");
+ if(note)note.textContent=t("These settings are applied automatically by each experiment button. You can inspect them here; use the buttons above to keep the comparison evidence consistent.","각 실험 버튼을 누르면 설정이 자동 적용됩니다. 여기에서 설정값을 확인하고, 비교 결과가 일관되도록 위의 단계별 버튼을 사용하세요.");
+}
 function setVisibility(show){
  root.classList.toggle("fft02-results-open",show);
  results.setAttribute("aria-hidden",String(!show));
@@ -139,6 +153,9 @@ function renderComparison(){
   const detail=document.createElement("p");detail.textContent=info;panel.append(detail);grid.append(panel);
  });
  comparison.append(grid);
+ if(phase==="explain"||phase==="complete"){
+  comparison.append(button(t("Return to my explanation","내 설명으로 돌아가기"),()=>focusSection(card),"fft02-return"));
+ }
  if(!compared){
   const next=document.createElement("p");
   next.textContent=t("Inspect the baseline first, then run the comparison to reveal the next graph.","기준 그래프를 관찰한 다음 비교 실험을 실행하면 두 번째 그래프가 공개됩니다.");
@@ -146,7 +163,7 @@ function renderComparison(){
  }
 }
 function draw(){
- const s=steps[index];card.replaceChildren();renderComparison();
+ const s=steps[index];card.replaceChildren();updateControls();renderComparison();
  const heading=document.createElement("div");heading.className="fft02-heading";
  const h=document.createElement("h2");h.textContent=t(...s.title);
  const num=document.createElement("span");num.textContent=t("Discovery "+(index+1)+" / 3","발견 "+(index+1)+" / 3");heading.append(h,num);card.append(heading);
@@ -161,20 +178,21 @@ function draw(){
      phase="observe";setVisibility(true);setup(s.baseline);
      lastFeedback=wasRight?t("Prediction recorded. Now compare actual observations.","예측을 확인했습니다. 이제 실제 측정을 비교하세요."):
       t("Prediction recorded. Compare the two results and reconsider your hypothesis.","예측을 기록했습니다. 두 결과를 비교해 가설을 다시 생각해 보세요.");
-     draw();
+     draw();focusSection(controls);
    },"fft02-primary"));
  }
  if(phase==="observe"){
   const guide=document.createElement("p");guide.textContent=t("First inspect the baseline graph and its values for N, T, and bin spacing. Then run the comparison.","먼저 기준 그래프와 N, T, Bin 간격을 관찰한 뒤 비교 실험을 실행하세요.");card.append(guide);
   const actions=document.createElement("div");actions.className="fft02-actions";
-  actions.append(button(t("Show baseline","기준 결과 보기"),()=>{setup(s.baseline);lastFeedback=t("Baseline restored. Observe its values.","기준 결과로 복귀했습니다. 수치를 관찰하세요.");draw()}));
-  actions.append(button(t(...s.compareLabel),()=>{setup(s.compare);compared=true;done=!s.third||thirdSeen;lastFeedback=t("Compare the two graphs and four metrics. Then explain the change.","두 그래프와 네 개의 수치를 비교한 뒤 변화를 설명하세요.");draw()},"fft02-primary"));
-  if(s.third)actions.append(button(t(...s.thirdLabel),()=>{setup(s.third);thirdSeen=true;done=compared&&thirdSeen;lastFeedback=t("Hann applied. Compare main-lobe width and far sidelobes.","Hann 창을 적용했습니다. 주엽 폭과 먼 부엽을 비교하세요.");draw()}));
+  actions.append(button(t("Show baseline","기준 결과 보기"),()=>{setup(s.baseline);lastFeedback=t("Baseline restored. Observe its values.","기준 결과로 복귀했습니다. 수치를 관찰하세요.");draw();focusSection(comparison)}));
+  actions.append(button(t(...s.compareLabel),()=>{setup(s.compare);compared=true;done=!s.third||thirdSeen;lastFeedback=t("Compare the two graphs and four metrics. Then explain the change.","두 그래프와 네 개의 수치를 비교한 뒤 변화를 설명하세요.");draw();focusSection(comparison)},"fft02-primary"));
+  if(s.third)actions.append(button(t(...s.thirdLabel),()=>{setup(s.third);thirdSeen=true;done=compared&&thirdSeen;lastFeedback=t("Hann applied. Compare main-lobe width and far sidelobes.","Hann 창을 적용했습니다. 주엽 폭과 먼 부엽을 비교하세요.");draw();focusSection(comparison)}));
   card.append(actions);
-  const follow=button(t("I observed both results · Explain","두 결과를 관찰했습니다 · 설명하기"),()=>{if(!done){lastFeedback=t("Run the comparison first.","먼저 비교 실험을 실행하세요.");draw();return}phase="explain";lastFeedback="";draw()},"fft02-primary");
+  const follow=button(t("I observed both results · Explain","두 결과를 관찰했습니다 · 설명하기"),()=>{if(!done){lastFeedback=t("Run the comparison first.","먼저 비교 실험을 실행하세요.");draw();return}phase="explain";lastFeedback="";draw();focusSection(card)},"fft02-primary");
   card.append(follow);
  }
  if(phase==="explain"){
+  card.append(button(t("Review the Before / After evidence","Before / After 결과 다시 보기"),()=>focusSection(comparison),"fft02-review"));
   card.append(select(s.answers,reflection,v=>{reflection=v;lastFeedback="";draw()},t("Select the explanation supported by the evidence","관찰 근거에 맞는 설명 선택")));
   card.append(button(t("Check my explanation","내 설명 확인"),()=>{
     if(reflection===""){lastFeedback=t("Choose an explanation.","설명을 선택하세요.");draw();return}
