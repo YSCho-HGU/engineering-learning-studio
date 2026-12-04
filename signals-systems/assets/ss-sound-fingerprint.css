@@ -49,3 +49,16 @@
 @media(max-width:1050px){.ss-finger-compare{grid-template-columns:1fr}.ss-finger-math{grid-template-columns:1fr}}
 @media(max-width:880px){.ss-finger-layout,html[data-ss-presentation=on] .ss-finger-layout{grid-template-columns:1fr}.ss-finger-controls{position:static;max-height:none;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr))}.ss-finger-controls h2,.ss-finger-controls .ss-finger-real,.ss-finger-controls button,.ss-finger-controls .ss-finger-small{grid-column:1/-1}}
 @media(max-width:560px){.ss-finger-root{padding:9px}.ss-finger-controls{grid-template-columns:1fr}.ss-finger-data{grid-template-columns:repeat(2,minmax(0,1fr))}.ss-finger-listen button{font-size:11px;padding:7px 3px}}
+
+/* FFT05 inquiry: the learner predicts before inspecting spectral evidence. */
+.ss-finger-root [hidden]{display:none!important}
+.ss-finger-action{margin:7px 0 12px!important;border-left:3px solid var(--els-link);border-radius:5px;padding:8px 10px;background:var(--els-surface-alt);color:var(--els-ink)!important;white-space:pre-line;font-size:13px!important}
+.ss-finger-placeholder{min-height:110px;display:grid;place-items:center;text-align:center;padding:14px;border:1px dashed var(--els-border);border-radius:8px;background:var(--els-surface);color:var(--els-muted)!important;white-space:pre-line}
+.ss-finger-root #finger-predict,.ss-finger-root #finger-observe,.ss-finger-root #finger-reveal,.ss-finger-root #finger-conclude{scroll-margin-top:84px}
+:root[data-els-theme] .ss-finger-root{color:var(--els-ink);background:var(--els-page)}
+:root[data-els-theme] .ss-finger-root .ss-finger-card{background:var(--els-surface);border-color:var(--els-border);color:var(--els-ink)}
+:root[data-els-theme] .ss-finger-root button.ss-finger-primary{background:var(--els-primary);border-color:var(--els-primary);color:var(--els-primary-text)}
+:root[data-els-theme] .ss-finger-root :is(select,input,button:not(.ss-finger-primary)){background:var(--els-surface-alt);color:var(--els-ink);border-color:var(--els-border)}
+.ss-finger-root button,.ss-finger-root select{min-height:44px}
+#finger-data>div{overflow-wrap:anywhere}
+@media(max-width:560px){.ss-finger-listen{gap:5px}.ss-finger-listen>div{padding:7px 4px}.ss-finger-data{grid-template-columns:minmax(0,1fr)}}
