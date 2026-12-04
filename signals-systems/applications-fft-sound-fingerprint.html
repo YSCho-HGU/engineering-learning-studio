@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./assets/ss-common-header.css?v=direct-final-20261124"><link rel="stylesheet" href="../assets/els-header-controls.css?v=mobile-return-v2">
 <link rel="stylesheet" href="./assets/ss-formula-standard.css?v=3"><link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
-<link rel="stylesheet" href="./assets/ss-sound-fingerprint.css?v=20261204-learning1"><link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1"><link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
+<link rel="stylesheet" href="./assets/ss-sound-fingerprint.css?v=20261204-learning4"><link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1"><link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261123-v1">
 <link rel="stylesheet" href="./assets/ss-app-inquiry.css?v=20261124-inquiry1">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261127-study-v2">
@@ -66,6 +66,18 @@
 <button id="finger-reveal-btn" type="button" class="ss-finger-primary"></button>
 <div id="finger-reveal-content" hidden>
 <div class="ss-finger-compare" id="finger-compare"></div>
+<section class="ss-finger-compare-task" id="finger-compare-task">
+<h3 id="finger-compare-task-title"></h3><p id="finger-compare-task-guide"></p>
+<div class="ss-finger-compare-controls">
+<label for="finger-compare-first"><span id="finger-compare-first-label"></span><select id="finger-compare-first"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
+<label for="finger-compare-second"><span id="finger-compare-second-label"></span><select id="finger-compare-second"><option value="A">A</option><option value="B" selected>B</option><option value="C">C</option></select></label>
+<label for="finger-compare-harmonic"><span id="finger-compare-harmonic-label"></span><select id="finger-compare-harmonic"><option value="1">h = 1</option><option value="2">h = 2</option><option value="3">h = 3</option><option value="4">h = 4</option><option value="5" selected>h = 5</option><option value="6">h = 6</option><option value="7">h = 7</option><option value="8">h = 8</option><option value="9">h = 9</option><option value="10">h = 10</option></select></label>
+<label for="finger-compare-answer"><span id="finger-compare-answer-label"></span><select id="finger-compare-answer"><option value="" id="finger-compare-answer-empty"></option><option value="first" id="finger-compare-answer-first"></option><option value="second" id="finger-compare-answer-second"></option></select></label>
+</div>
+<button type="button" id="finger-compare-check"></button>
+<p id="finger-compare-feedback" role="status" aria-live="polite"></p>
+<p id="finger-compare-evidence" hidden></p>
+</section>
 <div class="ss-finger-harmonic-table" id="finger-harmonic-table"></div>
 <p id="finger-compare-note"></p>
 </div>
@@ -82,7 +94,7 @@
 <script src="../assets/els-language.js?v=1" defer></script><script src="../assets/els-theme-v2.js?v=6" defer></script>
 <script src="./assets/ss-common-header.js?v=els-course-v3-20261124" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script><script src="./assets/ss-math-core.js?v=1" defer></script><script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-sound-fingerprint.js?v=20261204-learning3" defer></script>
+<script src="./assets/ss-sound-fingerprint.js?v=20261204-learning4" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script><script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
