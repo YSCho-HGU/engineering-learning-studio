@@ -158,7 +158,9 @@ try{
     await page.locator("[data-els-theme-picker]").selectOption(theme);
     assert(await page.locator("html").getAttribute("data-els-theme")===theme,"Theme failed "+theme);
    }
-   assert(await page.locator("#fft-upload-theory").isHidden(),"Changing data should invalidate previous interpretation");
+   await page.locator("#fft-upload-window").selectOption("rect");
+   assert(await page.locator("#fft-upload-theory").isHidden(),"Changing FFT window should invalidate previous interpretation");
+   await page.locator("#fft-upload-window").selectOption("hann");
    await page.locator("#fft-upload-unit-choice").selectOption("hz");
    await page.locator("#fft-upload-fundamental-choice").selectOption("no");
    await page.locator("#fft-upload-verify").click();
