@@ -22,7 +22,7 @@ const sampling=(preset,fs)=>{
  set("fft-samples",window.SSFFTFoundations.sampleArray(preset).map(x=>Number(x.toFixed(7))).join(", "));
  $("fft-known").checked=fs!==null;
  $("fft-fs").disabled=fs===null;
- if(fs!==null)set("fft-fs",fs);
+ set("fft-fs",fs===null?8000:fs);
  $("fft-run").click();
  observed=true;
 };
