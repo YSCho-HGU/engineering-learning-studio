@@ -65,6 +65,36 @@ try{
    const first=await page.evaluate(()=>({peak:window.SSRealFFT.analysis.peakFreq,points:document.querySelectorAll("#fft-upload-spectrum path").length}));
    assert(near(first.peak,64,1e-5)&&first.points===1,"CSV first segment spectrum wrong "+JSON.stringify(first));
    assert(await page.locator("#fft-upload-peaks .ss-fft-upload-peak").count()>0,"Top peaks table missing");
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"Segment evidence must start hidden");
+   await page.locator("#fft-upload-segment-run").click();
+   assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Prediction is required");
+   await page.locator("#fft-upload-segment-predict").selectOption("same");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-results").isVisible(),"Independent second FFT not revealed");
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="retry","Incorrect prediction must not be scored correct");
+   const compare=await page.evaluate(()=>({a:document.querySelector("#fft-upload-segment-a-value").textContent,
+    b:document.querySelector("#fft-upload-segment-b-value").textContent,
+    linesA:document.querySelectorAll("#fft-upload-segment-a-plot path.ss-fft-upload-line").length,
+    linesB:document.querySelectorAll("#fft-upload-segment-b-plot path.ss-fft-upload-line").length,
+    delta:document.querySelector("#fft-upload-segment-delta").textContent}));
+   assert(compare.a.includes("64.00 Hz")&&compare.b.includes("96.00 Hz")&&compare.linesA===1&&compare.linesB===1,
+     "Two real FFTs must preserve A=64Hz and B=96Hz "+JSON.stringify(compare));
+   await page.locator("#fft-upload-segment-reason").selectOption("always");
+   await page.locator("#fft-upload-segment-check").click();
+   assert(await page.locator("#fft-upload-segment-conclusion").getAttribute("data-result")==="retry","Incorrect interpretation accepted");
+   await page.locator("#fft-upload-segment-reason").selectOption("time");
+   await page.locator("#fft-upload-segment-check").click();
+   assert(await page.locator("#fft-upload-segment-conclusion").getAttribute("data-result")==="correct","Correct interval reasoning rejected");
+   await page.locator("#fft-upload-segment-predict").selectOption("different");
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"New prediction should hide old comparison");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Correct prediction rejected");
+   await page.locator("#fft-upload-segment-b").fill("0");
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"Moving B must invalidate old evidence");
+   await page.locator("#fft-upload-segment-run").click();
+   assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Overlapping segments should be rejected");
+   await page.locator("#fft-upload-segment-b").fill("1000");
+
    assert(await page.locator("#fft-upload-column-row").isVisible(),"Multi-column sensor chooser not shown");
    await page.locator("#fft-upload-to-spectrum").click();
    assert(await page.locator("#fft-upload-step2").evaluate(el=>document.activeElement===el),"FFT navigation should focus its heading");
