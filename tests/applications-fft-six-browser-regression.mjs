@@ -215,7 +215,8 @@ try{
    await page.locator("#fft-upload-unit-choice").selectOption("normalized");
    await page.locator("#fft-upload-fundamental-choice").selectOption("no");
    await page.locator("#fft-upload-verify").click();
-   check(await page.locator("#fft-upload-theory").isVisible(),"upload: theory must appear after reasoned response");
+   const diagnostic=await page.evaluate(()=>({fs:window.SSRealFFT?.analysis?.fs,unit:document.querySelector("#fft-upload-unit-choice")?.value,fundamental:document.querySelector("#fft-upload-fundamental-choice")?.value,feedback:document.querySelector("#fft-upload-verify-feedback")?.textContent,hidden:document.querySelector("#fft-upload-theory")?.hidden}));
+   check(await page.locator("#fft-upload-theory").isVisible(),"upload: theory must appear after reasoned response "+JSON.stringify(diagnostic));
    await page.locator("#fft-upload-answer").click();
    check((await page.locator("#fft-upload-feedback").innerText()).includes("cycles/sample"),"upload: normalized-frequency explanation missing");
    await page.locator("#fft-upload-harmonic-demo").click();
