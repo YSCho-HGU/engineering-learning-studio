@@ -4,10 +4,10 @@
 A student hears three sounds (A/B/C) at one nominal fundamental frequency but cannot confidently identify them from pitch alone. They inspect the single-window FFT, predict the source, and then reveal the labels and **relative distribution across harmonic orders**. The key discovery is that **same fundamental frequency does not imply same timbre**.
 
 ## Lesson
-1. **Listen & predict:** Play three hidden sounds A/B/C, select one, record a prediction. The UI does not reveal correctness until the student explicitly selects Reveal.
-2. **Observe:** View the selected waveform and one-sided FFT. Choose a reference fundamental (110, 220 or 330 Hz), N=2048/4096/8192, Hann/Rectangular window, and sample interval position. Both a short-time observation and the actual computed FFT are updated.
+1. **Listen & predict:** Play A/B/C and select one sound. The time waveform is visible, but the FFT and harmonic summary remain hidden until a student saves a hypothesis.
+2. **Observe:** After saving a hypothesis, inspect the FFT and identify the strongest harmonic before its order is given in the readout. Choose a reference fundamental (110, 220 or 330 Hz), N=2048/4096/8192, Hann/Rectangular window, and sample interval position. Both a short-time observation and the actual computed FFT are updated.
 3. **Reveal & compare:** Show the three models/recordings, and compare 10 harmonic magnitudes, normalized as shares of the **sum of those 10 magnitudes**, not dB or absolute loudness. All three use the same sampling frequency and FFT configuration.
-4. **Explain:** Answer why signals of the same reference f0 can sound different. Harmonic balance is one reason; attack, decay, phase behavior, formants and recording conditions also affect timbre.
+4. **Explain:** After Reveal, inspect the equations and answer why signals of the same reference f0 can sound different. Harmonic balance is one reason; attack, decay, phase behavior, formants and recording conditions also affect timbre.
 
 ## Data provenance: synthetic versus real
 
@@ -38,3 +38,13 @@ These are simplified models, not authoritative predictions of how particular ins
 `tests/ss-sound-fingerprint-browser.mjs` exercises FFT values and 10-harmonic normalized profiles across the three models; pitch and FFT resolution changes; hidden A/B/C listening hypothesis and reveal gating; uploaded WAV decoding; quiz feedback; EN/KO/Mixed localization; all five themes; desktop/mobile rendering and Presentation Mode. It is enforced in `.github/workflows/ss-applications-browser.yml`.
 
 This lesson fits after DTMF Mystery Decoder and before FFT upload in Part C.
+
+## Learning sequence safeguards (December 2026)
+- The FFT and harmonic values are withheld until the student saves a source hypothesis.
+- Harmonic order is withheld in the readout until the evidence choice is verified.
+- Changing a hypothesis invalidates earlier evidence and hides the FFT again until resubmission.
+- The comparison, formulas, and conclusion quiz open only after Reveal.
+- The mobile action cues stay close to the step they describe.
+
+## Evidence-based harmonic comparison (December 2026)
+After revealing identities, learners select any two A/B/C sounds and a harmonic order h=1..10. They independently predict which sound has a larger **normalized magnitude share**, verify it against the actual currently computed FFT analyses, and receive the two numeric shares and their difference in percentage points. Inputs or FFT setting changes clear stale comparison evidence. Near-equal shares (<0.2 percentage points) prompt comparison at a different harmonic instead of an arbitrary winner. Changing the reference fundamental, observation window, N, or position is supported; the activity is comparative, not an automated instrument classifier.

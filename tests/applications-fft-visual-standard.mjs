@@ -50,6 +50,18 @@ try{
    await p.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
   }
   await p.locator(cardSelector).first().waitFor({state:"visible"});
+  if(file==="applications-fft-sound-fingerprint.html"){
+   // FFT05 deliberately withholds the spectral fingerprint until a student hypothesis.
+   assert.equal(await p.locator("#finger-spectrum").isVisible(),false,"Sound FFT must start hidden");
+   await p.locator("#finger-guess").selectOption("guitar");
+   await p.locator("#finger-guess-check").click();
+   assert.equal(await p.locator("#finger-spectrum").isVisible(),true,"FFT not revealed after prediction");
+   const h=await p.evaluate(()=>{const api=window.SSSoundFingerprint;const type=api.state.source;const note=Number(document.querySelector("#finger-note").value);return api.analyze(api.synth(type,{f0:note}),{N:4096,f0:note}).dominant.h});
+   await p.locator("#finger-evidence-choice").selectOption(h===1?"h1":h<=3?"h23":"h4");
+   await p.locator("#finger-evidence-check").click();
+   await p.locator("#finger-reveal-btn").click();
+   assert.equal(await p.locator("#finger-conclude").isVisible(),true,"Concept formula should follow reveal");
+  }
   if(file==="applications-fft-dtmf.html"){
    // The math explanation is intentionally concealed until a key is decoded.
    assert.equal(await p.locator("#dtmf-explain-panel").isVisible(),false,"DTMF explanation should initially be concealed");

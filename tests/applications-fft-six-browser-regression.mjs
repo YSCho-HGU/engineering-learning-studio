@@ -15,7 +15,7 @@ const lessons=[
  {file:"applications-fft-lab.html",lang:"ss-fft-language",title:"fft-title",plots:["fft-time-plot","fft-spectrum-plot"],step:1,slug:"samples"},
  {file:"applications-fft-resolution.html",lang:"fft-r-language",title:"fft-r-title",plots:["fft-r-time","fft-r-spectrum"],step:2,slug:"resolution"},
  {file:"applications-fft-dtmf.html",lang:"dtmf-language",title:"dtmf-title",plots:["dtmf-wave"],step:4,slug:"dtmf"},
- {file:"applications-fft-sound-fingerprint.html",lang:"finger-language",title:"finger-title",plots:["finger-wave","finger-spectrum"],step:5,slug:"sound"},
+ {file:"applications-fft-sound-fingerprint.html",lang:"finger-language",title:"finger-title",plots:["finger-wave"],step:5,slug:"sound"},
  {file:"applications-fft-upload.html",lang:"fft-upload-language",title:"fft-upload-title",plots:[],step:6,slug:"upload"},
  {file:"applications-chirp-stft.html",lang:"stft-language",title:"stft-title",plots:["stft-time-plot","stft-global-plot","stft-local-plot","stft-spectrogram"],step:8,slug:"chirp"}
 ];
@@ -188,8 +188,9 @@ try{
    await page.locator("#finger-note").selectOption("330");
    await page.locator("#finger-window").selectOption("rect");
    await page.locator("#finger-fft-length").selectOption("4096");
-   await svgNonblank(page,"finger-spectrum");
+   check(await page.locator("#finger-spectrum").isHidden(),"sound: initial spectrum should be concealed");
    await page.locator("#finger-guess").selectOption("piano");await page.locator("#finger-guess-check").click();
+   await svgNonblank(page,"finger-spectrum");
    check(await page.locator("#finger-reveal-btn").isDisabled(),"sound: reveal must require evidence");
    const harmonic=await page.evaluate(()=>{
     const api=window.SSSoundFingerprint;
