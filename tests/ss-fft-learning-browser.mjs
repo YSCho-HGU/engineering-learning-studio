@@ -91,6 +91,40 @@ try{
      results.push({...meta,result:'pass',rendered:'guided'});
      continue;
     }
+    if(lesson.key==='dtmf'){
+     const inquiry=page.locator('#dtmf-learning');
+     await inquiry.waitFor({state:'visible',timeout:17000});
+     assert.equal(await page.locator('#ss-fft-path-top').count(),0,'Duplicate generic DTMF study bridge');
+     assert.equal(await page.locator('#dtmf-spectrum').isVisible(),false,'FFT results should begin hidden');
+     await page.locator('#dtmf-prediction').selectOption('two');
+     await page.locator('#dtmf-prediction-check').click();
+     assert.equal(await page.locator('#dtmf-prediction-feedback').getAttribute('data-result'),'correct');
+     await page.locator('#dtmf-fft').click();
+     assert.equal(await page.locator('#dtmf-spectrum').isVisible(),true,'DTMF FFT spectrum absent');
+     const pair=await page.evaluate(()=>window.SSDTMF.tones(window.SSDTMF.result.decoded));
+     await page.locator('#dtmf-evidence-low').selectOption(String(pair.low));
+     await page.locator('#dtmf-evidence-high').selectOption(String(pair.high));
+     await page.locator('#dtmf-evidence-check').click();
+     assert.equal(await page.locator('#dtmf-evidence-feedback').getAttribute('data-result'),'correct');
+     await page.locator('#dtmf-keypad [data-digit="'+pair.key+'"]').click();
+     await page.locator('#dtmf-check').click();
+     assert.equal(await page.locator('#dtmf-feedback').getAttribute('data-result'),'correct');
+     await page.locator('#dtmf-window').selectOption('rect');
+     await page.locator('#dtmf-fft-n').selectOption('512');
+     await page.locator('#dtmf-restore').click();
+     assert.equal(await page.locator('#dtmf-window').inputValue(),'hann');
+     assert.equal(await page.locator('#dtmf-fft-n').inputValue(),'2048');
+     assert.equal(await page.locator('#dtmf-spectrum').isVisible(),false,'Restored FFT should clear stale evidence');
+     const content=await inquiry.innerText();
+     if(language==='ko')assert.match(content,/[가-힣]/);
+     if(language==='en')assert.doesNotMatch(content,/[가-힣]/);
+     if(language==='mixed'){assert.match(content,/[가-힣]/);assert.match(content,/[A-Za-z]{4}/)}
+     const layout=await checkLayout(page,['#dtmf-learning','#dtmf-spectrum-panel','#dtmf-decode']);
+     assert.ok(layout.every(x=>!x.missing&&!x.overflow),'DTMF discovery overflow: '+JSON.stringify(layout));
+     assert.deepEqual(pageErrors.slice(0,3),[]);
+     results.push({...meta,result:'pass',rendered:'dtmf-guided'});
+     continue;
+    }
     await page.waitForSelector('#ss-fft-path-top',{timeout:17000});
     await page.waitForSelector('#ss-fft-path-bridge',{timeout:17000});
     const theory=page.locator('#ss-fft-path-top .ss-fft-path-theory');
