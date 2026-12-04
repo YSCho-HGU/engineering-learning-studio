@@ -484,7 +484,7 @@ function localize(){
  "fft-upload-to-controls":["Change sample or settings","데이터·설정 변경"],
  "fft-upload-to-spectrum":["Next · Inspect FFT","다음 · FFT 확인"],
  "fft-upload-to-interpret":["Next · Check my interpretation","다음 · 해석 검증"],
- "fft-upload-wave-help":["The shaded region contains the selected N samples used for the FFT.","음영 영역은 FFT에 사용되는 N개 표본 구간입니다."],
+ "fft-upload-wave-help":["The shaded region is A (current FFT); the dashed outline is B (comparison). Both contain N samples.","음영 영역 A는 현재 FFT 구간이고, 점선 영역 B는 비교 구간입니다. 두 구간은 각각 N개 표본입니다."],
  "fft-upload-step2":["3 · FFT magnitude spectrum","3 · FFT 크기 스펙트럼"],
  "fft-upload-peaks-title":["Strong peaks (not necessarily the fundamental)","주요 피크 (반드시 기본주파수는 아님)"],
  "fft-upload-segments-title":["4 · Discover · Does changing the time interval change its FFT?","4 · 발견 · 분석 구간이 달라지면 FFT도 달라질까요?"],
