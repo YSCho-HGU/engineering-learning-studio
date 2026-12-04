@@ -67,6 +67,7 @@ for(const width of [1366,390]){
   await page.locator("#dtmf-check").click();
   assert(await page.locator("#dtmf-feedback").getAttribute("data-result")==="correct","Correct answer rejected");
   assert(await page.locator("#dtmf-next").isVisible(),"Challenge next step missing");
+  assert(await page.locator("#dtmf-next").isDisabled(),"Next must require explanation");
   assert(await page.locator("#dtmf-explain-panel").isVisible(),"Explanation should reveal after decoding");
   assert(await page.locator("#dtmf-bin-lab").isVisible(),"Optional comparison should reveal after decoding");
   assert(await page.locator("#dtmf-bin-results").isHidden(),"Comparison should be hidden until requested");
@@ -91,6 +92,7 @@ for(const width of [1366,390]){
   await page.locator("#dtmf-reflection-answer").selectOption("peaks");
   await page.locator("#dtmf-reflection-check").click();
   assert(await page.locator("#dtmf-reflection-feedback").getAttribute("data-result")==="correct","Correct explanation rejected");
+  assert(await page.locator("#dtmf-next").isEnabled(),"Next should unlock after explanation");
   await page.locator("#dtmf-next").click();
   assert((await page.locator("#dtmf-feedback").innerText()).includes("Decoded"),"Single digit challenge did not finish");
   await page.locator("#dtmf-mode").selectOption("sequence");
@@ -107,6 +109,10 @@ for(const width of [1366,390]){
    await page.locator('#dtmf-keypad button[data-digit="'+correct+'"]').click();
    await page.locator("#dtmf-check").click();
    assert(await page.locator("#dtmf-feedback").getAttribute("data-result")==="correct","Sequence digit "+j+" check failed");
+   assert(await page.locator("#dtmf-next").isDisabled(),"Sequence next should require independent explanation");
+   await page.locator("#dtmf-reflection-answer").selectOption("peaks");
+   await page.locator("#dtmf-reflection-check").click();
+   assert(await page.locator("#dtmf-next").isEnabled(),"Sequence explanation should unlock next");
    await page.locator("#dtmf-next").click();
   }
   const result=await page.evaluate(()=>window.SSDTMF.state);
