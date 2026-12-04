@@ -82,6 +82,24 @@ try{
    expect(await page.locator("#finger-conclude").isVisible(),"Explanation must appear only after reveal");
    expect(await page.locator("#finger-compare svg").count()===3,"Three spectral fingerprints missing");
    expect(await page.locator("#finger-harmonic-table tbody tr").count()===10,"Harmonic table incomplete");
+   expect(await page.locator("#finger-compare-task").isVisible(),"Independent comparison task missing");
+   await page.locator("#finger-compare-first").selectOption("A");
+   await page.locator("#finger-compare-second").selectOption("B");
+   await page.locator("#finger-compare-harmonic").selectOption("5");
+   const shares=await page.evaluate(()=>{
+    const api=window.SSSoundFingerprint, N=Number(document.querySelector("#finger-fft-length").value), f0=Number(document.querySelector("#finger-note").value), win=document.querySelector("#finger-window").value, pos=Number(document.querySelector("#finger-position").value)/100;
+    return ["guitar","voice"].map(type=>api.analyze(api.synth(type,{f0}),{N,f0,window:win,position:pos}).partials[4].share);
+   });
+   await page.locator("#finger-compare-answer").selectOption(shares[0]>shares[1]?"second":"first");
+   await page.locator("#finger-compare-check").click();
+   expect(await page.locator("#finger-compare-feedback").getAttribute("data-result")==="retry","Wrong harmonic comparison should not pass");
+   await page.locator("#finger-compare-answer").selectOption(shares[0]>shares[1]?"first":"second");
+   await page.locator("#finger-compare-check").click();
+   expect(await page.locator("#finger-compare-feedback").getAttribute("data-result")==="correct","Evidence-based comparison rejected");
+   expect(await page.locator("#finger-compare-evidence").isVisible(),"Comparison percentages not revealed");
+   await page.locator("#finger-compare-harmonic").selectOption("1");
+   expect((await page.locator("#finger-compare-feedback").innerText()).trim()==="","Changing harmonic should reset feedback");
+
    expect((await page.locator("#finger-compare").innerText()).includes("Voice-like"),"Sound labels not revealed");
    await page.locator("#finger-quiz").selectOption("harmonics");
    await page.locator("#finger-quiz-check").click();
