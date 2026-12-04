@@ -129,6 +129,33 @@ function smallBars(type){
  }
  return'<svg viewBox="0 0 390 175" role="img" aria-label="Harmonic amplitude fingerprint">'+out+'</svg>';
 }
+function resetCompareAnswer(){
+ $("finger-compare-answer").value="";
+ $("finger-compare-feedback").textContent="";
+ delete $("finger-compare-feedback").dataset.result;
+ $("finger-compare-evidence").textContent="";
+ $("finger-compare-evidence").hidden=true;
+}
+function compareHarmonics(){
+ if(!revealed)return;
+ const aLetter=$("finger-compare-first").value,bLetter=$("finger-compare-second").value;
+ const h=Number($("finger-compare-harmonic").value),choice=$("finger-compare-answer").value;
+ const feedback=$("finger-compare-feedback");
+ if(aLetter===bLetter){feedback.dataset.result="retry";feedback.textContent=tr("Select two different sounds.","서로 다른 두 소리를 선택하세요.");return}
+ if(!choice){feedback.dataset.result="retry";feedback.textContent=tr("Predict which sound has the larger relative harmonic magnitude.","상대 고조파 크기가 더 큰 소리를 먼저 선택하세요.");return}
+ const a=order[LETTERS.indexOf(aLetter)],b=order[LETTERS.indexOf(bLetter)];
+ const first=currentAnalysis(a).partials[h-1].share,second=currentAnalysis(b).partials[h-1].share;
+ const diff=Math.abs(first-second),near=diff<0.2;
+ const answer=first>second?"first":"second";
+ const correct=!near&&choice===answer;
+ feedback.dataset.result=correct?"correct":"retry";
+ feedback.textContent=near?tr("These shares are nearly equal; choose another harmonic order for a clearer comparison.","두 비율이 거의 같습니다. 차이가 큰 다른 고조파를 선택해 보세요."):
+  correct?tr("Supported. Compare the measured percentages below, not just the shape of a bar.","관찰이 맞았습니다. 막대 모양뿐 아니라 아래 측정 비율을 확인하세요."):
+  tr("Recheck the bars and the table for h="+h+". The relative share is larger for the other sound.","h="+h+"의 막대와 표를 다시 확인하세요. 다른 소리의 상대 비율이 더 큽니다.");
+ const evidence=$("finger-compare-evidence");
+ evidence.textContent=aLetter+" h="+h+": "+fmt(first,1)+"% · "+bLetter+" h="+h+": "+fmt(second,1)+"% (Δ="+fmt(diff,1)+" percentage points)";
+ evidence.hidden=false;
+}
 function renderCompare(){
  const target=$("finger-compare");target.innerHTML=order.map((type,i)=>
   '<div><h3>'+LETTERS[i]+' · '+name(type)+'</h3><p>'+tr(recordings[type]?"Uploaded recording":"Illustrative synthesized model",
@@ -193,9 +220,12 @@ function reveal(){
  $("finger-guess-feedback").textContent=(correct?tr("Correct! ","정답! "):tr("Discovery: ","발견! "))+
  studentPrediction.letter+" = "+name(studentPrediction.source)+". "+tr("Compare the harmonic fingerprints to explain the difference.","고조파 분포를 비교하고 이유를 설명해 보세요.");
  $("finger-guess-feedback").dataset.result=correct?"correct":"wrong";
+ resetCompareAnswer();
  if(W.matchMedia?.("(max-width: 880px)").matches)$("finger-reveal-content").scrollIntoView({block:"start"});
 }
 function reset(){
+ resetCompareAnswer();
+ $("finger-compare-first").value="A";$("finger-compare-second").value="B";$("finger-compare-harmonic").value="5";
  $("finger-conclude").hidden=true;
  revealed=false;selected=0;attempts=0;studentPrediction=null;evidenceVerified=false;$("finger-reveal-content").hidden=true;$("finger-reveal-btn").disabled=true;
  $("finger-evidence-choice").value="";$("finger-evidence-feedback").textContent="";delete $("finger-evidence-feedback").dataset.result;
@@ -258,6 +288,14 @@ function localize(){
  "finger-evidence-label":["Which harmonic range contains the dominant FFT peak of your predicted sound?","예측한 소리에서 FFT의 가장 큰 피크는 몇 번째 고조파 부근인가요?"],
  "finger-evidence-check":["Verify spectral evidence","스펙트럼 근거 확인"],
  "finger-reveal-btn":["Reveal Fingerprints","주파수 지문 공개"],
+ "finger-compare-task-title":["Compare · Which sound has the stronger harmonic?","직접 비교 · 어느 소리의 고조파 비율이 더 클까요?"],
+ "finger-compare-task-guide":["Choose two sounds and harmonic order h. Predict which one has the larger share of the first ten harmonic magnitudes, then check the FFT evidence. Try a different pair or h afterward.","두 소리와 고조파 차수 h를 선택하고, 첫 10개 고조파 크기의 합에 대한 상대 비율이 어느 쪽에서 더 큰지 예측하세요. 근거를 확인한 다음 다른 소리와 차수도 비교해 보세요."],
+ "finger-compare-first-label":["First sound","첫 번째 소리"],
+ "finger-compare-second-label":["Second sound","두 번째 소리"],
+ "finger-compare-harmonic-label":["Harmonic order","고조파 차수"],
+ "finger-compare-answer-label":["My prediction","나의 예측"],
+ "finger-compare-answer-empty":["Choose the larger share","비율이 더 큰 소리 선택"],
+ "finger-compare-check":["Verify with FFT values","FFT 측정값으로 검증"],
  "finger-conclude-title":["4 · Explain the Discovery","4 · 발견한 원리 설명"],
  "finger-conclude-explain":["The fundamental primarily sets perceived pitch for harmonic tones; the harmonic balance, spectral envelope, onset and decay help shape timbre. This FFT uses one observation window and does not capture every temporal characteristic.","고조파 신호에서 기본주파수는 음높이와 밀접하며, 고조파 진폭·스펙트럼 포락선·어택과 감쇠는 음색에 영향을 줍니다. 이 FFT는 하나의 관측 구간만 분석하므로 모든 시간적 특징을 보여주지는 않습니다."],
  "finger-question":["Question: Two sounds have the same fundamental. Which property can still make them sound different?","문제: 두 소리의 기본주파수가 같아도 다르게 들릴 수 있는 이유는 무엇일까요?"],
@@ -273,6 +311,8 @@ function localize(){
  ["Only the overall volume matters","전체 음량만 중요합니다"]]]
  ];
  for(const [id,options]of selects)[...$(id).options].forEach((o,i)=>o.textContent=tr(...options[i]));
+ $("finger-compare-answer-first").textContent=$("finger-compare-first").value;
+ $("finger-compare-answer-second").textContent=$("finger-compare-second").value;
  const evidenceOptions=[["Choose a range","범위 선택"],["Fundamental h = 1","기본주파수 h = 1"],["Harmonics h = 2–3","고조파 h = 2–3"],["Higher harmonics h ≥ 4","고조파 h ≥ 4"]];
  [...$("finger-evidence-choice").options].forEach((option,i)=>option.textContent=tr(...evidenceOptions[i]));
  document.documentElement.lang=mode()==="ko"?"ko":"en";
@@ -285,6 +325,7 @@ function init(){
  }
  for(const id of ["finger-note","finger-fft-length","finger-window","finger-position"])$(id).addEventListener("input",()=>{
   if(!revealed){evidenceVerified=false;$("finger-reveal-btn").disabled=true;$("finger-evidence-feedback").textContent="";delete $("finger-evidence-feedback").dataset.result;}
+  else resetCompareAnswer();
   render();
  });
  $("finger-evidence-choice").addEventListener("change",()=>{if(revealed)return;evidenceVerified=false;$("finger-reveal-btn").disabled=true;$("finger-evidence-feedback").textContent="";delete $("finger-evidence-feedback").dataset.result;render();});
@@ -292,6 +333,8 @@ function init(){
  $("finger-guess-check").addEventListener("click",evaluateGuess);
  $("finger-guess").addEventListener("change",()=>{if(revealed)return;studentPrediction=null;evidenceVerified=false;$("finger-reveal-btn").disabled=true;$("finger-evidence-choice").value="";$("finger-evidence-feedback").textContent="";$("finger-guess-feedback").textContent=tr("Hypothesis changed. Save it to inspect the FFT.","가설이 변경되었습니다. FFT를 확인하려면 다시 저장하세요.");render();});
  $("finger-reveal-btn").addEventListener("click",reveal);
+ $("finger-compare-check").addEventListener("click",compareHarmonics);
+ for(const id of ["finger-compare-first","finger-compare-second","finger-compare-harmonic"])$(id).addEventListener("change",()=>{resetCompareAnswer();$("finger-compare-answer-first").textContent=$("finger-compare-first").value;$("finger-compare-answer-second").textContent=$("finger-compare-second").value;});
  $("finger-quiz-check").addEventListener("click",()=>{
   if(!revealed)return;
   const yes=$("finger-quiz").value==="harmonics";
