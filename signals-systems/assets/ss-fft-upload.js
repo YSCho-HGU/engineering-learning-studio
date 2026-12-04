@@ -236,7 +236,7 @@ function harmonicDemo(){
   metadata:tr("A weak fundamental is intentionally included; identify it from the peaks","약한 기본주파수가 포함되어 있습니다. 피크에서 직접 찾아보세요")});
 }
 
-let source=null,analysis=null,csvText=null,csvFileName="";
+let source=null,analysis=null,csvText=null,csvFileName="",sourceRevision=0,interpretationSignature=null;
 function currentRate(){
  const v=$("fft-upload-fs").value.trim();
  if(v==="")return source?.fs??null;
@@ -294,7 +294,9 @@ function refresh({preserveInterpretation=false}={}){
    "The FFT describes the selected N samples, not the whole file. Move the selection to compare intervals. A Hann window limits leakage, but changes peak shape. Removing the selected segment mean reduces the DC component. No STFT or spectrogram is computed.",
    "FFT는 파일 전체가 아니라 선택한 N개 표본을 분석합니다. 구간을 이동해 결과를 비교하세요. Hann 창은 누설을 줄이지만 피크 형태도 바뀝니다. 선택 구간의 평균을 제거해 DC 성분을 억제합니다. STFT나 Spectrogram은 계산하지 않습니다.");
   $("fft-upload-feedback").textContent="";
-  if(!preserveInterpretation)resetInterpretation();
+  const signature=[sourceRevision,N,analysis.fs===null?"unknown":analysis.fs,analysis.start,analysis.window].join("|");
+  if(!preserveInterpretation&&interpretationSignature!==signature)resetInterpretation();
+  interpretationSignature=signature;
   $("fft-upload-status").textContent=tr("Ready · processed locally in your browser","준비 완료 · 브라우저 내부에서만 처리");
  }catch(error){
   analysis=null;$("fft-upload-status").textContent=tr("Cannot analyze: ","분석 불가: ")+String(error.message);
@@ -304,7 +306,7 @@ function refresh({preserveInterpretation=false}={}){
 function loadSource({samples,fs=null,name="",kind="sensor",metadata=""}){
  if(samples.length<256)throw Error("At least 256 samples are required");
  if(!samples.every(Number.isFinite))throw Error("Data contains non-finite values");
- source={samples,fs,name,kind,metadata};
+ source={samples,fs,name,kind,metadata};sourceRevision++;interpretationSignature=null;
  $("fft-upload-harmonic-mode").value="auto";$("fft-upload-manual-f0").value="";
  $("fft-upload-fs").value="";
  $("fft-upload-meta").textContent=name+" · "+samples.length+" "+tr("samples","표본")+(fs?" · fs = "+fmt(fs,2)+" Hz":" · fs = ?")+(metadata?" · "+metadata:"");
