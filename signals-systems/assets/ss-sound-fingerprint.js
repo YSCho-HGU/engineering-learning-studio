@@ -115,7 +115,7 @@ function render(){
  $("finger-data").innerHTML=cells.map(([label,value])=>'<div>'+label+'<strong>'+value+'</strong></div>').join("");
  for(let i=0;i<3;i++)$("finger-play-"+LETTERS[i].toLowerCase()).setAttribute("aria-pressed",String(selected===i));
  const unlocked=revealed||!!(studentPrediction&&studentPrediction.source===type);
- $("finger-spectrum").hidden=!unlocked;$("finger-spectrum-locked").hidden=unlocked;$("finger-data").hidden=!unlocked;
+ $("finger-spectrum").toggleAttribute("hidden",!unlocked);$("finger-spectrum-locked").hidden=unlocked;$("finger-data").hidden=!unlocked;
  if(revealed)renderCompare();
 }
 function smallBars(type){
