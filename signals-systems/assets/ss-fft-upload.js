@@ -233,7 +233,7 @@ function harmonicDemo(){
  $("fft-upload-manual-f0").value="";
  csvText=null;csvFileName="";$("fft-upload-column-row").hidden=true;
  loadSource({samples,fs,name:tr("Harmonics demo · weak fundamental","고조파 예제 · 약한 기본주파수"),kind:"demo",
-  metadata:tr("f₀ = 128 Hz; strongest component = 256 Hz","f₀ = 128 Hz, 최대 피크 = 256 Hz")});
+  metadata:tr("A weak fundamental is intentionally included; identify it from the peaks","약한 기본주파수가 포함되어 있습니다. 피크에서 직접 찾아보세요")});
 }
 
 let source=null,analysis=null,csvText=null,csvFileName="";
@@ -243,6 +243,26 @@ function currentRate(){
  const parsed=Number(v);
  if(parsed===0)return null;
  return Number.isFinite(parsed)&&parsed>0&&parsed<=1e6?parsed:NaN;
+}
+function resetInterpretation(){
+ $("fft-upload-unit-choice").value="";$("fft-upload-fundamental-choice").value="";
+ $("fft-upload-verify-feedback").textContent="";delete $("fft-upload-verify-feedback").dataset.result;
+ $("fft-upload-theory").hidden=true;
+}
+function verifyInterpretation(){
+ const feedback=$("fft-upload-verify-feedback");
+ if(!analysis){feedback.textContent=tr("Load or generate a signal first.","먼저 신호를 불러오거나 예제를 실행하세요.");return}
+ const unit=$("fft-upload-unit-choice").value,fundamental=$("fft-upload-fundamental-choice").value;
+ if(!unit||!fundamental){feedback.dataset.result="retry";feedback.textContent=tr("Answer both questions before checking.","두 질문에 모두 답한 다음 검증하세요.");return}
+ const unitCorrect=unit===(analysis.fs===null?"normalized":"hz");
+ const fundamentalCorrect=fundamental==="no";
+ const correct=unitCorrect&&fundamentalCorrect;
+ feedback.dataset.result=correct?"correct":"retry";
+ feedback.textContent=correct?tr(
+ "Correct. "+(analysis.fs===null?"Without fs, only cycles/sample can be stated.":"With fs, the frequency axis can be in Hz.")+" A dominant peak is not necessarily f₀. Examine other peaks to test a harmonic pattern.",
+ "맞습니다. "+(analysis.fs===null?"fs를 모르면 cycles/sample 단위로만 해석합니다.":"fs를 알면 Hz 단위로 해석할 수 있습니다.")+" 최대 피크가 반드시 f₀는 아닙니다. 다른 피크도 살펴 고조파 계열을 검증하세요."
+ ):tr("Check both ideas: can Hz be determined without fs, and must the strongest peak always equal the fundamental?","두 가지를 다시 판단하세요. fs 없이 Hz를 결정할 수 있나요? 가장 큰 피크가 항상 기본주파수인가요?");
+ $("fft-upload-theory").hidden=!correct;
 }
 function refresh(){
  if(!source)return;
@@ -265,13 +285,12 @@ function refresh(){
   $("fft-upload-peaks").innerHTML=analysis.topPeaks.map((p,i)=>
    '<div class="ss-fft-upload-peak"><strong>#'+(i+1)+'</strong><span>k = '+p.bin+'</span><span>'+fmt(p.frequency,analysis.fs?2:5)+' '+analysis.freqUnit+'</span><span>A = '+fmt(p.amplitude,4)+'</span></div>').join("");
   renderHarmonics();
-  $("fft-upload-spectrum-help").textContent=analysis.fs===null?
-   tr("Sampling rate unknown: FFT bins are described in cycles/sample. Hz cannot be recovered from sample values alone.","샘플링 주파수를 알 수 없어 cycles/sample 단위로 해석합니다. 표본값만으로 Hz를 결정할 수 없습니다."):
-   tr("Known sampling rate: frequency bin k maps to k × fs/N Hz. The original bin spacing is fs/N.","샘플링 주파수가 주어졌으므로 k번째 Bin은 k × fs/N Hz입니다. 원래 Bin 간격은 fs/N입니다.");
+  $("fft-upload-spectrum-help").textContent=tr("Inspect the peak and the frequency axis. Before reading the theory, decide which unit is justified by the available sampling information.","피크와 주파수 축을 관찰하세요. 원리 설명을 읽기 전에 주어진 샘플링 정보로 정당화되는 단위를 판단하세요.");
   $("fft-upload-explain").textContent=tr(
    "The FFT describes the selected N samples, not the whole file. Move the selection to compare intervals. A Hann window limits leakage, but changes peak shape. Removing the selected segment mean reduces the DC component. No STFT or spectrogram is computed.",
    "FFT는 파일 전체가 아니라 선택한 N개 표본을 분석합니다. 구간을 이동해 결과를 비교하세요. Hann 창은 누설을 줄이지만 피크 형태도 바뀝니다. 선택 구간의 평균을 제거해 DC 성분을 억제합니다. STFT나 Spectrogram은 계산하지 않습니다.");
   $("fft-upload-feedback").textContent="";
+  resetInterpretation();
   $("fft-upload-status").textContent=tr("Ready · processed locally in your browser","준비 완료 · 브라우저 내부에서만 처리");
  }catch(error){
   analysis=null;$("fft-upload-status").textContent=tr("Cannot analyze: ","분석 불가: ")+String(error.message);
@@ -359,6 +378,16 @@ function localize(){
  "fft-upload-step3":["4 · Explain the spectrum","4 · 스펙트럼 해석"],
  "fft-upload-question":["Check · What does the frequency axis mean?","확인 · 주파수 축은 무엇을 뜻할까요?"],
  "fft-upload-answer":["Explain my FFT","FFT 해석 확인"],
+ "fft-upload-interpret-guide":["Think first · Use the current FFT and its sampling information. Answer both questions to unlock the explanation.","먼저 생각하기 · 현재 FFT와 샘플링 정보를 이용하여 두 질문에 답하면 원리 설명이 열립니다."],
+ "fft-upload-unit-label":["Which frequency unit is justified for the current data?","현재 데이터에서 사용할 수 있는 주파수 단위는 무엇인가요?"],
+ "fft-upload-unit-empty":["Choose a unit","단위 선택"],
+ "fft-upload-unit-hz":["Hz · physical frequency","Hz · 물리적 주파수"],
+ "fft-upload-unit-norm":["cycles/sample · normalized frequency","cycles/sample · 정규화 주파수"],
+ "fft-upload-fundamental-label":["Is the strongest FFT peak always the fundamental frequency f₀?","FFT에서 최대 피크는 항상 기본주파수 f₀인가요?"],
+ "fft-upload-fundamental-empty":["Choose your answer","답 선택"],
+ "fft-upload-fundamental-yes":["Yes, always","예, 항상 그렇다"],
+ "fft-upload-fundamental-no":["No, other harmonics can be larger","아니요, 다른 고조파가 더 클 수 있다"],
+ "fft-upload-verify":["Check my reasoning","판단 확인"],
  };
  for(const[id,[en,ko]]of Object.entries(labels)){const el=$(id);if(el)el.textContent=tr(en,ko)}
  const options=$("fft-upload-harmonic-mode").options;
@@ -388,6 +417,7 @@ function init(){
  }
  $("fft-upload-prev").addEventListener("click",()=>move(-1));
  $("fft-upload-next").addEventListener("click",()=>move(1));
+ $("fft-upload-verify").addEventListener("click",verifyInterpretation);
  $("fft-upload-answer").addEventListener("click",()=>{
   $("fft-upload-feedback").textContent=!analysis?tr("Load samples first.","먼저 표본을 불러오세요."):
    analysis.fs===null?tr("Without fs, the peak is "+fmt(analysis.peakFreq,5)+" cycles/sample. Its position is known in normalized units, but not in Hz.","fs가 없을 때 피크는 "+fmt(analysis.peakFreq,5)+" cycles/sample입니다. 정규화 주파수는 알 수 있지만 Hz 단위는 알 수 없습니다."):
