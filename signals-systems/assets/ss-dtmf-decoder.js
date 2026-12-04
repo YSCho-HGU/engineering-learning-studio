@@ -1,7 +1,7 @@
 (function(W){
 "use strict";
 // FFT 04 has its own connected investigation; do not mount the duplicate generic bridge.
-document.getElementById("dtmf-main")?.removeAttribute("data-fft-path-lesson");
+document.getElementById?.("dtmf-main")?.removeAttribute("data-fft-path-lesson");
 const $=id=>document.getElementById(id),TAU=2*Math.PI,FS=8000,COUNT=3680;
 const LOW=[697,770,852,941],HIGH=[1209,1336,1477],KEYS=["123","456","789","*0#"];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
