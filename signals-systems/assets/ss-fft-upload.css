@@ -38,3 +38,11 @@
 #fft-upload-theory{border-top:1px solid var(--els-border);margin-top:12px;padding-top:11px}
 #fft-upload-interpret{scroll-margin-top:84px}
 @media(max-width:900px){.ss-fft-upload-controls{position:static;max-height:none;overflow:visible}}
+
+/* FFT06 action-adjacent student navigation. Keep plots and controls as separate stable cards. */
+.ss-fft-upload-step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ss-fft-upload-step-actions button{min-height:44px;flex:1 1 160px;max-width:340px;border-color:var(--els-border);background:var(--els-surface-alt);color:var(--els-ink)}
+.ss-fft-upload-step-actions button:last-child{border-color:var(--els-link);color:var(--els-link)}
+#fft-upload-controls-panel,#fft-upload-wave-panel,#fft-upload-spectrum-panel,#fft-upload-interpret{scroll-margin-top:84px}
+.ss-fft-upload-root h2:focus{outline:2px solid var(--els-link);outline-offset:4px;border-radius:3px}
+@media(max-width:600px){.ss-fft-upload-step-actions button{max-width:none;flex-basis:100%}}

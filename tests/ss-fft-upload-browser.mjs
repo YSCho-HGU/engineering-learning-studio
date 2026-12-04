@@ -25,6 +25,11 @@ try{
    assert(await card.count()===1,"FFT upload link missing");
    await page.goto(base+"/signals-systems/applications-fft-upload.html",{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>!!window.SSRealFFT,{timeout:15000});
+   assert(await page.locator("#fft-upload-to-spectrum").isVisible(),"Wave-to-spectrum action missing");
+   await page.locator("#fft-upload-to-spectrum").click();
+   assert((await page.locator("#fft-upload-status").innerText()).length>0,"Missing no-data guidance");
+   assert(await page.locator("#fft-upload-to-interpret").isVisible(),"Spectrum-to-interpret action missing");
+
    const pure=await page.evaluate(()=>{
     const api=window.SSRealFFT;
     const values=Float64Array.from({length:1024},(_,n)=>.8*Math.sin(2*Math.PI*128*n/1024));
@@ -61,6 +66,13 @@ try{
    assert(near(first.peak,64,1e-5)&&first.points===1,"CSV first segment spectrum wrong "+JSON.stringify(first));
    assert(await page.locator("#fft-upload-peaks .ss-fft-upload-peak").count()>0,"Top peaks table missing");
    assert(await page.locator("#fft-upload-column-row").isVisible(),"Multi-column sensor chooser not shown");
+   await page.locator("#fft-upload-to-spectrum").click();
+   assert(await page.locator("#fft-upload-step2").evaluate(el=>document.activeElement===el),"FFT navigation should focus its heading");
+   await page.locator("#fft-upload-to-interpret").click();
+   assert(await page.locator("#fft-upload-step3").evaluate(el=>document.activeElement===el),"Reasoning navigation should focus its heading");
+   await page.locator("#fft-upload-to-controls").click();
+   assert(await page.locator("#fft-upload-controls-panel").isVisible(),"Navigation back to controls failed");
+
    await page.locator("#fft-upload-column").selectOption("secondary");
    assert(near(await page.evaluate(()=>window.SSRealFFT.analysis.peakFreq),40,1e-5),"Secondary sensor channel not selected");
    await page.locator("#fft-upload-column").selectOption("value");
