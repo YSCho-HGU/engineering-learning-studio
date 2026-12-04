@@ -7,6 +7,7 @@ const LOW=[697,770,852,941],HIGH=[1209,1336,1477],KEYS=["123","456","789","*0#"]
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const tr=(a,b)=>W.ELSLanguage?.get?.()==="en"?a:W.ELSLanguage?.get?.()==="ko"?b:a+"\n"+b;
 const plotLabel=(en,ko)=>W.ELSLanguage?.get?.()==="ko"?ko:en; // Keep axis labels compact in Mixed mode.
+function revealOnSmallScreen(id){if(W.matchMedia?.("(max-width: 900px)").matches)$(id)?.scrollIntoView({behavior:"auto",block:"start"});}
 function tones(key){for(let r=0;r<4;r++)for(let c=0;c<3;c++)if(KEYS[r][c]===key)return{low:LOW[r],high:HIGH[c],key};throw Error("Unsupported key")}
 function synth(key){const p=tones(key);return Float64Array.from({length:COUNT},(_,n)=>Math.min(1,n/100,(COUNT-1-n)/100)*(.43*Math.sin(TAU*p.low*n/FS)+.4*Math.sin(TAU*p.high*n/FS)))}
 function fft(re,im){
@@ -188,7 +189,7 @@ function check(){
  if(st.guess===current()){
   st.correct++;st.solved=true;const p=tones(current());
   $("dtmf-feedback").textContent=tr("Correct! "+p.low+" Hz + "+p.high+" Hz → "+current(),"정답! "+p.low+"Hz + "+p.high+"Hz → "+current());
-  $("dtmf-feedback").dataset.result="correct";$("dtmf-explain-panel").hidden=false;$("dtmf-bin-lab").hidden=false;$("dtmf-reflection").hidden=false;$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;$("dtmf-next").disabled=true;keypad();
+  $("dtmf-feedback").dataset.result="correct";$("dtmf-explain-panel").hidden=false;$("dtmf-bin-lab").hidden=false;$("dtmf-reflection").hidden=false;$("dtmf-check").disabled=true;$("dtmf-next").hidden=false;$("dtmf-next").disabled=true;keypad();revealOnSmallScreen("dtmf-explain-panel");
   $("dtmf-next").textContent=st.index+1===st.secret.length?tr("Finish Challenge","도전 결과 확인"):tr("Next Mystery","다음 비밀 숫자");
  }else{
   $("dtmf-feedback").textContent=tr("Try again: compare both FFT peaks with the table.","다시 시도하세요. 두 FFT 피크와 주파수 표를 비교해 보세요.");
@@ -291,7 +292,7 @@ function init(){
  for(const id of ["dtmf-evidence-low","dtmf-evidence-high"])$(id).addEventListener("change",invalidateEvidence);
  $("dtmf-restore").addEventListener("click",restoreSettings);
  $("dtmf-mode").addEventListener("change",newMystery);$("dtmf-new").addEventListener("click",newMystery);$("dtmf-play").addEventListener("click",play);
- $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();$("dtmf-bin-compare").disabled=false;resetEvidence();st.guess=null;$("dtmf-current-guess").textContent="—";drawMap();$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
+ $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();$("dtmf-bin-compare").disabled=false;resetEvidence();revealOnSmallScreen("dtmf-spectrum-panel");st.guess=null;$("dtmf-current-guess").textContent="—";drawMap();$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
  for(const id of ["dtmf-fft-n","dtmf-window","dtmf-start"])$(id).addEventListener("input",()=>{
   resetBinLab();drawWave();st.result=null;st.guess=null;$("dtmf-current-guess").textContent="—";resetEvidence();keypad();drawMap();
   $("dtmf-check").disabled=true;$("dtmf-spectrum").setAttribute("hidden","");$("dtmf-spectrum").replaceChildren();$("dtmf-peaks").hidden=true;$("dtmf-peaks").replaceChildren();$("dtmf-spectrum-placeholder").hidden=false;
