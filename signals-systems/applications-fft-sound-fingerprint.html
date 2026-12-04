@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./assets/ss-common-header.css?v=direct-final-20261124"><link rel="stylesheet" href="../assets/els-header-controls.css?v=mobile-return-v2">
 <link rel="stylesheet" href="./assets/ss-formula-standard.css?v=3"><link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
-<link rel="stylesheet" href="./assets/ss-sound-fingerprint.css?v=20261123-picker1"><link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1"><link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
+<link rel="stylesheet" href="./assets/ss-sound-fingerprint.css?v=20261204-learning1"><link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1"><link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261123-v1">
 <link rel="stylesheet" href="./assets/ss-app-inquiry.css?v=20261124-inquiry1">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261127-study-v2">
@@ -37,7 +37,7 @@
 </aside>
 <div class="ss-finger-content">
 <section class="ss-finger-card" id="finger-predict">
-<h2 id="finger-predict-title"></h2><p id="finger-predict-help"></p>
+<h2 id="finger-predict-title"></h2><p id="finger-predict-help"></p><p class="ss-finger-action" id="finger-predict-action"></p>
 <div class="ss-finger-listen">
  <div><strong>A</strong><button type="button" id="finger-play-a"></button></div>
  <div><strong>B</strong><button type="button" id="finger-play-b"></button></div>
@@ -49,13 +49,13 @@
 <p id="finger-synthesis-note" class="ss-finger-small"></p>
 </section>
 <section class="ss-finger-card" id="finger-observe">
-<h2 id="finger-observe-title"></h2><p id="finger-observe-help"></p>
+<h2 id="finger-observe-title"></h2><p id="finger-observe-help"></p><p class="ss-finger-action" id="finger-observe-action"></p>
 <div class="ss-finger-sample-grid"><div><h3 id="finger-wave-title"></h3><svg id="finger-wave" viewBox="0 0 780 200" role="img" aria-label="Waveform for selected sound"></svg></div>
-<div><h3 id="finger-spectrum-title"></h3><svg id="finger-spectrum" viewBox="0 0 780 235" role="img" aria-label="Computed single-sided FFT with harmonic markers"></svg></div></div>
-<div class="ss-finger-data" id="finger-data"></div>
+<div><h3 id="finger-spectrum-title"></h3><p id="finger-spectrum-locked" class="ss-finger-placeholder"></p><svg id="finger-spectrum" viewBox="0 0 780 235" role="img" aria-label="Computed single-sided FFT with harmonic markers" hidden></svg></div></div>
+<div class="ss-finger-data" id="finger-data" hidden></div>
 </section>
 <section class="ss-finger-card" id="finger-reveal">
-<h2 id="finger-reveal-title"></h2><p id="finger-reveal-help"></p>
+<h2 id="finger-reveal-title"></h2><p id="finger-reveal-help"></p><p class="ss-finger-action" id="finger-evidence-action"></p>
 <div class="ss-c-reason" id="finger-evidence-stage">
  <h3 id="finger-evidence-title">Use the FFT peak as evidence</h3>
  <label for="finger-evidence-choice" id="finger-evidence-label">Which harmonic range contains the largest peak of your selected sound?</label>
@@ -70,7 +70,7 @@
 <p id="finger-compare-note"></p>
 </div>
 </section>
-<section class="ss-finger-card" id="finger-conclude">
+<section class="ss-finger-card" id="finger-conclude" hidden>
 <h2 id="finger-conclude-title"></h2>
 <div class="ss-finger-math"><div data-ss-math="x(t)=\\sum_{h=1}^{H}A_h(t)\\sin(2\\pi h f_0t+\\phi_h)" data-ss-math-display="block"></div><div data-ss-math="f_h=h f_0,\\qquad\\Delta f=\\frac{f_s}{N}" data-ss-math-display="block"></div></div>
 <p id="finger-conclude-explain"></p><p id="finger-question"></p>
@@ -82,7 +82,7 @@
 <script src="../assets/els-language.js?v=1" defer></script><script src="../assets/els-theme-v2.js?v=6" defer></script>
 <script src="./assets/ss-common-header.js?v=els-course-v3-20261124" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script><script src="./assets/ss-math-core.js?v=1" defer></script><script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-sound-fingerprint.js?v=20261127-copyqa1" defer></script>
+<script src="./assets/ss-sound-fingerprint.js?v=20261204-learning1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script><script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
