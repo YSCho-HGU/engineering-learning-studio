@@ -90,6 +90,19 @@ for(const vp of widths){
     const btn=page.locator("#dtmf-fft");
     if(await btn.count())await btn.click();
    }
+   // FFT 01/02 deliberately conceal graphs until an independent prediction.
+   // Unlock graphs as a student would, then measure actual chart-height stability.
+   if(name==="C-samples"){
+    assert.equal(await page.locator("#fft-time-plot").isVisible(),false,key+" must start with hidden graph");
+    await page.locator("#fft01-answer").selectOption("1");
+    await page.locator(".fft01-verify").click();
+    await page.locator(".fft01-next").click();
+   }
+   if(name==="C-resolution"){
+    assert.equal(await page.locator("#fft-r-time").isVisible(),false,key+" must start with hidden graph");
+    await page.locator(".fft02-choice").selectOption("0");
+    await page.getByRole("button",{name:/Submit prediction|예측 제출/}).click();
+   }
    await sleep(350);
    const initial=await snapshot(page);
    await sleep(650);const idle=await snapshot(page);
