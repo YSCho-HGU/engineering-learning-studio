@@ -64,3 +64,7 @@
 #fft-upload-segment-feedback[data-result="correct"],#fft-upload-segment-conclusion[data-result="correct"]{border-left:3px solid var(--els-link);padding-left:8px}
 #fft-upload-segments,#fft-upload-segment-results{scroll-margin-top:84px}
 @media(max-width:680px){.ss-fft-segments-plots{grid-template-columns:minmax(0,1fr)}}
+
+/* Waveform overlay: A uses the existing translucent fill; B is an outlined region. */
+.ss-fft-upload-wave-region-b{fill:none;stroke:var(--els-ink);stroke-width:2.2;stroke-dasharray:6 4;pointer-events:none}
+.ss-fft-upload-wave-label-b{fill:var(--els-ink);font:700 13px Arial,"Malgun Gothic",sans-serif;pointer-events:none}
