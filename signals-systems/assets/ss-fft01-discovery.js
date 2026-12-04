@@ -33,6 +33,26 @@ const steps=[
  {name:["04 · Transfer the idea","04 · 새로운 조건에 적용"],lead:["Keep x[n] unchanged and use fs=16000 Hz. What frequency does the SAME k=3 represent?","x[n]을 유지한 채 fs=16000 Hz로 변경하세요. 같은 k=3은 몇 Hz인가요?"],numeric:3000},
  {name:["05 · Independent challenge","05 · 독립 탐구"],lead:["Now use the 32-sample two-tone record without fs. Find the two dominant FFT bin indices. Enter the smaller and larger k.","이제 fs가 없는 32개 표본의 두 정현파 데이터를 분석하세요. 주요 피크 두 개의 Bin 번호를 작은 것부터 입력하세요."],pair:[3,7]}
 ];
+function restoreStepDefaults(){
+ // Reuse the original settings button; the old generic handler is suppressed.
+ // A restoration never counts as independent observation or verified evidence.
+ const preset=step===4?"two":"one";
+ const fs=step===2?8000:step===3?16000:null;
+ sampling(preset,fs);
+ observed=false;completed=false;feedback=tr(
+  "Default settings restored for this step. Previous answer verification was cleared. Run the experiment again to confirm your observation.",
+  "현재 단계의 기본 설정을 복원했습니다. 이전 답변 검증도 초기화했습니다. 실험을 다시 실행하여 확인하세요."
+ );
+ showResults(step>0);
+ build();
+ const msg=$("fft01-feedback");if(msg)msg.dataset.result="pending";
+ root.querySelector(".ss-fft-controls")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function labelReset(){
+ const b=$("fft-reset");if(!b)return;
+ b.textContent=tr("Restore default settings","기본값 복원");
+ b.setAttribute("aria-label",tr("Restore default settings for current FFT 01 step","FFT 01 현재 단계의 기본 설정 복원"));
+}
 function showResults(visible){
  root.classList.toggle("fft01-revealed",visible);
  // The result data are initially hidden; calculations remain available to the existing engine.
@@ -122,9 +142,14 @@ function init(){
  const workspace=root.querySelector(".ss-fft-workspace"),graphs=$("fft-graphs"),results=root.querySelector(".ss-fft-results");
  if(workspace&&graphs&&results)results.prepend(graphs);
  // Results are hidden only before the student's first independent prediction.
+ // Capture the existing engine reset event so it cannot unexpectedly jump
+ // back to the first example or leave step verification in a stale state.
+ $("fft-reset").addEventListener("click",e=>{
+  e.preventDefault();e.stopImmediatePropagation();restoreStepDefaults();
+ },true);
  showResults(false);
- build();
- window.ELSLanguage?.subscribe?.(()=>{const old=$("fft01-answer")?.value||"";build();if($("fft01-answer"))$("fft01-answer").value=old;});
+ build();labelReset();
+ window.ELSLanguage?.subscribe?.(()=>{const old=$("fft01-answer")?.value||"";build();if($("fft01-answer"))$("fft01-answer").value=old;labelReset();});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
