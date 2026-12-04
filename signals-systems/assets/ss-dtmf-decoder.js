@@ -1,5 +1,7 @@
 (function(W){
 "use strict";
+// FFT 04 has its own connected investigation; do not mount the duplicate generic bridge.
+document.getElementById?.("dtmf-main")?.removeAttribute("data-fft-path-lesson");
 const $=id=>document.getElementById(id),TAU=2*Math.PI,FS=8000,COUNT=3680;
 const LOW=[697,770,852,941],HIGH=[1209,1336,1477],KEYS=["123","456","789","*0#"];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -32,6 +34,7 @@ function analyze(samples,{N=2048,window="hann",offset=.4}={}){
  return{N,start,spectrum,delta,low,high,decoded:KEYS[row][col]};
 }
 let evidenceReady=false;
+let prediction="";
 let randomSeed=null,st={secret:[],index:0,guess:null,result:null,tries:0,correct:0,done:false,solved:false},audioContext=null;
 const match=(W.location?.search||"").match(/[?&]seed=(\d+)/);if(match)randomSeed=Number(match[1])>>>0;
 function randomKey(){let i;if(randomSeed!==null){randomSeed=(Math.imul(randomSeed,1664525)+1013904223)>>>0;i=randomSeed%12}else{const a=new Uint32Array(1);W.crypto.getRandomValues(a);i=a[0]%12}return KEYS.join("")[i]}
@@ -116,6 +119,21 @@ function validateEvidence(){
  $("dtmf-check").disabled=!(evidenceReady&&st.guess);
  keypad();drawMap();
 }
+function restoreSettings(){
+ $("dtmf-fft-n").value="2048";$("dtmf-window").value="hann";$("dtmf-start").value="40";
+ resetView();
+ $("dtmf-audio-status").textContent=tr("Default FFT settings restored. Analyze the current mystery again.","FFT 기본 설정을 복원했습니다. 현재 비밀 소리를 다시 분석하세요.");
+}
+function validatePrediction(){
+ prediction=$("dtmf-prediction").value;
+ const result=$("dtmf-prediction-feedback");
+ if(!prediction){result.textContent=tr("Make a prediction before checking.","먼저 예측을 선택하세요.");result.dataset.result="retry";return}
+ const correct=prediction==="two";
+ result.dataset.result=correct?"correct":"retry";
+ result.textContent=correct?
+  tr("Good prediction. A DTMF key combines one low and one high tone. Check whether the FFT reveals both.","좋은 예측입니다. DTMF 버튼은 저주파와 고주파 음을 하나씩 합성합니다. FFT에서 두 성분을 찾아보세요."):
+  tr("Try again: a telephone key must identify one row AND one column.","다시 생각해 보세요. 전화기 버튼을 알아내려면 행과 열을 모두 결정해야 합니다.");
+}
 function resetView(){
  st.result=null;st.guess=null;st.solved=false;evidenceReady=false;resetEvidence();
  $("dtmf-current-guess").textContent="—";$("dtmf-check").disabled=true;$("dtmf-fft").disabled=false;$("dtmf-play").disabled=false;$("dtmf-next").hidden=true;
@@ -160,8 +178,16 @@ async function play(){
 }
 function localize(){
  const labels={
+ "dtmf-learning-title":["Explore · Predict → Analyze → Decode → Explain","탐구 · 예측 → 분석 → 해독 → 설명"],
+ "dtmf-learning-guide":["Predict first, then test your idea with FFT. Read the dominant spectral peaks, match them to the frequency table, and choose a key only after checking the evidence.","먼저 예측하고 FFT로 확인하세요. 주요 피크를 읽고 주파수 표와 비교한 다음 근거를 확인한 후에 키패드 버튼을 선택하세요."],
+ "dtmf-prediction-label":["Predict · How many tones are needed to identify a telephone key?","예측 · 전화기 버튼을 구별하려면 몇 개의 주파수 성분이 필요할까요?"],
+ "dtmf-prediction-placeholder":["Choose your prediction","예측을 선택하세요"],
+ "dtmf-prediction-one":["One tone","정현파 1개"],
+ "dtmf-prediction-two":["Two tones (row + column)","정현파 2개(행 + 열)"],
+ "dtmf-prediction-check":["Check prediction","예측 확인"],
+ "dtmf-restore":["Restore FFT defaults","FFT 기본값 복원"],
  "dtmf-title":["DTMF Mystery Decoder · Find the Hidden Number","DTMF 비밀 숫자 해독 · 소리 속 숫자 찾기"],
- "dtmf-intro":["Listen to a hidden telephone key, use FFT to reveal two frequencies, then decode the number. The secret remains hidden until you guess correctly.","전화기 버튼의 비밀 소리를 듣고 FFT로 두 주파수를 찾은 뒤 숫자를 해독하세요. 정답을 맞힐 때까지 비밀 번호는 공개되지 않습니다."],
+ "dtmf-intro":["Listen to a mystery telephone key. Predict its frequency structure before inspecting the FFT, then use evidence to decode the key.","전화기 버튼의 비밀 소리를 들어 보세요. FFT를 보기 전에 주파수 구조를 예측한 뒤, 관찰 근거를 이용해 버튼을 해독하세요."],
  "dtmf-mystery-title":["1 · Mystery Sound","1 · 비밀 소리"],"dtmf-mystery-help":["Listen first. Can you guess the keypad digit without an FFT?","FFT 없이 소리를 먼저 들어 보세요. 어느 전화기 숫자일까요?"],
  "dtmf-mode-label":["Challenge","도전 유형"],"dtmf-challenge-label":["Mystery key","비밀 숫자"],
  "dtmf-play":["▶ Play Mystery Sound","▶ 비밀 소리 듣기"],"dtmf-new":["New Mystery","새 문제"],
@@ -190,6 +216,8 @@ function localize(){
 }
 function init(){
  W.ELSLanguage?.bindSelect?.("#dtmf-language");
+ $("dtmf-prediction-check").addEventListener("click",validatePrediction);
+ $("dtmf-restore").addEventListener("click",restoreSettings);
  $("dtmf-mode").addEventListener("change",newMystery);$("dtmf-new").addEventListener("click",newMystery);$("dtmf-play").addEventListener("click",play);
  $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();evidenceReady=false;$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
  for(const id of ["dtmf-fft-n","dtmf-window","dtmf-start"])$(id).addEventListener("input",()=>{

@@ -13,7 +13,7 @@
 .ss-dtmf-challenge{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ss-dtmf-challenge select{width:auto;max-width:100%}
 .ss-dtmf-panel button{font:750 13px Arial,"Malgun Gothic",sans-serif;color:var(--els-ink);border:1px solid var(--els-border);border-radius:8px;background:var(--els-surface-alt);padding:9px 10px;min-height:39px;cursor:pointer}
-.ss-dtmf-panel button.ss-dtmf-primary{background:var(--els-link);color:white;border-color:var(--els-link)}
+.ss-dtmf-panel button.ss-dtmf-primary{background:var(--els-primary);color:var(--els-primary-text);border-color:var(--els-primary)}
 .ss-dtmf-panel button:disabled{opacity:.48;cursor:not-allowed}
 .ss-dtmf-panel button:focus-visible,.ss-dtmf-panel select:focus-visible{outline:3px solid var(--els-link);outline-offset:2px}
 .ss-dtmf-small,#dtmf-audio-status,.ss-dtmf-control-group output{font-size:12px;color:var(--els-muted);font-variant-numeric:tabular-nums}
@@ -32,7 +32,7 @@
 .ss-dtmf-map-cell.ss-dtmf-map-chosen{outline:2px solid var(--els-link);background:var(--els-surface)}
 .ss-dtmf-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:440px}
 .ss-dtmf-keypad button{font-size:18px;font-weight:800;min-height:46px}
-.ss-dtmf-keypad button[aria-pressed=true]{background:var(--els-link);color:white;border-color:var(--els-link)}
+.ss-dtmf-keypad button[aria-pressed=true]{background:var(--els-primary);color:var(--els-primary-text);border-color:var(--els-primary)}
 .ss-dtmf-guess-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
 #dtmf-current-guess{font-size:25px;font-weight:850;min-width:48px;text-align:center}
 #dtmf-feedback{white-space:pre-line;font-size:14px;color:var(--els-ink)!important;min-height:20px}
@@ -53,3 +53,29 @@ html[data-ss-presentation=on] .ss-dtmf-layout{grid-template-columns:minmax(260px
 .ss-dtmf-map-cell.ss-dtmf-map-evidence{border-color:var(--els-link);box-shadow:inset 0 -3px var(--els-link);color:var(--els-ink);font-weight:800}
 #dtmf-evidence{margin:9px 0 13px}
 #dtmf-evidence .ss-c-reason-feedback{margin:0;color:var(--els-ink)}
+
+/* FFT 04: consistent contrast in White Clean, Warm Neutral and dark themes. */
+.ss-dtmf-root{color:var(--els-ink);background:var(--els-page)}
+.ss-dtmf-panel,.ss-dtmf-learning{color:var(--els-ink);background:var(--els-surface)}
+.ss-dtmf-root :is(h1,h2,h3,strong,label,output){color:var(--els-ink)}
+.ss-dtmf-root select,.ss-dtmf-root input,.ss-dtmf-root button{color:var(--els-ink);background:var(--els-surface-alt);border-color:var(--els-border)}
+.ss-dtmf-root .ss-dtmf-primary,.ss-dtmf-root .ss-dtmf-keypad button[aria-pressed=true]{
+ background:var(--els-primary);color:var(--els-primary-text);border-color:var(--els-primary)
+}
+.ss-dtmf-root :is(button,select,input):focus-visible{outline:3px solid var(--els-focus);outline-offset:2px}
+.ss-dtmf-root .ss-dtmf-map-chosen,.ss-dtmf-root .ss-dtmf-map-evidence{color:var(--els-ink)}
+.ss-dtmf-root #dtmf-evidence{background:var(--els-surface-alt);border-color:var(--els-border);color:var(--els-ink)}
+.ss-dtmf-root #dtmf-evidence :is(select,button){background:var(--els-surface);color:var(--els-ink)}
+.ss-dtmf-learning{display:grid;gap:10px;margin-bottom:12px;scroll-margin-top:80px}
+.ss-dtmf-learning h2,.ss-dtmf-learning p{margin:0}
+.ss-dtmf-thinking{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;max-width:800px}
+.ss-dtmf-thinking label{grid-column:1/-1;font-weight:700;font-size:13px}
+.ss-dtmf-thinking select{min-height:43px;border:1px solid var(--els-border);border-radius:8px;padding:8px;color:var(--els-ink);background:var(--els-surface-alt);font:inherit}
+.ss-dtmf-thinking button{min-height:43px}
+#dtmf-prediction-feedback{grid-column:1/-1;white-space:pre-line;color:var(--els-ink)!important}
+#dtmf-prediction-feedback[data-result=correct]{padding-left:9px;border-left:3px solid var(--els-success)}
+#dtmf-prediction-feedback[data-result=retry]{padding-left:9px;border-left:3px solid var(--els-border)}
+#dtmf-restore{min-height:42px;width:100%;font:700 13px Arial,"Malgun Gothic",sans-serif}
+.ss-dtmf-controls{scroll-margin-top:80px}
+#dtmf-spectrum-panel,#dtmf-decode{scroll-margin-top:80px}
+@media(max-width:600px){.ss-dtmf-thinking{grid-template-columns:minmax(0,1fr)}.ss-dtmf-thinking button{width:100%}}

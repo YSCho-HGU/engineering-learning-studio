@@ -136,6 +136,31 @@ try{
     }
     check(await page.locator(".fft02-journey").count()===1,"resolution: guided discovery missing");
   }else if(lesson.slug==="dtmf"){
+   check(await page.locator("#dtmf-learning").isVisible(),"dtmf: guided prediction missing");
+   check(await page.locator("#ss-fft-path-top").count()===0,"dtmf: duplicated generic path");
+   await page.locator("#dtmf-prediction").selectOption("one");
+   await page.locator("#dtmf-prediction-check").click();
+   check(await page.locator("#dtmf-prediction-feedback").getAttribute("data-result")==="retry","dtmf: false concept prediction should get feedback");
+   await page.locator("#dtmf-prediction").selectOption("two");
+   await page.locator("#dtmf-prediction-check").click();
+   check(await page.locator("#dtmf-prediction-feedback").getAttribute("data-result")==="correct","dtmf: correct concept prediction rejected");
+   const colors=[];
+   for(const option of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
+    await theme.selectOption(option);
+    colors.push(await page.evaluate(()=>{
+     const el=document.querySelector("#dtmf-fft");
+     const p=document.querySelector("#dtmf-mystery");
+     const fg=getComputedStyle(el).color,bg=getComputedStyle(el).backgroundColor;
+     const panel=getComputedStyle(p).backgroundColor;
+     const c=v=>{const x=v.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(y=>y/255);return x.map(y=>y<=.04045?y/12.92:((y+.055)/1.055)**2.4)};
+     const lum=v=>{const q=c(v);return .2126*q[0]+.7152*q[1]+.0722*q[2]};
+     const u=lum(fg),v=lum(bg),ratio=(Math.max(u,v)+.05)/(Math.min(u,v)+.05);
+     return {theme:document.documentElement.dataset.elsTheme,fg,bg,panel,ratio};
+    }));
+   }
+   check(colors.every(c=>c.ratio>=4.5),"dtmf: inaccessible primary-button contrast "+JSON.stringify(colors));
+   check(new Set(colors.map(c=>c.panel)).size>=2,"dtmf: panel colors fail to follow theme");
+   await theme.selectOption("neutral-dark");
    await page.locator("#dtmf-fft").click();
    check(await page.locator("#dtmf-spectrum").isVisible(),"dtmf: spectrum hidden after FFT");
    await svgNonblank(page,"dtmf-spectrum");
