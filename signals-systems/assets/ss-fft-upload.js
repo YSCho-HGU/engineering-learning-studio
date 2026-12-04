@@ -379,12 +379,15 @@ function localize(){
  "fft-upload-prev":["← Earlier segment","← 이전 구간"],
  "fft-upload-next":["Later segment →","다음 구간 →"],
  "fft-upload-step1":["2 · Observe the waveform","2 · 시간 파형 관찰"],
+ "fft-upload-to-controls":["Change sample or settings","데이터·설정 변경"],
+ "fft-upload-to-spectrum":["Next · Inspect FFT","다음 · FFT 확인"],
+ "fft-upload-to-interpret":["Next · Check my interpretation","다음 · 해석 검증"],
  "fft-upload-wave-help":["The shaded region contains the selected N samples used for the FFT.","음영 영역은 FFT에 사용되는 N개 표본 구간입니다."],
  "fft-upload-step2":["3 · FFT magnitude spectrum","3 · FFT 크기 스펙트럼"],
  "fft-upload-peaks-title":["Strong peaks (not necessarily the fundamental)","주요 피크 (반드시 기본주파수는 아님)"],
  "fft-upload-step3":["4 · Explain the spectrum","4 · 스펙트럼 해석"],
- "fft-upload-question":["Check · What does the frequency axis mean?","확인 · 주파수 축은 무엇을 뜻할까요?"],
- "fft-upload-answer":["Explain my FFT","FFT 해석 확인"],
+ "fft-upload-question":["Apply · Calculate this peak from k, N and fs","응용 · k, N과 fs로 현재 피크 계산하기"],
+ "fft-upload-answer":["Show calculation for this peak","현재 피크의 계산 확인"],
  "fft-upload-interpret-guide":["Think first · Use the current FFT and its sampling information. Answer both questions to unlock the explanation.","먼저 생각하기 · 현재 FFT와 샘플링 정보를 이용하여 두 질문에 답하면 원리 설명이 열립니다."],
  "fft-upload-unit-label":["Which frequency unit is justified for the current data?","현재 데이터에서 사용할 수 있는 주파수 단위는 무엇인가요?"],
  "fft-upload-unit-empty":["Choose a unit","단위 선택"],
@@ -403,13 +406,22 @@ function localize(){
  document.documentElement.lang=mode()==="ko"?"ko":"en";
  if(source){refresh({preserveInterpretation:true})}else{$("fft-upload-status").textContent=tr("Choose a file or load the example.","파일을 선택하거나 예제를 불러오세요.")}
 }
+function moveToStep(id){
+ const target=$(id);if(!target)return;
+ target.scrollIntoView({behavior:"auto",block:"start"});
+ const heading=target.querySelector("h2");
+ if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+}
 function init(){
  language?.bindSelect?.("#fft-upload-language");
  $("fft-upload-file").addEventListener("change",async e=>{
   try{$("fft-upload-status").textContent=tr("Reading local file…","로컬 파일 읽는 중…");await ingest(e.target.files?.[0])}
   catch(error){$("fft-upload-status").textContent=tr("Cannot open file: ","파일을 열 수 없습니다: ")+String(error.message)}
  });
- $("fft-upload-demo").addEventListener("click",demo);
+ $("fft-upload-demo").addEventListener("click",()=>{demo();if(global.matchMedia("(max-width: 900px)").matches)moveToStep("fft-upload-wave-panel")});
+ $("fft-upload-to-controls").addEventListener("click",()=>moveToStep("fft-upload-controls-panel"));
+ $("fft-upload-to-spectrum").addEventListener("click",()=>{if(!analysis){$("fft-upload-status").textContent=tr("Load a signal first.","먼저 신호를 불러오세요.");moveToStep("fft-upload-controls-panel");return}moveToStep("fft-upload-spectrum-panel")});
+ $("fft-upload-to-interpret").addEventListener("click",()=>moveToStep("fft-upload-interpret"));
  $("fft-upload-harmonic-demo").addEventListener("click",harmonicDemo);
  $("fft-upload-harmonic-mode").addEventListener("change",renderHarmonics);
  $("fft-upload-manual-f0").addEventListener("input",renderHarmonics);
