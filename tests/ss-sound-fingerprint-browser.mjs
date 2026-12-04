@@ -22,7 +22,10 @@ try{
    const card=page.locator('#topics-c a.ss-app-lesson-row[href="./applications-fft-sound-fingerprint.html"]');
    expect(await card.count()===1,"Sound Fingerprint lesson link missing");
    await page.goto(base+"/signals-systems/applications-fft-sound-fingerprint.html",{waitUntil:"domcontentloaded"});
-   await page.locator("#finger-spectrum .ss-finger-wave").waitFor({timeout:20000});
+   await page.locator("#finger-wave .ss-finger-wave").waitFor({timeout:20000});
+   expect(await page.locator("#finger-spectrum").isHidden(),"FFT spectrum must be hidden until prediction");
+   expect(await page.locator("#finger-data").isHidden(),"Harmonic measurements must be initially hidden");
+   expect(await page.locator("#finger-conclude").isHidden(),"Concept explanation must be initially hidden");
    const arithmetic=await page.evaluate(()=>{
     const api=window.SSSoundFingerprint;
     const results={};
@@ -51,6 +54,8 @@ try{
    expect(await page.locator("#finger-play-b").getAttribute("aria-pressed")==="true","Audio selection failed");
    await page.locator("#finger-guess").selectOption("voice");
    await page.locator("#finger-guess-check").click();
+   expect(await page.locator("#finger-spectrum").isVisible(),"FFT should reveal after hypothesis is saved");
+   expect(!(await page.locator("#finger-data").innerText()).includes("h ="),"Harmonic order leaked before evidence verification");
    expect(!(await page.locator("#finger-guess-feedback").innerText()).includes("Correct!"),"Prediction revealed answer prematurely");
    expect(await page.locator("#finger-reveal-btn").isDisabled(),"Prediction alone should not unlock reveal");
    const order=await page.evaluate(()=>window.SSSoundFingerprint.state);
@@ -68,6 +73,7 @@ try{
    expect(await page.locator("#finger-reveal-btn").isEnabled(),"Correct FFT evidence did not unlock reveal");
    await page.locator("#finger-reveal-btn").click();
    expect(await page.locator("#finger-reveal-content").isVisible(),"Comparison not revealed");
+   expect(await page.locator("#finger-conclude").isVisible(),"Explanation must appear only after reveal");
    expect(await page.locator("#finger-compare svg").count()===3,"Three spectral fingerprints missing");
    expect(await page.locator("#finger-harmonic-table tbody tr").count()===10,"Harmonic table incomplete");
    expect((await page.locator("#finger-compare").innerText()).includes("Voice-like"),"Sound labels not revealed");
@@ -80,6 +86,7 @@ try{
    expect((await page.locator("#finger-data").innerText()).includes("330 Hz"),"Pitch control failed");
    await page.locator("#finger-reset").click();
    expect(await page.locator("#finger-reveal-content").isHidden()&&await page.locator("#finger-reveal-btn").isDisabled(),"Reset failed to hide solution");
+   expect(await page.locator("#finger-spectrum").isHidden()&&await page.locator("#finger-conclude").isHidden(),"Reset must re-conceal evidence and explanation");
    await page.locator(".ss-finger-real summary").click();
    const clip=wav();
    await page.locator("#finger-piano-file").setInputFiles({name:"real-piano.wav",mimeType:"audio/wav",buffer:clip});
@@ -98,7 +105,7 @@ try{
     expect(await page.locator("html").getAttribute("data-els-theme")===theme,"Theme failed "+theme);
    }
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
-   expect(math?.total>=2&&math.errors===0&&math.missing===0,"KaTeX error "+JSON.stringify(math));
+   expect(math?.errors===0&&math.missing===0,"KaTeX error "+JSON.stringify(math));
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Document overflow "+width);
    if(width===1366){
     const retired=await page.locator("#ss-presentation-toggle").count();
