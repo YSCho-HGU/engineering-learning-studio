@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./assets/ss-common-header.css?v=direct-final-20261124"><link rel="stylesheet" href="../assets/els-header-controls.css?v=mobile-return-v2">
 <link rel="stylesheet" href="./assets/ss-formula-standard.css?v=3"><link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
-<link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-fft-upload.css?v=20261205-flow1">
+<link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1"><link rel="stylesheet" href="./assets/ss-fft-upload.css?v=20261205-segments1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261123-v1">
@@ -56,6 +56,28 @@
  <div class="ss-fft-harmonic-table" id="fft-upload-harmonic-table"></div>
  <p class="ss-fft-harmonic-warning" id="fft-upload-harmonic-warning"></p>
 </div></section>
+<section class="ss-fft-upload-panel ss-fft-segments" id="fft-upload-segments" aria-labelledby="fft-upload-segments-title">
+<h2 id="fft-upload-segments-title"></h2>
+<p id="fft-upload-segments-guide" class="ss-fft-upload-action"></p>
+<div class="ss-fft-segments-controls">
+<label for="fft-upload-segment-b"><span id="fft-upload-segment-b-label"></span><input id="fft-upload-segment-b" type="range" min="0" max="1000" value="1000" step="1"><output id="fft-upload-segment-b-pos"></output></label>
+<label for="fft-upload-segment-predict"><span id="fft-upload-segment-predict-label"></span><select id="fft-upload-segment-predict"><option value="" id="fft-upload-segment-predict-empty"></option><option value="same" id="fft-upload-segment-predict-same"></option><option value="different" id="fft-upload-segment-predict-different"></option></select></label>
+<button type="button" id="fft-upload-segment-run"></button>
+</div>
+<p id="fft-upload-segment-feedback" role="status" aria-live="polite"></p>
+<div id="fft-upload-segment-results" hidden>
+<div class="ss-fft-segments-plots">
+<div class="ss-fft-segment-plot"><h3 id="fft-upload-segment-a-title"></h3><svg id="fft-upload-segment-a-plot" viewBox="0 0 520 220" role="img" aria-label="Segment A FFT"></svg><p id="fft-upload-segment-a-value"></p></div>
+<div class="ss-fft-segment-plot"><h3 id="fft-upload-segment-b-title"></h3><svg id="fft-upload-segment-b-plot" viewBox="0 0 520 220" role="img" aria-label="Segment B FFT"></svg><p id="fft-upload-segment-b-value"></p></div>
+</div>
+<p id="fft-upload-segment-delta"></p>
+<div class="ss-fft-segments-controls">
+<label for="fft-upload-segment-reason"><span id="fft-upload-segment-reason-label"></span><select id="fft-upload-segment-reason"><option value="" id="fft-upload-segment-reason-empty"></option><option value="time" id="fft-upload-segment-reason-time"></option><option value="algorithm" id="fft-upload-segment-reason-algorithm"></option><option value="always" id="fft-upload-segment-reason-always"></option></select></label>
+<button type="button" id="fft-upload-segment-check"></button>
+</div>
+<p id="fft-upload-segment-conclusion" role="status" aria-live="polite"></p>
+</div>
+</section>
 <section class="ss-fft-upload-panel" id="fft-upload-interpret">
 <h2 id="fft-upload-step3"></h2>
 <p id="fft-upload-interpret-guide" class="ss-fft-upload-action"></p>
@@ -78,7 +100,7 @@
 <script src="./assets/ss-common-header.js?v=els-course-v3-20261124" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script>
 <script src="./assets/ss-math-core.js?v=1" defer></script><script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-fft-harmonics.js?v=1" defer></script><script src="./assets/ss-fft-upload.js?v=20261205-flow1" defer></script>
+<script src="./assets/ss-fft-harmonics.js?v=1" defer></script><script src="./assets/ss-fft-upload.js?v=20261205-segments1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script><script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
