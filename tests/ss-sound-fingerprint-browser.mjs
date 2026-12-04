@@ -71,6 +71,12 @@ try{
    await page.locator("#finger-evidence-check").click();
    expect(await page.locator("#finger-evidence-feedback").getAttribute("data-result")==="correct","Correct FFT evidence rejected");
    expect(await page.locator("#finger-reveal-btn").isEnabled(),"Correct FFT evidence did not unlock reveal");
+   const otherChoice=h===1?"h4":"h1";
+   await page.locator("#finger-evidence-choice").selectOption(otherChoice);
+   expect(await page.locator("#finger-reveal-btn").isDisabled(),"Changed harmonic evidence must invalidate verification");
+   await page.locator("#finger-evidence-choice").selectOption(h===1?"h1":h<=3?"h23":"h4");
+   await page.locator("#finger-evidence-check").click();
+   expect(await page.locator("#finger-reveal-btn").isEnabled(),"Reverified evidence should unlock reveal");
    await page.locator("#finger-reveal-btn").click();
    expect(await page.locator("#finger-reveal-content").isVisible(),"Comparison not revealed");
    expect(await page.locator("#finger-conclude").isVisible(),"Explanation must appear only after reveal");
