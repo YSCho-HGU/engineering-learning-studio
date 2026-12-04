@@ -94,6 +94,8 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 .fft02-grid{stroke:var(--els-border);stroke-width:1}
 .fft02-tick{fill:var(--els-muted);font-size:12px}
 .fft02-stem{stroke:var(--els-link)}
+.fft02-tone-guide{stroke:#36b6a8;stroke-width:1.7;stroke-dasharray:5 4;opacity:.9}
+@media(min-width:1100px){.fft02-compare-grid:has(> .fft02-compare-card:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fft02-dot{fill:var(--els-link)}
 @media(max-width:690px){.fft02-compare-grid{grid-template-columns:1fr}.fft02-compare-section{padding:12px}}
 </style>
@@ -157,6 +159,6 @@ header.ss-common-header{position:sticky;top:0;z-index:80}
 <script src="./assets/ss-app-fft-resolution.js?v=20261127-copyqa1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
-<script defer src="./assets/ss-fft02-discovery.js?v=20261204-beforeafter"></script>
+<script defer src="./assets/ss-fft02-discovery.js?v=20261204-allthree"></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
