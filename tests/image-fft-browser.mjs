@@ -264,6 +264,7 @@ try{
      await page.locator(`[data-stage="${stage}"]`).click();
      const val=await page.locator(selector).textContent();
      check(language==="en"?!/[가-힣]/.test(val):/[가-힣]/.test(val),`Stage ${stage} language failed ${language}: ${val}`);
+     if(stage===2||stage===3){const button=page.locator(stage===2?'[data-image-pattern="checker"]':'[data-image-kernel="gaussian"]');const label=await button.textContent();check(language==="en"?!/[가-힣]/.test(label):/[가-힣]/.test(label),`Stage ${stage} button localization failed ${language}: ${label}`);}
     }
    }
    for(const theme of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
