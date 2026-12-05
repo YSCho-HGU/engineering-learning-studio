@@ -158,9 +158,12 @@ function compareAnalyses(opts,kind="window"){
  const common={...opts};
  delete common.samples;
  if(kind==="overlap"){
-  return [analyze({...common,L:128,overlap:0}),analyze({...common,L:128,overlap:75})];
+  return [analyze({...common,L:128,overlap:0,padding:1}),analyze({...common,L:128,overlap:75,padding:1})];
  }
- return [analyze({...common,L:64,overlap:75}),analyze({...common,L:256,overlap:75})];
+ if(kind==="padding"){
+  return [analyze({...common,L:128,overlap:75,padding:1}),analyze({...common,L:128,overlap:75,padding:2})];
+ }
+ return [analyze({...common,L:64,overlap:75,padding:1}),analyze({...common,L:256,overlap:75,padding:1})];
 }
 function comparisonSvg(el,a,sharedMaximum){
  const p=graphBase(450,246,{left:53,right:12,top:13,bottom:33});
@@ -182,8 +185,8 @@ function comparisonSvg(el,a,sharedMaximum){
  el.innerHTML=chunks.join("");
 }
 function comparisonStats(a){
- return tr("L = "+a.L+" · "+fmt(a.windowTime*1000,1)+" ms · bin "+fmt(a.binSpacing,2)+" Hz · H = "+a.H+" · "+a.frameCount+" frames",
- "L = "+a.L+" · "+fmt(a.windowTime*1000,1)+" ms · Bin "+fmt(a.binSpacing,2)+" Hz · H = "+a.H+" · "+a.frameCount+"구간",true);
+ return tr("L="+a.L+" · M="+a.M+" · "+fmt(a.windowTime*1000,1)+" ms · fs/L="+fmt(a.binSpacing,2)+" Hz · fs/M="+fmt(a.displaySpacing,2)+" Hz · H="+a.H+" · "+a.frameCount+" frames",
+ "L="+a.L+" · M="+a.M+" · "+fmt(a.windowTime*1000,1)+" ms · fs/L="+fmt(a.binSpacing,2)+" Hz · fs/M="+fmt(a.displaySpacing,2)+" Hz · H="+a.H+" · "+a.frameCount+"구간",true);
 }
 function renderComparison(){
  if(!analysis)return;
@@ -198,11 +201,15 @@ function renderComparison(){
   const label=i?"b":"a",a=pair[i];
   $("stft-compare-"+label+"-title").textContent=kind==="window"?
    (i?tr("Long window · L = 256","긴 Window · L = 256",true):tr("Short window · L = 64","짧은 Window · L = 64",true)):
+   kind==="padding"?(i?tr("Zero-padded · M = 256","Zero Padding · M = 256",true):tr("Original FFT grid · M = 128","원래 FFT 격자 · M = 128",true)):
    (i?tr("Dense time steps · 75% overlap","촘촘한 시간 간격 · Overlap 75%",true):tr("Nonoverlapping · 0%","겹치지 않는 구간 · 0%",true));
   $("stft-compare-"+label+"-stats").textContent=comparisonStats(a);
   comparisonSvg($("stft-compare-"+label),a,maximum);
  }
- $("stft-compare-insight").textContent=kind==="window"?
+ $("stft-compare-insight").textContent=kind==="padding"?
+  tr("Same 128 samples per window and 75% overlap: zero padding doubles M from 128 to 256 and halves the FFT display grid spacing from 4 Hz to 2 Hz. It samples the same finite-window spectrum more densely; it does not extend observation time, improve true frequency discrimination, or create new measurements.",
+  "창의 실제 표본 128개와 Overlap 75%는 동일합니다. Zero Padding으로 M을 128에서 256으로 늘리면 FFT 표시 격자는 4Hz에서 2Hz로 촘촘해집니다. 동일한 유한 길이 신호의 스펙트럼을 더 조밀하게 표시할 뿐 관측 시간, 실제 주파수 구별 능력, 측정 정보는 늘어나지 않습니다."):
+ kind==="window"?
   tr("Same samples and shared color scale: 64 samples give a 125 ms window and 8 Hz original bins; 256 samples give 500 ms and 2 Hz. A longer window improves spectral discrimination but smears rapid time changes. The different frame counts also follow from a 75% overlap.",
   "동일한 표본과 공통 색상 척도: L=64일 때 창 길이 125ms·원래 Bin 간격 8Hz, L=256일 때 500ms·2Hz입니다. 긴 창은 주파수를 더 잘 구분하지만 빠른 변화의 시간 위치가 퍼집니다. 구간 수도 두 창 모두 75% Overlap을 적용한 결과입니다."):
   tr("Both analyses have L=128, so each observes 250 ms with 4 Hz original bin spacing. Changing overlap from 0% to 75% changes hop from 128 to 32 samples and gives denser time samples; it does NOT improve the intrinsic frequency resolution. Both panels use one common magnitude dB color scale.",
