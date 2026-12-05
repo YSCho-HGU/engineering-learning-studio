@@ -21,3 +21,6 @@
  #finger-quick-full{width:100%;min-height:44px}
  #finger-quick-evidence{scroll-margin-top:84px}
 }
+
+/* Keep the previously validated desktop learning layout unchanged. */
+@media(min-width:881px){#finger-quick-evidence{display:none!important}}
