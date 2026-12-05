@@ -16,7 +16,12 @@ function init(){
   updateQuestion();
  }
  function updateQuestion(){
-  txt("stft-tradeoff-question",kind.value==="window"?"Compare L=64 and L=256. What advantage does the SHORTER window have?":"Compare 0% and 75% overlap at the SAME L. Which intrinsic resolution changes?",kind.value==="window"?"L=64와 L=256을 비교하세요. 짧은 창의 장점은 무엇일까요?":"동일한 L에서 Overlap 0%와 75%를 비교하세요. 고유 분해능이 달라질까요?");
+  const prompts={
+   window:["Compare L=64 and L=256. What advantage does the SHORTER window have?","L=64와 L=256을 비교하세요. 짧은 창의 장점은 무엇일까요?"],
+   overlap:["With L unchanged, what does increasing overlap actually improve?","L을 고정하고 Overlap을 높이면 무엇이 달라질까요?"],
+   padding:["With L and hop unchanged, what does doubling FFT size M actually change?","L과 Hop을 고정하고 FFT 길이 M을 두 배로 늘리면 무엇이 달라질까요?"]
+  };
+  txt("stft-tradeoff-question",...(prompts[kind.value]||prompts.window));
  }
  function reveal(){
   if(!prediction.value){status.textContent=tr("Choose a prediction before seeing the results.","결과를 보기 전에 예측을 선택하세요.");prediction.focus();return;}
@@ -25,25 +30,30 @@ function init(){
   snapshot={kind:kind.value,choice:prediction.value,params:JSON.stringify(input),pair};
   grid.hidden=false;grid.dataset.awaitingPrediction="false";evidence.hidden=false;insight.hidden=false;
   const [a,b]=pair,ms=v=>(v*1000).toFixed(1),hz=v=>v.toFixed(2);
-  txt("stft-tradeoff-metrics",kind.value==="window"?
-    "A: L="+a.L+", "+ms(a.windowTime)+" ms, fs/L="+hz(a.binSpacing)+" Hz  |  B: L="+b.L+", "+ms(b.windowTime)+" ms, fs/L="+hz(b.binSpacing)+" Hz":
-    "A: L="+a.L+", H="+a.H+", "+a.frameCount+" frames  |  B: L="+b.L+", H="+b.H+", "+b.frameCount+" frames. Both: "+ms(a.windowTime)+" ms and fs/L="+hz(a.binSpacing)+" Hz",
-    kind.value==="window"?
-    "A: L="+a.L+", "+ms(a.windowTime)+" ms, fs/L="+hz(a.binSpacing)+" Hz  |  B: L="+b.L+", "+ms(b.windowTime)+" ms, fs/L="+hz(b.binSpacing)+" Hz":
-    "A: L="+a.L+", H="+a.H+", "+a.frameCount+"개 구간  |  B: L="+b.L+", H="+b.H+", "+b.frameCount+"개 구간. 두 경우 모두 "+ms(a.windowTime)+" ms, fs/L="+hz(a.binSpacing)+" Hz");
+  let measured;
+  if(kind.value==="window"){
+   measured="A: L="+a.L+", "+ms(a.windowTime)+" ms, fs/L="+hz(a.binSpacing)+" Hz  |  B: L="+b.L+", "+ms(b.windowTime)+" ms, fs/L="+hz(b.binSpacing)+" Hz";
+  }else if(kind.value==="overlap"){
+   measured="A: L="+a.L+", H="+a.H+", "+a.frameCount+" frames  |  B: L="+b.L+", H="+b.H+", "+b.frameCount+" frames. Both: "+ms(a.windowTime)+" ms and fs/L="+hz(a.binSpacing)+" Hz";
+  }else{
+   measured="A: L="+a.L+", M="+a.M+", fs/L="+hz(a.binSpacing)+" Hz, fs/M="+hz(a.displaySpacing)+" Hz  |  B: L="+b.L+", M="+b.M+", fs/L="+hz(b.binSpacing)+" Hz, fs/M="+hz(b.displaySpacing)+" Hz. H="+a.H+" in both.";
+  }
+  $("stft-tradeoff-metrics").textContent=measured;
   status.textContent=tr("Observe the temporal smear and frequency sharpness. Then select the reason below.","시간 방향의 번짐과 주파수 방향의 선명도를 비교한 뒤 아래에서 이유를 선택하세요.");
  }
  function verify(){
   if(!snapshot){feedback.textContent=tr("Reveal the measurements first.","먼저 측정 결과를 확인하세요.");return;}
   if(snapshot.kind!==kind.value||snapshot.params!==JSON.stringify(params())){reset();return;}
   if(!reason.value){feedback.textContent=tr("Choose the physical reason before checking.","물리적 이유를 선택한 후 확인하세요.");return;}
-  const expectedChoice=snapshot.kind==="window"?"time":"same",expectedReason=snapshot.kind==="window"?"duration":"overlap";
+  const expectedChoice=snapshot.kind==="window"?"time":snapshot.kind==="overlap"?"same":"grid",expectedReason=snapshot.kind==="window"?"duration":snapshot.kind==="overlap"?"overlap":"interpolation";
   const correct=reason.value===expectedReason&&snapshot.choice===expectedChoice;
   feedback.dataset.result=correct?"correct":"retry";
-  feedback.textContent=correct?tr(
-    snapshot.kind==="window"?"Correct: shorter L localizes rapid changes better, longer L improves frequency discrimination. The values fs/L indicate nominal bin spacing, not a universal resolution guarantee.":"Correct: overlap reduces hop H and adds more analysis instants, but L/fs and intrinsic spectral discrimination do not change.",
-    snapshot.kind==="window"?"정답입니다. 짧은 L은 빠른 변화를 시간상 더 잘 구분하고 긴 L은 주파수를 더 잘 구분합니다. fs/L은 명목상 bin 간격이며 모든 신호의 실제 분해능을 보장하지는 않습니다.":"정답입니다. Overlap은 Hop H를 줄여 분석 시점을 늘리지만 L/fs와 고유 주파수 구별 능력은 바뀌지 않습니다."
-  ):tr("Compare the measured window durations and hop sizes again. Try a new prediction if needed.","측정된 창 길이와 Hop을 비교한 뒤 필요하면 예측을 수정하세요.");
+  const messages={
+   window:["A shorter window improves temporal localization; a longer window offers better spectral discrimination. The nominal fs/L bin interval alone is not a universal resolution guarantee.","짧은 창은 시간 위치를 더 잘 구분하고 긴 창은 주파수 성분을 더 잘 구별합니다. fs/L은 명목상 bin 간격이며 모든 신호의 실제 분해능을 보장하지 않습니다."],
+   overlap:["Overlap changes hop H and frame density, but not observation duration L/fs or intrinsic frequency discrimination.","Overlap은 Hop H와 프레임 밀도를 바꾸지만 관측 시간 L/fs나 고유 주파수 구별 능력은 바꾸지 않습니다."],
+   padding:["Zero Padding changes M and the displayed grid fs/M. L, H, observation duration and intrinsic discrimination are unchanged; no new signal information is acquired.","Zero Padding은 M과 표시 격자 fs/M을 바꿉니다. L, H, 관측 시간과 고유 주파수 구별 능력은 그대로이며 새 신호 정보가 생기지는 않습니다."]
+  };
+  feedback.textContent=correct?tr(...messages[snapshot.kind]):tr("Use L, H and M to identify which quantity changed. Reset the prediction if needed.","L, H, M 중 무엇이 바뀌었는지 확인하고 필요하면 다시 예측하세요.");
  }
  function localize(){
   txt("stft-tradeoff-sequence","01 · Predict → 02 · Compare → 03 · Explain","01 · 예측 → 02 · 비교 → 03 · 설명");
@@ -51,9 +61,11 @@ function init(){
   txt("stft-tradeoff-reveal","Reveal the two computed results","두 계산 결과 관찰하기");
   txt("stft-tradeoff-reset","Try another prediction","다시 예측하기");
   txt("stft-tradeoff-check","Verify my reasoning","근거 확인하기");
-  const pairs=[["Choose a prediction","예측 선택"],["Shorter window better locates a rapid change in time","짧은 창이 빠른 변화의 시간 위치를 더 잘 구분"],["Shorter window better distinguishes close frequencies","짧은 창이 가까운 주파수를 더 잘 구분"],["Intrinsic time and frequency resolution stay the same","고유 시간·주파수 분해능이 모두 동일"]];
+  const pairs=[["Choose a prediction","예측 선택"],["Shorter L better locates a rapid change in time","짧은 L이 빠른 변화의 시간 위치를 더 잘 구분"],["Shorter L better distinguishes close frequencies","짧은 L이 가까운 주파수를 더 잘 구분"],["Intrinsic time and frequency resolution stay the same","고유 시간·주파수 분해능이 모두 동일"],["Only the FFT display grid fs/M becomes finer","FFT 표시 격자 fs/M만 촘촘해짐"]];
   pairs.forEach((p,i)=>prediction.options[i].textContent=tr(...p));
-  [["Choose the cause","이유 선택"],["Changing L changes observation time L/fs","L 변화는 관측 시간 L/fs를 변경"],["Changing overlap changes H, not L/fs","Overlap 변화는 L/fs가 아닌 H를 변경"],["Zero padding creates newly measured information","Zero Padding은 새로운 측정 정보를 생성"]].forEach((p,i)=>reason.options[i].textContent=tr(...p));
+  [["Choose the cause","이유 선택"],["Changing L changes observation time L/fs","L 변화는 관측 시간 L/fs를 변경"],["Changing overlap changes H, not L/fs","Overlap 변화는 L/fs가 아닌 H를 변경"],["Zero padding creates newly measured information","Zero Padding은 새로운 측정 정보를 생성"],["Padding samples the same spectrum more densely at fs/M","Padding은 동일 스펙트럼을 fs/M 격자로 더 촘촘히 표시"]].forEach((p,i)=>reason.options[i].textContent=tr(...p));
+  const compareOptions=[["Short vs long window","짧은 창 vs 긴 창"],["0% vs 75% overlap","Overlap 0% vs 75%"],["M=L vs M=2L · Zero Padding","M=L vs M=2L · Zero Padding"]];
+  compareOptions.forEach((p,i)=>kind.options[i].textContent=tr(...p));
   updateQuestion();
   if(!snapshot)status.textContent=tr("First predict, then reveal the computed results.","먼저 예측하고 계산 결과를 확인하세요.");
  }
