@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261124-rowfft1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261124-rowfft1">
-<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261205-student-qa3">
+<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261205-stage234-v1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261205-mobile-footer-v1">
@@ -132,6 +132,23 @@
      <div class="ss-image-orientation-values"><span id="image-orientation-stripes"></span><span id="image-orientation-peaks"></span><span id="image-orientation-period"></span></div>
      <p id="image-orientation-measured" role="status" aria-live="off"></p>
     <p id="image-orientation-challenge">Try 0° and 90° while keeping the same number of cycles. Which way do the two peaks rotate?</p>
+   </section>
+   <section id="image-comparison-guide" class="ss-image-panel ss-image-comparison-guide" hidden aria-labelledby="image-comparison-title">
+    <h2 id="image-comparison-title">Compare smooth stripes and checkerboard edges</h2>
+    <p id="image-comparison-help">Keep the same repeat count. Switch inputs and observe whether new peaks appear away from the smooth stripe pair.</p>
+    <div class="ss-image-quick-trials"><button type="button" data-image-pattern="stripes">Smooth stripes</button><button type="button" data-image-pattern="checker">Checkerboard</button></div>
+    <p id="image-comparison-observation" role="status" aria-live="off"></p>
+   </section>
+   <section id="image-filter-guide" class="ss-image-panel ss-image-filter-guide" hidden aria-labelledby="image-filter-guide-title">
+    <h2 id="image-filter-guide-title">Try one 3×3 kernel, then compare two methods</h2>
+    <p id="image-filter-guide-help">Change the weights here, inspect the same 5×5 area in A and B, and open the four-operation FFT explanation below.</p>
+    <div class="ss-image-quick-trials"><button type="button" data-image-kernel="box">Box average</button><button type="button" data-image-kernel="gaussian">Gaussian</button><button type="button" data-image-kernel="sharpen">Sharpen</button></div>
+   </section>
+   <section id="image-denoise-guide" class="ss-image-panel ss-image-denoise-guide" hidden aria-labelledby="image-denoise-title">
+    <h2 id="image-denoise-title">Observe the noise, choose its peaks, then compare</h2>
+    <p id="image-denoise-help">Start with the unfiltered image. Find the symmetric bright pair in the FFT, then apply a notch. Compare RMSE against the clean reference.</p>
+    <div class="ss-image-quick-trials"><button type="button" id="image-denoise-original">1 · Original (no mask)</button><button type="button" id="image-denoise-apply">2 · Apply paired notch (±12, ±7)</button></div>
+    <p id="image-denoise-observation" role="status" aria-live="off"></p>
    </section>
    <section id="image-kernel-bridge" class="ss-image-panel ss-image-kernel-bridge" hidden aria-labelledby="image-kernel-title">
     <div class="ss-image-kernel-bridge-head">
@@ -288,7 +305,7 @@
 <script src="./assets/ss-applications-math.js?v=6" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-rowfft1" defer></script>
 <script src="./assets/ss-image-fft-core.js?v=20261124-rowfft1" defer></script>
-<script src="./assets/ss-image-fft.js?v=20261205-student-qa3" defer></script>
+<script src="./assets/ss-image-fft.js?v=20261205-stage234-v1" defer></script>
 <script src="./assets/ss-image-fft-pipeline.js?v=20261124-rowfft2" defer></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
