@@ -227,7 +227,7 @@ function draw(){
   const complete=document.createElement("strong");complete.textContent=t("Discovery verified","발견 학습 완료");card.append(complete);
   card.append(button(index===2?t("Finish FFT 02","FFT 02 완료"):t("Continue to next discovery","다음 발견으로 이동"),()=>{
    if(index<2){index++;phase="predict";prediction="";reflection="";done=false;compared=false;thirdSeen=false;lastFeedback="";setVisibility(false);setup(steps[index].baseline);draw();card.scrollIntoView({block:"start",behavior:"smooth"});}
-   else{phase="finished";lastFeedback=t("FFT 02 completed: more measurements improve observation, windows reshape leakage, and padding only refines the display grid.","FFT 02 완료: 실제 관측 길이, 누설과 창 함수의 절충, Zero-padding의 한계를 이해했습니다.");draw()}
+   else{phase="finished";window.SSFFTProgress?.publish({lesson:"02",level:"transfer-confirmed",evidence:{prediction:true,nativeResult:true,transfer:true,measurement:{completedStages:3}}});lastFeedback=t("FFT 02 completed: more measurements improve observation, windows reshape leakage, and padding only refines the display grid.","FFT 02 완료: 실제 관측 길이, 누설과 창 함수의 절충, Zero-padding의 한계를 이해했습니다.");draw()}
   },"fft02-primary"));
  }
  if(phase==="finished"){
