@@ -58,3 +58,10 @@
  .ss-fft-path-equation{font-size:13px}
  .ss-fft-path-select{font-size:12px}
 }
+
+/* A quiet link back to the private FFT learning summary on each module. */
+.ss-fft-progress-footer{box-sizing:border-box;max-width:1040px;margin:18px auto 36px;padding:0 16px;text-align:center}
+.ss-fft-progress-footer a{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 14px;border-radius:9px;border:1px solid var(--els-border,#c8d0d5);background:var(--els-surface,#fff);color:var(--els-link,#187d9a);font:inherit;font-size:13px;font-weight:700;text-decoration:none}
+.ss-fft-progress-footer a:hover{border-color:var(--els-link,#187d9a);text-decoration:underline}
+.ss-fft-progress-footer a:focus-visible{outline:3px solid var(--els-focus,var(--els-link,#187d9a));outline-offset:3px}
+@media(max-width:640px){.ss-fft-progress-footer{padding:0 12px}.ss-fft-progress-footer a{width:100%}}
