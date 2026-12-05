@@ -41,7 +41,7 @@
      tex:fs?String.raw`\nu_k=\frac{k}{${N}},\quad f_k=\frac{k\cdot${fmt(fs)}}{${N}}\ \mathrm{Hz}`:
       String.raw`\nu_k=\frac{k}{${N}}\ \mathrm{cycles/sample}`,
      result:fs?
-      t(`N=${N}; one bin corresponds to ${fmt(fs/N,4)} Hz.`,`N=${N}; Bin 하나의 간격은 ${fmt(fs/N,4)} Hz입니다.`):
+      t(`N=${N}; the unpadded N-point FFT bin interval fs/N is ${fmt(fs/N,4)} Hz.`,`N=${N}; 패딩 전 N점 FFT의 Bin 간격 fs/N은 ${fmt(fs/N,4)} Hz입니다.`):
       t(`N=${N}; normalized bin spacing is ${fmt(1/N,5)} cycles/sample; Hz is unknown.`,
         `N=${N}; 정규화 Bin 간격은 ${fmt(1/N,5)} cycles/sample이며 Hz는 아직 알 수 없습니다.`)
     }:{tex:String.raw`\nu_k=\frac{k}{N}`,result:t("Enter valid samples and calculate.","유효한 표본을 입력한 뒤 계산하세요.")};
@@ -64,8 +64,8 @@
     if(!(fs>0&&N>0))return null;
     return {
      tex:String.raw`T=\frac{${fmt(N)}}{${fmt(fs)}}=${fmt(N/fs,4)}\,\mathrm{s},\quad \Delta f_{\mathrm{grid}}=\frac{${fmt(fs)}}{${fmt(N*pad)}}=${fmt(fs/(N*pad),3)}\,\mathrm{Hz}`,
-     result:t(`Observed-record scale: fs/N=${fmt(fs/N,3)} Hz. Display grid: fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz.`,
-       `관측 구간 기준 주파수 척도: fs/N=${fmt(fs/N,3)} Hz. 표시 격자: fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz.`)
+     result:t(`Observed-record grid fs/N=${fmt(fs/N,3)} Hz; zero-padded display grid fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz. Neither grid spacing alone guarantees resolving two tones.`,
+       `관측 길이 기준 격자 fs/N=${fmt(fs/N,3)} Hz, 패딩 후 표시 격자 fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz입니다. 어느 격자 간격도 두 주파수의 구별을 단독으로 보장하지 않습니다.`)
     };
    },
    apply:["To improve the ability to separate nearby frequencies at fixed fs, what should you change first?","fs가 고정됐을 때 가까운 두 주파수를 실제로 구별하기 위해 먼저 무엇을 늘려야 할까요?"],
