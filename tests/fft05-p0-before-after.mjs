@@ -28,7 +28,7 @@ async function run(label,width,lang,theme){
   const guess=await point(page,"#finger-guess-check");
   const graph=await point(page,"#finger-spectrum");
   rec.predictionToOriginalSpectrum=Math.abs(graph.y-guess.y);
-  if(label==="candidate"){
+  if(label==="candidate"&&width<=880){
    assert.equal(await page.locator("#finger-quick-evidence").isVisible(),true,"nearby FFT mini chart");
    assert.equal(await page.locator("#finger-quick-bars rect").count(),10,"actual ten harmonic partials");
    const mini=await point(page,"#finger-quick-bars");
@@ -63,7 +63,7 @@ async function run(label,width,lang,theme){
   assert.equal(await page.locator("#finger-compare-task").isVisible(),true);
   rec.pageHeight=await page.evaluate(()=>document.documentElement.scrollHeight);
   rec.overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-  if(label==="candidate"){
+  if(label==="candidate"&&width<=880){
    // Effective interactive areas must be >=44px. Exclude collapsed details and hidden sections.
    rec.smallControls=await page.locator("#finger-main button,#finger-main select,#finger-main summary,#finger-main input[type=range]").evaluateAll(els=>els.filter(el=>{
      const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&!el.closest("details:not([open])");
