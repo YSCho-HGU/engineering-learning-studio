@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./assets/ss-sound-fingerprint.css?v=20261204-learning5"><link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1"><link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261205-dashboard-v1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261123-v1">
 <link rel="stylesheet" href="./assets/ss-app-inquiry.css?v=20261124-inquiry1">
+<link rel="stylesheet" href="./assets/ss-fft05-mobile-p0.css?v=20261205-p0-1">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261205-mobile-footer-v1">
 </head>
 <body><header class="ss-common-header" aria-label="Engineering Learning Studio navigation">
@@ -46,6 +47,14 @@
 <div class="ss-finger-prediction"><label for="finger-guess" id="finger-guess-label"></label><select id="finger-guess"><option value="">—</option><option value="piano">Piano-like</option><option value="guitar">Guitar-like</option><option value="voice">Voice-like</option></select>
 <button type="button" id="finger-guess-check"></button></div>
 <p id="finger-guess-feedback" role="status" aria-live="polite"></p>
+<div id="finger-quick-evidence" class="ss-finger-quick-evidence" hidden>
+ <h3 id="finger-quick-title">2 · Observe the measured harmonic fingerprint</h3>
+ <p id="finger-quick-guide">Use the measured bars to identify the largest harmonic before checking your evidence.</p>
+ <svg id="finger-quick-bars" viewBox="0 0 340 158" role="img" aria-label="FFT-derived harmonic amplitude percentages for selected mystery sound"></svg>
+ <p id="finger-quick-metrics" class="ss-finger-small"></p>
+ <button id="finger-quick-full" type="button">Inspect full-size FFT ↓</button>
+ <div id="finger-quick-evidence-slot"></div>
+</div>
 <p id="finger-synthesis-note" class="ss-finger-small"></p>
 </section>
 <section class="ss-finger-card" id="finger-observe">
@@ -94,7 +103,7 @@
 <script src="../assets/els-language.js?v=1" defer></script><script src="../assets/els-theme-v2.js?v=6" defer></script>
 <script src="./assets/ss-common-header.js?v=els-course-v3-20261124" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script><script src="./assets/ss-math-core.js?v=1" defer></script><script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-sound-fingerprint.js?v=20261204-learning6" defer></script>
+<script src="./assets/ss-sound-fingerprint.js?v=20261205-p0-1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script><script src="./assets/ss-app-fft-path.js?v=20261205-dashboard-v1" defer></script>
 <script defer src="./assets/ss-fft-reflection-feedback.js?v=20261205-v1"></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261205-current2"></script>
