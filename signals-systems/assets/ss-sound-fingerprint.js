@@ -14,6 +14,7 @@ const profiles={
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=(n,d=1)=>Number(n).toFixed(d);
 const mode=()=>W.ELSLanguage?.get?.()||"mixed",tr=(en,ko)=>mode()==="en"?en:mode()==="ko"?ko:en+"\n"+ko;
 let order=["guitar","voice","piano"],selected=0,revealed=false,recordings={},audio=null,analyzed=null,attempts=0,studentPrediction=null,evidenceVerified=false;
+const plotLabel=(en,ko)=>mode()==="ko"?ko:mode()==="mixed"?en+" · "+ko:en;
 const reverse=()=>order[selected],name=type=>tr(type==="piano"?"Piano-like":type==="guitar"?"Guitar-like":"Voice-like",type==="piano"?"피아노 유사":type==="guitar"?"기타 유사":"목소리 유사");
 function synth(type,{f0=220}={}){
  if(!profiles[type])throw Error("Unsupported model");
@@ -85,7 +86,7 @@ function graphicBase(w,h,{xMax,yMax,xLabel,yLabel,yMin=0}){
  return{l,t,W,H,html:marks.join("")};
 }
 function waveform(){
- const x=realSample(reverse()),a=analyzed,svg=$("finger-wave"),g=graphicBase(780,200,{xMax:x.length/FS,yMax:.7,yMin:-.7,xLabel:"Time (s)",yLabel:"x[n]"});
+ const x=realSample(reverse()),a=analyzed,svg=$("finger-wave"),g=graphicBase(780,200,{xMax:x.length/FS,yMax:.7,yMin:-.7,xLabel:plotLabel("Time (s)","시간 (s)"),yLabel:"x[n]"});
  const stride=Math.max(1,Math.ceil(x.length/1500)),path=[];
  for(let n=0;n<x.length;n+=stride){
   path.push((n?"L":"M")+fmt(g.l+n/(x.length-1)*g.W,2)+" "+fmt(g.t+g.H*(.7-x[n])/1.4,2));
@@ -94,7 +95,7 @@ function waveform(){
  svg.innerHTML=g.html+'<rect x="'+fmt(start,2)+'" y="'+g.t+'" width="'+fmt(end-start,2)+'" height="'+g.H+'" fill="var(--els-link)" opacity=".14"/><path class="ss-finger-wave" d="'+path.join(" ")+'"/>';
 }
 function spectrum(){
- const a=analyzed,g=graphicBase(780,235,{xMax:2400,yMax:1,yMin:0,xLabel:"Frequency (Hz)",yLabel:"Relative amplitude"}),max=Math.max(...a.magnitude.slice(1,Math.floor(2400/a.binHz)+1),1e-9),path=[];
+ const a=analyzed,g=graphicBase(780,235,{xMax:2400,yMax:1,yMin:0,xLabel:plotLabel("Frequency (Hz)","주파수 (Hz)"),yLabel:plotLabel("Relative amplitude","상대 진폭")}),max=Math.max(...a.magnitude.slice(1,Math.floor(2400/a.binHz)+1),1e-9),path=[];
  for(let k=0;k<=Math.floor(2400/a.binHz);k++){
   path.push((k?"L":"M")+fmt(g.l+k*a.binHz/2400*g.W,2)+" "+fmt(g.t+g.H*(1-a.magnitude[k]/max),2));
  }
@@ -120,7 +121,7 @@ function render(){
 }
 function smallBars(type){
  const a=currentAnalysis(type),max=Math.max(...a.partials.map(x=>x.amplitude),1e-12);
- const g=graphicBase(390,175,{xMax:10,yMax:50,yMin:0,xLabel:"Harmonic order h",yLabel:"Share (%)"});
+ const g=graphicBase(390,175,{xMax:10,yMax:50,yMin:0,xLabel:plotLabel("Harmonic order h","고조파 차수 h"),yLabel:plotLabel("Share (%)","비율 (%)")});
  const W=g.W/11;
  let out=g.html;
  for(const p of a.partials){
