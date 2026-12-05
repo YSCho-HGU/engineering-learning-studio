@@ -126,6 +126,25 @@ try{
      results.push({...meta,result:'pass',rendered:'dtmf-guided'});
      continue;
     }
+    if(lesson.key==='image'){
+     await page.waitForSelector('#image-prediction',{timeout:17000});
+     assert.equal(await page.locator('#ss-fft-path-top,#ss-fft-path-bridge').count(),0,'FFT07 must avoid duplicate generic Guided Lab');
+     assert.equal(await page.locator('.ss-image-stage').count(),4,'FFT07 native discovery must retain four stages');
+     assert.equal(await page.locator('#image-prediction').count(),1,'FFT07 should have one prediction');
+     const title=await page.locator('#image-question').innerText();
+     if(language==='en')assert.doesNotMatch(title,/[가-힣]/,'Image Korean leaked into English');
+     if(language==='ko')assert.match(title,/[가-힣]/,'Image Korean translation missing');
+     if(language==='mixed'){assert.match(title,/[가-힣]/);assert.match(title,/[A-Za-z]{4}/);}
+     assert.ok(await page.locator('#image-begin').isDisabled(),'Prediction must come before reveal');
+     await page.locator('#image-prediction').selectOption('a');
+     await page.locator('#image-begin').click();
+     assert.equal(await page.locator('.ss-image-results').getAttribute('data-awaiting-prediction'),'false');
+     const layout=await checkLayout(page,['.ss-image-preflight','.ss-image-views']);
+     assert.ok(layout.every(x=>!x.missing&&!x.overflow),'FFT07 native flow overflow: '+JSON.stringify(layout));
+     assert.deepEqual(pageErrors.slice(0,3),[],'Native image page errors');
+     results.push({...meta,result:'pass',rendered:'native-four-stage'});
+     continue;
+    }
     await page.waitForSelector('#ss-fft-path-top',{timeout:17000});
     await page.waitForSelector('#ss-fft-path-bridge',{timeout:17000});
     const theory=page.locator('#ss-fft-path-top .ss-fft-path-theory');

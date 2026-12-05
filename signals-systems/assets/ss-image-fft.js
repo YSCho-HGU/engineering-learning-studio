@@ -12,9 +12,9 @@ const words={
  "image-stage-1":["Patterns","패턴 발견"],"image-stage-2":["Spectrum","스펙트럼"],
  "image-stage-3":["Kernel → FFT","커널 → FFT"],"image-stage-4":["Remove noise","잡음 제거"],
  "image-controls-title":["Change · Observe","조절 · 관찰"],
- "image-controls-help":["Start with Adjustable stripes and change the stripe count. Compare the image with its 2D FFT peaks first; then follow the existing four stages.","먼저 ‘조절 가능한 줄무늬’를 선택하고 줄무늬 개수를 바꾸세요. 원본 영상과 2D FFT 피크의 관계를 관찰한 뒤 기존 네 단계를 진행하세요."],
+ "image-controls-help":["Choose a prediction first, then use nearby experiment buttons. These settings are optional.","먼저 예측한 뒤 실습 옆의 빠른 조작 버튼을 사용하세요. 이 설정은 추가 탐색용입니다."],
  "image-preset-label":["Input pattern","입력 패턴"],"image-cycles-label":["Cycles across image","이미지 내 반복 횟수"],
- "image-angle-label":["Stripe direction","줄무늬 방향"],
+ "image-angle-label":["Stripe direction (line angle)","줄무늬가 뻗는 방향 (각도)"],
  "image-size-label":["Image resolution","이미지 해상도"],
  "image-upload-label":["Use your own image","내 이미지 사용"],
  "image-upload-help":["PNG/JPEG/WebP ≤ 8 MB. Cropped to square and converted to grayscale locally. No server upload.","8MB 이하 PNG/JPEG/WebP를 로컬에서 정사각형으로 잘라 흑백 변환합니다. 서버에 전송하지 않습니다."],
@@ -24,7 +24,7 @@ const words={
  "image-view-title-1":["01 · Input","01 · 입력 이미지"],"image-view-title-2":["02 · 2D FFT spectrum","02 · 2D FFT 스펙트럼"],
  "image-view-title-3":["03 · Frequency mask","03 · 주파수 마스크"],"image-view-title-4":["04 · IFFT result","04 · IFFT 복원 결과"],
  "image-view-note-1":["Grayscale intensity at pixel coordinates (x,y).","픽셀 좌표 (x,y)의 흑백 밝기 값입니다."],
- "image-view-note-2":["Centered log magnitude; click a peak to remove its conjugate pair.","중심 이동 로그 크기 스펙트럼입니다. 피크를 클릭하면 켤레 주파수 쌍이 제거됩니다."],
+ "image-view-note-2":["Centered log magnitude. Peak selection applies a symmetric notch only in Stage 04.","중심 이동 로그 크기 스펙트럼입니다. Stage 04에서만 피크 선택으로 대칭 Notch를 적용합니다."],
  "image-view-note-3":["Bright passes; dark attenuates. Kernel display shows normalized |H[u,v]|.","밝은 영역은 통과하고 어두운 영역은 감쇠합니다. 커널은 정규화된 |H[u,v]|을 보여줍니다."],
  "image-kernel-title":["Move a 3×3 kernel · Compare two calculations","3×3 커널 이동 · 두 가지 계산 비교"],
  "image-kernel-kicker":["ONE PIXEL AT A TIME → SAME IMAGE","한 픽셀씩 계산 → 동일한 이미지"],
@@ -45,6 +45,29 @@ const words={
  "image-prediction-kicker":["THINK FIRST · BEFORE CHANGING VARIABLES","먼저 예측 · 변수를 조절하기 전에"],
  "image-reason-title":["Explain · What does the evidence mean?","설명 · 관찰한 결과는 무엇을 의미할까요?"],
  "image-check":["Verify with evidence","근거로 확인"],"image-next":["Next discovery","다음 발견"],
+ "image-begin":["Begin experiment · Reveal results","실험 시작 · 결과 공개"],
+ "image-orientation-title":["Why are FFT peaks perpendicular to stripes?","FFT 피크는 왜 줄무늬에 수직일까요?"],
+ "image-orientation-instruction":["Cyan s is along each stripe; amber f is perpendicular and points toward the FFT peaks. Compare the highlighted frequency locations with actual bright peaks.","청록색 s는 줄무늬를 따라가고 주황색 f는 그에 수직입니다. 표시된 예상 위치와 실제 밝은 FFT 피크를 비교하세요."],
+ "image-comparison-title":["Smooth stripes vs sharp checkerboard","부드러운 줄무늬와 날카로운 체커보드 비교"],
+ "image-comparison-help":["Keep cycles fixed. Compare the two input patterns and count the additional harmonic peaks.","반복 횟수를 고정하고 두 입력 패턴을 비교하며 추가 고조파 피크를 찾아보세요."],
+ "image-filter-guide-title":["Compare a 3×3 kernel with FFT filtering","3×3 커널과 FFT 필터 결과 비교"],
+ "image-fft-deep-title":["02 · Row FFT → column FFT → ×H → IFFT2 (required)","02 · 행 FFT → 열 FFT → ×H → IFFT2 확인 (필수)"],
+ "image-kernel-map-one":["01 · Spatial kernel","01 · 공간 커널"],
+ "image-kernel-map-two":["02 · FFT2 operations","02 · FFT2 연산"],
+ "image-kernel-map-three":["03 · Verify equivalence","03 · 동등성 검증"],
+ "image-kernel-phase-one":["01 · Compute three pixels with a 3×3 kernel","01 · 3×3 커널로 픽셀 세 개 계산"],
+ "image-kernel-phase-one-help":["Press Next pixel three times. Compare each spatial sum with the FFT2 value.","다음 픽셀을 세 번 눌러 각 위치의 공간 가중합과 FFT2 값을 비교하세요."],
+ "image-kernel-phase-three":["03 · Verify why both results agree","03 · 두 계산 결과가 일치하는 이유 검증"],
+ "image-kernel-phase-three-help":["Check the maximum difference and circular boundary condition, then verify your answer.","최대 오차와 순환 경계 조건을 확인한 다음 답을 검증하세요."],
+ "image-filter-guide-help":["Change only the kernel. Compare spatial pixels and FFT pixels in the matching 5×5 region before exploring the four FFT operations.","커널만 바꾸세요. 같은 5×5 영역의 공간 계산과 FFT 결과를 비교한 다음 FFT의 네 연산을 살펴보세요."],
+ "image-denoise-title":["Find the periodic interference and remove it","주기 잡음 성분을 찾아 제거하기"],
+ "image-denoise-help":["Compare the unfiltered image and the reconstruction. Select a peak yourself, or try the example notch at (12, 7).","필터 적용 전후 영상을 비교하세요. 스펙트럼 피크를 직접 선택하거나 (12, 7) 예시 Notch를 적용하세요."],
+ "image-denoise-original":["No filter","필터 없음"],
+ "image-denoise-apply":["Example notch at (12, 7)","예시 Notch (12, 7) 적용"],
+ "image-comparison-observation":["Switch input patterns and compare spectrum peaks.","입력 패턴을 전환하며 스펙트럼 피크를 비교하세요."],
+ "image-trial-cycles-label":["Try two stripe counts · same angle","반복 횟수 비교 · 각도 고정"],
+ "image-trial-angle-label":["Try three stripe directions · same count","줄무늬 방향 비교 · 반복 횟수 고정"],
+ "image-orientation-challenge":["Keep cycles fixed. Compare 0° and 90°: watch the two FFT peaks turn by 90°. Then increase cycles to push them outward.","반복 횟수를 고정하고 0°와 90°를 비교하세요. 피크 쌍도 90° 회전하나요? 그다음 반복 횟수를 늘려 피크가 바깥으로 움직이는지 확인하세요."],
  "image-advanced-title":["How 2D FFT works · Advanced","2D FFT 계산 원리 · 심화"],
  "image-advanced-note":["Apply a 1D FFT to each row, then each column. Multiply the COMPLEX 2D spectrum by H[u,v], and perform the inverse FFT. Non-bin-aligned patterns can produce spectral leakage.","각 행에 1D FFT를 수행한 뒤 열 방향에 다시 적용합니다. 크기와 위상을 가진 복소 스펙트럼에 H[u,v]를 곱하고 IFFT로 복원합니다. Bin에 정렬되지 않은 패턴에서는 스펙트럼 누설이 생길 수 있습니다."],
  "image-spectrum-view-label":["Spectrum display","스펙트럼 표시"],
@@ -52,12 +75,12 @@ const words={
 };
 const exercises={
  1:{title:["Where will stripe frequencies appear?","줄무늬의 주파수는 어디에 나타날까요?"],
- hint:["Change stripe count from 4 to 20 and rotate direction. Observe the symmetric FFT peaks.","줄무늬 수를 4에서 20으로 늘리고 방향을 회전하세요. 대칭 FFT 피크를 관찰합니다."],
+ hint:["Predict, then compare 4 vs 20 cycles with direction fixed. Next hold the count fixed and compare 0° vs 90°.","예측 후 방향을 고정해 4회와 20회를 비교하세요. 다음에는 반복 횟수를 고정하고 0°와 90° 방향을 비교하세요."],
  q:["When stripe spacing decreases, the peaks move…","줄무늬 간격이 줄어들면 피크는…"],
  a:[["Farther from the center","중심에서 멀어집니다"],["Closer to the center","중심에 가까워집니다"]],
  explain:["More stripes mean higher spatial frequency. The peaks lie perpendicular to stripe direction.","줄무늬가 많아지면 공간주파수가 높아집니다. 피크 방향은 줄무늬 방향과 수직입니다."]},
  2:{title:["Why does a checkerboard have multiple peaks?","체커보드는 왜 여러 피크를 가질까요?"],
- hint:["Its two-dimensional sharp edges create multiple harmonics. Compare its spectrum with smooth stripes.","두 방향의 날카로운 경계는 여러 고조파를 만듭니다. 부드러운 줄무늬와 비교하세요."],
+ hint:["Predict first. Compare Adjustable stripes with Checkerboard at the same cycle count. Which new peaks appear?","먼저 예측하세요. 반복 횟수를 고정하고 줄무늬와 체커보드를 비교하세요. 어떤 피크가 추가될까요?"],
  q:["Multiple peaks arise because…","여러 피크가 나타나는 이유는…"],
  a:[["Sharp repeating edges contribute harmonics","반복되는 날카로운 경계가 고조파를 만듭니다"],["FFT is nonlinear for images","이미지에서 FFT가 비선형이 되기 때문입니다"]],
  explain:["Unlike a sinusoidal grating, a checkerboard contains multiple harmonics on both spatial axes.","정현파 줄무늬와 달리 체커보드는 두 공간 축에 여러 고조파 성분이 존재합니다."]},
@@ -67,7 +90,7 @@ const exercises={
  a:[["Convolution theorem + matching circular boundaries","컨벌루션 정리와 동일한 순환 경계 조건"],["Because FFT discards phase and uses only magnitude","FFT가 위상을 버리고 크기만 사용하기 때문"]],
  explain:["The convolution theorem connects a pixel's weighted neighborhood to complex spectrum multiplication. The identical result depends on using the same circular boundary rule, including at image edges. Observe at least three successive pixels before concluding; FFT is not always faster for small kernels.","컨벌루션 정리는 국소 픽셀 가중합을 복소 스펙트럼 곱셈과 연결합니다. 영상 경계를 포함해 순환 경계 규칙이 같아야 결과가 일치합니다. 연속된 픽셀 세 개 이상을 확인하세요. 작은 커널에서 FFT가 반드시 더 빠른 것은 아닙니다."]},
  4:{title:["Can an FFT remove periodic image noise?","FFT로 주기적 이미지 잡음을 제거할 수 있을까요?"],
- hint:["Find bright peaks around (±12, ±7). Click either peak; the symmetric notch pair filters the image before IFFT.","(±12, ±7) 근처 밝은 피크 중 하나를 클릭하세요. 대칭 Notch 쌍이 적용되고 IFFT로 복원됩니다."],
+ hint:["Find isolated symmetric peaks away from the center. Predict the image change, then notch the pair.","중심에서 떨어진 대칭 피크를 찾으세요. 영상 변화를 예측한 뒤 대칭 Notch를 적용하세요."],
  q:["Why reject both opposite peaks?","왜 서로 반대쪽 피크 두 개를 제거할까요?"],
  a:[["Conjugate symmetry is required for real-image reconstruction","실수 이미지 복원에 켤레대칭이 필요합니다"],["Two separate images are required to run 2D FFT","2D FFT에 서로 다른 이미지 두 개가 필요합니다"]],
  explain:["For real images, F(−u,−v)=F*(u,v). A paired symmetric notch retains that property. Targeted frequency removal can suppress image-wide interference.","실수 이미지의 F(−u,−v)=F*(u,v)이므로 대칭 Notch는 복소 켤레대칭을 유지합니다. 전체 이미지에 퍼진 주기 잡음을 특정 주파수만 제거해 줄일 수 있습니다."]}
@@ -78,7 +101,10 @@ const filters=[["none","No filter","필터 없음"],["kernel","3×3 spatial kern
 const defaults={stage:1,kind:"stripes",N:256,cycles:8,angle:0,filter:"none",radius:22,notchU:12,notchV:7,notchRadius:2.5,view:"magnitude",kernel:"box",probeX:82,probeY:106};
 const state={...defaults};let bitmap=null,dirty=true,base=null,result=null,scheduled=0,interactions=0;
 const scan={anchorX:state.probeX,anchorY:state.probeY,progress:0,timer:null};
-let noiseHint=false;
+let noiseHint=false,experimentRevealed=false,stageVerified=false,orientationGuides=true;
+const observations={cycles:new Set(),angles:new Set(),kinds:new Set(),notch:false};
+function recordObservation(field){if(!experimentRevealed)return;if(field==="cycles")observations.cycles.add(state.cycles);if(field==="angle")observations.angles.add(state.angle);if(field==="kind")observations.kinds.add(state.kind);if(field==="notch")observations.notch=true;stageVerified=false;stageLabels();}
+function gate(){const predicting=!experimentRevealed;document.querySelector(".ss-image-results").dataset.awaitingPrediction=String(predicting);$("image-begin").disabled=!$("image-prediction").value||!predicting;$("image-prediction").disabled=!predicting;$("image-phase-status").textContent=predicting?tr("Choose a prediction. Spectrum and reconstruction remain hidden.","예측을 선택하세요. 그전에는 스펙트럼과 복원 결과가 가려집니다."):tr("Change one variable, compare the images and spectrum, then verify.","변수를 하나 바꾸고 이미지와 스펙트럼을 비교한 뒤 근거로 확인하세요.");$("image-check").disabled=predicting;$("image-next").disabled=state.stage===4||!stageVerified;}
 function feedback(message="",status=""){const el=$("image-feedback");el.textContent=message;if(status)el.dataset.result=status;else delete el.dataset.result;}
 function labels(){
  for(const [id,[en,ko]]of Object.entries(words))set(id,en,ko);
@@ -87,6 +113,8 @@ function labels(){
  if(uploadedOption)uploadedOption.textContent=tr("Uploaded picture","업로드 이미지",true);
  for(const [i,o]of filters.entries())$("image-filter").options[i].textContent=tr(o[1],o[2],true);
  for(const [i,word]of kernelChoices.entries())$("image-kernel-choice").options[i].textContent=tr(...word,true);
+ for(const button of document.querySelectorAll("[data-image-pattern]")){const names=button.dataset.imagePattern==="stripes"?["Smooth stripes","부드러운 줄무늬"]:["Checkerboard","체커보드"];button.textContent=tr(...names,true);}
+ for(const button of document.querySelectorAll("[data-image-kernel]")){const names=button.dataset.imageKernel==="box"?["Box average","평균 필터"]:button.dataset.imageKernel==="gaussian"?["Gaussian blur","가우시안 블러"]:["Sharpen","선명화"];button.textContent=tr(...names,true);}
  $("image-spectrum-view").options[0].textContent=tr("Log magnitude","로그 크기",true);
  $("image-spectrum-view").options[1].textContent=tr("Phase (advanced)","위상 (심화)",true);
  document.title=tr("2D Image FFT Discovery","2D 이미지 FFT 발견 실습",true)+" | Engineering Learning Studio";
@@ -94,7 +122,7 @@ function labels(){
  const speedNames=[["Slow","느림"],["Normal","보통"],["Fast","빠름"]];
  [...$("image-scan-speed").options].forEach((o,i)=>o.textContent=tr(...speedNames[i],true));
  if(scan.timer!==null)$("image-scan-play").textContent=tr("Pause scan","일시정지");
- $("image-input-canvas").setAttribute("aria-label",tr("Input image. In Kernel stage use arrows to move the inspected pixel, Enter to inspect.","입력 이미지입니다. 커널 단계에서 방향키로 선택 위치를 이동하고 Enter로 픽셀을 관찰합니다."));
+ $("image-input-canvas").setAttribute("aria-label",state.stage===3?tr("Use arrow keys to move the selected kernel pixel. Enter to inspect.","방향키로 커널을 적용할 픽셀을 이동하고 Enter로 관찰합니다."):tr("Grayscale input image. The cyan s arrow follows stripes, the amber f arrow shows the perpendicular frequency direction.","흑백 입력 이미지입니다. 청록색 s는 줄무늬 방향, 주황색 f는 수직 주파수 방향입니다."));
  $("image-scan-source").setAttribute("aria-label",tr("Click this preview to choose a new kernel scan region, or move using arrow keys.","이 미리보기를 클릭해 커널 이동 구간을 선택하거나 방향키로 이동하세요."));
  stageLabels();sync();if(result)render(result);
 }
@@ -109,19 +137,41 @@ function stageLabels(){
  document.querySelectorAll(".ss-image-stage").forEach(x=>{
   if(Number(x.dataset.stage)===state.stage)x.setAttribute("aria-current","step");else x.removeAttribute("aria-current");
  });
- $("image-next").disabled=state.stage===4;
+ gate();
 }
 function sync(){
  $("image-preset").value=state.kind;$("image-size").value=String(state.N);
+ const guide=state.stage===1?["Change stripe direction and count, then compare FFT peaks.","줄무늬 방향과 반복 횟수를 바꾸며 FFT 피크를 비교하세요."]:state.stage===2?["Compare patterns with the nearby buttons; these settings are optional.","옆의 버튼으로 패턴을 비교하세요. 이 설정은 추가 탐색용입니다."]:state.stage===3?["Choose a kernel, inspect three pixels, then follow four FFT operations.","커널을 선택해 픽셀 세 개와 FFT 네 연산을 확인하세요."]:["Choose a peak or example notch, then compare RMSE.","피크나 예시 Notch를 선택해 RMSE를 비교하세요."];
+ set("image-controls-help",...guide);
  for(const [id,value]of [["cycles",state.cycles],["angle",state.angle],["radius",state.radius],["notch-radius",state.notchRadius]])$("image-"+id).value=String(value);
  $("image-filter").value=state.filter;$("image-kernel-choice").value=state.kernel;$("image-spectrum-view").value=state.view;
  $("image-cycles-value").textContent=state.cycles;$("image-angle-value").textContent=state.angle+"°";
  $("image-radius-value").textContent=state.radius;$("image-notch-radius-value").textContent=Number(state.notchRadius).toFixed(1);
  $("image-cycles-field").hidden=!["stripes","checker"].includes(state.kind);
  $("image-angle-field").hidden=state.kind!=="stripes";
+ $("image-orientation-guide").hidden=state.stage!==1||state.kind!=="stripes"||!experimentRevealed;
+ $("image-comparison-guide").hidden=state.stage!==2||!experimentRevealed;
+ $("image-filter-guide").hidden=state.stage!==3||!experimentRevealed;
+ $("image-denoise-guide").hidden=state.stage!==4||!experimentRevealed;
+ for(const b of document.querySelectorAll("[data-image-pattern]"))b.setAttribute("aria-pressed",String(b.dataset.imagePattern===state.kind));
+ for(const b of document.querySelectorAll("[data-image-kernel]"))b.setAttribute("aria-pressed",String(b.dataset.imageKernel===state.kernel));
+ $("image-denoise-original").setAttribute("aria-pressed",String(state.filter==="none"));
+ $("image-denoise-apply").setAttribute("aria-pressed",String(state.filter==="notch"));
+ document.querySelector(".ss-image-results").dataset.stage=String(state.stage);
+ for(const b of document.querySelectorAll("[data-image-cycles]"))b.setAttribute("aria-pressed",String(Number(b.dataset.imageCycles)===state.cycles));
+ for(const b of document.querySelectorAll("[data-image-angle]"))b.setAttribute("aria-pressed",String(Number(b.dataset.imageAngle)===state.angle));
+ $("image-orientation-toggle").setAttribute("aria-pressed",String(orientationGuides));
+ $("image-orientation-toggle").textContent=orientationGuides?tr("Hide direction guides","방향 안내 숨기기",true):tr("Show direction guides","방향 안내 표시",true);
+ $("image-orientation-stripes").textContent=tr("Stripe direction: ","줄무늬 방향: ",true)+state.angle+"°";
+ const theta=state.angle*Math.PI/180,pu=-state.cycles*Math.sin(theta),pv=state.cycles*Math.cos(theta);
+ $("image-orientation-peaks").textContent=tr("Ideal peak position (u,v): ","이상적인 피크 위치 (u,v): ",true)+"±("+pu.toFixed(1)+", "+pv.toFixed(1)+")";
+ $("image-orientation-period").textContent=tr("Normal spacing: ","수직 방향 간격: ",true)+(state.N/state.cycles).toFixed(1)+" px";
  $("image-kernel-panel").hidden=state.stage!==3;
  $("image-kernel-bridge").hidden=state.stage!==3||state.filter!=="kernel";
- $("image-noise-hint").hidden=state.stage!==4||state.kind!=="noise";
+ $("image-noise-hint").hidden=state.stage!==4||state.kind!=="noise"||!experimentRevealed;
+ const imageCanvas=$("image-input-canvas"),spectrumCanvas=$("image-spectrum-canvas");
+ imageCanvas.setAttribute("role",state.stage===3?"button":"img");imageCanvas.tabIndex=state.stage===3?0:-1;
+ spectrumCanvas.setAttribute("role",state.stage===4&&experimentRevealed?"button":"img");spectrumCanvas.tabIndex=state.stage===4&&experimentRevealed?0:-1;
  $("image-noise-hint").textContent=noiseHint?tr("Hide noise-peak clue","잡음 피크 힌트 숨기기"):tr("Need a hint? Highlight the noise peaks","힌트: 잡음 피크 위치 표시");
  $("image-radius-field").hidden=!["low","high"].includes(state.filter);
  $("image-notch-radius-field").hidden=state.filter!=="notch";
@@ -132,7 +182,7 @@ function sync(){
   "대칭 Notch 위치: ("+state.notchU+", "+state.notchV+") 및 ("+(-state.notchU)+", "+(-state.notchV)+").":
   "스펙트럼의 독립적인 밝은 피크를 클릭하면 대칭 Notch 두 개가 생성됩니다.");
 }
-function invalid(){dirty=true;interactions++;sync();schedule();}
+function invalid(field){dirty=true;interactions++;recordObservation(field);sync();schedule();}
 function schedule(){if(scheduled)cancelAnimationFrame(scheduled);scheduled=requestAnimationFrame(()=>{scheduled=0;try{result=compute();render(result);}catch(e){$("image-status").textContent=tr("Image error: ","이미지 오류: ")+e.message;}});}
 function source(){
  if(state.kind!=="upload")return C.synth(state.kind,state.N,{cycles:state.cycles,angle:state.angle});
@@ -165,6 +215,22 @@ function showRaster(id,data,N,offset=0){
   im.data[k]=im.data[k+1]=im.data[k+2]=g;im.data[k+3]=255;
  }
  c.putImageData(im,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(temp,0,0,cv.width,cv.height);
+}
+function guideArrow(ctx,x,y,dx,dy,len,color,label){
+ const l=Math.hypot(dx,dy)||1,vx=dx/l,vy=dy/l,ex=x+vx*len,ey=y+vy*len;
+ ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;ctx.lineCap="round";ctx.shadowColor="#111";ctx.shadowBlur=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-vx*13-vy*7,ey-vy*13+vx*7);ctx.lineTo(ex-vx*13+vy*7,ey-vy*13-vx*7);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.font="bold 18px Arial";ctx.fillText(label,Math.min(485,Math.max(8,ex+8)),Math.min(490,Math.max(20,ey-7)));ctx.restore();
+}
+function showDirectionGuides(m){
+ if(state.stage!==1||state.kind!=="stripes"||!experimentRevealed||!orientationGuides)return;
+ const theta=state.angle*Math.PI/180,tx=Math.cos(theta),ty=Math.sin(theta),nx=-Math.sin(theta),ny=Math.cos(theta);
+ const i=$("image-input-canvas").getContext("2d"),f=$("image-spectrum-canvas").getContext("2d"),w=512,scale=w/m.N;
+ // Stripe tangent and frequency normal are orthogonal. Frequency axes follow the canvas y-down convention.
+ guideArrow(i,155,155,tx,ty,100,"#3fe4db","s");
+ guideArrow(i,310,310,nx,ny,85,"#ffb24f","f");
+ const px=w/2+nx*state.cycles*scale,py=w/2+ny*state.cycles*scale;
+ f.save();f.strokeStyle="#ffb24f";f.fillStyle="#ffb24f";f.lineWidth=3;f.setLineDash([8,5]);f.beginPath();f.moveTo(w/2,w/2);f.lineTo(px,py);f.stroke();f.setLineDash([]);
+ for(const sign of [-1,1]){const x=w/2+sign*nx*state.cycles*scale,y=w/2+sign*ny*state.cycles*scale;f.beginPath();f.arc(x,y,Math.max(8,scale*1.5),0,2*Math.PI);f.stroke();}
+ f.restore();
 }
 function showSpectrum(m){
  const N=m.N,cv=$("image-spectrum-canvas"),ctx=cv.getContext("2d"),off=document.createElement("canvas");off.width=off.height=N;
@@ -367,7 +433,7 @@ function showNoiseHint(m){
 }
 function render(m){
  showRaster("image-input-canvas",m.input.pixels,m.N);
- showSpectrum(m);showNoiseHint(m);showMask(m);showKernelInspector(m);
+ showSpectrum(m);showDirectionGuides(m);showNoiseHint(m);showMask(m);showKernelInspector(m);
  showRaster("image-output-canvas",m.output.pixels,m.N,state.filter==="high"?.5:0);
  if(state.stage===3&&state.filter==="kernel")renderScan(m);
  set("image-view-note-4",state.filter==="high"?
@@ -377,10 +443,16 @@ function render(m){
   "고역통과 결과에서 0은 중간 회색으로 표시합니다.":
   "IFFT2는 크기와 위상을 포함한 복소 스펙트럼 전체로 복원합니다.");
  showMetrics(m);liveObservation(m);
+ $("image-comparison-observation").textContent=tr("Current input: ","현재 입력: ",true)+tr(state.kind==="checker"?"Checkerboard":state.kind==="stripes"?"Smooth stripes":"Other pattern",state.kind==="checker"?"체커보드":state.kind==="stripes"?"줄무늬":"다른 패턴",true)+". "+tr("Compare the spectrum before drawing a conclusion.","스펙트럼을 비교한 뒤 결론을 내려 보세요.");
+ $("image-denoise-observation").textContent=m.originalRMSE===null?"":tr("RMSE (noisy → result): ","RMSE (잡음 포함 → 결과): ",true)+m.originalRMSE.toFixed(3)+" → "+m.filteredRMSE.toFixed(3)+" · "+tr("Current notch: ","현재 Notch: ",true)+(state.filter==="notch"?"("+state.notchU+", "+state.notchV+")":tr("none","없음",true));
+ if(state.stage===1&&state.kind==="stripes"){
+  $("image-orientation-measured").textContent=tr("Measured strongest non-DC peak: ","측정한 가장 강한 비-DC 피크: ",true)+"("+m.peak.u+", "+m.peak.v+")"+(state.angle===45?" · "+tr("Diagonal patterns can produce spectral leakage.","대각선 패턴에서는 스펙트럼 누설이 발생할 수 있습니다."):"");
+ }
  W.dispatchEvent(new CustomEvent("ss:image-fft-render",{detail:{model:m}}));
 }
 function chooseStage(stage){
  stopScan();noiseHint=false;state.stage=clamp(Number(stage),1,4);
+ experimentRevealed=false;stageVerified=false;observations.cycles.clear();observations.angles.clear();observations.kinds.clear();observations.notch=false;
  if(state.stage===1)Object.assign(state,{kind:"stripes",cycles:8,angle:0,filter:"none",view:"magnitude"});
  if(state.stage===2)Object.assign(state,{kind:"checker",cycles:8,filter:"none",view:"magnitude"});
  if(state.stage===3)Object.assign(state,{kind:"scene",filter:"kernel",kernel:"box",probeX:82,probeY:106,view:"magnitude"});
@@ -390,7 +462,11 @@ function chooseStage(stage){
 }
 function check(){
  const answer=$("image-prediction").value,e=exercises[state.stage];
+ if(!experimentRevealed){feedback(tr("Choose a prediction and begin the experiment first.","예측을 선택하고 실험을 시작하세요."),"retry");return;}
  if(!answer){feedback(tr("Choose an answer first.","먼저 답을 선택하세요."),"retry");return;}
+ if(state.stage===1&&observations.cycles.size<2){feedback(tr("Observe two different stripe counts and compare peak distance.","줄무늬 개수 두 가지를 실험하여 피크 거리를 비교하세요."),"retry");return;}
+ if(state.stage===1&&observations.angles.size<2){feedback(tr("Keep cycles fixed and rotate the stripes to compare two directions.","반복 횟수를 고정하고 줄무늬 방향을 두 가지 이상 비교하세요."),"retry");return;}
+ if(state.stage===2&&!(observations.kinds.has("stripes")&&observations.kinds.has("checker"))){feedback(tr("Compare Adjustable stripes and Checkerboard first.","먼저 줄무늬와 체커보드를 비교하세요."),"retry");return;}
  if(!interactions){feedback(tr("Explore at least one variable or FFT peak first.","변수나 FFT 피크를 먼저 조작하세요."),"retry");return;}
  if(state.stage===3&&(state.filter!=="kernel"||scan.progress<3)){
   feedback(tr("First calculate at least 3 neighboring pixels in the spatial scan, then compare the matching FFT values.","먼저 공간 커널을 최소 3개 픽셀에 이동하여 계산하고 해당 FFT 결과와 비교하세요."),"retry");return;
@@ -398,15 +474,18 @@ function check(){
  if(state.stage===3&&!W.SSImageFFTPipeline?.completed){
   feedback(tr("Explore all four FFT steps: row, column, complex multiplication and inverse reconstruction.","행 FFT, 열 FFT, 복소 곱셈, 역변환의 네 단계를 모두 관찰한 후 설명하세요."),"retry");return;
  }
- if(state.stage===4&&state.filter!=="notch"){feedback(tr("Select a bright FFT peak and apply its mirrored notch.","밝은 피크를 선택해 대칭 Notch를 적용하세요."),"retry");return;}
+ if(state.stage===4&&(!observations.notch||state.filter!=="notch")){feedback(tr("Select a bright FFT peak and apply its mirrored notch.","밝은 피크를 선택해 대칭 Notch를 적용하세요."),"retry");return;}
  const correct=answer==="a";
+ stageVerified=correct;stageLabels();
+ if(!correct){$("image-prediction").disabled=false;$("image-phase-status").textContent=tr("Your original prediction is recorded. Revise your answer using the observed evidence.","처음 예측은 기록되었습니다. 관찰 근거를 바탕으로 답을 수정하세요.");}
  feedback(correct?tr("Your observation supports this conclusion.","관찰 결과가 이 결론을 뒷받침합니다."):tr("Change the conditions and reconsider the result.","조건을 바꿔 결과를 다시 해석하세요."),correct?"correct":"retry");
  $("image-explanation").textContent=correct?tr(...e.explain):"";
 }
 function selectPeak(u,v){
+ if(state.stage!==4||!experimentRevealed)return;
  const N=state.N;
  if(Math.hypot(u,v)<3){$("image-status").textContent=tr("Select an isolated peak, not the DC center.","DC 중심이 아닌 밝은 피크를 선택하세요.");return;}
- state.notchU=clamp(u,-N/2,N/2-1);state.notchV=clamp(v,-N/2,N/2-1);state.filter="notch";interactions++;
+ state.notchU=clamp(u,-N/2,N/2-1);state.notchV=clamp(v,-N/2,N/2-1);state.filter="notch";interactions++;recordObservation("notch");
  $("image-status").textContent=tr("Notches placed at both conjugate frequencies.","켤레 주파수 두 곳에 Notch를 적용했습니다.");
  sync();schedule();
 }
@@ -429,20 +508,30 @@ async function loadImage(file){
 function reset(){
  stopScan();noiseHint=false;Object.assign(state,defaults);if(bitmap?.close)bitmap.close();bitmap=null;dirty=true;
  $("image-upload").value="";$("image-preset").querySelector('[value="upload"]')?.remove();
- interactions=0;scan.anchorX=state.probeX;scan.anchorY=state.probeY;resetScan(false);feedback();$("image-prediction").value="";$("image-explanation").textContent="";$("image-status").textContent="";
+ interactions=0;experimentRevealed=false;stageVerified=false;observations.cycles.clear();observations.kinds.clear();observations.notch=false;orientationGuides=true;scan.anchorX=state.probeX;scan.anchorY=state.probeY;resetScan(false);feedback();$("image-prediction").value="";$("image-explanation").textContent="";$("image-status").textContent="";
  labels();schedule();
 }
 function bind(){
  document.querySelectorAll(".ss-image-stage").forEach(b=>b.addEventListener("click",()=>chooseStage(b.dataset.stage)));
- $("image-next").addEventListener("click",()=>{if(state.stage<4)chooseStage(state.stage+1);});
+ $("image-next").addEventListener("click",()=>{if(stageVerified&&state.stage<4)chooseStage(state.stage+1);});
+ $("image-prediction").addEventListener("change",gate);
+ $("image-orientation-toggle").addEventListener("click",()=>{orientationGuides=!orientationGuides;sync();if(result)render(result);});
+ document.querySelectorAll("[data-image-pattern]").forEach(b=>b.addEventListener("click",()=>{if(state.stage!==2||!experimentRevealed)return;state.kind=b.dataset.imagePattern;stopScan();resetScan(false);invalid("kind");}));
+ document.querySelectorAll("[data-image-kernel]").forEach(b=>b.addEventListener("click",()=>{if(state.stage!==3||!experimentRevealed)return;state.kernel=b.dataset.imageKernel;state.filter="kernel";stopScan();resetScan(false);interactions++;stageVerified=false;sync();schedule();}));
+ $("image-denoise-original").addEventListener("click",()=>{if(state.stage!==4||!experimentRevealed)return;state.filter="none";stageVerified=false;interactions++;sync();schedule();});
+ $("image-denoise-apply").addEventListener("click",()=>{if(state.stage!==4||!experimentRevealed)return;selectPeak(12,7);});
+ function trial(field,value){if(state.stage!==1||!experimentRevealed)return;state[field]=value;stopScan();resetScan(false);invalid(field);}
+ document.querySelectorAll("[data-image-cycles]").forEach(b=>b.addEventListener("click",()=>trial("cycles",Number(b.dataset.imageCycles))));
+ document.querySelectorAll("[data-image-angle]").forEach(b=>b.addEventListener("click",()=>trial("angle",Number(b.dataset.imageAngle))));
+ $("image-begin").addEventListener("click",()=>{if(!$("image-prediction").value||experimentRevealed)return;experimentRevealed=true;observations.cycles.add(state.cycles);observations.angles.add(state.angle);observations.kinds.add(state.kind);sync();gate();schedule();});
  for(const [id,field,event,convert]of [
   ["image-preset","kind","change",String],["image-size","N","change",Number],
   ["image-cycles","cycles","input",Number],["image-angle","angle","input",Number]
- ])$(id).addEventListener(event,e=>{state[field]=convert(e.target.value);stopScan();resetScan(false);invalid();});
+ ])$(id).addEventListener(event,e=>{state[field]=convert(e.target.value);stopScan();resetScan(false);invalid(field);});
  for(const [id,field,event,convert]of [
   ["image-filter","filter","change",String],["image-radius","radius","input",Number],
   ["image-notch-radius","notchRadius","input",Number]
- ])$(id).addEventListener(event,e=>{state[field]=convert(e.target.value);stopScan();resetScan(false);interactions++;sync();schedule();});
+ ])$(id).addEventListener(event,e=>{state[field]=convert(e.target.value);stopScan();resetScan(false);interactions++;recordObservation(field);sync();schedule();});
  $("image-scan-play").addEventListener("click",playScan);
  $("image-scan-next").addEventListener("click",()=>{stopScan();nextScan();});
  $("image-scan-restart").addEventListener("click",()=>{stopScan();resetScan(false);});

@@ -214,3 +214,82 @@ main.ss-image-root .ss-image-view h3{
 .ss-image-fft-pipeline-equation{max-width:100%;overflow-x:auto;padding:10px;border:1px solid var(--els-border);background:var(--els-surface-alt);border-radius:7px;font-size:15px;color:var(--els-ink);text-align:center}
 .ss-image-fft-pipeline-equation .katex-display{margin:0}
 @media(max-width:560px){.ss-image-fft-pipeline-equation{font-size:13px}}
+
+/* FFT07 prediction before reveal, preserving the original image for inspection. */
+.ss-image-preflight #image-begin{grid-column:1/-1;justify-self:start;border-color:var(--els-link)}
+.ss-image-preflight #image-phase-status{grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--els-muted);margin:0}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child) canvas{visibility:hidden}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child){position:relative}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child)::after{content:"Predict first · 예측 후 공개";display:grid;place-items:center;position:absolute;inset:48px 12px 30px;border:1px dashed var(--els-border);border-radius:8px;color:var(--els-muted);background:var(--els-surface-alt);font-size:13px;text-align:center;padding:8px;pointer-events:none}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-metrics,.ss-image-results[data-awaiting-prediction="true"] .ss-image-live-observation,.ss-image-results[data-awaiting-prediction="true"] .ss-image-kernel-bridge{visibility:hidden}
+@media(max-width:690px){.ss-image-preflight #image-begin{width:100%}.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child)::after{inset:45px 12px 28px}}
+
+/* Direction-transfer guide: visible only for Stage 01 after prediction. */
+.ss-image-orientation-guide{display:grid;gap:9px;min-width:0}
+.ss-image-orientation-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ss-image-orientation-top>div{min-width:0}
+.ss-image-orientation-top h2{font-size:16px;line-height:1.4;margin:0 0 5px}
+.ss-image-orientation-top p,.ss-image-orientation-guide>p{font-size:13px;line-height:1.55;color:var(--els-muted);margin:0}
+.ss-image-root #image-orientation-toggle{flex:0 0 auto;max-width:190px;border-color:var(--els-link)}
+.ss-image-orientation-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ss-image-orientation-values span{padding:9px;border:1px solid var(--els-border);border-radius:8px;background:var(--els-surface-alt);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.ss-image-orientation-guide>p{border-left:3px solid var(--els-link);padding-left:9px}
+@media(max-width:720px){.ss-image-orientation-top{flex-direction:column}.ss-image-root #image-orientation-toggle{max-width:none;width:100%}.ss-image-orientation-values{grid-template-columns:1fr}}
+
+/* Keep FFT07 spatial input and spectrum large during directional discovery. */
+.ss-image-results[data-stage="1"] .ss-image-views{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss-image-orientation-trials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ss-image-orientation-trials fieldset{min-width:0;border:1px solid var(--els-border);border-radius:8px;padding:8px;margin:0}
+.ss-image-orientation-trials legend{font-size:12px;font-weight:750;padding:0 4px;color:var(--els-ink)}
+.ss-image-trial-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.ss-image-root .ss-image-trial-buttons button{flex:1 1 45px;padding:7px;min-height:42px}
+.ss-image-root .ss-image-trial-buttons button[aria-pressed="true"]{border-color:var(--els-link);box-shadow:inset 0 -3px var(--els-link)}
+#image-orientation-measured{font-size:12px;color:var(--els-ink);line-height:1.55;margin:0}
+@media(max-width:560px){.ss-image-orientation-trials{grid-template-columns:1fr}.ss-image-results[data-stage="1"] .ss-image-views{grid-template-columns:1fr}}
+
+/* Avoid an empty, tall FFT pipeline before a learner submits a prediction. */
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-kernel-bridge,
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-metrics,
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-live-observation{display:none}
+.ss-image-root .ss-image-view canvas[role="img"]{cursor:default}
+.ss-image-root .ss-image-view canvas:focus-visible{outline:3px solid var(--els-focus);outline-offset:3px}
+
+/* Student screenshot audit 2026-12-05: make Stage 02-04 evidence and controls adjacent. */
+.ss-image-comparison-guide,.ss-image-filter-guide,.ss-image-denoise-guide{display:grid;gap:9px}
+.ss-image-comparison-guide h2,.ss-image-filter-guide h2,.ss-image-denoise-guide h2{font-size:16px;line-height:1.4;margin:0}
+.ss-image-comparison-guide p,.ss-image-filter-guide p,.ss-image-denoise-guide p{font-size:13px;line-height:1.55;margin:0;color:var(--els-muted)}
+.ss-image-quick-trials{display:flex;gap:8px;flex-wrap:wrap}
+.ss-image-root .ss-image-quick-trials button{flex:1 1 155px;min-height:44px}
+.ss-image-root .ss-image-quick-trials button[aria-pressed="true"]{border-color:var(--els-link);box-shadow:inset 0 -3px var(--els-link)}
+.ss-image-comparison-guide [role="status"],.ss-image-denoise-guide [role="status"]{font-variant-numeric:tabular-nums;border-left:3px solid var(--els-link);padding:6px 9px;background:var(--els-surface-alt);border-radius:5px;color:var(--els-ink)}
+/* Keep image and spectrum legible: four 1/4-width thumbnails at 1440px were too small. */
+.ss-image-results[data-stage="2"] .ss-image-views,
+.ss-image-results[data-stage="3"] .ss-image-views,
+.ss-image-results[data-stage="4"] .ss-image-views{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* At Stage 03, show the whole-image comparison before the detailed kernel/pipeline proof. */
+.ss-image-results[data-stage="3"] #image-filter-guide{order:1}
+.ss-image-results[data-stage="3"] .ss-image-views{order:2}
+.ss-image-results[data-stage="3"] .ss-image-metrics{order:3}
+.ss-image-results[data-stage="3"] .ss-image-live-observation{order:4}
+.ss-image-results[data-stage="3"] #image-kernel-bridge{order:5}
+.ss-image-results[data-stage="3"] .ss-image-reason{order:6}
+.ss-image-results[data-stage="3"] .ss-image-advanced{order:7}
+@media(max-width:530px){
+ .ss-image-results[data-stage="2"] .ss-image-views,
+ .ss-image-results[data-stage="3"] .ss-image-views,
+ .ss-image-results[data-stage="4"] .ss-image-views{grid-template-columns:1fr}
+}
+
+/* Stage 03: reveal the four-operation FFT proof on demand, without skipping the required check. */
+.ss-image-fft-deep-dive{min-width:0;border:1px solid var(--els-border);border-radius:10px;background:var(--els-surface);padding:10px}
+.ss-image-fft-deep-dive>summary{cursor:pointer;padding:10px;color:var(--els-ink);font-size:14px;font-weight:750;line-height:1.45}
+.ss-image-fft-deep-dive[open]>summary{margin-bottom:8px;border-bottom:1px solid var(--els-border)}
+.ss-image-fft-deep-dive:focus-within{border-color:var(--els-link)}
+
+/* FFT07 Stage 03 guided progression: three related, numbered learning phases. */
+.ss-image-kernel-learning-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.ss-image-kernel-learning-map span{border:1px solid var(--els-border);background:var(--els-surface);border-radius:8px;padding:8px;font-size:12px;font-weight:750;line-height:1.4;color:var(--els-ink)}
+.ss-image-kernel-phase{display:grid;gap:4px;min-width:0;border-left:3px solid var(--els-link);padding:7px 10px;background:var(--els-surface);border-radius:5px}
+.ss-image-kernel-phase h3{font-size:15px;line-height:1.4;margin:0;color:var(--els-ink)}
+.ss-image-kernel-phase p{font-size:12px;line-height:1.55;margin:0;color:var(--els-muted)}
+@media(max-width:600px){.ss-image-kernel-learning-map{grid-template-columns:1fr}.ss-image-kernel-learning-map span{padding:7px}}

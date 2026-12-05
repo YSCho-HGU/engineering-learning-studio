@@ -90,6 +90,8 @@ jobs:
           node tests/ss-fft-learning-browser.mjs
           node tests/fft-progress-browser.mjs
           node tests/fft-current-attempt-browser.mjs
+          node tests/image-fft-core-invariants.mjs
+          node tests/image-fft-browser.mjs
       - name: Preserve report and failed-case screenshots
         if: always()
         uses: actions/upload-artifact@v4

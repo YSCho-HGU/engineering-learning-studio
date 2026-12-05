@@ -48,7 +48,13 @@ let contentChecks=0;
 for(const [id,page,observedId] of ids){
  const body=file(page),c=entries[id];
  assert.ok(body.includes('data-fft-path-lesson="'+id+'"'),page+' chapter binding');
- assert.match(body,/ss-fft-study-path\.js\?v=(?:20261127-study-v2|20261205-evidence-v1|20261205-current2)/,page+' missing JS');
+ if(id==='image'){
+  assert.doesNotMatch(body,/<script[^>]+src="[^"]*ss-fft-study-path\.js/,page+' should not include duplicate Guided Lab');
+  assert.match(body,/id="image-prediction"/,page+' native prediction missing');
+  assert.match(body,/id="image-kernel-bridge"/,page+' native kernel proof missing');
+ }else{
+  assert.match(body,/ss-fft-study-path\.js\?v=(?:20261127-study-v2|20261205-evidence-v1|20261205-current2)/,page+' missing JS');
+ }
  if(['algorithm','fingerprint','upload'].includes(id))assert.ok(body.includes('ss-fft-reflection-feedback.js?v=20261205-v1'),page+' missing reflection rubric');
  assert.ok(body.includes('ss-fft-study-path.css?v=20261205-mobile-footer-v1'),page+' missing CSS');
  assert.ok(body.includes('id="'+observedId+'"'),page+' native evidence missing');

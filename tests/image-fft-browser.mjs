@@ -35,30 +35,52 @@ try{
    await page.goto(base+"/signals-systems/applications-fft-image.html",{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>window.SSImageFFTApp?.result?.output?.pixels?.length===65536,null,{timeout:20000});
    check(await page.locator("#ss-fft-path").isVisible(),"Missing common FFT module selector");
+   check(await page.locator(".ss-fft-path-header, .ss-fft-path-observation, .ss-fft-path-note, .ss-fft-path-predict").count()===0,"FFT07 must have only its native prediction and reflection flow");
+   check(await page.locator(".ss-image-preflight").count()===1,"FFT07 should present one independent prediction task");
    check((await page.locator("#ss-fft-path [aria-current=page] .ss-fft-path-number").textContent())==="07","Module picker not on 07");
    check(await page.locator("header.ss-common-header").isVisible(),"Standard header missing");
    const canvases=["image-input-canvas","image-spectrum-canvas","image-mask-canvas","image-output-canvas"];
    for(const id of canvases){
     const c=page.locator("#"+id);
-    check(await c.isVisible(),"Missing canvas "+id);
-    const rect=await c.boundingBox();check(rect.width>150&&rect.height>150,"Canvas unreadable "+id);
+    check(await c.count()===1,"Missing canvas "+id);
+    check((await c.boundingBox())?.width>150,"Canvas too narrow "+id);
+    check((await c.boundingBox())?.height>150,"Canvas too short "+id);
+    check(await c.isVisible()===(id==="image-input-canvas"),"Prediction gate visibility mismatch for "+id);
    }
    const initial=await page.evaluate(()=>window.SSImageFFTApp.result);
    check(initial.peak.u===0&&Math.abs(initial.peak.v)===8,"Horizontal stripes FFT peaks incorrect");
    const capture=(name)=>page.screenshot({path:output+"/"+name+"-"+width+".png",fullPage:true,animations:"disabled"});
+   check((await page.locator(".ss-image-results").getAttribute("data-awaiting-prediction"))==="true","FFT evidence must be hidden before prediction");
+   check(await page.locator("#image-begin").isDisabled(),"Prediction should precede experiment");
+   await page.locator("#image-prediction").selectOption("a");
+   await page.locator("#image-begin").click();
+   check((await page.locator(".ss-image-results").getAttribute("data-awaiting-prediction"))==="false","Experiment should reveal FFT evidence");
+   for(const id of canvases)check(await page.locator("#"+id).isVisible(),"Reveal did not show "+id);
+   check(await page.locator("#image-orientation-guide").isVisible(),"Direction controls should appear after reveal");
+   await page.locator('[data-image-cycles="4"]').click();
+   check(await page.locator("#image-cycles").inputValue()==="4","Inline cycle and original control out of sync");
    await capture("01-stripes");
-   await range(page,"#image-cycles",20);
+   await page.locator('[data-image-cycles="20"]').click();
    await page.waitForFunction(()=>Math.abs(window.SSImageFFTApp.result?.peak?.v)===20);
-   await range(page,"#image-angle",90);
+   await page.locator('[data-image-angle="90"]').click();
+   check(await page.locator("#image-angle").inputValue()==="90","Inline angle and original control out of sync");
    await page.waitForFunction(()=>Math.abs(window.SSImageFFTApp.result?.peak?.u)===20);
    check(Math.abs((await page.evaluate(()=>window.SSImageFFTApp.result.peak)).v)<1,"Rotated vertical stripes peak not horizontal");
-   await page.locator("#image-prediction").selectOption("a");
+   check((await page.locator("#image-orientation-measured").innerText()).includes("peak"),"Measured peak caption missing");
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="correct","Stage 1 reasoning");
+   check(await page.locator("#image-next").isEnabled(),"Stage 1 completion not unlocked");
    await page.locator('[data-stage="2"]').click();
    await page.waitForFunction(()=>window.SSImageFFTApp.state.kind==="checker"&&window.SSImageFFTApp.result);
-   await range(page,"#image-cycles",12);
    await page.locator("#image-prediction").selectOption("a");
+   await page.locator("#image-begin").click();
+   check(await page.locator("#image-comparison-guide").isVisible(),"Stage 2 quick comparison controls missing");
+   check((await page.locator("#image-controls-help").textContent()).includes("Compare patterns"),"Stage 2 sidebar repeats Stage 1 instructions");
+   await page.locator('[data-image-pattern="stripes"]').click();
+   check(await page.locator("#image-preset").inputValue()==="stripes","Stage 2 quick pattern button failed");
+   await page.locator('[data-image-pattern="checker"]').click();
+   check(await page.locator("#image-preset").inputValue()==="checker","Stage 2 second pattern button failed");
+   await range(page,"#image-cycles",12);
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="correct","Stage 2 checkerboard reasoning");
    await capture("02-checkerboard");
@@ -67,6 +89,14 @@ try{
    check(await page.locator("#image-filter").inputValue()==="kernel","Stage 3 must begin with an actual spatial kernel");
    const inspector=page.locator("#image-kernel-panel");
    check(await inspector.isVisible(),"3x3 kernel selector should be displayed");
+   await page.locator("#image-prediction").selectOption("a");
+   await page.locator("#image-begin").click();
+   check(await page.locator("#image-filter-guide").isVisible(),"Stage 3 local kernel controls missing");
+   check(await page.locator(".ss-image-kernel-learning-map span").count()===3,"Stage 3 must expose three learning phases");
+   check(await page.locator("#image-kernel-phase-one").isVisible(),"Spatial kernel phase missing");
+   await page.locator('[data-image-kernel="gaussian"]').click();
+   check(await page.locator("#image-kernel-choice").inputValue()==="gaussian","Local kernel control did not sync");
+   await page.locator('[data-image-kernel="box"]').click();
    check(await page.locator("#image-kernel-bridge").isVisible(),"Spatial/FFT comparison bridge missing");
    check(await page.evaluate(()=>document.querySelector("#image-prediction").compareDocumentPosition(document.querySelector("#image-input-canvas"))&Node.DOCUMENT_POSITION_FOLLOWING),"Prediction must appear before input image");
    check(await page.locator("#image-scan-source").isVisible(),"Animated source preview missing");
@@ -127,7 +157,6 @@ try{
    check(highData!==lowData,"Low/high-pass output images identical");
    await page.locator("#image-filter").selectOption("kernel");
    await page.waitForTimeout(100);
-   await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="retry","Stage 3 must require evidence from the scan");
    await page.locator("#image-scan-next").click();
@@ -144,6 +173,9 @@ try{
    check(Math.abs(pair[0]-pair[1])<1e-9,"Spatial and FFT current pixel mismatch");
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="retry","Must explore row/column FFT process before conclusion");
+   check(await page.locator("#image-fft-deep-dive").isVisible(),"FFT2 deep dive disclosure missing");
+   check((await page.locator("#image-fft-deep-title").textContent()).includes("02"),"FFT step must be labeled phase two");
+   await page.locator("#image-fft-deep-dive summary").click();
    check(await page.locator("#image-fft-pipeline").isVisible(),"Step-by-step FFT2 process missing");
    check(await page.locator("#image-fft-left").isVisible()&&await page.locator("#image-fft-right").isVisible(),"Actual FFT intermediate canvases missing");
    check(await page.evaluate(()=>window.SSImageFFTPipeline?.details.fullError<1e-8),"Row→column spectrum disagrees with FFT2");
@@ -182,20 +214,28 @@ try{
    await page.locator('[data-stage="4"]').click();
    await page.waitForFunction(()=>window.SSImageFFTApp.state.kind==="noise"&&!!window.SSImageFFTApp.result?.originalRMSE);
    check(await page.locator("#image-kernel-bridge").isHidden(),"Kernel animation leaked into noise stage");
+   await page.locator("#image-prediction").selectOption("a");
+   await page.locator("#image-begin").click();
+   check(await page.locator("#image-denoise-guide").isVisible(),"Stage 4 denoise controls missing");
+   await page.locator("#image-denoise-original").click();
+   check(await page.locator("#image-filter").inputValue()==="none","No-mask comparison action failed");
+   check((await page.locator("#image-controls-help").textContent()).includes("RMSE"),"Stage 4 sidebar repeats unrelated stripe directions");
    await page.locator("#image-noise-hint").click();
    check((await page.locator("#image-noise-hint").textContent()).includes("Hide"),"Noise peak hint did not toggle");
    await page.locator("#image-noise-hint").click();
    let s=await page.evaluate(()=>window.SSImageFFTApp.result);
    const errBefore=s.originalRMSE;
    check(near(s.filteredRMSE,errBefore,1e-7),"Stage 4 should begin with unfiltered interference");
+   check(await page.locator("#image-denoise-observation").isVisible(),"RMSE near stage 4 controls missing");
    const spectrum=page.locator("#image-spectrum-canvas");await spectrum.scrollIntoViewIfNeeded();
    const rect=await spectrum.boundingBox(),N=256;
    await page.mouse.click(rect.x+(N/2+12.5)/N*rect.width,rect.y+(N/2+7.5)/N*rect.height);
    await page.waitForFunction(()=>window.SSImageFFTApp.state.filter==="notch"&&window.SSImageFFTApp.result.filteredRMSE<window.SSImageFFTApp.result.originalRMSE*.3);
    s=await page.evaluate(()=>window.SSImageFFTApp.result);
+   const selected=await page.evaluate(()=>{const st=window.SSImageFFTApp.state;return `(${st.notchU}, ${st.notchV})`;});
+   check((await page.locator("#image-denoise-observation").textContent()).includes(selected),"Stage 4 observation must reflect selected notch, not fixed example");
    check(s.output.imagMax<1e-8,"Notch reconstruction became complex");
    check((await page.locator("#image-live-observation").textContent()).includes("RMSE"),"Denoising improvement not explained");
-   await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="correct","Stage 4 conjugate symmetry reasoning");
    await capture("04-denoise");
@@ -222,12 +262,26 @@ try{
     await page.locator("#image-language").selectOption(language);
     const q=await page.locator("#image-question").textContent();
     check(language==="en"?!/[가-힣]/.test(q):/[가-힣]/.test(q),"Language switching incorrect: "+language);
+    for(const [stage,selector] of [[2,"#image-comparison-title"],[3,"#image-kernel-phase-three"],[4,"#image-denoise-help"]]){
+     await page.locator(`[data-stage="${stage}"]`).click();
+     const val=await page.locator(selector).textContent();
+     check(language==="en"?!/[가-힣]/.test(val):/[가-힣]/.test(val),`Stage ${stage} language failed ${language}: ${val}`);
+     if(stage===2||stage===3){const button=page.locator(stage===2?'[data-image-pattern="checker"]':'[data-image-kernel="gaussian"]');const label=await button.textContent();check(language==="en"?!/[가-힣]/.test(label):/[가-힣]/.test(label),`Stage ${stage} button localization failed ${language}: ${label}`);}
+    }
    }
    for(const theme of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
     await page.locator("[data-els-theme-picker]").selectOption(theme);
     check(await page.evaluate(()=>document.documentElement.dataset.elsTheme)===theme,"Theme failed "+theme);
+    const colors=await page.locator("#image-denoise-guide").evaluate(el=>{const css=getComputedStyle(el);return {foreground:css.color,background:css.backgroundColor}});
+    check(colors.foreground!=="rgba(0, 0, 0, 0)"&&colors.background!=="rgba(0, 0, 0, 0)",`Stage 4 invisible theme colors ${theme}`);
    }
    check((await page.locator(".katex-error").count())===0,"Equation formatting broken");
+   if(width===1440){
+    await page.locator('[data-stage="2"]').click();
+    const plots=page.locator(".ss-image-views .ss-image-view canvas");
+    const box=await plots.first().boundingBox();
+    check(box.width>=230,"Stage 2 chart still too small at desktop: "+box.width);
+   }
    const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));
    check(dims.scroll<=dims.width+8,"Horizontal overflow "+JSON.stringify(dims));
    check(errors.length===0,"Page exceptions: "+errors.join(" | "));

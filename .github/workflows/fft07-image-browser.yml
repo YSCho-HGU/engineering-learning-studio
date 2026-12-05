@@ -1,0 +1,43 @@
+name: FFT07 image student browser regression
+on:
+  pull_request:
+    paths:
+      - 'signals-systems/applications-fft-image.html'
+      - 'signals-systems/assets/ss-image-fft*'
+      - 'tests/image-fft-browser.mjs'
+      - '.github/workflows/fft07-image-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop-mobile-image-fft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Start static studio
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/fft07-http.log" 2>&1 &
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break
+            sleep 1
+          done
+      - name: FFT07 numerical core invariants
+        run: node tests/image-fft-core-invariants.mjs
+      - name: FFT07 desktop and mobile student journeys
+        run: node tests/image-fft-browser.mjs
+      - name: Preserve screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fft07-image-student-screenshots
+          path: tests/screenshots/image-fft/
+          if-no-files-found: ignore
+          retention-days: 14
