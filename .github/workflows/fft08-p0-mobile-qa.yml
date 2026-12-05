@@ -1,0 +1,38 @@
+name: FFT08 P0 before-after mobile journey QA
+on:
+  push:
+    branches: [improve/fft08-p0-mobile-scroll-20261205]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  mobile-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 @playwright/test@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Serve candidate version
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/fft08-p0-server.log" 2>&1 &
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break
+            sleep 1
+          done
+      - name: Measure before-after student journey using identical mobile settings
+        run: node tests/fft08-p0-before-after.mjs
+      - name: Keep mobile captures and measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fft08-p0-before-after
+          path: qa/fft08-p0/
+          retention-days: 7
+          if-no-files-found: warn

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="./assets/ss-chirp-stft.css?v=20261205-fft08-mobile-v2">
 <link rel="stylesheet" href="./assets/ss-fft08-mobile-guided.css?v=20261205-v1">
 <link rel="stylesheet" href="./assets/ss-fft08-tradeoff.css?v=20261205-v1">
+<link rel="stylesheet" href="./assets/ss-fft08-mobile-p0.css?v=20261205-p0-1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
@@ -65,7 +66,7 @@
     <label for="stft-prediction" id="stft-prediction-label">My prediction</label>
     <select id="stft-prediction"><option value="">Choose first</option><option value="rise">Peak moves to higher frequencies</option><option value="fall">Peak moves to lower frequencies</option></select>
     <div class="ss-stft-quick-controls"><span id="stft-quick-caption">Move the analysis window</span><div class="ss-stft-quick-buttons"><button type="button" data-stft-position="start">Start</button><button type="button" data-stft-position="middle">Middle</button><button type="button" data-stft-position="end">End</button></div></div>
-    <output id="stft-quick-observation" aria-live="polite"></output><button type="button" id="stft-prediction-check">Check my prediction with evidence</button><p id="stft-prediction-feedback" role="status" aria-live="polite"></p>
+    <output id="stft-quick-observation" aria-live="polite"></output><div id="stft-quick-evidence" class="ss-stft-quick-evidence" hidden><div><strong id="stft-quick-spectrum-label">Local FFT · selected frame</strong><svg id="stft-quick-spectrum" viewBox="0 0 300 112" role="img" aria-label="Measured local FFT amplitude at selected analysis frame"></svg></div><div><strong id="stft-quick-ridge-label">STFT · peak by time</strong><svg id="stft-quick-ridge" viewBox="0 0 300 112" role="img" aria-label="Measured local FFT peak frequency across frames"></svg></div></div><p id="stft-quick-evidence-help" hidden></p><button type="button" id="stft-prediction-check">Check my prediction with evidence</button><p id="stft-prediction-feedback" role="status" aria-live="polite"></p>
    </section>
    <div class="ss-stft-stats" id="stft-stats" aria-live="polite"></div>
    <section class="ss-stft-card" id="stft-signal"><h2 id="stft-time-title"></h2><p id="stft-time-help"></p><svg id="stft-time-plot" viewBox="0 0 900 225" role="img" aria-label="Chirp waveform with highlighted STFT analysis window"></svg></section>
@@ -84,16 +85,16 @@
      <div class="ss-stft-tradeoff-actions"><button type="button" id="stft-tradeoff-reveal">Reveal comparison</button><button type="button" id="stft-tradeoff-reset">Predict again</button></div>
      <p id="stft-tradeoff-status" role="status" aria-live="polite">The two experiments use the same sampled signal.</p>
     </div>
-    <div class="ss-stft-compare-grid" id="stft-tradeoff-results" data-awaiting-prediction="true">
-     <div class="ss-stft-compare-card"><h3 id="stft-compare-a-title"></h3><p id="stft-compare-a-stats"></p><svg id="stft-compare-a" viewBox="0 0 450 246" role="img" aria-label="Reference STFT spectrogram"></svg></div>
-     <div class="ss-stft-compare-card"><h3 id="stft-compare-b-title"></h3><p id="stft-compare-b-stats"></p><svg id="stft-compare-b" viewBox="0 0 450 246" role="img" aria-label="Comparison STFT spectrogram"></svg></div>
-    </div>
     <div class="ss-stft-tradeoff-evidence" id="stft-tradeoff-evidence" hidden>
-     <p id="stft-tradeoff-metrics"></p>
+     <p id="stft-tradeoff-metrics"></p><div id="stft-tradeoff-mini" class="ss-stft-tradeoff-mini" aria-live="off"><figure><figcaption id="stft-tradeoff-mini-a-title">A · measured STFT</figcaption><svg id="stft-tradeoff-mini-a" viewBox="0 0 160 95" role="img" aria-label="Computed STFT comparison A"></svg></figure><figure><figcaption id="stft-tradeoff-mini-b-title">B · measured STFT</figcaption><svg id="stft-tradeoff-mini-b" viewBox="0 0 160 95" role="img" aria-label="Computed STFT comparison B"></svg></figure></div>
      <label for="stft-tradeoff-explanation" id="stft-tradeoff-explain-label">Why does it happen?</label>
      <select id="stft-tradeoff-explanation"><option value="">Choose a reason</option><option value="duration">Changing L changes the observation duration L/fs</option><option value="overlap">Changing overlap changes hop H, not window duration</option><option value="padding">More FFT display bins create new measured information</option><option value="interpolation">Padding samples the same spectrum on a finer frequency grid</option></select>
      <button type="button" id="stft-tradeoff-check">Verify my reasoning</button>
-     <p id="stft-tradeoff-feedback" role="status" aria-live="polite"></p>
+     <p id="stft-tradeoff-feedback" role="status" aria-live="polite"></p><button id="stft-next-concept" type="button" hidden>Next concept →</button>
+    </div>
+    <div class="ss-stft-compare-grid" id="stft-tradeoff-results" data-awaiting-prediction="true">
+     <div class="ss-stft-compare-card"><h3 id="stft-compare-a-title"></h3><p id="stft-compare-a-stats"></p><svg id="stft-compare-a" viewBox="0 0 450 246" role="img" aria-label="Reference STFT spectrogram"></svg></div>
+     <div class="ss-stft-compare-card"><h3 id="stft-compare-b-title"></h3><p id="stft-compare-b-stats"></p><svg id="stft-compare-b" viewBox="0 0 450 246" role="img" aria-label="Comparison STFT spectrogram"></svg></div>
     </div>
     <p id="stft-compare-insight" aria-live="polite"></p>
    </section>
@@ -116,6 +117,7 @@
 <script src="./assets/ss-app-chirp-stft.js?v=20261205-fft08-guided-v2" defer></script>
 <script src="./assets/ss-fft08-mobile-guided.js?v=20261205-v1" defer></script>
 <script src="./assets/ss-fft08-tradeoff.js?v=20261205-v1" defer></script>
+<script src="./assets/ss-fft08-mobile-p0.js?v=20261205-p0-1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
 </body></html>

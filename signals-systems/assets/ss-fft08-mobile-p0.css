@@ -1,0 +1,37 @@
+/* FFT08 P0: local observation at the learner's controls, compact evidence loop.
+ * Does not alter the numerical algorithm, lesson gates, or desktop plots.
+ */
+.ss-stft-quick-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ss-stft-quick-evidence>div{min-width:0;background:var(--els-surface-alt);border:1px solid var(--els-border);border-radius:9px;padding:7px}
+.ss-stft-quick-evidence strong{display:block;font-size:12px;color:var(--els-ink);line-height:1.4;margin-bottom:4px}
+.ss-stft-quick-evidence svg{display:block;width:100%;height:auto;overflow:visible}
+.ss-stft-mini-axis{stroke:var(--els-muted);stroke-width:1;opacity:.6}
+.ss-stft-mini-trace{fill:none;stroke:var(--els-link);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ss-stft-mini-dot{fill:var(--els-link);stroke:var(--els-surface);stroke-width:2}
+.ss-stft-mini-caption{font:11px Arial,"Malgun Gothic",sans-serif;fill:var(--els-ink)}
+#stft-quick-evidence-help{margin:0;font-size:12px;line-height:1.45}
+#stft-next-concept{min-height:44px;padding:9px 12px;border:1px solid var(--els-link);border-radius:8px;background:var(--els-surface);color:var(--els-ink);font-weight:750;cursor:pointer}
+#stft-tradeoff-guide,#stft-tradeoff-evidence{scroll-margin-top:75px}
+@media(max-width:860px){
+ .ss-stft-guided{gap:7px}
+ .ss-stft-quick-evidence{gap:6px}
+ .ss-stft-quick-evidence>div{padding:5px}
+ #stft-tradeoff-guide,#stft-tradeoff-evidence{margin-top:7px}
+ #stft-tradeoff-evidence{gap:7px}
+ #stft-tradeoff-results{margin-top:8px}
+ /* Existing rules gave some controls 40px measured targets; keep accessible tap areas. */
+ .ss-stft-guided select,.ss-stft-quick-buttons button,#stft-prediction-check,
+ .ss-stft-contrast-head select,.ss-stft-tradeoff-guide select,
+ .ss-stft-tradeoff-evidence select,.ss-stft-tradeoff-actions button,
+ .ss-stft-tradeoff-evidence button{min-height:44px}
+ .ss-stft-guided,.ss-stft-contrast{scroll-margin-top:75px}
+}
+@media(max-width:460px){.ss-stft-quick-evidence strong{font-size:11px}}
+
+.ss-stft-tradeoff-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ss-stft-tradeoff-mini figure{margin:0;min-width:0}
+.ss-stft-tradeoff-mini figcaption{font:700 12px Arial,"Malgun Gothic",sans-serif;color:var(--els-ink);margin-bottom:3px}
+.ss-stft-tradeoff-mini svg{display:block;width:100%;height:auto;border:1px solid var(--els-border);border-radius:6px;background:var(--els-surface)}
+
+/* Keep independent recall: computed evidence stays invisible until prediction. */
+#stft-quick-evidence[hidden],#stft-quick-evidence-help[hidden]{display:none!important}
