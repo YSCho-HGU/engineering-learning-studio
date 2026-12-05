@@ -8,7 +8,7 @@ const browser=await chromium.launch({headless:true});
 const base=process.env.SS_TEST_BASE||"https://yscho-hgu.github.io/engineering-learning-studio";
 const modules=[
  {id:"01",file:"applications-fft-lab.html",lang:"#ss-fft-language",control:"#fft-preset",plot:"#fft-time-plot",secondary:"#fft-spectrum-plot",check:".fft01-verify",next:".fft01-next",prediction:"#fft01-answer",gated:".ss-fft-graphs"},
- {id:"02",file:"applications-fft-resolution.html",lang:"#fft-r-language",control:"#fft02-journey",plot:"#fft02-comparison",secondary:"#fft-r-spectrum",check:"#fft02-journey .fft02-primary",prediction:".fft02-choice"},
+ {id:"02",file:"applications-fft-resolution.html",lang:"#fft-r-language",control:"#fft02-journey",plot:"#fft02-comparison",secondary:"#fft-r-spectrum",check:"#fft02-journey .fft02-primary",prediction:"#fft02-journey"},
  {id:"03",file:"applications-dft-fft.html",lang:"#dft-language",control:"#same-n",plot:"#dft-time-plot",secondary:"#dft-spectrum-plot",check:"#dft-evidence-test",prediction:"#dft-evidence-choice",next:"#tab-butterfly"},
  {id:"04",file:"applications-fft-dtmf.html",lang:"#dtmf-language",control:"#dtmf-mode",plot:"#dtmf-wave",secondary:"#dtmf-spectrum",check:"#dtmf-evidence-check",prediction:"#dtmf-prediction",next:"#dtmf-next",gated:"#dtmf-spectrum"},
  {id:"05",file:"applications-fft-sound-fingerprint.html",lang:"#finger-language",control:"#finger-note",plot:"#finger-wave",secondary:"#finger-spectrum",check:"#finger-evidence-check",prediction:"#finger-guess",gated:"#finger-spectrum"},
