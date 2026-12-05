@@ -48,7 +48,8 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
      assert.equal(await reset.isVisible(),true,"FFT 01 restore defaults must be visible");
      assert.match(await reset.innerText(),/Restore default settings|기본값 복원/);
      // First-step restoration must not reveal the spectrum before prediction.
-     await page.locator("#fft-known").check();
+     if(!(await page.locator("#fft-known").isChecked()))await page.locator(".ss-fft-check").click();
+     assert.equal(await page.locator("#fft-known").isChecked(),true,"Known sampling checkbox must respond to label click");
      await page.locator("#fft-fs").fill("1234");
      await reset.click();
      assert.equal(await graph.isVisible(),false,"initial restore cannot reveal hidden FFT");
@@ -58,7 +59,8 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
        // Edit signal, sampling information, and an already verified answer,
        // then confirm stage-specific restoration invalidates the old evidence.
        await page.locator("#fft-samples").fill(Array.from({length:16},()=>0).join(", "));
-       await page.locator("#fft-known").check();
+       if(!(await page.locator("#fft-known").isChecked()))await page.locator(".ss-fft-check").click();
+       assert.equal(await page.locator("#fft-known").isChecked(),true,"Sampling checkbox must respond to label click");
        await page.locator("#fft-fs").fill("1234");
        await reset.click();
        assert.match(await page.locator(".fft01-heading h2").innerText(),new RegExp(expectedStep),"reset must retain learning stage");
