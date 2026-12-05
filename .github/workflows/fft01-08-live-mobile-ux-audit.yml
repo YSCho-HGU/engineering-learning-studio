@@ -1,0 +1,30 @@
+name: FFT01-08 published mobile UX comparison
+on:
+  push:
+    branches: [qa/fft01-07-mobile-comparison-20261205]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 @playwright/test@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Audit 8 deployed FFT modules at 390, 430 and 768 CSS pixels
+        run: node tests/fft01-08-live-mobile-ux-audit.mjs
+      - name: Preserve quantitative report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fft01-08-mobile-ux-comparison
+          path: qa/fft01-08-mobile-comparison/results.json
+          retention-days: 7
+          if-no-files-found: warn
