@@ -133,7 +133,7 @@ try{
     assert.match(href,/applications-fft-theory\.html#/,'theory deep link missing');
     assert.equal(await theory.getAttribute('target'),'_blank');
     const prediction=page.locator('#ss-fft-path-top .ss-fft-path-select');
-    const transfer=page.locator('#ss-fft-path-bridge .ss-fft-path-select');
+    const transfer=page.locator('#ss-fft-path-bridge select.ss-fft-path-select');
     await prediction.selectOption('0');
     if(lesson.key==='fingerprint'){
      await page.locator('#finger-guess').selectOption('piano');
