@@ -16,7 +16,15 @@ const cases=[
  ['upload','The FFT peak is 64 Hz at bin k = 64; with a known sampling rate its frequency is in Hz.',{peak:'64 Hz',bin:'k = 64',unit:'hz'},true],
  ['upload','The FFT peak is 64 cycles/sample at bin k = 64; without sampling rate metadata only cycles/sample is justified, not Hz.',{peak:'0.06250 cycles/sample',bin:'k = 64',unit:'unknown'},true],
  ['upload','The FFT shows a peak at 64 Hz and the sample rate is 1024.',{peak:'0.06250 cycles/sample',bin:'k = 64',unit:'unknown'},false],
- ['upload','A peak was found in the graph and looks meaningful.',{peak:'64 Hz',bin:'k = 64',unit:'hz'},false]
+ ['upload','A peak was found in the graph and looks meaningful.',{peak:'64 Hz',bin:'k = 64',unit:'hz'},false],
+ ['algorithm','Both DFT and FFT agree; their coefficient error is approximately zero from floating point precision. The algorithms differ in speed, not in result.',{error:'2.4e-14'},true],
+ ['algorithm','직접 DFT와 FFT의 계수는 동일하고 최대 오차는 거의 0으로, 부동 소수점 연산 정밀도 때문이다.',{error:'2.4e-14'},true],
+ ['fingerprint','The spectrum exhibits harmonics at reference f0 = 220 Hz; their relative strengths shape the timbre, even at identical pitch.',{f0:220,harmonicText:'Strongest partial h = 5'},true],
+ ['fingerprint','기음 220 Hz의 배음 세기 비율이 서로 달라 음색 차이가 생긴다.',{f0:220,harmonicText:'Strongest partial h = 5'},true],
+ ['upload','At k = 64 the dominant spectral component is 64 Hz; this physical frequency is allowed because the sampling interval is known.',{peak:'64 Hz',bin:'k = 64',unit:'hz'},true],
+ ['algorithm','DFT and FFT are identical but their coefficients are not the same. The error is near zero because of rounding.',{error:'2.4e-14'},false],
+ ['fingerprint','At f0 = 220 Hz harmonics have different amplitudes, but harmonics do not affect timbre.',{f0:220,harmonicText:'Strongest partial h = 5'},false],
+ ['upload','The FFT peak is at bin k = 64; because fs is missing the FFT automatically knows Hz from the samples.',{peak:'0.06250 cycles/sample',bin:'k = 64',unit:'unknown'},false]
 ];
 for(const [id,answer,actual,expected] of cases){
  const result=evaluate(id,answer,actual);
