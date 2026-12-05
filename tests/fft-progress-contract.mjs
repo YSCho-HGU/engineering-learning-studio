@@ -31,6 +31,19 @@ assert.equal(p.persistent(),false);
 assert.equal(local.getItem('els-fft-progress-v1'),null);
 p.clear();
 assert.equal(Object.keys(p.get().records).length,0);
+assert.equal(p.clear('unknown'),false,'Unknown lesson may not erase records');
+assert.equal(p.publish({lesson:'03',level:'transfer-confirmed',evidence:{nativeResult:true,transfer:true,measurement:{error:Infinity}}}),true);
+assert.equal('error' in p.get().records['03'].evidence.measurement,false,'Nonfinite numeric evidence must not persist');
+p.clear();
+// Inject a forged persisted record and ensure it cannot be displayed as verified.
+session.setItem('els-fft-progress-v1',JSON.stringify({schema:1,records:{
+ '01':{schema:1,lesson:'01',concept:'frequency-units',level:'transfer-confirmed',
+ at:new Date().toISOString(),evidence:{nativeResult:false,transfer:true}},
+ '02':{schema:1,lesson:'02',concept:'observation-resolution',level:'transfer-confirmed',
+ at:new Date().toISOString(),evidence:{nativeResult:true,transfer:true,answer:'private'}}
+}}));
+assert.equal(Object.keys(p.get().records).length,0,'Unverified or private imported records must be rejected');
+session.removeItem('els-fft-progress-v1');
 const lessons=[
  ['01','assets/ss-fft01-discovery.js'],['02','assets/ss-fft02-discovery.js'],
  ['03','assets/ss-fft-study-path.js'],['04','assets/ss-dtmf-decoder.js'],
