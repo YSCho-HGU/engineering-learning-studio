@@ -12,6 +12,8 @@ const words={
  "image-stage-1":["Patterns","패턴 발견"],"image-stage-2":["Spectrum","스펙트럼"],
  "image-stage-3":["Kernel → FFT","커널 → FFT"],"image-stage-4":["Remove noise","잡음 제거"],
  "image-controls-title":["Change · Observe","조절 · 관찰"],
+ "image-settings-summary":["More settings · image, filter, export","추가 설정 · 이미지, 필터, 저장"],
+ "image-mobile-start":["Start learning · Go to prediction ↓","학습 시작 · 예측으로 이동 ↓"],
  "image-controls-help":["Choose a prediction first, then use nearby experiment buttons. These settings are optional.","먼저 예측한 뒤 실습 옆의 빠른 조작 버튼을 사용하세요. 이 설정은 추가 탐색용입니다."],
  "image-preset-label":["Input pattern","입력 패턴"],"image-cycles-label":["Cycles across image","이미지 내 반복 횟수"],
  "image-angle-label":["Stripe direction (line angle)","줄무늬가 뻗는 방향 (각도)"],
@@ -591,6 +593,9 @@ function math(){
   W.katex.render('g[x,y]=\\sum_{a=-1}^{1}\\sum_{b=-1}^{1}h[a,b]I[(x-a)\\bmod N,(y-b)\\bmod N]',$("image-formula-kernel"),{throwOnError:false});
  }catch(e){}
 }
-bind();labels();math();schedule();
+const narrowSettings=W.matchMedia("(max-width: 860px)");
+const adaptSettings=()=>{$("image-settings").open=!narrowSettings.matches;};
+narrowSettings.addEventListener?.("change",adaptSettings);
+adaptSettings();bind();labels();math();schedule();
 W.SSImageFFTApp={state,chooseStage,compute,get result(){return result;},reset};
 })(window);

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261124-rowfft1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261124-rowfft1">
-<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261205-stages-localized-1">
+<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261205-mobile-settings-v1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261205-mobile-footer-v1">
@@ -33,6 +33,7 @@
   <p class="ss-image-eyebrow">PART C · 07 · FFT DISCOVERY</p>
   <h1 id="image-title">2D Image FFT Discovery</h1>
   <p id="image-intro">Can an FFT find and remove a hidden image pattern?</p>
+  <a class="ss-image-mobile-start" id="image-mobile-start" href="#image-start">Start learning · Go to prediction ↓</a>
  </section>
  <nav class="ss-image-steps" aria-label="Four learning stages">
   <button type="button" class="ss-image-stage" data-stage="1" aria-current="step"><span>01</span><strong id="image-stage-1">Discover patterns</strong></button>
@@ -42,6 +43,8 @@
  </nav>
  <div class="ss-image-layout" id="image-workspace">
   <aside class="ss-image-panel ss-image-controls">
+   <details id="image-settings" open>
+    <summary id="image-settings-summary">Additional settings · upload, resolution, filters</summary>
    <div class="ss-image-control-intro">
     <h2 id="image-controls-title">Change the image</h2>
     <p id="image-controls-help">A change here updates all four panels.</p>
@@ -105,6 +108,7 @@
     <button type="button" id="image-export">Save result PNG</button>
    </div>
    <output id="image-status" class="ss-image-status" role="status" aria-live="polite"></output>
+   </details>
   </aside>
   <div class="ss-image-results" data-awaiting-prediction="true">
    <section class="ss-image-panel ss-image-discovery">
@@ -116,7 +120,7 @@
     <p id="image-instruction">Change stripe spacing and direction. Compare the image with its 2D FFT.</p>
     <button id="image-noise-hint" class="ss-image-hint" type="button" hidden>Show a hint: where are the noise peaks?</button>
    </section>
-   <section class="ss-image-panel ss-image-preflight" aria-labelledby="image-prediction-kicker">
+   <section id="image-start" class="ss-image-panel ss-image-preflight" aria-labelledby="image-prediction-kicker">
     <span id="image-prediction-kicker">THINK FIRST · BEFORE CHANGING VARIABLES</span>
     <label for="image-prediction" id="image-prediction-question">Which way will the FFT peaks move?</label>
     <select id="image-prediction"><option value="">Choose a prediction</option><option value="a">Option A</option><option value="b">Option B</option></select>
@@ -310,7 +314,7 @@
 <script src="./assets/ss-applications-math.js?v=6" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-rowfft1" defer></script>
 <script src="./assets/ss-image-fft-core.js?v=20261124-rowfft1" defer></script>
-<script src="./assets/ss-image-fft.js?v=20261205-stages-localized-1" defer></script>
+<script src="./assets/ss-image-fft.js?v=20261205-mobile-settings-v1" defer></script>
 <script src="./assets/ss-image-fft-pipeline.js?v=20261124-rowfft2" defer></script>
 <!-- FFT07 uses its native four-stage prediction/verification lab; avoid loading the second, overlapping generic Guided Lab. -->
 </body></html>
