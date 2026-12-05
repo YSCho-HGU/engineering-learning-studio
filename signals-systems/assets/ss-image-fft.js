@@ -47,7 +47,9 @@ const words={
  "image-check":["Verify with evidence","근거로 확인"],"image-next":["Next discovery","다음 발견"],
  "image-begin":["Begin experiment · Reveal results","실험 시작 · 결과 공개"],
  "image-orientation-title":["Why are FFT peaks perpendicular to stripes?","FFT 피크는 왜 줄무늬에 수직일까요?"],
- "image-orientation-instruction":["Cyan follows the stripe lines; amber points along brightness variation toward the FFT peak pair.","청록색 화살표는 줄무늬 방향, 주황색 화살표는 밝기가 변하는 방향과 FFT 피크 쌍을 나타냅니다."],
+ "image-orientation-instruction":["Cyan s is along each stripe; amber f is perpendicular and points toward the FFT peaks. Compare the highlighted frequency locations with actual bright peaks.","청록색 s는 줄무늬를 따라가고 주황색 f는 그에 수직입니다. 표시된 예상 위치와 실제 밝은 FFT 피크를 비교하세요."],
+ "image-trial-cycles-label":["Try two stripe counts · same angle","반복 횟수 비교 · 각도 고정"],
+ "image-trial-angle-label":["Try three stripe directions · same count","줄무늬 방향 비교 · 반복 횟수 고정"],
  "image-orientation-challenge":["Keep cycles fixed. Compare 0° and 90°: watch the two FFT peaks turn by 90°. Then increase cycles to push them outward.","반복 횟수를 고정하고 0°와 90°를 비교하세요. 피크 쌍도 90° 회전하나요? 그다음 반복 횟수를 늘려 피크가 바깥으로 움직이는지 확인하세요."],
  "image-advanced-title":["How 2D FFT works · Advanced","2D FFT 계산 원리 · 심화"],
  "image-advanced-note":["Apply a 1D FFT to each row, then each column. Multiply the COMPLEX 2D spectrum by H[u,v], and perform the inverse FFT. Non-bin-aligned patterns can produce spectral leakage.","각 행에 1D FFT를 수행한 뒤 열 방향에 다시 적용합니다. 크기와 위상을 가진 복소 스펙트럼에 H[u,v]를 곱하고 IFFT로 복원합니다. Bin에 정렬되지 않은 패턴에서는 스펙트럼 누설이 생길 수 있습니다."],
@@ -127,11 +129,14 @@ function sync(){
  $("image-cycles-field").hidden=!["stripes","checker"].includes(state.kind);
  $("image-angle-field").hidden=state.kind!=="stripes";
  $("image-orientation-guide").hidden=state.stage!==1||state.kind!=="stripes"||!experimentRevealed;
+ document.querySelector(".ss-image-results").dataset.stage=String(state.stage);
+ for(const b of document.querySelectorAll("[data-image-cycles]"))b.setAttribute("aria-pressed",String(Number(b.dataset.imageCycles)===state.cycles));
+ for(const b of document.querySelectorAll("[data-image-angle]"))b.setAttribute("aria-pressed",String(Number(b.dataset.imageAngle)===state.angle));
  $("image-orientation-toggle").setAttribute("aria-pressed",String(orientationGuides));
  $("image-orientation-toggle").textContent=orientationGuides?tr("Hide direction guides","방향 안내 숨기기",true):tr("Show direction guides","방향 안내 표시",true);
  $("image-orientation-stripes").textContent=tr("Stripe direction: ","줄무늬 방향: ",true)+state.angle+"°";
  const theta=state.angle*Math.PI/180,pu=-state.cycles*Math.sin(theta),pv=state.cycles*Math.cos(theta);
- $("image-orientation-peaks").textContent=tr("Predicted FFT peaks (u,v): ","예상 FFT 피크 (u,v): ",true)+"±("+pu.toFixed(1)+", "+pv.toFixed(1)+")";
+ $("image-orientation-peaks").textContent=tr("Ideal peak position (u,v): ","이상적인 피크 위치 (u,v): ",true)+"±("+pu.toFixed(1)+", "+pv.toFixed(1)+")";
  $("image-orientation-period").textContent=tr("Normal spacing: ","수직 방향 간격: ",true)+(state.N/state.cycles).toFixed(1)+" px";
  $("image-kernel-panel").hidden=state.stage!==3;
  $("image-kernel-bridge").hidden=state.stage!==3||state.filter!=="kernel";
@@ -189,7 +194,7 @@ function showDirectionGuides(m){
  const theta=state.angle*Math.PI/180,tx=Math.cos(theta),ty=Math.sin(theta),nx=-Math.sin(theta),ny=Math.cos(theta);
  const i=$("image-input-canvas").getContext("2d"),f=$("image-spectrum-canvas").getContext("2d"),w=512,scale=w/m.N;
  // Stripe tangent and frequency normal are orthogonal. Frequency axes follow the canvas y-down convention.
- guideArrow(i,155,155,tx,ty,100,"#3fe4db","stripe");
+ guideArrow(i,155,155,tx,ty,100,"#3fe4db","s");
  guideArrow(i,310,310,nx,ny,85,"#ffb24f","f");
  const px=w/2+nx*state.cycles*scale,py=w/2+ny*state.cycles*scale;
  f.save();f.strokeStyle="#ffb24f";f.fillStyle="#ffb24f";f.lineWidth=3;f.setLineDash([8,5]);f.beginPath();f.moveTo(w/2,w/2);f.lineTo(px,py);f.stroke();f.setLineDash([]);
@@ -407,6 +412,9 @@ function render(m){
   "고역통과 결과에서 0은 중간 회색으로 표시합니다.":
   "IFFT2는 크기와 위상을 포함한 복소 스펙트럼 전체로 복원합니다.");
  showMetrics(m);liveObservation(m);
+ if(state.stage===1&&state.kind==="stripes"){
+  $("image-orientation-measured").textContent=tr("Measured strongest non-DC peak: ","측정한 가장 강한 비-DC 피크: ",true)+"("+m.peak.u+", "+m.peak.v+") · "+tr("At 45°, energy can spread across neighboring bins (spectral leakage).","45°에서는 에너지가 주변 Bin으로 퍼질 수 있습니다(스펙트럼 누설).");
+ }
  W.dispatchEvent(new CustomEvent("ss:image-fft-render",{detail:{model:m}}));
 }
 function chooseStage(stage){
@@ -474,6 +482,9 @@ function bind(){
  $("image-next").addEventListener("click",()=>{if(stageVerified&&state.stage<4)chooseStage(state.stage+1);});
  $("image-prediction").addEventListener("change",gate);
  $("image-orientation-toggle").addEventListener("click",()=>{orientationGuides=!orientationGuides;sync();if(result)render(result);});
+ function trial(field,value){if(state.stage!==1||!experimentRevealed)return;state[field]=value;stopScan();resetScan(false);invalid(field);}
+ document.querySelectorAll("[data-image-cycles]").forEach(b=>b.addEventListener("click",()=>trial("cycles",Number(b.dataset.imageCycles))));
+ document.querySelectorAll("[data-image-angle]").forEach(b=>b.addEventListener("click",()=>trial("angle",Number(b.dataset.imageAngle))));
  $("image-begin").addEventListener("click",()=>{if(!$("image-prediction").value||experimentRevealed)return;experimentRevealed=true;observations.cycles.add(state.cycles);observations.angles.add(state.angle);observations.kinds.add(state.kind);sync();gate();schedule();});
  for(const [id,field,event,convert]of [
   ["image-preset","kind","change",String],["image-size","N","change",Number],
