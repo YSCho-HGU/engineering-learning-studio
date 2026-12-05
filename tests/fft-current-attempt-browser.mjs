@@ -41,6 +41,15 @@ try{
     await page.locator("#ss-fft-path-top select.ss-fft-path-select").selectOption("0");
     await page.locator("#fft-upload-demo").click();
    }
+   if(id==="01"||id==="02"){
+    // A fresh verified fixture followed by a real manually selected parameter
+    // must mark the newly displayed experiment as unverified once more.
+    await page.evaluate(id=>window.SSFFTProgress.publish({lesson:id,level:"transfer-confirmed",evidence:{nativeResult:true,transfer:true}}),id);
+    if(id==="01")await page.locator("#fft-preset").selectOption("two");
+    else await page.locator("#fft-r-n").selectOption("128");
+    assert.equal(await page.evaluate(id=>window.SSFFTProgress.get().current[id]?.status,id),
+      "needs-recheck","Manual parameter change must invalidate "+id);
+   }
    const status=await page.evaluate(id=>window.SSFFTProgress.get(),id);
    assert.equal(status.records[id].level,"transfer-confirmed","Past achievement was erased by "+action);
    assert.equal(status.current[id]?.status,"needs-recheck","Native "+action+" did not invalidate current experiment for "+id);
