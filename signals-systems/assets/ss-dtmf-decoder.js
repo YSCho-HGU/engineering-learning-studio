@@ -156,6 +156,7 @@ function validateEvidence(){
  keypad();drawMap();
 }
 function restoreSettings(){
+ W.SSFFTProgress?.invalidate("04");
  $("dtmf-fft-n").value="2048";$("dtmf-window").value="hann";$("dtmf-start").value="40";
  resetView();
  $("dtmf-audio-status").textContent=tr("Default FFT settings restored. Analyze the current mystery again.","FFT 기본 설정을 복원했습니다. 현재 비밀 소리를 다시 분석하세요.");
