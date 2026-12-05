@@ -107,6 +107,41 @@ function spectrum(){
  }
  $("finger-spectrum").innerHTML=out;
 }
+/* Inline evidence reuses the same computed normalized partials as the full spectrum.
+ * No source name, dominant-harmonic answer, or spectral bars before hypothesis.
+ */
+function inlineEvidence(){
+ const box=$("finger-quick-evidence"),svg=$("finger-quick-bars");
+ if(!box||!svg)return;
+ const allowed=!!(studentPrediction&&studentPrediction.source===reverse())||revealed;
+ box.hidden=!allowed;
+ if(!allowed){svg.replaceChildren();return}
+ const a=analyzed;
+ const max=Math.max(...a.partials.map(p=>p.share),1);
+ const X=24,Y=10,WID=302,H=107,bw=WID/10;
+ let html='<path class="ss-finger-quick-axis" d="M'+X+' '+Y+' V'+(Y+H)+' H'+(X+WID)+'"/>';
+ for(const p of a.partials){
+  const h=H*p.share/max,x=X+(p.h-1)*bw+6;
+  html+='<rect class="ss-finger-quick-bar" x="'+x.toFixed(1)+'" y="'+(Y+H-h).toFixed(1)+'" width="'+(bw-12).toFixed(1)+'" height="'+h.toFixed(1)+'"/>';
+  html+='<text class="ss-finger-quick-label" x="'+(x+(bw-12)/2).toFixed(1)+'" y="135" text-anchor="middle">'+p.h+'</text>';
+ }
+ html+='<text class="ss-finger-quick-label" x="24" y="150">'+(mode()==="ko"?"고조파 h":mode()==="en"?"Harmonic h":"Harmonic h · 고조파")+'</text>';
+ html+='<text class="ss-finger-quick-label" x="24" y="9">'+(mode()==="ko"?"상대 비율 (%)":mode()==="en"?"Relative share (%)":"Share (%) · 상대 비율")+'</text>';
+ svg.innerHTML=html;
+ $("finger-quick-metrics").textContent=tr(
+  "Actual FFT · "+a.N+" samples · Δf = "+fmt(a.binHz,2)+" Hz · f₀ is a reference, not automatically estimated.",
+  "실제 FFT · 표본 "+a.N+"개 · Δf = "+fmt(a.binHz,2)+" Hz · f₀는 자동 추정이 아닌 기준값입니다."
+ );
+}
+function inlineEvidenceLayout(){
+ const slot=$("finger-quick-evidence-slot"),home=$("finger-reveal");
+ if(!slot||!home)return;
+ const isMobile=!!W.matchMedia?.("(max-width: 880px)").matches;
+ const evidence=$("finger-evidence-stage"),revealBtn=$("finger-reveal-btn");
+ // Move, never clone: same input, gate and listener in desktop and mobile.
+ if(isMobile){if(evidence.parentElement!==slot)slot.append(evidence,revealBtn)}
+ else if(evidence.parentElement!==home)home.insertBefore(evidence,home.querySelector("#finger-reveal-content"));
+}
 function render(){
  analyzed=currentAnalysis(reverse());waveform();spectrum();
  const a=analyzed,type=reverse(),start=a.offset/FS;
@@ -117,6 +152,7 @@ function render(){
  for(let i=0;i<3;i++)$("finger-play-"+LETTERS[i].toLowerCase()).setAttribute("aria-pressed",String(selected===i));
  const unlocked=revealed||!!(studentPrediction&&studentPrediction.source===type);
  $("finger-spectrum").toggleAttribute("hidden",!unlocked);$("finger-spectrum-locked").hidden=unlocked;$("finger-data").hidden=!unlocked;
+ inlineEvidenceLayout();inlineEvidence();
  if(revealed)renderCompare();
 }
 function smallBars(type){
@@ -188,7 +224,7 @@ function evaluateGuess(){
  $("finger-reveal-btn").disabled=true;$("finger-evidence-choice").value="";
  $("finger-evidence-feedback").textContent="";
  $("finger-guess-feedback").textContent=tr("Hypothesis saved. The FFT is visible. Find the strongest harmonic, then verify your evidence.","가설을 저장했습니다. FFT가 공개되었습니다. 가장 큰 고조파를 직접 찾은 뒤 근거를 검증하세요.");
- render();if(W.matchMedia?.("(max-width: 880px)").matches)$("finger-observe").scrollIntoView({block:"start"});
+ render();if(W.matchMedia?.("(max-width: 880px)").matches)$("finger-quick-evidence").scrollIntoView({block:"nearest"});
 }
 function checkEvidence(){
  const output=$("finger-evidence-feedback");
@@ -280,6 +316,9 @@ function localize(){
  "finger-guess-label":["Selected sound identity","현재 소리의 정체"],
  "finger-guess-check":["Save hypothesis · Show FFT","가설 저장 · FFT 공개"],
  "finger-synthesis-note":["Initial examples are instrument-like and vowel-like harmonic models, NOT real piano/guitar/human recordings.","기본 예제는 악기·모음 특성을 모사한 합성 모델이며 실제 피아노·기타·사람 목소리 녹음이 아닙니다."],
+ "finger-quick-title":["2 · Observe the measured FFT harmonic pattern","2 · 실제 FFT 고조파 분포 관찰"],
+ "finger-quick-guide":["Compare the measured harmonic bars for your chosen sound. Which order is tallest? Do not reveal the source yet.","선택한 소리의 FFT 고조파 막대를 비교하세요. 가장 큰 차수는 무엇인가요? 정체는 아직 공개하지 마세요."],
+ "finger-quick-full":["Inspect full-size waveform and FFT ↓","전체 시간 파형과 FFT 자세히 보기 ↓"],
  "finger-observe-title":["2 · Observe Waveform and FFT","2 · 시간 파형과 FFT 관찰"],
  "finger-observe-help":["Observe the waveform first. FFT markers show multiples of the reference f₀, not automatically estimated peaks.","시간 파형을 먼저 관찰하세요. FFT 세로선은 자동 추정 피크가 아니라 기준 f₀의 정수배입니다."],
  "finger-wave-title":["Selected waveform","선택한 시간 파형"],"finger-spectrum-title":["Actual FFT magnitude","실제 FFT 크기"],
@@ -342,6 +381,8 @@ function init(){
   $("finger-quiz-feedback").textContent=yes?tr("Correct. Pitch and timbre describe different features of sound.","정답! 음높이와 음색은 서로 다른 소리의 특징입니다."):
    tr("Try again: focus on the amplitudes of the harmonic peaks and how they evolve.","다시 생각해 보세요. 고조파의 상대 진폭과 시간에 따른 변화를 확인하세요.");
  });
+ $("finger-quick-full").addEventListener("click",()=>$("finger-observe").scrollIntoView({block:"start",behavior:"smooth"}));
+ W.addEventListener("resize",()=>{inlineEvidenceLayout()});
  $("finger-reset").addEventListener("click",reset);
  for(const type of TYPES)$("finger-"+type+"-file").addEventListener("change",async e=>{
   try{await loadFile(type,e.target.files?.[0])}catch(error){$("finger-files-status").textContent=tr("Unable to read file: ","파일 분석 실패: ")+error.message}
