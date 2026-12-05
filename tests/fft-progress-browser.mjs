@@ -7,7 +7,7 @@ try {
  for(const width of [390,1440])for(const language of ['mixed','en','ko']){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.addInitScript(lang=>{localStorage.setItem('els-language',lang);sessionStorage.removeItem('els-fft-progress-v1');localStorage.removeItem('els-fft-progress-v1');localStorage.removeItem('els-fft-progress-persist-v1')},language);
+  await page.addInitScript(lang=>{localStorage.setItem('els-language',lang);if(sessionStorage.getItem('fft-qa-initialized')!=='yes'){sessionStorage.removeItem('els-fft-progress-v1');localStorage.removeItem('els-fft-progress-v1');localStorage.removeItem('els-fft-progress-persist-v1');sessionStorage.setItem('fft-qa-initialized','yes')}},language);
   const response=await page.goto(base+'/signals-systems/applications-fft-progress.html',{waitUntil:'load'});
   assert.ok(response?.ok(),'Dashboard HTTP failed');
   await page.locator('.fft-progress-row').first().waitFor();
