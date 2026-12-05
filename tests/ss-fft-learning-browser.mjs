@@ -154,8 +154,25 @@ try{
      await check.click();
      assert.notEqual(await page.locator('#ss-fft-path-bridge .ss-fft-path-apply').last().locator('.ss-fft-path-feedback').getAttribute('data-status'),'correct',
       'Observation alone must not verify a student explanation');
-     await page.locator('[data-fft-path-explanation]').fill('The observed graph and measured FFT frequencies support this answer because the recorded evidence matches the predicted change.');
+     await page.locator('[data-fft-path-explanation]').fill('I changed a setting and the graph looks interesting but I cannot explain why.');
      await check.click();
+     assert.notEqual(await check.locator('..').locator('.ss-fft-path-feedback').getAttribute('data-status'),'correct',
+      'Generic unsupported prose must not pass the evidence rubric');
+     const backed=await page.evaluate(key=>{
+      if(key==='algorithm'){
+       const error=document.querySelector('#same-error')?.textContent||'';
+       return 'Direct DFT and FFT give the same complex coefficients. The measured maximum error is '+error+'; this small numerical error arises from finite precision rounding.';
+      }
+      if(key==='fingerprint'){
+       const f0=document.querySelector('#finger-note')?.value;
+       return 'At f0 = '+f0+' Hz, the harmonic peaks have different relative amplitudes, so the sound timbre differs although the fundamental pitch stays fixed.';
+      }
+      const stats=[...document.querySelectorAll('#fft-upload-stats .ss-fft-upload-stat strong')].map(e=>e.textContent.trim());
+      return 'The FFT peak frequency is '+stats[2]+', with bin '+stats[5]+'. The sampling rate metadata determines whether Hz or cycles/sample units are justified.';
+     },lesson.key);
+     await page.locator('[data-fft-path-explanation]').fill(backed);
+     await check.click();
+     assert.match(await page.locator('[data-fft-path-reflection-feedback]').innerText(),/✓/,'Reflection rubric did not show evidence checks');
     }else{
      await page.locator('#ss-fft-path-bridge .ss-fft-path-check').click();
     }
