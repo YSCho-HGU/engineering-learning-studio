@@ -73,6 +73,7 @@ try{
    await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-begin").click();
    check(await page.locator("#image-comparison-guide").isVisible(),"Stage 2 quick comparison controls missing");
+   check((await page.locator("#image-controls-help").textContent()).includes("Compare patterns"),"Stage 2 sidebar repeats Stage 1 instructions");
    await page.locator('[data-image-pattern="stripes"]').click();
    check(await page.locator("#image-preset").inputValue()==="stripes","Stage 2 quick pattern button failed");
    await page.locator('[data-image-pattern="checker"]').click();
@@ -89,6 +90,8 @@ try{
    await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-begin").click();
    check(await page.locator("#image-filter-guide").isVisible(),"Stage 3 local kernel controls missing");
+   check(await page.locator(".ss-image-kernel-learning-map span").count()===3,"Stage 3 must expose three learning phases");
+   check(await page.locator("#image-kernel-phase-one").isVisible(),"Spatial kernel phase missing");
    await page.locator('[data-image-kernel="gaussian"]').click();
    check(await page.locator("#image-kernel-choice").inputValue()==="gaussian","Local kernel control did not sync");
    await page.locator('[data-image-kernel="box"]').click();
@@ -169,6 +172,7 @@ try{
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="retry","Must explore row/column FFT process before conclusion");
    check(await page.locator("#image-fft-deep-dive").isVisible(),"FFT2 deep dive disclosure missing");
+   check((await page.locator("#image-fft-deep-title").textContent()).includes("02"),"FFT step must be labeled phase two");
    await page.locator("#image-fft-deep-dive summary").click();
    check(await page.locator("#image-fft-pipeline").isVisible(),"Step-by-step FFT2 process missing");
    check(await page.locator("#image-fft-left").isVisible()&&await page.locator("#image-fft-right").isVisible(),"Actual FFT intermediate canvases missing");
@@ -213,6 +217,7 @@ try{
    check(await page.locator("#image-denoise-guide").isVisible(),"Stage 4 denoise controls missing");
    await page.locator("#image-denoise-original").click();
    check(await page.locator("#image-filter").inputValue()==="none","No-mask comparison action failed");
+   check((await page.locator("#image-controls-help").textContent()).includes("RMSE"),"Stage 4 sidebar repeats unrelated stripe directions");
    await page.locator("#image-noise-hint").click();
    check((await page.locator("#image-noise-hint").textContent()).includes("Hide"),"Noise peak hint did not toggle");
    await page.locator("#image-noise-hint").click();
@@ -225,6 +230,7 @@ try{
    await page.mouse.click(rect.x+(N/2+12.5)/N*rect.width,rect.y+(N/2+7.5)/N*rect.height);
    await page.waitForFunction(()=>window.SSImageFFTApp.state.filter==="notch"&&window.SSImageFFTApp.result.filteredRMSE<window.SSImageFFTApp.result.originalRMSE*.3);
    s=await page.evaluate(()=>window.SSImageFFTApp.result);
+   check((await page.locator("#image-denoise-observation").textContent()).includes("(11, 7)"),"Stage 4 observation must reflect clicked notch, not fixed example");
    check(s.output.imagMax<1e-8,"Notch reconstruction became complex");
    check((await page.locator("#image-live-observation").textContent()).includes("RMSE"),"Denoising improvement not explained");
    await page.locator("#image-check").click();
@@ -253,10 +259,17 @@ try{
     await page.locator("#image-language").selectOption(language);
     const q=await page.locator("#image-question").textContent();
     check(language==="en"?!/[가-힣]/.test(q):/[가-힣]/.test(q),"Language switching incorrect: "+language);
+    for(const [stage,selector] of [[2,"#image-comparison-title"],[3,"#image-kernel-phase-three"],[4,"#image-denoise-help"]]){
+     await page.locator(`[data-stage="${stage}"]`).click();
+     const val=await page.locator(selector).textContent();
+     check(language==="en"?!/[가-힣]/.test(val):/[가-힣]/.test(val),`Stage ${stage} language failed ${language}: ${val}`);
+    }
    }
    for(const theme of ["white-clean","warm-neutral","warm-dark","navy-dark","neutral-dark"]){
     await page.locator("[data-els-theme-picker]").selectOption(theme);
     check(await page.evaluate(()=>document.documentElement.dataset.elsTheme)===theme,"Theme failed "+theme);
+    const colors=await page.locator("#image-denoise-guide").evaluate(el=>{const css=getComputedStyle(el);return {foreground:css.color,background:css.backgroundColor}});
+    check(colors.foreground!=="rgba(0, 0, 0, 0)"&&colors.background!=="rgba(0, 0, 0, 0)",`Stage 4 invisible theme colors ${theme}`);
    }
    check((await page.locator(".katex-error").count())===0,"Equation formatting broken");
    if(width===1440){
