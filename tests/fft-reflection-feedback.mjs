@@ -8,6 +8,7 @@ const evaluate=env.SSFFTReflection.evaluate;
 const cases=[
  ['algorithm','Direct DFT and FFT have the same coefficients; maximum error is near zero because of finite precision rounding.',{error:'2.4e-14'},true],
  ['algorithm','The FFT looks interesting and produces a graph.',{error:'2.4e-14'},false],
+ ['algorithm','The DFT and FFT are different and not the same, but the error is near zero due to rounding.',{error:'2.4e-14'},false],
  ['algorithm','DFT and FFT agree and the error is 12 because of rounding.',{error:'2.4e-14'},false],
  ['fingerprint','At f0 = 220 Hz, the harmonic peaks have different relative amplitudes and therefore timbre differs.',{f0:220,harmonicText:'Strongest partial h = 5'},true],
  ['fingerprint','The harmonic graph has a different amplitude at f0 = 330 Hz.',{f0:220,harmonicText:'Strongest partial h = 5'},false],
