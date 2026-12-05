@@ -36,7 +36,7 @@ const lessons=[
  ['03','assets/ss-fft-study-path.js'],['04','assets/ss-dtmf-decoder.js'],
  ['05','assets/ss-fft-study-path.js'],['06','assets/ss-fft-study-path.js']
 ];
-for(const [id,path] of lessons)assert.match(read(path),new RegExp('lesson:["\\\']'+id+'["\\\']'),'Missing verified record '+id);
+for(const [id,path] of lessons)assert.ok(read(path).includes('lesson:"'+id+'"'),'Missing verified record '+id);
 for(const page of ['applications-fft-lab.html','applications-fft-resolution.html','applications-dft-fft.html',
  'applications-fft-dtmf.html','applications-fft-sound-fingerprint.html','applications-fft-upload.html']){
  const html=read(page);
