@@ -55,6 +55,7 @@ function render(){
  modules.slice(0,7).forEach((m,i)=>menu.append(menuItem(m,i)));
  const optional=document.createElement("p");optional.className="ss-fft-path-menu-heading ss-fft-path-menu-optional";optional.textContent=local("Optional Extension","선택 확장");
  menu.append(optional,menuItem(modules[7],7));
+ menu.append(link("./applications-fft-progress.html",local("My FFT Learning","나의 FFT 학습 기록"),"ss-fft-path-progress"));
  menu.append(link("./applications.html#part-c",local("View all FFT contents","FFT 전체 목차 보기"),"ss-fft-path-all"));
  dropdown.append(summary,menu);
  const controls=document.createElement("div");controls.className="ss-fft-path-actions";

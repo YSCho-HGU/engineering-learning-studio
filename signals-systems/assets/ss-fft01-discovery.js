@@ -100,6 +100,7 @@ function build(){
  workflow.append(next);
  next.addEventListener("click",()=>{
   if(step===4){
+   window.SSFFTProgress?.publish({lesson:"01",level:"transfer-confirmed",evidence:{prediction:true,nativeResult:true,transfer:true,measurement:{completedStages:5}}});
    completed=true;feedback=tr("Completed! You identified FFT bins, converted them to Hz with fs, and applied the idea to new samples.","완료했습니다! FFT Bin을 발견하고 fs로 Hz를 해석한 뒤 새로운 표본에도 적용했습니다.");
    updateFeedback();next.hidden=true;return;
   }
@@ -130,6 +131,7 @@ function build(){
     step===3?tr("Correct. The FFT coefficients and k are unchanged; only the physical Hz interpretation doubles.","정답입니다. FFT 계수와 k는 그대로이고 Hz 단위의 해석만 두 배가 됩니다."):
     tr("Correct. Both k=3 and k=7 are identifiable without fs. You do not yet know their Hz values.","정답입니다. fs 없이도 k=3과 k=7을 찾을 수 있지만 Hz 값은 아직 모릅니다.");
    next.hidden=false;
+   if(step===0)window.SSFFTProgress?.publish({lesson:"01",level:"exploring",evidence:{prediction:true}});
   }
   message.dataset.result=validEvidence&&correct?"correct":"retry";updateFeedback();
  });

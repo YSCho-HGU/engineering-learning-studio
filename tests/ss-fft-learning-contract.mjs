@@ -48,10 +48,14 @@ let contentChecks=0;
 for(const [id,page,observedId] of ids){
  const body=file(page),c=entries[id];
  assert.ok(body.includes('data-fft-path-lesson="'+id+'"'),page+' chapter binding');
- assert.ok(body.includes('ss-fft-study-path.js?v=20261127-study-v2'),page+' missing JS');
- assert.ok(body.includes('ss-fft-study-path.css?v=20261127-study-v2'),page+' missing CSS');
+ assert.match(body,/ss-fft-study-path\.js\?v=(?:20261127-study-v2|20261205-evidence-v1)/,page+' missing JS');
+ if(['algorithm','fingerprint','upload'].includes(id))assert.ok(body.includes('ss-fft-reflection-feedback.js?v=20261205-v1'),page+' missing reflection rubric');
+ assert.ok(body.includes('ss-fft-study-path.css?v=20261205-mobile-footer-v1'),page+' missing CSS');
  assert.ok(body.includes('id="'+observedId+'"'),page+' native evidence missing');
  assert.ok(c.predict.length===2&&c.change.length===2&&c.goal.length===2);
+ assert.ok(c.carry?.length===2,`${id} must connect to prior learning`);
+ assert.doesNotMatch(c.carry[0],/[가-힣]/);
+ assert.match(c.carry[1],/[가-힣]/);
  assert.equal(c.options.length,2);assert.equal(c.applied.length,2);
  assert.ok(c.answer===0||c.answer===1);assert.ok(c.right===0||c.right===1);
  assert.match(c.goal[1],/[가-힣]/);
@@ -59,6 +63,7 @@ for(const [id,page,observedId] of ids){
  assert.ok(tutorials.some(x=>x.id===c.theory),'unlinked theory '+id);
  contentChecks++;
 }
+assert.match(bridge,/dataset\.fftPathConnection/, 'connection must render in shared learning journey');
 const shell=file('applications-fft-theory.html');
 assert.ok(shell.includes('ss-fft-theory-guide.js?v=20261127-theory-v3'));
 assert.ok(shell.includes('id="guide-n"')&&shell.includes('id="guide-k"')&&shell.includes('id="guide-known"'));

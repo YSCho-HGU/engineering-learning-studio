@@ -133,14 +133,50 @@ try{
     assert.match(href,/applications-fft-theory\.html#/,'theory deep link missing');
     assert.equal(await theory.getAttribute('target'),'_blank');
     const prediction=page.locator('#ss-fft-path-top .ss-fft-path-select');
-    const transfer=page.locator('#ss-fft-path-bridge .ss-fft-path-select');
+    const transfer=page.locator('#ss-fft-path-bridge select.ss-fft-path-select');
     await prediction.selectOption('0');
-    if(lesson.act.click)await page.locator(lesson.act.click).click();
+    if(lesson.key==='fingerprint'){
+     await page.locator('#finger-guess').selectOption('piano');
+     await page.locator('#finger-guess-check').click();
+     assert.equal(await page.locator('#finger-spectrum').isVisible(),true,'Sound spectrum must be unlocked by an actual sound hypothesis');
+    }else if(lesson.act.click)await page.locator(lesson.act.click).click();
     if(lesson.act.select)await page.locator(lesson.act.select).selectOption(lesson.act.value);
     await page.waitForFunction(()=>window.SSFFTStudyPath?.getState().touched>0,null,{timeout:10000});
     await transfer.selectOption('0');
-    await page.locator('#ss-fft-path-bridge .ss-fft-path-check').click();
-    await page.waitForFunction(()=>document.querySelector('#ss-fft-path-bridge .ss-fft-path-feedback')?.dataset.status==='correct',null,{timeout:9000});
+    if(['algorithm','fingerprint','upload'].includes(lesson.key)){
+     const check=page.locator('#ss-fft-path-bridge .ss-fft-path-apply').last().locator('.ss-fft-path-check');
+     await check.click();
+     assert.notEqual(await page.locator('#ss-fft-path-bridge .ss-fft-path-apply').last().locator('.ss-fft-path-feedback').getAttribute('data-status'),'correct',
+      'A control click alone must not verify the lesson');
+     const observed=page.locator('#ss-fft-path-bridge [data-fft-path-observation-status]');
+     await observed.locator('..').locator('button').click();
+     assert.match(await observed.innerText(),/Observation recorded|관찰을 기록/,'Native evidence observation was not confirmed');
+     await check.click();
+     assert.notEqual(await page.locator('#ss-fft-path-bridge .ss-fft-path-apply').last().locator('.ss-fft-path-feedback').getAttribute('data-status'),'correct',
+      'Observation alone must not verify a student explanation');
+     await page.locator('[data-fft-path-explanation]').fill('I changed a setting and the graph looks interesting but I cannot explain why.');
+     await check.click();
+     assert.notEqual(await check.locator('..').locator('.ss-fft-path-feedback').getAttribute('data-status'),'correct',
+      'Generic unsupported prose must not pass the evidence rubric');
+     const backed=await page.evaluate(key=>{
+      if(key==='algorithm'){
+       const error=document.querySelector('#same-error')?.textContent||'';
+       return 'Direct DFT and FFT give the same complex coefficients. The measured maximum error is '+error+'; this small numerical error arises from finite precision rounding.';
+      }
+      if(key==='fingerprint'){
+       const f0=document.querySelector('#finger-note')?.value;
+       return 'At f0 = '+f0+' Hz, the harmonic peaks have different relative amplitudes, so the sound timbre differs although the fundamental pitch stays fixed.';
+      }
+      const stats=[...document.querySelectorAll('#fft-upload-stats .ss-fft-upload-stat strong')].map(e=>e.textContent.trim());
+      return 'The FFT peak frequency is '+stats[2]+', with bin '+stats[5]+'. The sampling rate metadata determines whether Hz or cycles/sample units are justified.';
+     },lesson.key);
+     await page.locator('[data-fft-path-explanation]').fill(backed);
+     await check.click();
+     assert.match(await page.locator('[data-fft-path-reflection-feedback]').innerText(),/✓/,'Reflection rubric did not show evidence checks');
+    }else{
+     await page.locator('#ss-fft-path-bridge .ss-fft-path-check').click();
+    }
+    await page.waitForFunction(()=>document.querySelector('#ss-fft-path-bridge .ss-fft-path-apply:last-child .ss-fft-path-feedback')?.dataset.status==='correct',null,{timeout:9000});
     await page.waitForTimeout(150);
     const text=(await page.locator('#ss-fft-path-top').innerText())+'\n'+(await page.locator('#ss-fft-path-bridge').innerText());
     if(language==='en')assert.doesNotMatch(text,/[가-힣]/,'Korean leaked into English lesson');

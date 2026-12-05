@@ -2,6 +2,21 @@ name: Signals & Systems Part C FFT study paths
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'signals-systems/assets/ss-fft-progress*'
+      - 'signals-systems/applications-fft-progress.html'
+      - 'signals-systems/assets/ss-fft-study-path.*'
+      - 'signals-systems/assets/ss-fft01-discovery.js'
+      - 'signals-systems/assets/ss-fft02-discovery.js'
+      - 'signals-systems/assets/ss-dtmf-decoder.js'
+      - 'signals-systems/assets/ss-fft-reflection-feedback.js'
+      - 'signals-systems/applications-fft-*.html'
+      - 'signals-systems/applications-dft-fft.html'
+      - 'tests/ss-fft-learning-*'
+      - 'tests/fft-progress-*'
+      - 'tests/fft-reflection-feedback.mjs'
+      - '.github/workflows/ss-fft-study-path-qa.yml'
   push:
     branches: [main]
     paths:
@@ -16,10 +31,21 @@ on:
       - 'signals-systems/applications-fft-upload.html'
       - 'signals-systems/applications-fft-image.html'
       - 'signals-systems/assets/ss-fft-study-path.js'
+      - 'signals-systems/assets/ss-fft-reflection-feedback.js'
+      - 'signals-systems/assets/ss-fft-progress.js'
+      - 'signals-systems/assets/ss-fft-progress-dashboard.js'
+      - 'signals-systems/assets/ss-fft-progress-dashboard.css'
+      - 'signals-systems/applications-fft-progress.html'
+      - 'signals-systems/assets/ss-fft01-discovery.js'
+      - 'signals-systems/assets/ss-fft02-discovery.js'
+      - 'signals-systems/assets/ss-dtmf-decoder.js'
       - 'signals-systems/assets/ss-fft-study-path.css'
       - 'signals-systems/assets/ss-fft-theory-guide.js'
       - 'signals-systems/assets/ss-fft-theory-guide.css'
       - 'tests/ss-fft-learning-contract.mjs'
+      - 'tests/fft-reflection-feedback.mjs'
+      - 'tests/fft-progress-contract.mjs'
+      - 'tests/fft-progress-browser.mjs'
       - 'tests/ss-fft-learning-browser.mjs'
 
 permissions:
@@ -35,7 +61,10 @@ jobs:
         with:
           node-version: '22'
       - name: Verify 7 FFT lessons, theoretical background and numerical examples
-        run: node tests/ss-fft-learning-contract.mjs
+        run: |
+          node tests/ss-fft-learning-contract.mjs
+          node tests/fft-reflection-feedback.mjs
+          node tests/fft-progress-contract.mjs
 
   chromium:
     runs-on: ubuntu-latest
@@ -50,13 +79,14 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test
           npx playwright install --with-deps chromium
-      - name: Run 48 desktop/mobile × bilingual/single-language cases
+      - name: Run student journey and dashboard browser regression
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ss-fft-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID' EXIT
           sleep 1
           node tests/ss-fft-learning-browser.mjs
+          node tests/fft-progress-browser.mjs
       - name: Preserve report and failed-case screenshots
         if: always()
         uses: actions/upload-artifact@v4

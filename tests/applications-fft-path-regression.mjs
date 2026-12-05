@@ -47,7 +47,9 @@ try{
   assert.equal(await nav.locator(".ss-fft-path-option[aria-current='page']").count(),1);
   assert.equal(await nav.locator(".ss-fft-path-option[aria-current='page']").getAttribute("href"),"./"+files[index]);
   assert.equal(await nav.locator(".ss-fft-path-all").getAttribute("href"),"./applications.html#part-c");
-  assert.equal(await nav.locator(".ss-fft-path-progress,.ss-fft-path-focus,.ss-fft-path-home").count(),0);
+  assert.equal(await nav.locator(".ss-fft-path-progress").count(),1,"Dashboard navigation entry is required");
+  assert.equal(await nav.locator(".ss-fft-path-progress").getAttribute("href"),"./applications-fft-progress.html");
+  assert.equal(await nav.locator(".ss-fft-path-focus,.ss-fft-path-home").count(),0);
   if(index<7)assert.equal(await nav.locator(".ss-fft-path-next").getAttribute("href"),"./"+files[index+1]);
   if(index>0)assert.equal(await nav.locator(".ss-fft-path-prev").getAttribute("href"),"./"+files[index-1]);
   for(const sel of redundant)assert.equal(await page.locator(sel).count(),0,files[index]+": redundant "+sel);

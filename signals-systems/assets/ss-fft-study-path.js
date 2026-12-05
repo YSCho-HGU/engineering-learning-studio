@@ -23,6 +23,7 @@
  };
  const specs={
   samples:{
+   carry:["Start here: what the FFT can tell us from samples, and what it cannot tell us without fs.","출발점: FFT가 표본만으로 알려 주는 정보와 fs가 없을 때 알 수 없는 정보를 구분합니다."],
    name:["01 · FFT from sample data","01 · 표본으로부터 FFT 이해하기"],
    goal:["An FFT extracts frequency patterns from x[n]. Physical Hz requires a known sampling rate.","FFT는 x[n]의 주파수 구조를 찾아냅니다. 실제 Hz를 알려면 표본화 주파수를 알아야 합니다."],
    predict:["If only the sample values are supplied, can an FFT uniquely determine frequency in Hz?","표본값만 있을 때 FFT로 Hz 단위의 실제 주파수를 유일하게 알 수 있을까요?"],
@@ -51,6 +52,7 @@
    target:"#fft-controls-title",theory:"samples"
   },
   resolution:{
+   carry:["From 01: bin spacing needs N and fs. Now separate a longer observation from a denser plotted grid.","01에서 연결: Bin의 주파수 환산에 N과 fs가 필요했습니다. 이제 관측 시간을 늘리는 것과 표시 격자를 촘촘히 하는 것을 구분합니다."],
    name:["02 · Resolution, leakage, zero-padding","02 · 분해능·누설·제로 패딩"],
    goal:["Distinguish the measured record duration from the spacing of displayed FFT samples.","실제 측정 구간의 길이와 FFT 결과가 표시되는 주파수 눈금 간격을 구분합니다."],
    predict:["Does 4× zero-padding add information that makes two close tones physically easier to resolve?","4배 제로 패딩을 하면 관찰 정보가 늘어 가까운 두 주파수를 실제로 더 잘 구분할 수 있을까요?"],
@@ -72,6 +74,7 @@
    target:"#fft-r-controls-title",theory:"resolution"
   },
   algorithm:{
+   carry:["From 01–02: we interpreted X[k]. Now test whether FFT changes those coefficients or only the calculation effort.","01~02에서 연결: X[k]를 해석했습니다. 이제 FFT가 계수를 바꾸는지, 계산 과정만 효율화하는지 검증합니다."],
    name:["03 · DFT vs FFT","03 · DFT와 FFT의 관계"],
    goal:["Verify that FFT is a faster algorithm for exactly the same complex DFT coefficients.","FFT는 다른 변환이 아니라 동일한 복소 DFT 계수를 더 빠르게 계산하는 알고리즘임을 확인합니다."],
    predict:["For identical x[n] and N, should direct DFT and FFT yield different complex X[k]?","동일한 x[n]과 N일 때 직접 DFT와 FFT의 복소수 X[k]는 서로 달라야 할까요?"],
@@ -95,6 +98,7 @@
    target:"#panel-same",theory:"dftfft"
   },
   dtmf:{
+   carry:["From 01–03: find frequency peaks in Hz, then use a two-tone codebook to infer a hidden key.","01~03에서 연결: Hz 단위의 주파수 피크를 찾고, 두 주파수의 조합으로 숨겨진 버튼을 추론합니다."],
    name:["04 · Decode a hidden DTMF key","04 · 숨겨진 DTMF 숫자 해독"],
    goal:["Use two FFT peaks as evidence for a telephone keypad row and column.","FFT의 두 주요 피크를 근거로 전화 버튼의 행과 열을 찾아냅니다."],
    predict:["How many simultaneous tone groups encode one standard DTMF key?","DTMF의 한 숫자 버튼은 동시에 몇 가지 주파수 그룹을 사용하나요?"],
@@ -116,6 +120,7 @@
    target:"#dtmf-mystery-title",theory:"dtmf"
   },
   fingerprint:{
+   carry:["From 04: peaks identified a keypad symbol. Now compare many harmonic peaks at the same f0 to explain timbre.","04에서 연결: 두 피크로 버튼을 알아냈습니다. 이제 같은 기본주파수에서 여러 고조파의 크기를 비교해 음색을 설명합니다."],
    name:["05 · Sound fingerprints","05 · 소리의 주파수 지문"],
    goal:["At a fixed note, compare harmonic amplitudes to explain differences in timbre.","같은 음높이에서 고조파 크기 분포가 달라질 때 음색이 달라지는 이유를 확인합니다."],
    predict:["If the fundamental frequency is unchanged, what can make two sounds have different timbres?","기본주파수가 같아도 두 소리의 음색이 달라지는 이유는 무엇일까요?"],
@@ -135,6 +140,7 @@
    target:"#finger-controls-title",theory:"harmonics"
   },
   upload:{
+   carry:["From 01–05: apply sampling-rate, resolution, FFT, peak, and harmonic reasoning to real data; distinguish evidence from assumptions.","01~05에서 연결: 표본화 주파수·분해능·FFT·피크·고조파 개념을 실제 데이터에 적용하고 관찰과 가정을 구분합니다."],
    name:["06 · Analyze real audio and sensor samples","06 · 실제 오디오·센서 표본 분석"],
    goal:["Identify peaks without inventing a physical sampling rate for data that lack fs.","표본화 주파수가 없는 데이터에 임의의 Hz를 붙이지 않고 주파수 피크를 해석합니다."],
    predict:["A CSV contains only x[n] with no sampling interval. Which frequency axis is justified?","CSV에 x[n]만 있고 표본 시간 정보가 없다면 어떤 주파수 축을 사용할 수 있을까요?"],
@@ -160,6 +166,7 @@
    target:"#fft-upload-controls-title",theory:"realdata"
   },
   image:{
+   carry:["Transfer beyond 1D: a repeating pattern in an image also has frequency, now measured in cycles/pixel.","1차원에서 확장: 이미지의 반복 무늬에도 주파수가 있으며 단위는 cycles/pixel입니다."],
    name:["07 · Discover 2D image frequencies","07 · 이미지의 2D 주파수 발견"],
    goal:["Relate repeating image patterns to symmetric FFT peaks and a reconstructed image.","이미지의 반복 패턴이 대칭적인 FFT 피크와 복원 이미지로 어떻게 연결되는지 알아봅니다."],
    predict:["With image size and stripe direction fixed, what happens to FFT peaks if stripe cycles increase?","이미지 크기와 줄무늬 방향을 고정한 채 반복 횟수를 늘리면 FFT 피크는 어떻게 이동할까요?"],
@@ -199,7 +206,73 @@
  }[lesson]);
  if(!initial||!anchor)return;
  const prereqHref="./applications-fft-theory.html#"+c.theory;
- const selection={predict:"",apply:"",touched:0,done:false};
+ const selection={predict:"",apply:"",touched:0,observed:false,explanation:"",done:false};
+ const assessmentMode=["algorithm","fingerprint","upload"].includes(lesson);
+ const resetEvidence=()=>{
+  selection.observed=false;selection.done=false;
+  const feedback=note.querySelector(".ss-fft-path-feedback");
+  if(feedback){feedback.textContent="";feedback.dataset.status=""}
+  const status=note.querySelector("[data-fft-path-observation-status]");
+  if(status)status.textContent=t("Experiment changed: observe the updated result again.","설정이 바뀌었습니다. 새 결과를 다시 관찰하세요.");
+ };
+ const reflectionSnapshot=()=>{
+  if(lesson==="algorithm")return {error:$("same-error")?.textContent||""};
+  if(lesson==="fingerprint")return {
+   f0:numeric("finger-note"),harmonicText:$("finger-data")?.textContent||""
+  };
+  if(lesson==="upload"){
+   const stats=Array.from($("fft-upload-stats")?.querySelectorAll(".ss-fft-upload-stat strong")||[],x=>x.textContent.trim());
+   const peak=stats[2]||"",unit=/cycles\/sample/i.test(peak)?"unknown":/hz/i.test(peak)?"hz":"unknown";
+   return {peak,bin:stats[5]||"",unit};
+  }
+  return {};
+ };
+ const feedbackForReflection=(result)=>{
+  const labels={
+   observation:["Observed feature","관찰 대상"],
+   grounded:["Actual numeric evidence","실제 측정값"],
+   relation:["Concept connection","개념 연결"],
+   reason:["Physical interpretation","물리적 해석"]
+  };
+  const hints={
+   algorithm:{
+    observation:["Mention both DFT and FFT.","DFT와 FFT 결과를 모두 언급해 보세요."],
+    grounded:["Include the measured maximum error or explain its near-zero size.","화면에 나타난 최대 오차를 쓰거나 0에 매우 가까움을 설명하세요."],
+    relation:["Explain whether both methods yield the same complex coefficients.","두 방법이 같은 복소 계수를 구하는지 설명하세요."],
+    reason:["Relate the remaining error to finite-precision arithmetic.","남아 있는 작은 오차를 유한 정밀도 계산과 연결하세요."]
+   },
+   fingerprint:{
+    observation:["Identify one harmonic peak or its order h.","고조파 피크나 차수 h 하나를 명시하세요."],
+    grounded:["Quote the displayed f0 or strongest harmonic order.","화면에 표시된 f0 또는 최대 고조파 차수를 인용하세요."],
+    relation:["Connect the harmonic pattern to f0 or pitch.","고조파 분포를 기본주파수 f0 또는 음높이와 연결하세요."],
+    reason:["Explain the role of relative amplitudes in timbre.","고조파의 상대 크기가 음색에 미치는 영향을 설명하세요."]
+   },
+   upload:{
+    observation:["Name the dominant FFT peak or bin.","주요 FFT 피크 또는 Bin을 명시하세요."],
+    grounded:["Include the measured peak value or bin index from this run.","이번 실험의 피크 값 또는 Bin 번호를 인용하세요."],
+    relation:["Relate physical frequency to the known or unknown sampling rate.","물리적 주파수를 표본화 주파수의 유무와 연결하세요."],
+    reason:["State why the shown frequency unit is justified.","표시된 주파수 단위가 타당한 이유를 설명하세요."]
+   }
+  };
+  return result.checks.map(item=>
+   (item.ok?"✓ ":"○ ")+t(...labels[item.id])+
+   (item.ok?"":": "+t(...hints[lesson][item.id]))
+  ).join("\n");
+ };
+ const hasNativeResult=()=>{
+  const selectors={
+   algorithm:["#same-error","#dft-spectrum-plot"],
+   fingerprint:["#finger-data","#finger-spectrum"],
+   upload:["#fft-upload-stats"]
+  }[lesson]||[];
+  return selectors.every(selector=>{
+   const el=root.querySelector(selector);
+   if(!el||el.hidden||el.closest("[hidden]"))return false;
+   if(el.tagName.toLowerCase()==="svg")return el.querySelectorAll("path,polyline,rect,circle,line").length>0;
+   return (el.innerText||el.textContent||"").trim().length>3 &&
+    !/^[-—\s]+$/.test((el.innerText||el.textContent||"").trim());
+  });
+ };
  const header=create("section","ss-fft-path-top");
  header.id="ss-fft-path-top";header.setAttribute("aria-label",t("FFT learning journey","FFT 학습 순서"));
  const note=create("section","ss-fft-path-bridge");note.id="ss-fft-path-bridge";
@@ -217,7 +290,7 @@
  const refresh=()=>{
   const formula=c.formula();
   const evidence=c.evidence();
-  const next=JSON.stringify([formula,evidence,lang(),selection.touched]);
+  const next=JSON.stringify([formula,evidence,lang(),selection.touched,selection.observed]);
   if(signature===next)return;signature=next;
   const live=note.querySelector("[data-fft-path-evidence]");
   if(live)live.textContent=evidence;
@@ -232,6 +305,8 @@
   }
   const meaning=note.querySelector("[data-fft-path-meaning]");
   if(meaning)meaning.textContent=formula?.result||"";
+  const observation=note.querySelector("[data-fft-path-observation-status]");
+  if(observation&&selection.observed)observation.textContent=t("Observed: this experiment result is ready for an explanation.","관찰 완료: 이 실험 결과에 대해 설명할 수 있습니다.");
   const touched=header.querySelector("[data-fft-path-interactions]");
   if(touched)touched.textContent=selection.touched>0?t("Settings explored: "+selection.touched+" change(s).","변경·실행한 조작: "+selection.touched+"회"):
    t("Use the controls in the original experiment below.","아래 기존 실습의 조절 메뉴를 사용하세요.");
@@ -252,7 +327,7 @@
   const prediction=create("div","ss-fft-path-predict");
   prediction.append(create("h3","",t("① Predict · Before changing anything","① 예측 · 값을 바꾸기 전 예상하기")),
    create("p","",t(...c.predict)),
-   optionControl(c.options,selection.predict,v=>{selection.predict=v;selection.done=false;const f=note.querySelector(".ss-fft-path-feedback");if(f){f.textContent="";f.dataset.status=""}},t("Prediction","예측")));
+   optionControl(c.options,selection.predict,v=>{selection.predict=v;selection.touched=0;resetEvidence();if(assessmentMode&&v!=="")window.SSFFTProgress?.publish({lesson:lesson==="algorithm"?"03":lesson==="fingerprint"?"05":"06",level:"exploring",evidence:{prediction:true}});schedule()},t("Prediction","예측")));
   const step=create("div","ss-fft-path-change");
   step.append(create("h3","",t("② Change · One control at a time","② 조작 · 변수 하나씩 변경")),
    create("p","",t(...c.change)));
@@ -263,12 +338,53 @@
   help.className="ss-fft-path-theory";
   help.textContent=t("Need FFT theory? Open the illustrated guide (new tab)","FFT 배경 이론 보기 (새 창)");
   const meta=create("p","ss-fft-path-count");meta.dataset.fftPathInteractions="";
-  header.append(prediction,step,help,meta);
+  const connection=create("p","ss-fft-path-goal",t(...c.carry));
+  connection.dataset.fftPathConnection="";
+  header.append(connection,prediction,step,help,meta);
   note.append(create("h3","ss-fft-path-observe-title",t("③ Observe · Read the actual result","③ 관찰 · 실제 결과 확인")));
   const evidence=create("output","ss-fft-path-evidence");evidence.dataset.fftPathEvidence="";note.append(evidence);
   note.append(create("h3","ss-fft-path-explain-title",t("④ Explain · The equation for these settings","④ 설명 · 현재 설정값을 수식으로 확인")));
   const math=create("div","ss-fft-path-equation");math.dataset.fftPathMath="";note.append(math);
   const meaning=create("p","ss-fft-path-meaning");meaning.dataset.fftPathMeaning="";note.append(meaning);
+  if(assessmentMode){
+   const observe=create("div","ss-fft-path-apply");
+   observe.append(create("h3","",t("Confirm observation","관찰 확인")),
+    create("p","",t("Compare the native graph and measured values with your prediction. Confirm only after you have inspected both.","실제 그래프와 측정값을 예측과 비교해 보세요. 두 결과를 확인한 다음 관찰을 기록하세요.")));
+   const mark=create("button","ss-fft-path-check",t("I examined the actual result","실제 결과를 관찰했습니다"));
+   mark.type="button";
+   const status=create("p","ss-fft-path-feedback");status.dataset.fftPathObservationStatus="";
+   status.setAttribute("role","status");
+   mark.addEventListener("click",()=>{
+    if(selection.predict===""){
+     status.textContent=t("Make a prediction before the experiment.","실험 전에 먼저 예측을 선택하세요.");return;
+    }
+    if(selection.touched===0||!hasNativeResult()){
+     status.textContent=t("Run or change the experiment and obtain a valid native result first.","먼저 실험을 실행하거나 변경하여 실제 계산 결과를 확인하세요.");return;
+    }
+    selection.observed=true;selection.done=false;
+    status.textContent=t("Observation recorded. Explain the evidence below.","관찰을 기록했습니다. 아래에 근거를 설명해 보세요.");
+   });
+   observe.append(mark,status);note.append(observe);
+   note.append(create("h3","",t("Your evidence · Explain in your own words","나의 근거 · 자신의 말로 설명")));
+   const explain=create("textarea","ss-fft-path-select");
+   explain.setAttribute("aria-label",t("Your evidence and explanation","관찰 근거와 설명"));
+   explain.placeholder=t("Which measured value or peak supports your conclusion? Explain why.","어떤 측정값 또는 피크가 결론을 뒷받침하나요? 이유도 적어 보세요.");
+   explain.rows=3;explain.value=selection.explanation;
+   explain.dataset.fftPathExplanation="";
+   explain.addEventListener("input",()=>{
+    selection.explanation=explain.value;selection.done=false;
+    const details=note.querySelector("[data-fft-path-reflection-feedback]");
+    if(details){details.textContent="";details.dataset.status=""}
+   });
+   note.append(explain);
+   const analysis=create("p","ss-fft-path-feedback");analysis.dataset.fftPathReflectionFeedback="";
+   analysis.setAttribute("role","status");analysis.setAttribute("aria-live","polite");
+   note.append(analysis);
+   note.append(create("p","ss-fft-path-meaning",t(
+    "The checklist compares your writing with this experiment's evidence. It gives formative hints; it does not certify semantic correctness.",
+    "이 점검표는 작성한 설명을 현재 실험 결과와 비교해 보완점을 알려 줍니다. 문장의 의미를 완전하게 자동 채점하거나 학습 성취를 확정하지는 않습니다."
+   )));
+  }
   const apply=create("div","ss-fft-path-apply");
   apply.append(create("h3","",t("⑤ Apply / Check · Try a new condition","⑤ 응용·확인 · 다른 조건에도 적용")),
     create("p","",t(...c.apply)));
@@ -279,12 +395,41 @@
    feedback.dataset.status="";
    if(selection.predict===""||selection.apply===""){
     feedback.textContent=t("Choose both answers before checking.","예측과 응용 문제에 모두 답해 보세요.");
+   }else if(assessmentMode&&!selection.observed){
+    feedback.textContent=t("Confirm your observation of a valid native result first.","실제 계산 결과를 관찰한 후 관찰 확인을 눌러 주세요.");
+   }else if(assessmentMode&&(!window.SSFFTReflection||!window.SSFFTReflection.evaluate)){
+    feedback.textContent=t("Reflection checker unavailable; no completion has been recorded.","설명 점검 기능을 불러오지 못했습니다. 완료로 판정하지 않습니다.");
+   }else if(assessmentMode&&!window.SSFFTReflection.evaluate(lesson,selection.explanation,reflectionSnapshot()).ok){
+    const result=window.SSFFTReflection.evaluate(lesson,selection.explanation,reflectionSnapshot());
+    const details=note.querySelector("[data-fft-path-reflection-feedback]");
+    if(details){details.textContent=feedbackForReflection(result);details.dataset.status="review"}
+    const stage=result.stage==="starting"?t("Starting","관찰 시작"):t("Developing","개념 연결 중");
+    feedback.textContent=stage+" · "+t(
+      "Evidence to strengthen: "+result.matched+"/"+result.total+" checks. Revise your explanation using the specific hints above.",
+      "근거 점검: "+result.matched+"/"+result.total+"개 충족. 위 항목별 안내를 참고해 설명을 보완하세요."
+    );
    }else if(selection.touched===0){
     feedback.textContent=t("First change or run one setting and examine the native graph.","먼저 실습을 한 번 조작하거나 실행하고 실제 그래프를 관찰하세요.");
    }else if(!answer("predict")||!answer("apply")){
     feedback.textContent=t("Compare the graph with the equation, then revise your choices.","그래프와 수식의 근거를 비교한 뒤 답을 다시 선택해 보세요.");
    }else{
+    if(assessmentMode){
+     const result=window.SSFFTReflection.evaluate(lesson,selection.explanation,reflectionSnapshot());
+     const details=note.querySelector("[data-fft-path-reflection-feedback]");
+     if(details){details.textContent=feedbackForReflection(result);details.dataset.status="correct"}
+    }
     selection.done=true;feedback.dataset.status="correct";
+    if(assessmentMode){
+     const summary=reflectionSnapshot();
+     const measurements=lesson==="algorithm"?{error:String(summary.error||"").slice(0,80)}:
+      lesson==="fingerprint"?{f0:Number(summary.f0)||0}:
+      {peak:String(summary.peak||"").slice(0,80),bin:String(summary.bin||"").slice(0,80),unit:String(summary.unit||"").slice(0,30)};
+     window.SSFFTProgress?.publish({
+      lesson:lesson==="algorithm"?"03":lesson==="fingerprint"?"05":"06",
+      level:"transfer-confirmed",
+      evidence:{prediction:true,nativeResult:true,reflection:true,transfer:true,measurement:measurements}
+     });
+    }
     feedback.textContent=t("Verified. ","확인했습니다. ")+t(...c.why);
    }
   });
@@ -296,9 +441,13 @@
   if(!event.isTrusted)return;
   const target=event.target;
   if(!target||!root.contains(target)||header.contains(target)||note.contains(target))return;
-  if(event.type==="input"&&target.tagName==="INPUT"&&target.type==="range")selection.touched++;
-  else if(event.type==="change"&&["INPUT","SELECT","TEXTAREA"].includes(target.tagName))selection.touched++;
-  else if(event.type==="click"&&target.closest("button")&& !target.closest("nav"))selection.touched++;
+  if(!selection.predict)return;
+  if(event.type==="input"&&target.tagName==="INPUT"&&target.type==="range"){selection.touched++;resetEvidence()}
+  else if(event.type==="change"&&["INPUT","SELECT","TEXTAREA"].includes(target.tagName)){selection.touched++;resetEvidence()}
+  else if(event.type==="click"&&target.closest("button")&& !target.closest("nav")){
+   const valid={algorithm:"#same-run",fingerprint:"#finger-guess-check, #finger-evidence-check",upload:"#fft-upload-demo, #fft-upload-segment-demo, #fft-upload-harmonic-demo, #fft-upload-run"};
+   if(!assessmentMode||target.closest(valid[lesson])){selection.touched++;resetEvidence()}
+  }
   schedule();
  };
  root.addEventListener("input",tracked,{passive:true});

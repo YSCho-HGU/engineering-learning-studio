@@ -28,7 +28,7 @@
 .ss-fft-path-option[aria-current="page"]{background:var(--els-info-bg,var(--els-surface-alt,#253431));font-weight:750}
 .ss-fft-path-number{font-size:12px;color:var(--els-muted,var(--sub,#bdc6c1));font-variant-numeric:tabular-nums}
 .ss-fft-path-check{font-size:16px;color:var(--els-link,var(--accent,#6dcac4));text-align:center}
-.ss-fft-path-all{display:block;margin:8px 5px 4px;padding:10px 9px;border-top:1px solid var(--els-border,var(--edge,#5b6361));
+.ss-fft-path-all,.ss-fft-path-progress{display:block;margin:8px 5px 4px;padding:10px 9px;border-top:1px solid var(--els-border,var(--edge,#5b6361));
  color:var(--els-link,var(--accent,#6dcac4));font-size:12px;font-weight:750;text-decoration:none}
 .ss-fft-path-actions{display:flex;align-items:center;flex:none;gap:7px}
 .ss-fft-path-actions a,.ss-fft-path-disabled{display:inline-flex;align-items:center;justify-content:center;min-height:36px;
@@ -50,3 +50,9 @@
  .ss-fft-path-actions a,.ss-fft-path-disabled{padding:6px 5px;font-size:10px}
  .ss-fft-path-summary{padding-left:2px}
 }
+
+/* A quiet, consistent link from every core FFT lab to its learning record. */
+.ss-fft-progress-footer{box-sizing:border-box;max-width:1080px;margin:20px auto 32px;padding:12px 16px;text-align:center;
+ border-top:1px solid var(--els-border,#c8d0d5);font:inherit}
+.ss-fft-progress-footer a{display:inline-block;padding:9px 12px;color:var(--els-link,#187d9a);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.ss-fft-progress-footer a:focus-visible{outline:3px solid var(--els-link,#187d9a);outline-offset:3px}
