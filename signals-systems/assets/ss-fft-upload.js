@@ -534,7 +534,7 @@ function init(){
   try{$("fft-upload-status").textContent=tr("Reading local file…","로컬 파일 읽는 중…");await ingest(e.target.files?.[0])}
   catch(error){$("fft-upload-status").textContent=tr("Cannot open file: ","파일을 열 수 없습니다: ")+String(error.message)}
  });
- $("fft-upload-demo").addEventListener("click",()=>{demo();if(global.matchMedia("(max-width: 900px)").matches)moveToStep("fft-upload-wave-panel")});
+ $("fft-upload-demo").addEventListener("click",()=>{demo();if(global.matchMedia("(max-width: 900px)").matches)queueMicrotask(()=>moveToStep($("fft06-quick-evidence")&&!$("fft06-quick-evidence").hidden?"fft06-quick-evidence":"fft-upload-wave-panel"))});
  $("fft-upload-to-controls").addEventListener("click",()=>moveToStep("fft-upload-controls-panel"));
  $("fft-upload-to-spectrum").addEventListener("click",()=>{if(!analysis){$("fft-upload-status").textContent=tr("Load a signal first.","먼저 신호를 불러오세요.");moveToStep("fft-upload-controls-panel");return}moveToStep("fft-upload-spectrum-panel")});
  $("fft-upload-to-interpret").addEventListener("click",()=>moveToStep("fft-upload-interpret"));

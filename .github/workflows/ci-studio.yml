@@ -435,6 +435,7 @@ jobs:
           run_case node tests/fft08-mobile-guided-browser.mjs
           run_case node tests/fft08-tradeoff-browser.mjs
           run_case node tests/ss-fft-upload-browser.mjs
+          run_case node tests/fft06-inline-evidence-browser.mjs
           run_case node tests/ss-dtmf-decoder-browser.mjs
           run_case node tests/ss-sound-fingerprint-browser.mjs
           run_case node tests/fft05-inline-evidence-browser.mjs
