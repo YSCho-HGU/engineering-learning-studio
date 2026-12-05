@@ -279,3 +279,9 @@ main.ss-image-root .ss-image-view h3{
  .ss-image-results[data-stage="3"] .ss-image-views,
  .ss-image-results[data-stage="4"] .ss-image-views{grid-template-columns:1fr}
 }
+
+/* Stage 03: reveal the four-operation FFT proof on demand, without skipping the required check. */
+.ss-image-fft-deep-dive{min-width:0;border:1px solid var(--els-border);border-radius:10px;background:var(--els-surface);padding:10px}
+.ss-image-fft-deep-dive>summary{cursor:pointer;padding:10px;color:var(--els-ink);font-size:14px;font-weight:750;line-height:1.45}
+.ss-image-fft-deep-dive[open]>summary{margin-bottom:8px;border-bottom:1px solid var(--els-border)}
+.ss-image-fft-deep-dive:focus-within{border-color:var(--els-link)}
