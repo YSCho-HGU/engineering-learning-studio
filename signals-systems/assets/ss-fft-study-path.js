@@ -218,12 +218,12 @@
  const hasNativeResult=()=>{
   const selectors={
    algorithm:["#same-error","#dft-spectrum-plot"],
-   fingerprint:["#finger-data","#finger-observe"],
+   fingerprint:["#finger-data","#finger-spectrum"],
    upload:["#fft-upload-stats"]
   }[lesson]||[];
   return selectors.every(selector=>{
    const el=root.querySelector(selector);
-   if(!el)return false;
+   if(!el||el.hidden||el.closest("[hidden]"))return false;
    if(el.tagName.toLowerCase()==="svg")return el.querySelectorAll("path,polyline,rect,circle,line").length>0;
    return (el.innerText||el.textContent||"").trim().length>3 &&
     !/^[-—\s]+$/.test((el.innerText||el.textContent||"").trim());
@@ -283,7 +283,7 @@
   const prediction=create("div","ss-fft-path-predict");
   prediction.append(create("h3","",t("① Predict · Before changing anything","① 예측 · 값을 바꾸기 전 예상하기")),
    create("p","",t(...c.predict)),
-   optionControl(c.options,selection.predict,v=>{selection.predict=v;selection.done=false;const f=note.querySelector(".ss-fft-path-feedback");if(f){f.textContent="";f.dataset.status=""}},t("Prediction","예측")));
+   optionControl(c.options,selection.predict,v=>{selection.predict=v;selection.touched=0;resetEvidence();schedule()},t("Prediction","예측")));
   const step=create("div","ss-fft-path-change");
   step.append(create("h3","",t("② Change · One control at a time","② 조작 · 변수 하나씩 변경")),
    create("p","",t(...c.change)));
@@ -364,7 +364,10 @@
   if(!selection.predict)return;
   if(event.type==="input"&&target.tagName==="INPUT"&&target.type==="range"){selection.touched++;resetEvidence()}
   else if(event.type==="change"&&["INPUT","SELECT","TEXTAREA"].includes(target.tagName)){selection.touched++;resetEvidence()}
-  else if(event.type==="click"&&target.closest("button")&& !target.closest("nav")){selection.touched++;resetEvidence()}
+  else if(event.type==="click"&&target.closest("button")&& !target.closest("nav")){
+   const valid={algorithm:"#same-run",fingerprint:"#finger-guess-check, #finger-evidence-check",upload:"#fft-upload-demo, #fft-upload-segment-demo, #fft-upload-harmonic-demo, #fft-upload-run"};
+   if(!assessmentMode||target.closest(valid[lesson])){selection.touched++;resetEvidence()}
+  }
   schedule();
  };
  root.addEventListener("input",tracked,{passive:true});
