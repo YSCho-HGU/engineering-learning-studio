@@ -199,6 +199,7 @@ function draw(){
      if(prediction===""){lastFeedback=t("Select a prediction first.","먼저 예측을 선택하세요.");draw();return}
      const wasRight=Number(prediction)===s.prediction;
      phase="observe";setVisibility(true);setup(s.baseline);
+     window.SSFFTProgress?.publish({lesson:"02",level:"exploring",evidence:{prediction:true}});
      lastFeedback=wasRight?t("Prediction recorded. Now compare actual observations.","예측을 확인했습니다. 이제 실제 측정을 비교하세요."):
       t("Prediction recorded. Compare the two results and reconsider your hypothesis.","예측을 기록했습니다. 두 결과를 비교해 가설을 다시 생각해 보세요.");
      draw();focusSection(controls);
