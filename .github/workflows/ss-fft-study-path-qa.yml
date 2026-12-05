@@ -30,6 +30,7 @@ on:
       - 'tests/ss-fft-learning-contract.mjs'
       - 'tests/fft-reflection-feedback.mjs'
       - 'tests/fft-progress-contract.mjs'
+      - 'tests/fft-progress-browser.mjs'
       - 'tests/ss-fft-learning-browser.mjs'
 
 permissions:
@@ -63,13 +64,14 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test
           npx playwright install --with-deps chromium
-      - name: Run 48 desktop/mobile × bilingual/single-language cases
+      - name: Run student journey and dashboard browser regression
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ss-fft-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID' EXIT
           sleep 1
           node tests/ss-fft-learning-browser.mjs
+          node tests/fft-progress-browser.mjs
       - name: Preserve report and failed-case screenshots
         if: always()
         uses: actions/upload-artifact@v4
