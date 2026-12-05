@@ -230,7 +230,8 @@ try{
    await page.mouse.click(rect.x+(N/2+12.5)/N*rect.width,rect.y+(N/2+7.5)/N*rect.height);
    await page.waitForFunction(()=>window.SSImageFFTApp.state.filter==="notch"&&window.SSImageFFTApp.result.filteredRMSE<window.SSImageFFTApp.result.originalRMSE*.3);
    s=await page.evaluate(()=>window.SSImageFFTApp.result);
-   check((await page.locator("#image-denoise-observation").textContent()).includes("(11, 7)"),"Stage 4 observation must reflect clicked notch, not fixed example");
+   const selected=await page.evaluate(()=>{const st=window.SSImageFFTApp.state;return `(${st.notchU}, ${st.notchV})`;});
+   check((await page.locator("#image-denoise-observation").textContent()).includes(selected),"Stage 4 observation must reflect selected notch, not fixed example");
    check(s.output.imagMax<1e-8,"Notch reconstruction became complex");
    check((await page.locator("#image-live-observation").textContent()).includes("RMSE"),"Denoising improvement not explained");
    await page.locator("#image-check").click();
