@@ -113,6 +113,8 @@ function labels(){
  if(uploadedOption)uploadedOption.textContent=tr("Uploaded picture","업로드 이미지",true);
  for(const [i,o]of filters.entries())$("image-filter").options[i].textContent=tr(o[1],o[2],true);
  for(const [i,word]of kernelChoices.entries())$("image-kernel-choice").options[i].textContent=tr(...word,true);
+ for(const button of document.querySelectorAll("[data-image-pattern]")){const names=button.dataset.imagePattern==="stripes"?["Smooth stripes","부드러운 줄무늬"]:["Checkerboard","체커보드"];button.textContent=tr(...names,true);}
+ for(const button of document.querySelectorAll("[data-image-kernel]")){const names=button.dataset.imageKernel==="box"?["Box average","평균 필터"]:button.dataset.imageKernel==="gaussian"?["Gaussian blur","가우시안 블러"]:["Sharpen","선명화"];button.textContent=tr(...names,true);}
  $("image-spectrum-view").options[0].textContent=tr("Log magnitude","로그 크기",true);
  $("image-spectrum-view").options[1].textContent=tr("Phase (advanced)","위상 (심화)",true);
  document.title=tr("2D Image FFT Discovery","2D 이미지 FFT 발견 실습",true)+" | Engineering Learning Studio";
