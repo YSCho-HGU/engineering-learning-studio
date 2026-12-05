@@ -137,8 +137,8 @@ function run(){
   [tr(["FFT display grid fs/M","FFT 표시 격자 fs/M"],true),f(a.grid,2)+" Hz"]
  ];
  $("fft-r-stats").replaceChildren(...vals.map(([label,val])=>{const box=document.createElement("div"),s=document.createElement("span"),b=document.createElement("strong");s.textContent=label;b.textContent=val;box.append(s,b);return box}));
- draw($("fft-r-time"),a.samples.map((y,x)=>({x,y})),{xmax:N-1,axisX:"n (sample index)",axisY:"x[n] · windowed",stems:true});
- draw($("fft-r-spectrum"),a.bins.map(p=>({x:p.hz,y:p.amplitude})),{xmax:fs/2,axisX:"f (Hz)",axisY:tr(["One-sided amplitude","단측 진폭"],true),markers:{grid:a.grid,tones:experiment==="resolution"?[a.f1,a.f2]:[a.f1]}});
+ draw($("fft-r-time"),a.samples.map((y,x)=>({x,y})),{xmax:N-1,axisX:tr(["Sample index n","표본 번호 n"],true),axisY:tr(["x[n] · windowed","x[n] · 창 적용"],true),stems:true});
+ draw($("fft-r-spectrum"),a.bins.map(p=>({x:p.hz,y:p.amplitude})),{xmax:fs/2,axisX:tr(["Frequency (Hz)","주파수 (Hz)"],true),axisY:tr(["One-sided amplitude","단측 진폭"],true),markers:{grid:a.grid,tones:experiment==="resolution"?[a.f1,a.f2]:[a.f1]}});
  let lines=[];
  if(experiment==="resolution"){
   lines=[tr(["Two tones: "+f(a.f1,1)+" Hz and "+f(a.f2,1)+" Hz. Their separation is "+separation+" Hz; the observation-based bin spacing is "+f(a.df,2)+" Hz.","두 정현파: "+f(a.f1,1)+" Hz와 "+f(a.f2,1)+" Hz. 주파수 차이는 "+separation+" Hz이며 관측 길이 기준 Bin 간격은 "+f(a.df,2)+" Hz입니다."]),
