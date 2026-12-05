@@ -53,6 +53,22 @@ try{
   await page.locator("#stft-tradeoff-explanation").selectOption("padding");
   await page.locator("#stft-tradeoff-check").click();
   assert.equal(await page.locator("#stft-tradeoff-feedback").getAttribute("data-result"),"retry","new data claim must not be accepted");
+  // Changing fs must never leave hard-coded default-frequency explanations.
+  await page.locator("#stft-tradeoff-reset").click();
+  await page.locator("#stft-fs").selectOption("1024");
+  await page.locator("#stft-compare-kind").selectOption("padding");
+  await page.locator("#stft-tradeoff-prediction").selectOption("grid");
+  await page.locator("#stft-tradeoff-reveal").click();
+  const dynamic=await page.locator("#stft-compare-insight").innerText();
+  assert.match(dynamic,/fs\/M from 8(?:\\.00)? Hz to 4(?:\\.00)? Hz/);
+  assert.match(dynamic,/fs\/L=8(?:\\.00)? Hz/);
+  assert.doesNotMatch(dynamic,/from 4 Hz to 2 Hz/,"stale default sample-rate explanation");
+  await page.locator("#stft-compare-kind").selectOption("window");
+  await page.locator("#stft-tradeoff-prediction").selectOption("time");
+  await page.locator("#stft-tradeoff-reveal").click();
+  const windowExplanation=await page.locator("#stft-compare-insight").innerText();
+  assert.match(windowExplanation,/62\\.50 ms/);
+  assert.match(windowExplanation,/250\\.00 ms/);
   await page.locator("#stft-language").selectOption("ko");
   assert.match(await page.locator("#stft-tradeoff-question").innerText(),/FFT 길이|두 배|격자/);
   await page.locator("#stft-tradeoff-reset").click();
