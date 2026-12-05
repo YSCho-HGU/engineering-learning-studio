@@ -87,6 +87,7 @@ jobs:
           SERVER_PID=$!
           trap 'kill $SERVER_PID' EXIT
           sleep 1
+          node tests/fft-checkbox-probe.mjs
           node tests/ss-fft-learning-browser.mjs
           node tests/fft-progress-browser.mjs
           node tests/fft-current-attempt-browser.mjs
