@@ -74,7 +74,7 @@ try{
   assert.match(windowExplanation,/62\.50 ms/);
   assert.match(windowExplanation,/250\.00 ms/);
   await page.locator("#stft-language").selectOption("ko");
-  assert.match(await page.locator("#stft-tradeoff-question").innerText(),/FFT 길이|두 배|격자/);
+  assert.match(await page.locator("#stft-tradeoff-question").innerText(),/짧은 창|L=64/);
   const axesKo=await page.locator("#stft-spectrogram .ss-stft-axis-label").allTextContents();
   assert.ok(axesKo.some(t=>t.includes("시간"))&&axesKo.some(t=>t.includes("주파수")),"STFT axes must localize in Korean mode");
   const eq4Ko=await page.locator("#stft-eq4-label").innerText();
