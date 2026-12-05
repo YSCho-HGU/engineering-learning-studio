@@ -66,6 +66,13 @@
      matches(s,[/cycles\s*\/\s*sample|bin|빈|정규화|normalized|hz\s*(?:is\s*)?(?:unknown|not|cannot)|hz[^.!?]{0,24}(?:모르|알\s*수\s*없|아니)/]);
    groundHint="Use the displayed dominant peak frequency or its k bin index, and keep the correct axis unit.";
   }
+  // Detect common explicit misconceptions before reporting a positive rubric match.
+  const contradiction={
+   algorithm:/dft[^.!?]{0,45}fft[^.!?]{0,45}(?:different|not\s+(?:the\s+)?same|unequal)|(?:dft|fft)[^.!?]{0,38}(?:다르|같지\s*않|일치하지\s*않)/,
+   fingerprint:/harmonic[^.!?]{0,55}(?:does\s+not|cannot|never)\s+(?:affect|change)[^.!?]{0,22}timbre|고조파[^.!?]{0,40}음색[^.!?]{0,15}(?:영향이\s*없|바뀌지\s*않)/,
+   upload:actual.unit==="unknown"?/fft[^.!?]{0,45}(?:automatically\s+knows|determines)[^.!?]{0,30}(?:sampling\s+rate|hz)|(?:fft|표본)[^.!?]{0,35}(?:자동으로|만으로)[^.!?]{0,25}hz[^.!?]{0,18}(?:알|구)/:/$^/
+  }[lesson];
+  if(contradiction.test(s))concepts.relation=false;
   const items=[
    {id:"observation",ok:concepts.observation,hint:{
     algorithm:"Identify both DFT and FFT results.",
@@ -81,7 +88,9 @@
     fingerprint:"Explain how relative harmonic amplitudes affect timbre.",
     upload:"State the justified frequency unit (Hz only with known fs)."}[lesson]}
   ];
-  return {ok:items.every(x=>x.ok),checks:items,matched:items.filter(x=>x.ok).length,total:items.length,
+  const matched=items.filter(x=>x.ok).length;
+  return {ok:items.every(x=>x.ok),checks:items,matched,total:items.length,
+   stage:matched<=1?"starting":matched<=3?"developing":"evidence-linked",
    assessment:"formative-pattern-check",unit:actual.unit||null};
  }
  global.SSFFTReflection=Object.freeze({evaluate});
