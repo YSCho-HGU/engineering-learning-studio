@@ -293,3 +293,17 @@ main.ss-image-root .ss-image-view h3{
 .ss-image-kernel-phase h3{font-size:15px;line-height:1.4;margin:0;color:var(--els-ink)}
 .ss-image-kernel-phase p{font-size:12px;line-height:1.55;margin:0;color:var(--els-muted)}
 @media(max-width:600px){.ss-image-kernel-learning-map{grid-template-columns:1fr}.ss-image-kernel-learning-map span{padding:7px}}
+
+/* FFT07 mobile-first controls: preserve desktop sidebar, collapse optional controls
+   to keep the native prediction and nearby stage-specific quick actions in view. */
+#image-settings[open]{display:grid;gap:11px;min-width:0}
+#image-settings-summary{cursor:pointer;font-size:13px;font-weight:750;line-height:1.45;color:var(--els-ink)}
+@media(min-width:861px){#image-settings-summary{display:none}}
+@media(max-width:860px){
+ .ss-image-controls{position:static;max-height:none;overflow:visible;padding:8px 12px}
+ #image-settings:not([open]){min-height:44px;display:flex;align-items:center}
+ #image-settings-summary{display:list-item;padding:9px 4px;min-height:42px;list-style-position:inside}
+ #image-settings[open] #image-settings-summary{border-bottom:1px solid var(--els-border);padding-bottom:12px}
+ .ss-image-layout{gap:8px}
+ .ss-image-steps{margin-bottom:8px}
+}
