@@ -115,7 +115,7 @@
       `N=${N}; FFT Bin 격자는 ${fmt(fs/N,3)} Hz입니다. DTMF 주파수는 Bin 중심과 정확히 일치하지 않을 수 있습니다.`)};
    },
    apply:["If fs stays fixed but N becomes smaller, what happens to the FFT bin spacing?","fs가 같고 N이 작아지면 FFT Bin 간격은 어떻게 될까요?"],
-   applied:[["It becomes wider, making close peaks harder to separate.","간격이 커져 가까운 피크를 구별하기 어려워집니다."],["It becomes narrower, improving frequency discrimination.","간격이 작아져 분해능이 좋아집니다."]],right:0,
+   applied:[["It becomes wider; with fixed fs, the shorter observation generally makes nearby tones harder to distinguish.","간격이 커지고 관측 시간이 짧아져 가까운 주파수의 구분이 일반적으로 더 어려워집니다."],["It becomes narrower, so the FFT bins are more closely spaced.","간격이 작아져 FFT Bin이 더 촘촘해집니다."]],right:0,
    why:["One row tone and one column tone identify a key. The FFT helps estimate both frequencies; window choice and record length limit how precisely peaks can be located.","행 주파수 하나와 열 주파수 하나를 조합하면 버튼을 알 수 있습니다. FFT는 두 피크를 찾는 도구이며 관측 길이와 윈도가 피크 추정 정확도에 영향을 줍니다."],
    target:"#dtmf-mystery-title",theory:"dtmf"
   },
