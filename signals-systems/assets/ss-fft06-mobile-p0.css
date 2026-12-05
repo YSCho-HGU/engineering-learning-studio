@@ -26,3 +26,5 @@
 @media(min-width:901px){
  #fft06-quick-evidence,#fft06-segment-quick{display:none!important}
 }
+
+#fft06-quick-evidence{scroll-margin-top:84px}
