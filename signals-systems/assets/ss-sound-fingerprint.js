@@ -140,7 +140,7 @@ function inlineEvidenceLayout(){
  const evidence=$("finger-evidence-stage"),revealBtn=$("finger-reveal-btn");
  // Move, never clone: same input, gate and listener in desktop and mobile.
  if(isMobile){if(evidence.parentElement!==slot)slot.append(evidence,revealBtn)}
- else if(evidence.parentElement!==home)home.insertBefore(evidence,home.querySelector("#finger-reveal-content"));
+ else if(evidence.parentElement!==home){const content=$("finger-reveal-content");home.insertBefore(evidence,content);home.insertBefore(revealBtn,content)}
 }
 function render(){
  analyzed=currentAnalysis(reverse());waveform();spectrum();
