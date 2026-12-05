@@ -150,6 +150,15 @@ function init(){
  $("fft-reset").addEventListener("click",e=>{
   e.preventDefault();e.stopImmediatePropagation();restoreStepDefaults();
  },true);
+ root.querySelector(".ss-fft-controls")?.addEventListener("change",event=>{
+  if(!event.isTrusted||event.target?.id==="fft-reset")return;
+  observed=false;completed=false;
+  window.SSFFTProgress?.invalidate("01");
+  const next=workflow.querySelector(".fft01-next");if(next)next.hidden=true;
+  feedback=tr("Settings changed. Run this step again before confirming your answer.",
+              "설정이 변경되었습니다. 답변을 확인하기 전에 현재 단계를 다시 실행하세요.");
+  updateFeedback();
+ });
  showResults(false);
  build();labelReset();
  window.ELSLanguage?.subscribe?.(()=>{const old=$("fft01-answer")?.value||"";build();if($("fft01-answer"))$("fft01-answer").value=old;labelReset();});
