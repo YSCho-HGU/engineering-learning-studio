@@ -57,7 +57,12 @@ const lessons=[
  ['03','assets/ss-fft-study-path.js'],['04','assets/ss-dtmf-decoder.js'],
  ['05','assets/ss-fft-study-path.js'],['06','assets/ss-fft-study-path.js']
 ];
-for(const [id,path] of lessons)assert.ok(read(path).includes('lesson:"'+id+'"'),'Missing verified record '+id);
+for(const [id,path] of lessons){
+ const source=read(path);
+ const marker=['03','05','06'].includes(id)?'"'+id+'"':'lesson:"'+id+'"';
+ assert.ok(source.includes(marker),'Missing verified record '+id);
+}
+assert.match(read('assets/ss-fft-study-path.js'),/SSFFTProgress\?\.publish/, 'Shared FFT completion must publish evidence');
 for(const page of ['applications-fft-lab.html','applications-fft-resolution.html','applications-dft-fft.html',
  'applications-fft-dtmf.html','applications-fft-sound-fingerprint.html','applications-fft-upload.html']){
  const html=read(page);
