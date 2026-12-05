@@ -100,6 +100,7 @@ function render(){
  }
  const missing=lessons.find(item=>all[item[0]]?.level!=="transfer-confirmed");
  const stale=lessons.find(item=>active[item[0]]?.status==="needs-recheck");
+ const resumed=lessons.find(item=>active[item[0]]?.status==="exploring"&&all[item[0]]?.level==="transfer-confirmed");
  const recommendation=$("fft-progress-next");recommendation.replaceChildren();
  if(stale){
   recommendation.dataset.recommendation="recheck";
@@ -109,6 +110,14 @@ function render(){
    "‘"+stale[2]+"’의 설정이나 데이터가 바뀌었습니다. 이전 설명과 새 결과를 비교하고 검증을 다시 완료해 보세요."
   )));
   const link=el("a","fft-progress-open",t("Recheck current experiment","현재 실험 재검증"));link.href=LINK(stale);recommendation.append(link);
+ }else if(resumed){
+  recommendation.dataset.recommendation="continue";
+  recommendation.append(el("strong","",t("Continue your new experiment","진행 중인 새 실험을 마무리하세요")));
+  recommendation.append(el("p","",t(
+   "You started another attempt in "+resumed[1]+". Observe the updated result and complete verification before starting a different module.",
+   "‘"+resumed[2]+"’에서 새로운 탐구를 시작했습니다. 변경된 결과를 관찰하고 확인을 마친 뒤 다른 실습으로 이동해 보세요."
+  )));
+  const link=el("a","fft-progress-open",t("Continue experiment","실험 계속하기"));link.href=LINK(resumed);recommendation.append(link);
  }else if(missing){
   recommendation.dataset.recommendation="new";
   recommendation.append(el("strong","",t("Next discovery","다음에 탐구할 개념")));
