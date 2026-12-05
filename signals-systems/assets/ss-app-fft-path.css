@@ -28,7 +28,7 @@
 .ss-fft-path-option[aria-current="page"]{background:var(--els-info-bg,var(--els-surface-alt,#253431));font-weight:750}
 .ss-fft-path-number{font-size:12px;color:var(--els-muted,var(--sub,#bdc6c1));font-variant-numeric:tabular-nums}
 .ss-fft-path-check{font-size:16px;color:var(--els-link,var(--accent,#6dcac4));text-align:center}
-.ss-fft-path-all{display:block;margin:8px 5px 4px;padding:10px 9px;border-top:1px solid var(--els-border,var(--edge,#5b6361));
+.ss-fft-path-all,.ss-fft-path-progress{display:block;margin:8px 5px 4px;padding:10px 9px;border-top:1px solid var(--els-border,var(--edge,#5b6361));
  color:var(--els-link,var(--accent,#6dcac4));font-size:12px;font-weight:750;text-decoration:none}
 .ss-fft-path-actions{display:flex;align-items:center;flex:none;gap:7px}
 .ss-fft-path-actions a,.ss-fft-path-disabled{display:inline-flex;align-items:center;justify-content:center;min-height:36px;
