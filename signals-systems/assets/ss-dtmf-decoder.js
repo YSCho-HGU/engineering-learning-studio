@@ -200,6 +200,7 @@ function check(){
 function checkReflection(){const v=$("dtmf-reflection-answer").value,el=$("dtmf-reflection-feedback");const ok=v==="peaks";el.dataset.result=ok?"correct":"retry";$("dtmf-next").disabled=!ok;el.textContent=!v?tr("Choose an explanation first.","먼저 설명을 선택하세요."):ok?tr("Exactly. The FFT separates the two frequency components, allowing a row-column match. You can continue.","맞습니다. FFT가 두 주파수 성분을 분리하므로 행과 열을 대응시킬 수 있습니다. 이제 다음 단계로 진행하세요."):tr("Look again at the two peaks and the DTMF frequency table. What identifies the row and column?","두 피크와 DTMF 주파수 표를 다시 보세요. 행과 열을 구별하는 정보는 무엇인가요?");}
 function next(){
  if(st.index+1<st.secret.length){st.index++;resetView();return}
+ if(st.correct===st.secret.length)W.SSFFTProgress?.publish({lesson:"04",level:"transfer-confirmed",evidence:{prediction:true,nativeResult:true,reflection:true,transfer:true,measurement:{completedStages:st.correct}}});
  st.done=true;$("dtmf-next").hidden=true;$("dtmf-play").disabled=true;$("dtmf-fft").disabled=true;$("dtmf-check").disabled=true;
  $("dtmf-feedback").textContent=tr("Decoded "+st.correct+" / "+st.secret.length+" keys in "+st.tries+" attempts. Why does one FFT not recover the order of several tones?","비밀 숫자 "+st.correct+" / "+st.secret.length+"개를 "+st.tries+"번에 해독했습니다. 전체 소리 FFT 하나로 순서를 알 수 없는 이유는?");
  keypad();progress();
