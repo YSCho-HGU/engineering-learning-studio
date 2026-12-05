@@ -206,14 +206,16 @@ function renderComparison(){
   $("stft-compare-"+label+"-stats").textContent=comparisonStats(a);
   comparisonSvg($("stft-compare-"+label),a,maximum);
  }
+ const [left,right]=pair;
+ const metric=v=>fmt(v,2);
  $("stft-compare-insight").textContent=kind==="padding"?
-  tr("Same 128 samples per window and 75% overlap: zero padding doubles M from 128 to 256 and halves the FFT display grid spacing from 4 Hz to 2 Hz. It samples the same finite-window spectrum more densely; it does not extend observation time, improve true frequency discrimination, or create new measurements.",
-  "창의 실제 표본 128개와 Overlap 75%는 동일합니다. Zero Padding으로 M을 128에서 256으로 늘리면 FFT 표시 격자는 4Hz에서 2Hz로 촘촘해집니다. 동일한 유한 길이 신호의 스펙트럼을 더 조밀하게 표시할 뿐 관측 시간, 실제 주파수 구별 능력, 측정 정보는 늘어나지 않습니다."):
+  tr("Same L="+left.L+" acquired samples and H="+left.H+" samples per hop. Zero Padding changes M from "+left.M+" to "+right.M+" and fs/M from "+metric(left.displaySpacing)+" Hz to "+metric(right.displaySpacing)+" Hz. Observation "+metric(left.windowTime*1000)+" ms and nominal fs/L="+metric(left.binSpacing)+" Hz remain unchanged. Finer sampling of the same spectrum is not new measured information.",
+  "동일한 관측 표본 L="+left.L+", Hop H="+left.H+"개입니다. Zero Padding은 M="+left.M+"에서 "+right.M+"로, 표시 격자 fs/M은 "+metric(left.displaySpacing)+"Hz에서 "+metric(right.displaySpacing)+"Hz로 바꿉니다. 관측 시간 "+metric(left.windowTime*1000)+"ms와 패딩 전 fs/L="+metric(left.binSpacing)+"Hz는 같습니다. 스펙트럼을 촘촘히 표시해도 새 측정 정보가 생기는 것은 아닙니다."):
  kind==="window"?
-  tr("Same samples and shared color scale: 64 samples give a 125 ms window and 8 Hz original bins; 256 samples give 500 ms and 2 Hz. A longer window improves spectral discrimination but smears rapid time changes. The different frame counts also follow from a 75% overlap.",
-  "동일한 표본과 공통 색상 척도: L=64일 때 창 길이 125ms·원래 Bin 간격 8Hz, L=256일 때 500ms·2Hz입니다. 긴 창은 주파수를 더 잘 구분하지만 빠른 변화의 시간 위치가 퍼집니다. 구간 수도 두 창 모두 75% Overlap을 적용한 결과입니다."):
-  tr("Both analyses have L=128, so each observes 250 ms with 4 Hz original bin spacing. Changing overlap from 0% to 75% changes hop from 128 to 32 samples and gives denser time samples; it does NOT improve the intrinsic frequency resolution. Both panels use one common magnitude dB color scale.",
-  "두 분석 모두 L=128이므로 관측 시간은 250ms, 원래 Bin 간격은 4Hz로 동일합니다. Overlap을 0%에서 75%로 바꾸면 Hop은 128에서 32표본이 되어 시간축의 STFT 결과가 촘촘해지지만 고유 주파수 분해능은 향상되지 않습니다. 두 패널은 공통 Magnitude dB 색상 척도를 사용합니다.");
+  tr("Same input samples and shared color scale: L="+left.L+" observes "+metric(left.windowTime*1000)+" ms (fs/L="+metric(left.binSpacing)+" Hz); L="+right.L+" observes "+metric(right.windowTime*1000)+" ms (fs/L="+metric(right.binSpacing)+" Hz). Longer observation can distinguish nearby tones better, but smears rapid time changes. Bin spacing alone does not guarantee true separation.",
+  "동일한 입력과 공통 색상 척도: L="+left.L+"의 창은 "+metric(left.windowTime*1000)+"ms (fs/L="+metric(left.binSpacing)+"Hz), L="+right.L+"의 창은 "+metric(right.windowTime*1000)+"ms (fs/L="+metric(right.binSpacing)+"Hz)를 관측합니다. 긴 창은 가까운 주파수 구분에 유리하지만 빠른 시간 변화를 퍼지게 합니다. Bin 간격만으로 실제 분리를 보장하지는 않습니다."):
+  tr("Both use L="+left.L+", window duration "+metric(left.windowTime*1000)+" ms and fs/L="+metric(left.binSpacing)+" Hz. Overlap changes H from "+left.H+" to "+right.H+", yielding "+left.frameCount+" versus "+right.frameCount+" frames. Intrinsic frequency discrimination does not improve.",
+  "두 경우 모두 L="+left.L+", 창 길이 "+metric(left.windowTime*1000)+"ms, fs/L="+metric(left.binSpacing)+"Hz입니다. Overlap에 따라 H="+left.H+"에서 "+right.H+"로 바뀌며 구간 수는 "+left.frameCount+"개에서 "+right.frameCount+"개가 됩니다. 고유 주파수 구별 능력은 향상되지 않습니다.");
 }
 
 const original={fs:512,duration:2,f0:20,f1:180,L:128,overlap:75,window:"hann",padding:1,shape:"rising"};
