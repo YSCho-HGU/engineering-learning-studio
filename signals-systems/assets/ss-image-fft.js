@@ -48,6 +48,15 @@ const words={
  "image-begin":["Begin experiment · Reveal results","실험 시작 · 결과 공개"],
  "image-orientation-title":["Why are FFT peaks perpendicular to stripes?","FFT 피크는 왜 줄무늬에 수직일까요?"],
  "image-orientation-instruction":["Cyan s is along each stripe; amber f is perpendicular and points toward the FFT peaks. Compare the highlighted frequency locations with actual bright peaks.","청록색 s는 줄무늬를 따라가고 주황색 f는 그에 수직입니다. 표시된 예상 위치와 실제 밝은 FFT 피크를 비교하세요."],
+ "image-comparison-title":["Smooth stripes vs sharp checkerboard","부드러운 줄무늬와 날카로운 체커보드 비교"],
+ "image-comparison-help":["Keep cycles fixed. Compare the two input patterns and count the additional harmonic peaks.","반복 횟수를 고정하고 두 입력 패턴을 비교하며 추가 고조파 피크를 찾아보세요."],
+ "image-filter-guide-title":["Compare a 3×3 kernel with FFT filtering","3×3 커널과 FFT 필터 결과 비교"],
+ "image-filter-guide-help":["Change only the kernel. Compare spatial pixels and FFT pixels in the matching 5×5 region before exploring the four FFT operations.","커널만 바꾸세요. 같은 5×5 영역의 공간 계산과 FFT 결과를 비교한 다음 FFT의 네 연산을 살펴보세요."],
+ "image-denoise-title":["Find the periodic interference and remove it","주기 잡음 성분을 찾아 제거하기"],
+ "image-denoise-help":["Compare the original noisy image with the reconstructed image after suppressing a conjugate FFT peak pair.","주기 잡음이 포함된 원본과 켤레 FFT 피크 쌍을 제거한 복원 영상을 비교하세요."],
+ "image-denoise-original":["1 · No filter","1 · 필터 없음"],
+ "image-denoise-apply":["2 · Reject known peak pair","2 · 알려진 피크 쌍 제거"],
+ "image-comparison-observation":["Switch input patterns and compare spectrum peaks.","입력 패턴을 전환하며 스펙트럼 피크를 비교하세요."],
  "image-trial-cycles-label":["Try two stripe counts · same angle","반복 횟수 비교 · 각도 고정"],
  "image-trial-angle-label":["Try three stripe directions · same count","줄무늬 방향 비교 · 반복 횟수 고정"],
  "image-orientation-challenge":["Keep cycles fixed. Compare 0° and 90°: watch the two FFT peaks turn by 90°. Then increase cycles to push them outward.","반복 횟수를 고정하고 0°와 90°를 비교하세요. 피크 쌍도 90° 회전하나요? 그다음 반복 횟수를 늘려 피크가 바깥으로 움직이는지 확인하세요."],
@@ -129,6 +138,13 @@ function sync(){
  $("image-cycles-field").hidden=!["stripes","checker"].includes(state.kind);
  $("image-angle-field").hidden=state.kind!=="stripes";
  $("image-orientation-guide").hidden=state.stage!==1||state.kind!=="stripes"||!experimentRevealed;
+ $("image-comparison-guide").hidden=state.stage!==2||!experimentRevealed;
+ $("image-filter-guide").hidden=state.stage!==3||!experimentRevealed;
+ $("image-denoise-guide").hidden=state.stage!==4||!experimentRevealed;
+ for(const b of document.querySelectorAll("[data-image-pattern]"))b.setAttribute("aria-pressed",String(b.dataset.imagePattern===state.kind));
+ for(const b of document.querySelectorAll("[data-image-kernel]"))b.setAttribute("aria-pressed",String(b.dataset.imageKernel===state.kernel));
+ $("image-denoise-original").setAttribute("aria-pressed",String(state.filter==="none"));
+ $("image-denoise-apply").setAttribute("aria-pressed",String(state.filter==="notch"));
  document.querySelector(".ss-image-results").dataset.stage=String(state.stage);
  for(const b of document.querySelectorAll("[data-image-cycles]"))b.setAttribute("aria-pressed",String(Number(b.dataset.imageCycles)===state.cycles));
  for(const b of document.querySelectorAll("[data-image-angle]"))b.setAttribute("aria-pressed",String(Number(b.dataset.imageAngle)===state.angle));
@@ -415,6 +431,8 @@ function render(m){
   "고역통과 결과에서 0은 중간 회색으로 표시합니다.":
   "IFFT2는 크기와 위상을 포함한 복소 스펙트럼 전체로 복원합니다.");
  showMetrics(m);liveObservation(m);
+ $("image-comparison-observation").textContent=tr("Current input: ","현재 입력: ",true)+tr(state.kind==="checker"?"Checkerboard":state.kind==="stripes"?"Smooth stripes":"Other pattern",state.kind==="checker"?"체커보드":state.kind==="stripes"?"줄무늬":"다른 패턴",true)+". "+tr("Compare the spectrum before drawing a conclusion.","스펙트럼을 비교한 뒤 결론을 내려 보세요.");
+ $("image-denoise-observation").textContent=m.originalRMSE===null?"":tr("RMSE vs clean image: ","깨끗한 영상 대비 RMSE: ",true)+m.originalRMSE.toFixed(3)+" → "+m.filteredRMSE.toFixed(3);
  if(state.stage===1&&state.kind==="stripes"){
   $("image-orientation-measured").textContent=tr("Measured strongest non-DC peak: ","측정한 가장 강한 비-DC 피크: ",true)+"("+m.peak.u+", "+m.peak.v+") · "+tr("At 45°, energy can spread across neighboring bins (spectral leakage).","45°에서는 에너지가 주변 Bin으로 퍼질 수 있습니다(스펙트럼 누설).");
  }
@@ -486,6 +504,10 @@ function bind(){
  $("image-next").addEventListener("click",()=>{if(stageVerified&&state.stage<4)chooseStage(state.stage+1);});
  $("image-prediction").addEventListener("change",gate);
  $("image-orientation-toggle").addEventListener("click",()=>{orientationGuides=!orientationGuides;sync();if(result)render(result);});
+ document.querySelectorAll("[data-image-pattern]").forEach(b=>b.addEventListener("click",()=>{if(state.stage!==2||!experimentRevealed)return;state.kind=b.dataset.imagePattern;stopScan();resetScan(false);invalid("kind");}));
+ document.querySelectorAll("[data-image-kernel]").forEach(b=>b.addEventListener("click",()=>{if(state.stage!==3||!experimentRevealed)return;state.kernel=b.dataset.imageKernel;state.filter="kernel";stopScan();resetScan(false);interactions++;stageVerified=false;sync();schedule();}));
+ $("image-denoise-original").addEventListener("click",()=>{if(state.stage!==4||!experimentRevealed)return;state.filter="none";stageVerified=false;interactions++;sync();schedule();});
+ $("image-denoise-apply").addEventListener("click",()=>{if(state.stage!==4||!experimentRevealed)return;selectPeak(12,7);});
  function trial(field,value){if(state.stage!==1||!experimentRevealed)return;state[field]=value;stopScan();resetScan(false);invalid(field);}
  document.querySelectorAll("[data-image-cycles]").forEach(b=>b.addEventListener("click",()=>trial("cycles",Number(b.dataset.imageCycles))));
  document.querySelectorAll("[data-image-angle]").forEach(b=>b.addEventListener("click",()=>trial("angle",Number(b.dataset.imageAngle))));
