@@ -3,7 +3,7 @@
 **Evaluation date:** 2026-12-05  
 **Live baseline:** https://yscho-hgu.github.io/engineering-learning-studio/  
 **Production release at evaluation:** `8b64fd26c689576bd607aa98f0e55e2348325e67` (previously verified by Pages postdeploy QA)  
-**Evidence:** Chromium Playwright, published HTML/JS, 390px KO / 430px Mixed / 768px EN, student prediction reveal performed where applicable. Repeatable test: `tests/fft01-08-live-mobile-ux-audit.mjs`; initial complete-results audit run 47526435559 and follow-up FFT02 phase-sensitive run.
+**Evidence:** Chromium Playwright, published HTML/JS, 390px KO / 430px Mixed / 768px EN, student prediction reveal performed where applicable. Repeatable test: `tests/fft01-08-live-mobile-ux-audit.mjs`; successful final 24-case audit run 47526914957 (and preliminary run 47526435559).
 
 ## Comparison and limitations
 
@@ -12,7 +12,7 @@ The positions are **document-coordinate differences in CSS pixels**, not counts 
 | FFT | 390px KO page height | 430px Mixed page height | First observation from chosen control (390px KO / 430px Mixed) | First graph → selected evidence/check (390px KO / 430px Mixed) | Educational / UI finding |
 | --- | ---: | ---: | ---: | ---: | --- |
 | 01 · Sample Data | 3457 | 4439 | 539 / 664 | 799 / 1005 | Strong 5-step prediction gate; current controls and original time/frequency plots separated |
-| 02 · Resolution | 3244 | 4277 | Phase-sensitive (special two-experiment comparison; see below) | Phase-sensitive | Excellent predict→compare→explain educational model; screenshots and model should be measured after dynamic phase replacement |
+| 02 · Resolution | 3244 | 4277 | 988 / 1306 (guide panel → revealed comparison) | 625 / 776 (comparison → phase action) | Phase-sensitive predict→compare→explain flow; compact local paired plots can reduce vertical navigation |
 | 03 · DFT vs FFT | 3476 | 4634 | 324 / 393 | 1656 / 2165 | Three tabs with different aims; local evidence check far from original plots |
 | 04 · DTMF | 3102 | 3831 | 407 / 447 | 1159 / 1522 | Good correct prediction→decode gate; move low/high peak evidence toward keypad |
 | 05 · Sound Fingerprint | 4688 | 6305 | 1408 / 1841 | 1846 / 2424 | Longest control→visual distance; keep audible A/B/C and compact spectra together |
@@ -20,7 +20,7 @@ The positions are **document-coordinate differences in CSS pixels**, not counts 
 | 07 · 2D Image | 4108 | 4953 | 873 / 1137 | 2072 / 2449 | Image, spectrum, mask and reconstruction conceptually rich; show stage-specific key pair in the near-action panel |
 | 08 · STFT reference | 4111 | 4943 | **156 / 157** | **183 / 239** | Inline computed FFT/ridge and adjacent reasoning; verified mobile-first baseline |
 
-**FFT02 caveat:** Prior generic audit failed to finish its geometry row because the dynamically rebuilt `.fft02-choice` select disappears after prediction, not because of a functional failure. A separate stable stage-controller test revision is included on the QA branch. Do not treat a hidden graph's `y=0` as a real distance.
+**FFT02 measurement note:** The dynamic prediction selector is replaced after the student's prediction, so the analysis uses the persistent guide-card top. Its revealed A/B comparison starts 988px below it at 390px KO, and 1306px below at 430px Mixed. These are panel-top-to-evidence distances, not individual-button distances. All 24 live page/width/language cases passed in the final audit run 47526914957.
 
 ## Touch-target review
 
