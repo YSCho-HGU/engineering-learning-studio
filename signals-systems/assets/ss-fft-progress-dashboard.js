@@ -44,10 +44,13 @@ function render(){
    const details=el("details","fft-progress-evidence");
    details.append(el("summary","",t("Why this status?","이 상태의 근거")));
    const evidence=rec.evidence||{};
-   details.append(el("p","",t("Actual result: "+(evidence.nativeResult?"recorded":"not recorded")+
+   const evidenceText=t(
+    "Actual result: "+(evidence.nativeResult?"recorded":"not recorded")+
     " · Transfer: "+(evidence.transfer?"verified":"not recorded"),
     "실제 결과: "+(evidence.nativeResult?"기록됨":"기록 없음")+
-    " · 응용 확인: "+(evidence.transfer?"확인됨":"기록 없음")));
+    " · 응용 확인: "+(evidence.transfer?"확인됨":"기록 없음")
+   );
+   details.append(el("p","",evidenceText));
    if(evidence.measurement&&Object.keys(evidence.measurement).length)
     details.append(el("p","",t("Saved measurement summary: ","저장된 측정값 요약: ")+
      Object.entries(evidence.measurement).map(([k,v])=>k+"="+String(v)).join(", ")));
