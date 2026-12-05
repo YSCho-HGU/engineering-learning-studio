@@ -214,3 +214,12 @@ main.ss-image-root .ss-image-view h3{
 .ss-image-fft-pipeline-equation{max-width:100%;overflow-x:auto;padding:10px;border:1px solid var(--els-border);background:var(--els-surface-alt);border-radius:7px;font-size:15px;color:var(--els-ink);text-align:center}
 .ss-image-fft-pipeline-equation .katex-display{margin:0}
 @media(max-width:560px){.ss-image-fft-pipeline-equation{font-size:13px}}
+
+/* FFT07 prediction before reveal, preserving the original image for inspection. */
+.ss-image-preflight #image-begin{grid-column:1/-1;justify-self:start;border-color:var(--els-link)}
+.ss-image-preflight #image-phase-status{grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--els-muted);margin:0}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child) canvas{visibility:hidden}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child){position:relative}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child)::after{content:"Predict first · 예측 후 공개";display:grid;place-items:center;position:absolute;inset:48px 12px 30px;border:1px dashed var(--els-border);border-radius:8px;color:var(--els-muted);background:var(--els-surface-alt);font-size:13px;text-align:center;padding:8px;pointer-events:none}
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-metrics,.ss-image-results[data-awaiting-prediction="true"] .ss-image-live-observation,.ss-image-results[data-awaiting-prediction="true"] .ss-image-kernel-bridge{visibility:hidden}
+@media(max-width:690px){.ss-image-preflight #image-begin{width:100%}.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child)::after{inset:45px 12px 28px}}
