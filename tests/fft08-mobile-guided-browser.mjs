@@ -17,8 +17,7 @@ try {
   await page.locator('[data-stft-position="end"]').click();
   await page.locator("#stft-prediction-check").click();
   assert.equal(await page.locator("#stft-prediction-feedback").getAttribute("data-result"),"correct");
-  await page.locator("#stft-map-frame").fill("12");
-  await page.locator("#stft-map-frame").dispatchEvent("input");
+  await page.locator("#stft-map-frame").evaluate(el=>{el.value="12";el.dispatchEvent(new Event("input",{bubbles:true}));});
   assert.equal(await page.locator("#stft-frame").inputValue(),"12");
   const excess=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   assert.ok(excess<=8,"horizontal overflow "+width+"px");
