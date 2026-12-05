@@ -27,3 +27,8 @@
  .ss-stft-guided,.ss-stft-contrast{scroll-margin-top:75px}
 }
 @media(max-width:460px){.ss-stft-quick-evidence strong{font-size:11px}}
+
+.ss-stft-tradeoff-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ss-stft-tradeoff-mini figure{margin:0;min-width:0}
+.ss-stft-tradeoff-mini figcaption{font:700 12px Arial,"Malgun Gothic",sans-serif;color:var(--els-ink);margin-bottom:3px}
+.ss-stft-tradeoff-mini svg{display:block;width:100%;height:auto;border:1px solid var(--els-border);border-radius:6px;background:var(--els-surface)}
