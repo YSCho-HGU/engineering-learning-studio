@@ -18,8 +18,26 @@ try {
   await page.evaluate(()=>window.SSFFTProgress.publish({lesson:'03',level:'transfer-confirmed',evidence:{prediction:true,nativeResult:true,reflection:true,transfer:true,measurement:{error:'1e-12'}}}));
   await page.waitForFunction(()=>document.querySelector('.fft-progress-row[data-level="transfer-confirmed"]'));
   assert.equal(await page.locator('[data-level="transfer-confirmed"]').count(),1);
+  assert.equal(await page.locator('.fft-progress-metric').count(),3,'All three learning counters must appear');
+  assert.match(await page.locator('.fft-progress-metric').first().innerText(),/1/,'Earned milestone not counted');
+  assert.equal(await page.locator('#fft-progress-next').getAttribute('data-recommendation'),'new');
+  await page.evaluate(()=>window.SSFFTProgress.invalidate('03'));
+  await page.waitForFunction(()=>document.querySelector('#fft-progress-next')?.dataset.recommendation==='recheck');
+  assert.equal(await page.locator('[data-current-status="needs-recheck"]').count(),1,'No current experiment warning');
+  assert.equal(await page.locator('[data-level="transfer-confirmed"]').count(),1,'Historical mastery was unexpectedly removed');
+  assert.match(await page.locator('#fft-progress-next a').getAttribute('href'),/applications-dft-fft\.html/);
+  await page.evaluate(()=>window.SSFFTProgress.publish({lesson:'03',level:'transfer-confirmed',evidence:{nativeResult:true,transfer:true}}));
+  await page.waitForFunction(()=>document.querySelector('#fft-progress-next')?.dataset.recommendation==='new');
+  assert.equal(await page.locator('[data-current-status="needs-recheck"]').count(),0,'Recheck status did not clear after verification');
   const recommendation=await page.locator('#fft-progress-next').innerText();
   assert.ok(recommendation.length>15,'No next recommended lab');
+  // Five supported themes must retain readable, non-overflowing student summary cards.
+  for(const theme of ['white-clean','warm-neutral','warm-dark','navy-dark','neutral-dark']){
+   await page.evaluate(theme=>{localStorage.setItem('els-theme-v2',theme);document.documentElement.dataset.elsTheme=theme;document.documentElement.dataset.theme=['white-clean','warm-neutral'].includes(theme)?'light':'dark'},theme);
+   assert.equal(await page.locator('.fft-progress-metric').count(),3);
+   const bg=await page.locator('.fft-progress-metric').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+   assert.ok(bg&&bg!=='rgba(0, 0, 0, 0)','Theme has transparent metric background: '+theme);
+  }
   const x=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,viewport:innerWidth}));
   assert.ok(x.documentWidth<=x.viewport+3,'Mobile horizontal overflow '+JSON.stringify(x));
   const headline=await page.locator('h1').innerText();
