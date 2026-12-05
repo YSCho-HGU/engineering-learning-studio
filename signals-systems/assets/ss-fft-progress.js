@@ -62,6 +62,7 @@ function updateCurrent(lesson,status){
 }
 function invalidate(lesson){
  if(!LESSONS.includes(lesson))return false;
+ if(!get().records[lesson]&&!current()[lesson])return false; // No evidence exists yet to become stale.
  updateCurrent(lesson,"needs-recheck");
  return true;
 }
