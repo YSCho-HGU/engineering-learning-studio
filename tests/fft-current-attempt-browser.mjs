@@ -45,8 +45,11 @@ try{
     // A fresh verified fixture followed by a real manually selected parameter
     // must mark the newly displayed experiment as unverified once more.
     await page.evaluate(id=>window.SSFFTProgress.publish({lesson:id,level:"transfer-confirmed",evidence:{nativeResult:true,transfer:true}}),id);
-    if(id==="01")await page.locator("#fft-preset").selectOption("two");
-    else await page.locator("#fft-r-n").selectOption("128");
+    const nativeSelect=page.locator(id==="01"?"#fft-preset":"#fft-r-n");
+    await nativeSelect.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.equal(await nativeSelect.inputValue(),id==="01"?"two":"128","Keyboard must change native setting");
     assert.equal(await page.evaluate(id=>window.SSFFTProgress.get().current[id]?.status,id),
       "needs-recheck","Manual parameter change must invalidate "+id);
    }
