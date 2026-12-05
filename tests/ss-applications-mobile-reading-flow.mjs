@@ -257,6 +257,10 @@ for(const vp of [{width:390,height:844},{width:768,height:900},{width:1280,heigh
     const plotbox=rect(p),ctl=rect(c),ch=rect(chart);
     const textNodes=[...p?.querySelectorAll("h2,h3,figcaption,p,.ss-al-plot-note")||[]].filter(x=>x.getClientRects().length).map(x=>({tag:x.tagName,len:x.textContent.trim().length,rect:rect(x)})).slice(0,8);
     return {foundControl:!!c,foundPlot:!!p,control:ctl,plot:plotbox,chart:ch,description:textNodes,
+      overflowElements:document.documentElement.scrollWidth>innerWidth+4?
+       [...document.querySelectorAll("body *")].filter(e=>{
+        const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"&&(r.right>innerWidth+4||r.left< -4)
+       }).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,80),id:e.id,left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right)})):[],
       viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
       documentHeight:document.documentElement.scrollHeight,
       fixedStack:ctl&&plotbox?plotbox.top-ctl.bottom:null};
