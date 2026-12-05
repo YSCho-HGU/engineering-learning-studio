@@ -100,6 +100,7 @@ function build(){
  workflow.append(next);
  next.addEventListener("click",()=>{
   if(step===4){
+   window.SSFFTProgress?.publish({lesson:"01",level:"transfer-confirmed",evidence:{prediction:true,nativeResult:true,transfer:true,measurement:{completedStages:5}}});
    completed=true;feedback=tr("Completed! You identified FFT bins, converted them to Hz with fs, and applied the idea to new samples.","완료했습니다! FFT Bin을 발견하고 fs로 Hz를 해석한 뒤 새로운 표본에도 적용했습니다.");
    updateFeedback();next.hidden=true;return;
   }
