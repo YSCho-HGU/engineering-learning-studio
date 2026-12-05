@@ -32,7 +32,7 @@
  /* Keep the density gain limited to descriptive text and local card spacing. */
  html[data-els-language="mixed"] #stft-main .ss-stft-intro {padding-block:11px}
  html[data-els-language="mixed"] #stft-main .ss-stft-content{gap:8px}
- html[data-els-language="mixed"] #stft-main .ss-stft-card{padding:10px}
+ html[data-els-language="mixed"] #stft-main .ss-stft-card{padding:12px}
  html[data-els-language="mixed"] #stft-main .ss-stft-card h2{margin-bottom:3px;line-height:1.3}
  html[data-els-language="mixed"] #stft-main .ss-stft-card p{
    line-height:1.45;
