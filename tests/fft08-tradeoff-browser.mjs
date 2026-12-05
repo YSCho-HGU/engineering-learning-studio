@@ -28,8 +28,33 @@ try{
   await page.locator("#stft-tradeoff-explanation").selectOption("overlap");
   await page.locator("#stft-tradeoff-check").click();
   assert.equal(await page.locator("#stft-tradeoff-feedback").getAttribute("data-result"),"correct");
+  // Third experiment: M doubles while source samples, L and H stay identical.
+  await page.locator("#stft-compare-kind").selectOption("padding");
+  assert.equal(await graph.isVisible(),false,"padding must require fresh independent prediction");
+  await page.locator("#stft-tradeoff-prediction").selectOption("grid");
+  await page.locator("#stft-tradeoff-reveal").click();
+  assert.equal(await graph.isVisible(),true,"zero-padding comparison revealed");
+  const numbers=await page.evaluate(()=>{
+   const opts={fs:512,duration:2,f0:20,f1:180,L:128,overlap:75,window:"hann",padding:1,shape:"rising"};
+   const [a,b]=window.SSChirpSTFT.compareAnalyses(opts,"padding");
+   return {L:[a.L,b.L],M:[a.M,b.M],H:[a.H,b.H],fsOverL:[a.binSpacing,b.binSpacing],fsOverM:[a.displaySpacing,b.displaySpacing],frames:[a.frameCount,b.frameCount],sameSamples:a.samples.every((x,i)=>x===b.samples[i]),sameTimes:a.centers.every((x,i)=>x===b.centers[i])};
+  });
+  assert.deepEqual(numbers.L,[128,128]);assert.deepEqual(numbers.M,[128,256]);
+  assert.deepEqual(numbers.H,[32,32]);assert.deepEqual(numbers.fsOverL,[4,4]);
+  assert.deepEqual(numbers.fsOverM,[4,2]);assert.deepEqual(numbers.frames,[29,29]);
+  assert.ok(numbers.sameSamples&&numbers.sameTimes,"padding must not change observations");
+  assert.match(await page.locator("#stft-tradeoff-metrics").innerText(),/fs\/M=2.00 Hz/);
+  await page.locator("#stft-tradeoff-explanation").selectOption("interpolation");
+  await page.locator("#stft-tradeoff-check").click();
+  assert.equal(await page.locator("#stft-tradeoff-feedback").getAttribute("data-result"),"correct");
+  await page.locator("#stft-tradeoff-reset").click();
+  await page.locator("#stft-tradeoff-prediction").selectOption("same");
+  await page.locator("#stft-tradeoff-reveal").click();
+  await page.locator("#stft-tradeoff-explanation").selectOption("padding");
+  await page.locator("#stft-tradeoff-check").click();
+  assert.equal(await page.locator("#stft-tradeoff-feedback").getAttribute("data-result"),"retry","new data claim must not be accepted");
   await page.locator("#stft-language").selectOption("ko");
-  assert.match(await page.locator("#stft-tradeoff-question").innerText(),/분해능/);
+  assert.match(await page.locator("#stft-tradeoff-question").innerText(),/FFT 길이|두 배|격자/);
   await page.locator("#stft-tradeoff-reset").click();
   assert.equal(await graph.isVisible(),false);
   const excess=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
