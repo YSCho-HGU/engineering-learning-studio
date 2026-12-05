@@ -10,3 +10,6 @@
 #stft-tradeoff-feedback[data-result=correct]{border-left:3px solid var(--els-link);padding-left:10px}
 #stft-tradeoff-results[hidden],#stft-tradeoff-evidence[hidden],#stft-compare-insight[hidden]{display:none!important}
 @media(max-width:600px){.ss-stft-tradeoff-actions{grid-template-columns:1fr}}
+
+/* No flash of spectral evidence before an independent prediction. */
+#stft-tradeoff-results[data-awaiting-prediction="true"]{display:none!important}
