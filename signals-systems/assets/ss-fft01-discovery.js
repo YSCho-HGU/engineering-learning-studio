@@ -39,7 +39,8 @@ function restoreStepDefaults(){
  const preset=step===4?"two":"one";
  const fs=step===2?8000:step===3?16000:null;
  sampling(preset,fs);
- observed=false;completed=false;feedback=tr(
+ observed=false;completed=false;
+ window.SSFFTProgress?.invalidate("01");feedback=tr(
   "Default settings restored for this step. Previous answer verification was cleared. Run the experiment again to confirm your observation.",
   "현재 단계의 기본 설정을 복원했습니다. 이전 답변 검증도 초기화했습니다. 실험을 다시 실행하여 확인하세요."
  );
@@ -149,6 +150,16 @@ function init(){
  $("fft-reset").addEventListener("click",e=>{
   e.preventDefault();e.stopImmediatePropagation();restoreStepDefaults();
  },true);
+ // Input fires at the actual edit, not on a later textarea blur during a checkbox click.
+ root.querySelector(".ss-fft-controls")?.addEventListener("input",event=>{
+  if(!event.isTrusted||event.target?.id==="fft-reset")return;
+  observed=false;completed=false;
+  window.SSFFTProgress?.invalidate("01");
+  const next=workflow.querySelector(".fft01-next");if(next)next.hidden=true;
+  feedback=tr("Settings changed. Run this step again before confirming your answer.",
+              "설정이 변경되었습니다. 답변을 확인하기 전에 현재 단계를 다시 실행하세요.");
+  updateFeedback();
+ });
  showResults(false);
  build();labelReset();
  window.ELSLanguage?.subscribe?.(()=>{const old=$("fft01-answer")?.value||"";build();if($("fft01-answer"))$("fft01-answer").value=old;labelReset();});

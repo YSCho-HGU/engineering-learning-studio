@@ -1,7 +1,7 @@
 /* FFT Learning Dashboard record contract. Strict event schema, no raw answers. */
 (function(g){
 "use strict";
-const KEY="els-fft-progress-v1",CONSENT="els-fft-progress-persist-v1";
+const KEY="els-fft-progress-v1",CONSENT="els-fft-progress-persist-v1",CURRENT="els-fft-current-attempt-v1";
 const LESSONS=["01","02","03","04","05","06"];
 const CONCEPTS=["frequency-units","observation-resolution","dft-fft-equivalence","dual-tone","harmonic-timbre","real-data"];
 const LEVELS=["not-recorded","exploring","evidence-recorded","transfer-confirmed","revisit"];
@@ -45,10 +45,31 @@ function cleanData(raw){
  }
  return result;
 }
+function current(){
+ const raw=read(safeStorage("session"),CURRENT);
+ const state={};
+ if(raw&&typeof raw==="object")for(const lesson of LESSONS){
+  const item=raw[lesson];
+  if(item&&["exploring","needs-recheck","verified"].includes(item.status)&&Number.isFinite(Date.parse(item.at||"")))
+   state[lesson]={status:item.status,at:item.at};
+ }
+ return state;
+}
+function updateCurrent(lesson,status){
+ const next=current();next[lesson]={status,at:new Date().toISOString()};
+ try{safeStorage("session")?.setItem(CURRENT,JSON.stringify(next))}catch(_){}
+ g.dispatchEvent?.(new CustomEvent("ss-fft-progress-changed",{detail:{}}));
+}
+function invalidate(lesson){
+ if(!LESSONS.includes(lesson))return false;
+ if(!get().records[lesson]&&!current()[lesson])return false; // No evidence exists yet to become stale.
+ updateCurrent(lesson,"needs-recheck");
+ return true;
+}
 function get(){
  const store=safeStorage(persistent()?"local":"session");
  const saved=cleanData(read(store,KEY));
- return {schema:1,records:{...saved.records,...volatile.records}};
+ return {schema:1,records:{...saved.records,...volatile.records},current:current()};
 }
 function save(next){
  volatile=cleanData(next);
@@ -77,14 +98,23 @@ function publish(input){
  next.records[input.lesson]={schema:1,lesson:input.lesson,concept,level:input.level,at,evidence};
  // A new unverified attempt may not silently erase older evidence; preserve the prior
  // milestone until a native reset explicitly sends a revisit event.
- if(input.level==="exploring"&&previous&&previous.level==="transfer-confirmed")return true;
- save(next);return true;
+ if(input.level==="exploring"&&previous&&previous.level==="transfer-confirmed"){
+  updateCurrent(input.lesson,"exploring");return true;
+ }
+ save(next);
+ if(input.level==="transfer-confirmed")updateCurrent(input.lesson,"verified");
+ else if(input.level==="exploring")updateCurrent(input.lesson,"exploring");
+ return true;
 }
 function clear(lesson){
  if(lesson!==undefined&&!LESSONS.includes(lesson))return false;
  const next=get();if(lesson)delete next.records[lesson];else next.records={};
  volatile=next;
- try{safeStorage("session")?.removeItem(KEY);safeStorage("local")?.removeItem(KEY)}catch(_){}
+ try{
+  const active=current();if(lesson)delete active[lesson];else Object.keys(active).forEach(k=>delete active[k]);
+  safeStorage("session")?.setItem(CURRENT,JSON.stringify(active));
+  safeStorage("session")?.removeItem(KEY);safeStorage("local")?.removeItem(KEY)
+ }catch(_){}
  save(next);return true;
 }
 function setPersistence(yes){
@@ -95,5 +125,5 @@ function setPersistence(yes){
  }catch(_){}
  save(snapshot);
 }
-g.SSFFTProgress=Object.freeze({get,publish,clear,setPersistence,persistent,lessons:LESSONS.slice(),concepts:CONCEPTS.slice(),validRecord});
+g.SSFFTProgress=Object.freeze({get,publish,invalidate,clear,setPersistence,persistent,lessons:LESSONS.slice(),concepts:CONCEPTS.slice(),validRecord});
 })(window);

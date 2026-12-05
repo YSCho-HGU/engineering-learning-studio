@@ -156,6 +156,7 @@ function validateEvidence(){
  keypad();drawMap();
 }
 function restoreSettings(){
+ W.SSFFTProgress?.invalidate("04");
  $("dtmf-fft-n").value="2048";$("dtmf-window").value="hann";$("dtmf-start").value="40";
  resetView();
  $("dtmf-audio-status").textContent=tr("Default FFT settings restored. Analyze the current mystery again.","FFT 기본 설정을 복원했습니다. 현재 비밀 소리를 다시 분석하세요.");
@@ -293,10 +294,10 @@ function init(){
  $("dtmf-bin-reason-check").addEventListener("click",checkBinReason);
  for(const id of ["dtmf-evidence-low","dtmf-evidence-high"])$(id).addEventListener("change",invalidateEvidence);
  $("dtmf-restore").addEventListener("click",restoreSettings);
- $("dtmf-mode").addEventListener("change",newMystery);$("dtmf-new").addEventListener("click",newMystery);$("dtmf-play").addEventListener("click",play);
+ $("dtmf-mode").addEventListener("change",()=>{W.SSFFTProgress?.invalidate("04");newMystery()});$("dtmf-new").addEventListener("click",()=>{W.SSFFTProgress?.invalidate("04");newMystery()});$("dtmf-play").addEventListener("click",play);
  $("dtmf-fft").addEventListener("click",()=>{st.result=analyze(synth(current()),{N:Number($("dtmf-fft-n").value),window:$("dtmf-window").value,offset:Number($("dtmf-start").value)/100});drawSpectrum();$("dtmf-bin-compare").disabled=false;resetEvidence();revealOnSmallScreen("dtmf-spectrum-panel");st.guess=null;$("dtmf-current-guess").textContent="—";drawMap();$("dtmf-evidence-check").disabled=false;$("dtmf-check").disabled=true;keypad();});
  for(const id of ["dtmf-fft-n","dtmf-window","dtmf-start"])$(id).addEventListener("input",()=>{
-  resetBinLab();drawWave();st.result=null;st.guess=null;$("dtmf-current-guess").textContent="—";resetEvidence();keypad();drawMap();
+  W.SSFFTProgress?.invalidate("04");resetBinLab();drawWave();st.result=null;st.guess=null;$("dtmf-current-guess").textContent="—";resetEvidence();keypad();drawMap();
   $("dtmf-check").disabled=true;$("dtmf-spectrum").setAttribute("hidden","");$("dtmf-spectrum").replaceChildren();$("dtmf-peaks").hidden=true;$("dtmf-peaks").replaceChildren();$("dtmf-spectrum-placeholder").hidden=false;
   $("dtmf-spectrum-placeholder").textContent=tr("FFT settings changed · Run FFT again.","FFT 설정이 변경되었습니다 · FFT를 다시 실행하세요.");$("dtmf-bin-note").textContent="";
  });

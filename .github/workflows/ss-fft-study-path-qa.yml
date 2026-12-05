@@ -15,6 +15,7 @@ on:
       - 'signals-systems/applications-dft-fft.html'
       - 'tests/ss-fft-learning-*'
       - 'tests/fft-progress-*'
+      - 'tests/fft-current-attempt-browser.mjs'
       - 'tests/fft-live-six-journey.mjs'
       - 'tests/fft-reflection-feedback.mjs'
       - '.github/workflows/ss-fft-study-path-qa.yml'
@@ -88,6 +89,7 @@ jobs:
           sleep 1
           node tests/ss-fft-learning-browser.mjs
           node tests/fft-progress-browser.mjs
+          node tests/fft-current-attempt-browser.mjs
       - name: Preserve report and failed-case screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -113,7 +115,6 @@ jobs:
       - name: Exercise published FFT 01-06 and real learning records
         env:
           SS_TEST_BASE: https://yscho-hgu.github.io/engineering-learning-studio
-          RELEASE_SHA: 4ca7bdc6636d887d2285d97f5bef1c0d962465f0
         run: node tests/fft-live-six-journey.mjs
       - name: Upload screenshots and evidence
         if: always()
