@@ -39,6 +39,24 @@ try{
    check(await page.locator(".ss-image-preflight").count()===1,"FFT07 should present one independent prediction task");
    check((await page.locator("#ss-fft-path [aria-current=page] .ss-fft-path-number").textContent())==="07","Module picker not on 07");
    check(await page.locator("header.ss-common-header").isVisible(),"Standard header missing");
+   const settings=page.locator("#image-settings");
+   check(await settings.count()===1,"Optional settings disclosure missing");
+   if(width===390){
+    check(!(await settings.evaluate(el=>el.open)),"Mobile settings must start collapsed");
+    check(await page.locator("#image-settings-summary").isVisible(),"Settings disclosure must be accessible");
+    const geometry=await page.evaluate(()=>{
+     const side=document.querySelector(".ss-image-controls").getBoundingClientRect();
+     const prediction=document.querySelector(".ss-image-preflight").getBoundingClientRect();
+     return {sidebarHeight:side.height,predictionTop:prediction.top,viewport:innerWidth};
+    });
+    check(geometry.sidebarHeight<110,"Mobile optional settings still occupy too much vertical space: "+JSON.stringify(geometry));
+    check(geometry.predictionTop<620,"Mobile prediction remains too far below the four stages: "+JSON.stringify(geometry));
+    await page.screenshot({path:output+"/00-mobile-compact-"+width+".png",fullPage:true,animations:"disabled"});
+    await page.locator("#image-settings-summary").click();
+    check(await settings.evaluate(el=>el.open),"Mobile additional controls did not open");
+   }else{
+    check(await settings.evaluate(el=>el.open),"Desktop full settings must remain open");
+   }
    const canvases=["image-input-canvas","image-spectrum-canvas","image-mask-canvas","image-output-canvas"];
    for(const id of canvases){
     const c=page.locator("#"+id);
@@ -260,6 +278,7 @@ try{
    check(await page.locator("#image-filter").inputValue()==="none","Reset did not restore no mask");
    for(const language of ["en","ko","mixed"]){
     await page.locator("#image-language").selectOption(language);
+    check(language==="en"?!/[가-힣]/.test(await page.locator("#image-settings-summary").textContent()):/[가-힣]/.test(await page.locator("#image-settings-summary").textContent()),"Mobile settings summary translation incorrect: "+language);
     const q=await page.locator("#image-question").textContent();
     check(language==="en"?!/[가-힣]/.test(q):/[가-힣]/.test(q),"Language switching incorrect: "+language);
     for(const [stage,selector] of [[2,"#image-comparison-title"],[3,"#image-kernel-phase-three"],[4,"#image-denoise-help"]]){
