@@ -22,7 +22,7 @@ for(const [id,answer,actual,expected] of cases){
  const result=evaluate(id,answer,actual);
  assert.equal(result.ok,expected,id+' '+answer+' -> '+JSON.stringify(result));
  assert.equal(result.checks.length,4);
- assert.equal(result.assessment,'formative-pattern-check');
+ assert.equal(result.assessment,'formative-paraphrase-check');
 }
 assert.equal(evaluate('unknown','text',{}).ok,false);
-console.log('PASS: 11 contextual FFT reflection rubric test cases');
+console.log('PASS: '+cases.length+' contextual FFT reflection rubric test cases');
