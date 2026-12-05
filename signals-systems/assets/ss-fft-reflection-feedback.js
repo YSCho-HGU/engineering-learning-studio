@@ -81,10 +81,7 @@
   const deny=(name,condition)=>{if(condition){contradictionNotes.push(name);concepts.relation=false;}};
   if(lesson==="algorithm"){
    const same=/same|equivalen|identical|agree|match|equal|일치|동일|같(?:다|은|이|게|고|아)|같은\s*결과|동등|일치한다/;
-   const different=/(?:different|unequal|disagree|not\s+(?:the\s+)?same|does\s+not\s+match|다르|같지\s*않|일치하지\s*않|서로\s*다른)/;
-   deny("algorithm-unequal",has(/(?:dft|fft).{0,65}(?:dft|fft).{0,65}(?:different|unequal|disagree|not\s+(?:the\s+)?same|다르|같지\s*않|일치하지\s*않)/i));
-   // A statement explicitly distinguishing speed is not a claim about different coefficients.
-   if(has(/(?:dft|fft).{0,55}(?:speed|time|complexity|속도|연산량).{0,35}(?:different|다르)/i))contradictionNotes.splice(contradictionNotes.indexOf("algorithm-unequal"),contradictionNotes.includes("algorithm-unequal")?1:0);
+   deny("algorithm-unequal",has(/(?:dft|fft).{0,65}(?:dft|fft).{0,65}(?:different\s+(?:coefficients|spectrum|results|values)|unequal\s+(?:coefficients|results)|disagree|not\s+(?:the\s+)?same|계수(?:가|는)?\s*다르|결과(?:가|는)?\s*다르|서로\s*다른\s*(?:계수|결과)|같지\s*않|일치하지\s*않)/i));
    deny("algorithm-rounding-not-cause",has(/(?:rounding|precision|오차|반올림|정밀도).{0,28}(?:not\s+(?:cause|due)|irrelevant|무관|때문이\s*아니|발생하지\s*않)/i));
    concepts.relation=concepts.relation||has(same);
    concepts.reason=concepts.reason||has(/floating.point|numerical\s*(?:precision|noise)|부동\s*소수점|계산\s*정밀도/);
