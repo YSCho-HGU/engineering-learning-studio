@@ -150,6 +150,7 @@ try{
  const res=await fetch(base+"/build-info.json",{cache:"no-store"});
  assert.ok(res.ok,"Published build-info missing");
  const info=await res.json();
+ assert.match(info.commit||"",/^[a-f0-9]{40}$/,"Published build identity is missing");
  if(expected)assert.equal(info.commit,expected,"Live site is not the expected release");
  for(const [width,lang] of [[390,"ko"],[1280,"en"]])await run(width,lang);
 }finally{await browser.close()}
