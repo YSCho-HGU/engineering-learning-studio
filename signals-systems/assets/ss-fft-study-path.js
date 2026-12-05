@@ -327,7 +327,7 @@
   const prediction=create("div","ss-fft-path-predict");
   prediction.append(create("h3","",t("① Predict · Before changing anything","① 예측 · 값을 바꾸기 전 예상하기")),
    create("p","",t(...c.predict)),
-   optionControl(c.options,selection.predict,v=>{selection.predict=v;selection.touched=0;resetEvidence();schedule()},t("Prediction","예측")));
+   optionControl(c.options,selection.predict,v=>{selection.predict=v;selection.touched=0;resetEvidence();if(assessmentMode&&v!=="")window.SSFFTProgress?.publish({lesson:lesson==="algorithm"?"03":lesson==="fingerprint"?"05":"06",level:"exploring",evidence:{prediction:true}});schedule()},t("Prediction","예측")));
   const step=create("div","ss-fft-path-change");
   step.append(create("h3","",t("② Change · One control at a time","② 조작 · 변수 하나씩 변경")),
    create("p","",t(...c.change)));
