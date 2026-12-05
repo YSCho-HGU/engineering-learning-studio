@@ -165,6 +165,7 @@ function validatePrediction(){
  const result=$("dtmf-prediction-feedback");
  if(!prediction){result.textContent=tr("Make a prediction before checking.","먼저 예측을 선택하세요.");result.dataset.result="retry";return}
  const correct=prediction==="two";
+ W.SSFFTProgress?.publish({lesson:"04",level:"exploring",evidence:{prediction:true}});
  result.dataset.result=correct?"correct":"retry";
  result.textContent=correct?
   tr("Good prediction. A DTMF key combines one low and one high tone. Check whether the FFT reveals both.","좋은 예측입니다. DTMF 버튼은 저주파와 고주파 음을 하나씩 합성합니다. FFT에서 두 성분을 찾아보세요."):
