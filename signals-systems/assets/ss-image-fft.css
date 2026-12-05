@@ -246,3 +246,10 @@ main.ss-image-root .ss-image-view h3{
 .ss-image-root .ss-image-trial-buttons button[aria-pressed="true"]{border-color:var(--els-link);box-shadow:inset 0 -3px var(--els-link)}
 #image-orientation-measured{font-size:12px;color:var(--els-ink);line-height:1.55;margin:0}
 @media(max-width:560px){.ss-image-orientation-trials{grid-template-columns:1fr}.ss-image-results[data-stage="1"] .ss-image-views{grid-template-columns:1fr}}
+
+/* Avoid an empty, tall FFT pipeline before a learner submits a prediction. */
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-kernel-bridge,
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-metrics,
+.ss-image-results[data-awaiting-prediction="true"] .ss-image-live-observation{display:none}
+.ss-image-root .ss-image-view canvas[role="img"]{cursor:default}
+.ss-image-root .ss-image-view canvas:focus-visible{outline:3px solid var(--els-focus);outline-offset:3px}
