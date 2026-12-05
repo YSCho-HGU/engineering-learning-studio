@@ -20,6 +20,9 @@ async function check(site,variant,width,lang,theme){
   if(variant==="candidate")assert.equal(await page.locator("#fft06-quick-evidence").isVisible(),false);
   await page.locator("#fft-upload-demo").click();
   await page.waitForFunction(()=>!!window.SSRealFFT?.analysis);
+  if(variant==="candidate"&&width<=900){
+    await page.waitForFunction(()=>{const e=document.querySelector("#fft06-quick-evidence");if(!e||e.hidden)return false;const y=e.getBoundingClientRect().top;return y>=0&&y<240},{timeout:8000});
+  }
   rec.demoToSpectrum=(await p(page,"#fft-upload-spectrum")).y-(await p(page,"#fft-upload-demo")).y;
   if(variant==="candidate"&&width<=900){
    assert.equal(await page.locator("#fft06-quick-evidence").isVisible(),true);
