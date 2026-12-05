@@ -206,7 +206,29 @@
  }[lesson]);
  if(!initial||!anchor)return;
  const prereqHref="./applications-fft-theory.html#"+c.theory;
- const selection={predict:"",apply:"",touched:0,done:false};
+ const selection={predict:"",apply:"",touched:0,observed:false,explanation:"",done:false};
+ const assessmentMode=["algorithm","fingerprint","upload"].includes(lesson);
+ const resetEvidence=()=>{
+  selection.observed=false;selection.done=false;
+  const feedback=note.querySelector(".ss-fft-path-feedback");
+  if(feedback){feedback.textContent="";feedback.dataset.status=""}
+  const status=note.querySelector("[data-fft-path-observation-status]");
+  if(status)status.textContent=t("Experiment changed: observe the updated result again.","설정이 바뀌었습니다. 새 결과를 다시 관찰하세요.");
+ };
+ const hasNativeResult=()=>{
+  const selectors={
+   algorithm:["#same-error","#dft-spectrum-plot"],
+   fingerprint:["#finger-data","#finger-observe"],
+   upload:["#fft-upload-stats"]
+  }[lesson]||[];
+  return selectors.every(selector=>{
+   const el=root.querySelector(selector);
+   if(!el)return false;
+   if(el.tagName.toLowerCase()==="svg")return el.querySelectorAll("path,polyline,rect,circle,line").length>0;
+   return (el.innerText||el.textContent||"").trim().length>3 &&
+    !/^[-—\s]+$/.test((el.innerText||el.textContent||"").trim());
+  });
+ };
  const header=create("section","ss-fft-path-top");
  header.id="ss-fft-path-top";header.setAttribute("aria-label",t("FFT learning journey","FFT 학습 순서"));
  const note=create("section","ss-fft-path-bridge");note.id="ss-fft-path-bridge";
@@ -224,7 +246,7 @@
  const refresh=()=>{
   const formula=c.formula();
   const evidence=c.evidence();
-  const next=JSON.stringify([formula,evidence,lang(),selection.touched]);
+  const next=JSON.stringify([formula,evidence,lang(),selection.touched,selection.observed]);
   if(signature===next)return;signature=next;
   const live=note.querySelector("[data-fft-path-evidence]");
   if(live)live.textContent=evidence;
@@ -239,6 +261,8 @@
   }
   const meaning=note.querySelector("[data-fft-path-meaning]");
   if(meaning)meaning.textContent=formula?.result||"";
+  const observation=note.querySelector("[data-fft-path-observation-status]");
+  if(observation&&selection.observed)observation.textContent=t("Observed: this experiment result is ready for an explanation.","관찰 완료: 이 실험 결과에 대해 설명할 수 있습니다.");
   const touched=header.querySelector("[data-fft-path-interactions]");
   if(touched)touched.textContent=selection.touched>0?t("Settings explored: "+selection.touched+" change(s).","변경·실행한 조작: "+selection.touched+"회"):
    t("Use the controls in the original experiment below.","아래 기존 실습의 조절 메뉴를 사용하세요.");
@@ -278,6 +302,34 @@
   note.append(create("h3","ss-fft-path-explain-title",t("④ Explain · The equation for these settings","④ 설명 · 현재 설정값을 수식으로 확인")));
   const math=create("div","ss-fft-path-equation");math.dataset.fftPathMath="";note.append(math);
   const meaning=create("p","ss-fft-path-meaning");meaning.dataset.fftPathMeaning="";note.append(meaning);
+  if(assessmentMode){
+   const observe=create("div","ss-fft-path-apply");
+   observe.append(create("h3","",t("Confirm observation","관찰 확인")),
+    create("p","",t("Compare the native graph and measured values with your prediction. Confirm only after you have inspected both.","실제 그래프와 측정값을 예측과 비교해 보세요. 두 결과를 확인한 다음 관찰을 기록하세요.")));
+   const mark=create("button","ss-fft-path-check",t("I examined the actual result","실제 결과를 관찰했습니다"));
+   mark.type="button";
+   const status=create("p","ss-fft-path-feedback");status.dataset.fftPathObservationStatus="";
+   status.setAttribute("role","status");
+   mark.addEventListener("click",()=>{
+    if(selection.predict===""){
+     status.textContent=t("Make a prediction before the experiment.","실험 전에 먼저 예측을 선택하세요.");return;
+    }
+    if(selection.touched===0||!hasNativeResult()){
+     status.textContent=t("Run or change the experiment and obtain a valid native result first.","먼저 실험을 실행하거나 변경하여 실제 계산 결과를 확인하세요.");return;
+    }
+    selection.observed=true;selection.done=false;
+    status.textContent=t("Observation recorded. Explain the evidence below.","관찰을 기록했습니다. 아래에 근거를 설명해 보세요.");
+   });
+   observe.append(mark,status);note.append(observe);
+   note.append(create("h3","",t("Your evidence · Explain in your own words","나의 근거 · 자신의 말로 설명")));
+   const explain=create("textarea","ss-fft-path-select");
+   explain.setAttribute("aria-label",t("Your evidence and explanation","관찰 근거와 설명"));
+   explain.placeholder=t("Which measured value or peak supports your conclusion? Explain why.","어떤 측정값 또는 피크가 결론을 뒷받침하나요? 이유도 적어 보세요.");
+   explain.rows=3;explain.value=selection.explanation;
+   explain.dataset.fftPathExplanation="";
+   explain.addEventListener("input",()=>{selection.explanation=explain.value;selection.done=false});
+   note.append(explain);
+  }
   const apply=create("div","ss-fft-path-apply");
   apply.append(create("h3","",t("⑤ Apply / Check · Try a new condition","⑤ 응용·확인 · 다른 조건에도 적용")),
     create("p","",t(...c.apply)));
@@ -288,6 +340,10 @@
    feedback.dataset.status="";
    if(selection.predict===""||selection.apply===""){
     feedback.textContent=t("Choose both answers before checking.","예측과 응용 문제에 모두 답해 보세요.");
+   }else if(assessmentMode&&!selection.observed){
+    feedback.textContent=t("Confirm your observation of a valid native result first.","실제 계산 결과를 관찰한 후 관찰 확인을 눌러 주세요.");
+   }else if(assessmentMode&&selection.explanation.trim().length<20){
+    feedback.textContent=t("Describe one concrete graph or measurement result and why it supports your answer (at least 20 characters).","그래프 또는 측정값 하나와 그것이 답의 근거가 되는 이유를 구체적으로 적어 주세요(20자 이상).");
    }else if(selection.touched===0){
     feedback.textContent=t("First change or run one setting and examine the native graph.","먼저 실습을 한 번 조작하거나 실행하고 실제 그래프를 관찰하세요.");
    }else if(!answer("predict")||!answer("apply")){
@@ -305,9 +361,10 @@
   if(!event.isTrusted)return;
   const target=event.target;
   if(!target||!root.contains(target)||header.contains(target)||note.contains(target))return;
-  if(event.type==="input"&&target.tagName==="INPUT"&&target.type==="range")selection.touched++;
-  else if(event.type==="change"&&["INPUT","SELECT","TEXTAREA"].includes(target.tagName))selection.touched++;
-  else if(event.type==="click"&&target.closest("button")&& !target.closest("nav"))selection.touched++;
+  if(!selection.predict)return;
+  if(event.type==="input"&&target.tagName==="INPUT"&&target.type==="range"){selection.touched++;resetEvidence()}
+  else if(event.type==="change"&&["INPUT","SELECT","TEXTAREA"].includes(target.tagName)){selection.touched++;resetEvidence()}
+  else if(event.type==="click"&&target.closest("button")&& !target.closest("nav")){selection.touched++;resetEvidence()}
   schedule();
  };
  root.addEventListener("input",tracked,{passive:true});
