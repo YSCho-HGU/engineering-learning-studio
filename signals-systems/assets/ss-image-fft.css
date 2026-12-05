@@ -253,3 +253,29 @@ main.ss-image-root .ss-image-view h3{
 .ss-image-results[data-awaiting-prediction="true"] .ss-image-live-observation{display:none}
 .ss-image-root .ss-image-view canvas[role="img"]{cursor:default}
 .ss-image-root .ss-image-view canvas:focus-visible{outline:3px solid var(--els-focus);outline-offset:3px}
+
+/* Student screenshot audit 2026-12-05: make Stage 02-04 evidence and controls adjacent. */
+.ss-image-comparison-guide,.ss-image-filter-guide,.ss-image-denoise-guide{display:grid;gap:9px}
+.ss-image-comparison-guide h2,.ss-image-filter-guide h2,.ss-image-denoise-guide h2{font-size:16px;line-height:1.4;margin:0}
+.ss-image-comparison-guide p,.ss-image-filter-guide p,.ss-image-denoise-guide p{font-size:13px;line-height:1.55;margin:0;color:var(--els-muted)}
+.ss-image-quick-trials{display:flex;gap:8px;flex-wrap:wrap}
+.ss-image-root .ss-image-quick-trials button{flex:1 1 155px;min-height:44px}
+.ss-image-root .ss-image-quick-trials button[aria-pressed="true"]{border-color:var(--els-link);box-shadow:inset 0 -3px var(--els-link)}
+.ss-image-comparison-guide [role="status"],.ss-image-denoise-guide [role="status"]{font-variant-numeric:tabular-nums;border-left:3px solid var(--els-link);padding:6px 9px;background:var(--els-surface-alt);border-radius:5px;color:var(--els-ink)}
+/* Keep image and spectrum legible: four 1/4-width thumbnails at 1440px were too small. */
+.ss-image-results[data-stage="2"] .ss-image-views,
+.ss-image-results[data-stage="3"] .ss-image-views,
+.ss-image-results[data-stage="4"] .ss-image-views{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* At Stage 03, show the whole-image comparison before the detailed kernel/pipeline proof. */
+.ss-image-results[data-stage="3"] #image-filter-guide{order:1}
+.ss-image-results[data-stage="3"] .ss-image-views{order:2}
+.ss-image-results[data-stage="3"] .ss-image-metrics{order:3}
+.ss-image-results[data-stage="3"] .ss-image-live-observation{order:4}
+.ss-image-results[data-stage="3"] #image-kernel-bridge{order:5}
+.ss-image-results[data-stage="3"] .ss-image-reason{order:6}
+.ss-image-results[data-stage="3"] .ss-image-advanced{order:7}
+@media(max-width:530px){
+ .ss-image-results[data-stage="2"] .ss-image-views,
+ .ss-image-results[data-stage="3"] .ss-image-views,
+ .ss-image-results[data-stage="4"] .ss-image-views{grid-template-columns:1fr}
+}
