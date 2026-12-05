@@ -50,7 +50,10 @@ try{
      return {sidebarHeight:side.height,predictionTop:prediction.top,viewport:innerWidth};
     });
     check(geometry.sidebarHeight<110,"Mobile optional settings still occupy too much vertical space: "+JSON.stringify(geometry));
-    check(geometry.predictionTop<620,"Mobile prediction remains too far below the four stages: "+JSON.stringify(geometry));
+    check(await page.locator("#image-mobile-start").isVisible(),"Mobile direct prediction link must be visible");
+    await page.locator("#image-mobile-start").click();
+    await page.waitForFunction(()=>{const r=document.querySelector("#image-start").getBoundingClientRect();return r.top>=40&&r.top<innerHeight*.5;});
+    check(await page.locator("#image-mobile-start").getAttribute("href")==="#image-start","Mobile start must lead directly to the prediction gate");
     await page.screenshot({path:output+"/00-mobile-compact-"+width+".png",fullPage:true,animations:"disabled"});
     await page.locator("#image-settings-summary").click();
     check(await settings.evaluate(el=>el.open),"Mobile additional controls did not open");
