@@ -12,7 +12,7 @@ window:["Observation window","관측 창 함수"],padding:["FFT length M (zero p
 time:["1 · Observe samples","1 · 시간 영역 관찰"],spectrum:["2 · Observe spectral peaks","2 · 주파수 피크 관찰"],
 timeNote:["The horizontal axis is n (sample index), not seconds.","가로축은 실제 시간이 아닌 표본 인덱스 n입니다."],
 spectrumNote:["The horizontal axis is frequency in Hz; the graph shows one-sided amplitude.","가로축은 Hz 단위 주파수이며 단측 진폭을 표시합니다."],
-theory:["3 · Read the equations","3 · 수식으로 해석"],eq1:["Observation and nominal bin spacing","관측 시간과 원래 Bin 간격"],eq2:["Padded grid spacing","영 채우기 후의 표시 격자"],
+theory:["3 · Read the equations","3 · 수식으로 해석"],eq1:["Observation and nominal bin spacing","관측 시간과 원래 Bin 간격"],eq2:["FFT display grid fs/M","FFT 표시 격자 fs/M"],
 theoryNote:["N is the number of acquired samples, M is the transform length after padding. With the same observation, denser bins are not automatically better physical resolution.","N은 실제 관측 표본 개수이고 M은 영 채우기를 적용한 변환 길이입니다. 관측 구간이 같다면 FFT 격자만 촘촘해져도 실제 분해능은 자동으로 높아지지 않습니다."],
 observation:["4 · Explain your observation","4 · 관찰 결과 해석"],back:["← Sample Data FFT","← 샘플 데이터 FFT"],quizTitle:["5 · Check your understanding","5 · 이해도 확인"],quizButton:["Check answer","정답 확인"],quizRetry:["Choose another answer","다른 답을 선택해 보세요"],legend:["Solid = signal frequency; dashed = FFT bins","실선 = 실제 신호 주파수, 점선 = FFT Bin"],next:["Next · DFT vs FFT →","다음 · DFT와 FFT →"]
 };
@@ -133,8 +133,8 @@ function run(){
  const vals=[
   [tr(["Actual samples","실제 표본 수"],true),String(a.N)],
   [tr(["Observation time","관측 시간"],true),f(1000*a.duration,1)+" ms"],
-  [tr(["Original bin Δf","원래 Bin 간격"],true),f(a.df,2)+" Hz"],
-  [tr(["Display grid step","표시 격자 간격"],true),f(a.grid,2)+" Hz"]
+  [tr(["Observed-record grid fs/N","관측 길이 기준 격자 fs/N"],true),f(a.df,2)+" Hz"],
+  [tr(["FFT display grid fs/M","FFT 표시 격자 fs/M"],true),f(a.grid,2)+" Hz"]
  ];
  $("fft-r-stats").replaceChildren(...vals.map(([label,val])=>{const box=document.createElement("div"),s=document.createElement("span"),b=document.createElement("strong");s.textContent=label;b.textContent=val;box.append(s,b);return box}));
  draw($("fft-r-time"),a.samples.map((y,x)=>({x,y})),{xmax:N-1,axisX:"n (sample index)",axisY:"x[n] · windowed",stems:true});
