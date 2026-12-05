@@ -403,7 +403,8 @@
     const result=window.SSFFTReflection.evaluate(lesson,selection.explanation,reflectionSnapshot());
     const details=note.querySelector("[data-fft-path-reflection-feedback]");
     if(details){details.textContent=feedbackForReflection(result);details.dataset.status="review"}
-    feedback.textContent=t(
+    const stage=result.stage==="starting"?t("Starting","관찰 시작"):t("Developing","개념 연결 중");
+    feedback.textContent=stage+" · "+t(
       "Evidence to strengthen: "+result.matched+"/"+result.total+" checks. Revise your explanation using the specific hints above.",
       "근거 점검: "+result.matched+"/"+result.total+"개 충족. 위 항목별 안내를 참고해 설명을 보완하세요."
     );
