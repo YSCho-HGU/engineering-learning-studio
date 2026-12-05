@@ -73,6 +73,42 @@
    upload:actual.unit==="unknown"?/fft[^.!?]{0,45}(?:automatically\s+knows|determines)[^.!?]{0,30}(?:sampling\s+rate|hz)|(?:fft|표본)[^.!?]{0,35}(?:자동으로|만으로)[^.!?]{0,25}hz[^.!?]{0,18}(?:알|구)/:/$^/
   }[lesson];
   if(contradiction.test(s))concepts.relation=false;
+  // Concept-level parity checks accept paraphrases while rejecting explicit misconceptions.
+  // Negative claims are scoped to a sentence/short clause, not the entire answer.
+  const clause=s.split(/[.!?;\n]+/).map(x=>x.trim()).filter(Boolean);
+  const has=(re)=>clause.some(x=>re.test(x));
+  const contradictionNotes=[];
+  const deny=(name,condition)=>{if(condition){contradictionNotes.push(name);concepts.relation=false;}};
+  if(lesson==="algorithm"){
+   const same=/same|equivalen|identical|agree|match|equal|일치|동일|같(?:다|은|이|게|고|아)|같은\s*결과|동등|일치한다/;
+   const different=/(?:different|unequal|disagree|not\s+(?:the\s+)?same|does\s+not\s+match|다르|같지\s*않|일치하지\s*않|서로\s*다른)/;
+   deny("algorithm-unequal",has(/(?:dft|fft).{0,65}(?:dft|fft).{0,65}(?:different|unequal|disagree|not\s+(?:the\s+)?same|다르|같지\s*않|일치하지\s*않)/i));
+   // A statement explicitly distinguishing speed is not a claim about different coefficients.
+   if(has(/(?:dft|fft).{0,55}(?:speed|time|complexity|속도|연산량).{0,35}(?:different|다르)/i))contradictionNotes.splice(contradictionNotes.indexOf("algorithm-unequal"),contradictionNotes.includes("algorithm-unequal")?1:0);
+   deny("algorithm-rounding-not-cause",has(/(?:rounding|precision|오차|반올림|정밀도).{0,28}(?:not\s+(?:cause|due)|irrelevant|무관|때문이\s*아니|발생하지\s*않)/i));
+   concepts.relation=concepts.relation||has(same);
+   concepts.reason=concepts.reason||has(/floating.point|numerical\s*(?:precision|noise)|부동\s*소수점|계산\s*정밀도/);
+  }
+  if(lesson==="fingerprint"){
+   concepts.observation=concepts.observation||has(/배음|partial|스펙트럼\s*봉우리|배수\s*성분/);
+   concepts.relation=concepts.relation||has(/기음|f[_ ]?0|음정|fundamental|pitch|기본\s*진동수/);
+   concepts.reason=concepts.reason||has(/세기\s*비|상대\s*세기|스펙트럼\s*모양|spectral\s*shape|strength\s*pattern/);
+   deny("timbre-independent",has(/(?:harmonic|고조파|배음).{0,55}(?:timbre|음색).{0,20}(?:unchanged|unaffected|irrelevant|관계없|영향없|변하지\s*않)/i));
+   deny("timbre-requires-different-pitch",has(/(?:timbre|음색).{0,40}(?:only\s+if|requires|must).{0,22}(?:pitch|f0|fundamental|음높이|기본\s*주파수)/i));
+  }
+  if(lesson==="upload"){
+   concepts.observation=concepts.observation||has(/dominant\s*(?:component|frequency)|가장\s*큰\s*성분|최대\s*주파수\s*성분|스펙트럼\s*봉우리/);
+   concepts.relation=concepts.relation||has(/sample\s*frequency|sampling\s*interval|time\s*step|샘플\s*간격|취득\s*주기|측정\s*주기/);
+   concepts.reason=concepts.reason||has(/physical\s*units|실제\s*주파수|정규화\s*주파수/);
+   if(actual.unit==="unknown"){
+    const unjustifiedHz=has(/(?:fft|transform|변환).{0,48}(?:automatically|directly|alone|itself|자동|바로|만으로).{0,28}(?:hz|sampling\s*rate|표본화\s*주파수)/i)||
+     has(/(?:unknown|missing|없는|모르).{0,35}(?:sampling\s*rate|fs|표본화).{0,50}(?:still|always|그대로|당연히).{0,20}hz/i);
+    deny("unknown-fs-hz",unjustifiedHz);
+   }else{
+    deny("known-fs-no-hz",has(/(?:known|provided|given|확인된|알려진).{0,35}(?:fs|sampling|표본화).{0,40}(?:cannot|never|불가능|알\s*수\s*없).{0,25}hz/i));
+   }
+  }
+  if(contradictionNotes.length)concepts.reason=false;
   const items=[
    {id:"observation",ok:concepts.observation,hint:{
     algorithm:"Identify both DFT and FFT results.",
@@ -91,7 +127,7 @@
   const matched=items.filter(x=>x.ok).length;
   return {ok:items.every(x=>x.ok),checks:items,matched,total:items.length,
    stage:matched<=1?"starting":matched<=3?"developing":"evidence-linked",
-   assessment:"formative-pattern-check",unit:actual.unit||null};
+   assessment:"formative-paraphrase-check",contradictions:contradictionNotes,unit:actual.unit||null};
  }
  global.SSFFTReflection=Object.freeze({evaluate});
  if(typeof module!=="undefined"&&module.exports)module.exports={evaluate};
