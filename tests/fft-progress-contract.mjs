@@ -11,6 +11,8 @@ const sandbox={window:{localStorage:local,sessionStorage:session,dispatchEvent:x
 runInNewContext(read('assets/ss-fft-progress.js'),sandbox);
 const p=sandbox.window.SSFFTProgress;
 assert.deepEqual(Object.keys(p.get().records),[]);
+assert.equal(p.invalidate('01'),false,'Untouched lesson must not show stale evidence');
+assert.equal(Object.keys(p.get().current).length,0,'No phantom current attempt');
 assert.equal(p.publish({lesson:'03',level:'transfer-confirmed',evidence:{nativeResult:false,transfer:true}}),false);
 assert.equal(p.publish({lesson:'03',level:'transfer-confirmed',evidence:{nativeResult:true,transfer:true,measurement:{error:'1e-12',answer:'private-answer'}}}),true);
 assert.equal(p.get().records['03'].concept,'dft-fft-equivalence');
