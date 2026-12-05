@@ -223,3 +223,15 @@ main.ss-image-root .ss-image-view h3{
 .ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child)::after{content:"Predict first · 예측 후 공개";display:grid;place-items:center;position:absolute;inset:48px 12px 30px;border:1px dashed var(--els-border);border-radius:8px;color:var(--els-muted);background:var(--els-surface-alt);font-size:13px;text-align:center;padding:8px;pointer-events:none}
 .ss-image-results[data-awaiting-prediction="true"] .ss-image-metrics,.ss-image-results[data-awaiting-prediction="true"] .ss-image-live-observation,.ss-image-results[data-awaiting-prediction="true"] .ss-image-kernel-bridge{visibility:hidden}
 @media(max-width:690px){.ss-image-preflight #image-begin{width:100%}.ss-image-results[data-awaiting-prediction="true"] .ss-image-view:not(:first-child)::after{inset:45px 12px 28px}}
+
+/* Direction-transfer guide: visible only for Stage 01 after prediction. */
+.ss-image-orientation-guide{display:grid;gap:9px;min-width:0}
+.ss-image-orientation-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ss-image-orientation-top>div{min-width:0}
+.ss-image-orientation-top h2{font-size:16px;line-height:1.4;margin:0 0 5px}
+.ss-image-orientation-top p,.ss-image-orientation-guide>p{font-size:13px;line-height:1.55;color:var(--els-muted);margin:0}
+.ss-image-root #image-orientation-toggle{flex:0 0 auto;max-width:190px;border-color:var(--els-link)}
+.ss-image-orientation-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ss-image-orientation-values span{padding:9px;border:1px solid var(--els-border);border-radius:8px;background:var(--els-surface-alt);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.ss-image-orientation-guide>p{border-left:3px solid var(--els-link);padding-left:9px}
+@media(max-width:720px){.ss-image-orientation-top{flex-direction:column}.ss-image-root #image-orientation-toggle{max-width:none;width:100%}.ss-image-orientation-values{grid-template-columns:1fr}}
