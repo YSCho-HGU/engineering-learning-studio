@@ -27,7 +27,22 @@ function validRecord(rec){
 function cleanData(raw){
  const result={schema:1,records:{}};
  if(raw?.schema!==1||!raw.records||typeof raw.records!=="object")return result;
- for(const lesson of LESSONS){const record=raw.records[lesson];if(validRecord(record))result.records[lesson]=record}
+ for(const lesson of LESSONS){
+  const record=raw.records[lesson];
+  if(!validRecord(record))continue;
+  const evidence={};
+  for(const key of ["prediction","nativeResult","reflection","transfer"])
+   if(typeof record.evidence[key]==="boolean")evidence[key]=record.evidence[key];
+  if(record.evidence.measurement){
+   evidence.measurement={};
+   for(const key of ["error","f0","peak","bin","unit","completedStages","criteria"]){
+    const value=record.evidence.measurement[key];
+    if(typeof value==="boolean"||typeof value==="number"&&Number.isFinite(value)||typeof value==="string"&&value.length<=80)
+     evidence.measurement[key]=value;
+   }
+  }
+  result.records[lesson]={schema:1,lesson,concept:record.concept,level:record.level,at:record.at,evidence};
+ }
  return result;
 }
 function get(){
