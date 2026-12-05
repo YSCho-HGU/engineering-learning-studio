@@ -56,7 +56,7 @@ const words={
 };
 const exercises={
  1:{title:["Where will stripe frequencies appear?","줄무늬의 주파수는 어디에 나타날까요?"],
- hint:["Predict first. Try 4 and 20 cycles at the same orientation; compare peak distance from the center.","먼저 예측하세요. 방향을 고정하고 반복 횟수 4와 20에서 피크와 중심 사이 거리를 비교하세요."],
+ hint:["Predict, then compare 4 vs 20 cycles with direction fixed. Next hold the count fixed and compare 0° vs 90°.","예측 후 방향을 고정해 4회와 20회를 비교하세요. 다음에는 반복 횟수를 고정하고 0°와 90° 방향을 비교하세요."],
  q:["When stripe spacing decreases, the peaks move…","줄무늬 간격이 줄어들면 피크는…"],
  a:[["Farther from the center","중심에서 멀어집니다"],["Closer to the center","중심에 가까워집니다"]],
  explain:["More stripes mean higher spatial frequency. The peaks lie perpendicular to stripe direction.","줄무늬가 많아지면 공간주파수가 높아집니다. 피크 방향은 줄무늬 방향과 수직입니다."]},
@@ -424,6 +424,7 @@ function check(){
  if(!experimentRevealed){feedback(tr("Choose a prediction and begin the experiment first.","예측을 선택하고 실험을 시작하세요."),"retry");return;}
  if(!answer){feedback(tr("Choose an answer first.","먼저 답을 선택하세요."),"retry");return;}
  if(state.stage===1&&observations.cycles.size<2){feedback(tr("Observe two different stripe counts and compare peak distance.","줄무늬 개수 두 가지를 실험하여 피크 거리를 비교하세요."),"retry");return;}
+ if(state.stage===1&&observations.angles.size<2){feedback(tr("Keep cycles fixed and rotate the stripes to compare two directions.","반복 횟수를 고정하고 줄무늬 방향을 두 가지 이상 비교하세요."),"retry");return;}
  if(state.stage===2&&!(observations.kinds.has("stripes")&&observations.kinds.has("checker"))){feedback(tr("Compare Adjustable stripes and Checkerboard first.","먼저 줄무늬와 체커보드를 비교하세요."),"retry");return;}
  if(!interactions){feedback(tr("Explore at least one variable or FFT peak first.","변수나 FFT 피크를 먼저 조작하세요."),"retry");return;}
  if(state.stage===3&&(state.filter!=="kernel"||scan.progress<3)){
@@ -465,7 +466,7 @@ async function loadImage(file){
 function reset(){
  stopScan();noiseHint=false;Object.assign(state,defaults);if(bitmap?.close)bitmap.close();bitmap=null;dirty=true;
  $("image-upload").value="";$("image-preset").querySelector('[value="upload"]')?.remove();
- interactions=0;experimentRevealed=false;stageVerified=false;observations.cycles.clear();observations.kinds.clear();observations.notch=false;scan.anchorX=state.probeX;scan.anchorY=state.probeY;resetScan(false);feedback();$("image-prediction").value="";$("image-explanation").textContent="";$("image-status").textContent="";
+ interactions=0;experimentRevealed=false;stageVerified=false;observations.cycles.clear();observations.kinds.clear();observations.notch=false;orientationGuides=true;scan.anchorX=state.probeX;scan.anchorY=state.probeY;resetScan(false);feedback();$("image-prediction").value="";$("image-explanation").textContent="";$("image-status").textContent="";
  labels();schedule();
 }
 function bind(){
@@ -473,7 +474,7 @@ function bind(){
  $("image-next").addEventListener("click",()=>{if(stageVerified&&state.stage<4)chooseStage(state.stage+1);});
  $("image-prediction").addEventListener("change",gate);
  $("image-orientation-toggle").addEventListener("click",()=>{orientationGuides=!orientationGuides;sync();if(result)render(result);});
- $("image-begin").addEventListener("click",()=>{if(!$("image-prediction").value||experimentRevealed)return;experimentRevealed=true;sync();gate();schedule();});
+ $("image-begin").addEventListener("click",()=>{if(!$("image-prediction").value||experimentRevealed)return;experimentRevealed=true;observations.cycles.add(state.cycles);observations.angles.add(state.angle);observations.kinds.add(state.kind);sync();gate();schedule();});
  for(const [id,field,event,convert]of [
   ["image-preset","kind","change",String],["image-size","N","change",Number],
   ["image-cycles","cycles","input",Number],["image-angle","angle","input",Number]
