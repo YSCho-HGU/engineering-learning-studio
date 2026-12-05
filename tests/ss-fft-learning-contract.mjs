@@ -63,7 +63,7 @@ for(const [id,page,observedId] of ids){
  assert.ok(tutorials.some(x=>x.id===c.theory),'unlinked theory '+id);
  contentChecks++;
 }
-assert.match(bridge,/data\.fftPathConnection/, 'connection must render in shared learning journey');
+assert.match(bridge,/dataset\.fftPathConnection/, 'connection must render in shared learning journey');
 const shell=file('applications-fft-theory.html');
 assert.ok(shell.includes('ss-fft-theory-guide.js?v=20261127-theory-v3'));
 assert.ok(shell.includes('id="guide-n"')&&shell.includes('id="guide-k"')&&shell.includes('id="guide-known"'));
