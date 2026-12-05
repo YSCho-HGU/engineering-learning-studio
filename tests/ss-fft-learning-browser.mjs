@@ -135,7 +135,11 @@ try{
     const prediction=page.locator('#ss-fft-path-top .ss-fft-path-select');
     const transfer=page.locator('#ss-fft-path-bridge .ss-fft-path-select');
     await prediction.selectOption('0');
-    if(lesson.act.click)await page.locator(lesson.act.click).click();
+    if(lesson.key==='fingerprint'){
+     await page.locator('#finger-guess').selectOption('piano');
+     await page.locator('#finger-guess-check').click();
+     assert.equal(await page.locator('#finger-spectrum').isVisible(),true,'Sound spectrum must be unlocked by an actual sound hypothesis');
+    }else if(lesson.act.click)await page.locator(lesson.act.click).click();
     if(lesson.act.select)await page.locator(lesson.act.select).selectOption(lesson.act.value);
     await page.waitForFunction(()=>window.SSFFTStudyPath?.getState().touched>0,null,{timeout:10000});
     await transfer.selectOption('0');
