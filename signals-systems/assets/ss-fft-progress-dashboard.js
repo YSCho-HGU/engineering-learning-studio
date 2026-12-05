@@ -22,6 +22,9 @@ const t=(a,b)=>{const l=window.ELSLanguage?.get?.()||"mixed";return l==="ko"?b:l
 const el=(tag,cls,txt)=>{const v=document.createElement(tag);if(cls)v.className=cls;if(txt!==undefined)v.textContent=txt;return v};
 const LINK=lesson=>"./"+lesson[3];
 function render(){
+ document.querySelectorAll("[data-fft-progress-en][data-fft-progress-ko]").forEach(node=>{
+  node.textContent=t(node.dataset.fftProgressEn,node.dataset.fftProgressKo);
+ });
  const all=P.get().records;
  const container=$("fft-progress-lessons");container.replaceChildren();
  const count=lessons.filter(item=>all[item[0]]?.level==="transfer-confirmed").length;
