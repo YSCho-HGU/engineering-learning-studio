@@ -15,6 +15,7 @@ on:
       - 'signals-systems/applications-dft-fft.html'
       - 'tests/ss-fft-learning-*'
       - 'tests/fft-progress-*'
+      - 'tests/fft-live-six-journey.mjs'
       - 'tests/fft-reflection-feedback.mjs'
       - '.github/workflows/ss-fft-study-path-qa.yml'
   push:
@@ -95,3 +96,29 @@ jobs:
           path: tests/screenshots/fft-learning/
           if-no-files-found: warn
           retention-days: 14
+
+  live-six-journey:
+    name: Verify public Pages six FFT journeys and dashboard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser QA dependencies
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Exercise published FFT 01-06 and real learning records
+        env:
+          SS_TEST_BASE: https://yscho-hgu.github.io/engineering-learning-studio
+          RELEASE_SHA: 4ca7bdc6636d887d2285d97f5bef1c0d962465f0
+        run: node tests/fft-live-six-journey.mjs
+      - name: Upload screenshots and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fft-live-six-journey-evidence
+          path: tests/screenshots/fft-live-journey/
+          if-no-files-found: ignore
