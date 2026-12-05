@@ -13,6 +13,7 @@ const words={
  "image-stage-3":["Kernel → FFT","커널 → FFT"],"image-stage-4":["Remove noise","잡음 제거"],
  "image-controls-title":["Change · Observe","조절 · 관찰"],
  "image-settings-summary":["More settings · image, filter, export","추가 설정 · 이미지, 필터, 저장"],
+ "image-mobile-start":["Start learning · Go to prediction ↓","학습 시작 · 예측으로 이동 ↓"],
  "image-controls-help":["Choose a prediction first, then use nearby experiment buttons. These settings are optional.","먼저 예측한 뒤 실습 옆의 빠른 조작 버튼을 사용하세요. 이 설정은 추가 탐색용입니다."],
  "image-preset-label":["Input pattern","입력 패턴"],"image-cycles-label":["Cycles across image","이미지 내 반복 횟수"],
  "image-angle-label":["Stripe direction (line angle)","줄무늬가 뻗는 방향 (각도)"],
