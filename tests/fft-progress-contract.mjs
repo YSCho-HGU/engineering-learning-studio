@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const read=p=>readFileSync(new URL('../signals-systems/'+p,import.meta.url),'utf8');
+const createStorage=()=>{
+ const map=new Map();
+ return {getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)};
+};
+const local=createStorage(),session=createStorage(),events=[];
+const sandbox={window:{localStorage:local,sessionStorage:session,dispatchEvent:x=>events.push(x.type)},CustomEvent:class{constructor(type){this.type=type}},Date,JSON};
+runInNewContext(read('assets/ss-fft-progress.js'),sandbox);
+const p=sandbox.window.SSFFTProgress;
+assert.deepEqual(Object.keys(p.get().records),[]);
+assert.equal(p.publish({lesson:'03',level:'transfer-confirmed',evidence:{nativeResult:false,transfer:true}}),false);
+assert.equal(p.publish({lesson:'03',level:'transfer-confirmed',evidence:{nativeResult:true,transfer:true,measurement:{error:'1e-12',answer:'private-answer'}}}),true);
+assert.equal(p.get().records['03'].concept,'dft-fft-equivalence');
+assert.equal('answer' in p.get().records['03'].evidence.measurement,false,'raw answers must never be stored');
+assert.equal(p.get().records['03'].level,'transfer-confirmed');
+assert.equal(p.publish({lesson:'03',level:'exploring',evidence:{}}),true);
+assert.equal(p.get().records['03'].level,'transfer-confirmed','an unverified click cannot erase verified evidence');
+assert.equal(p.publish({lesson:'04',level:'transfer-confirmed',evidence:{nativeResult:true,transfer:true}}),true);
+assert.equal(Object.keys(p.get().records).length,2);
+p.setPersistence(true);
+assert.equal(p.persistent(),true);
+assert.ok(local.getItem('els-fft-progress-v1'));
+p.clear('03');
+assert.equal(p.get().records['03'],undefined);
+assert.equal(p.get().records['04'].level,'transfer-confirmed');
+p.setPersistence(false);
+assert.equal(p.persistent(),false);
+assert.equal(local.getItem('els-fft-progress-v1'),null);
+p.clear();
+assert.equal(Object.keys(p.get().records).length,0);
+const lessons=[
+ ['01','assets/ss-fft01-discovery.js'],['02','assets/ss-fft02-discovery.js'],
+ ['03','assets/ss-fft-study-path.js'],['04','assets/ss-dtmf-decoder.js'],
+ ['05','assets/ss-fft-study-path.js'],['06','assets/ss-fft-study-path.js']
+];
+for(const [id,path] of lessons)assert.match(read(path),new RegExp('lesson:["\\\']'+id+'["\\\']'),'Missing verified record '+id);
+for(const page of ['applications-fft-lab.html','applications-fft-resolution.html','applications-dft-fft.html',
+ 'applications-fft-dtmf.html','applications-fft-sound-fingerprint.html','applications-fft-upload.html']){
+ const html=read(page);
+ assert.match(html,/ss-fft-progress\.js\?v=1/,'Progress recorder missing '+page);
+ assert.match(html,/applications-fft-progress\.html/,'Dashboard link missing '+page);
+}
+const dashboard=read('applications-fft-progress.html');
+assert.match(dashboard,/ss-fft-progress-dashboard\.js/);
+assert.match(dashboard,/fft-progress-lessons/);
+new Function(read('assets/ss-fft-progress-dashboard.js'));
+console.log('PASS: FFT dashboard record contract, privacy, six native signals, link integrity');
