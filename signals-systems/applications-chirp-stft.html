@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1">
 <link rel="stylesheet" href="./assets/ss-chirp-stft.css?v=20261205-fft08-mobile-v2">
 <link rel="stylesheet" href="./assets/ss-fft08-mobile-guided.css?v=20261205-v1">
+<link rel="stylesheet" href="./assets/ss-fft08-tradeoff.css?v=20261205-v1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
@@ -76,9 +77,23 @@
    <section class="ss-stft-card ss-stft-contrast" id="stft-contrast-section" aria-labelledby="stft-contrast-title">
     <div class="ss-stft-contrast-head"><div><h2 id="stft-contrast-title"></h2><p id="stft-contrast-help"></p></div>
      <label><span id="stft-compare-label"></span><select id="stft-compare-kind"><option value="window">Short vs long window</option><option value="overlap">0% vs 75% overlap</option></select></label></div>
-    <div class="ss-stft-compare-grid">
+    <div class="ss-stft-tradeoff-guide" id="stft-tradeoff-guide">
+     <p class="ss-stft-step-label" id="stft-tradeoff-sequence">01 · Predict → 02 · Compare → 03 · Explain</p>
+     <label for="stft-tradeoff-prediction" id="stft-tradeoff-question">Before observing, what changes?</label>
+     <select id="stft-tradeoff-prediction"><option value="">Choose a prediction</option><option value="time">Shorter window locates changes in time better</option><option value="frequency">Shorter window separates nearby frequencies better</option><option value="same">Both settings have the same intrinsic resolution</option></select>
+     <div class="ss-stft-tradeoff-actions"><button type="button" id="stft-tradeoff-reveal">Reveal comparison</button><button type="button" id="stft-tradeoff-reset">Predict again</button></div>
+     <p id="stft-tradeoff-status" role="status" aria-live="polite">The two experiments use the same sampled signal.</p>
+    </div>
+    <div class="ss-stft-compare-grid" id="stft-tradeoff-results" data-awaiting-prediction="true">
      <div class="ss-stft-compare-card"><h3 id="stft-compare-a-title"></h3><p id="stft-compare-a-stats"></p><svg id="stft-compare-a" viewBox="0 0 450 246" role="img" aria-label="Reference STFT spectrogram"></svg></div>
      <div class="ss-stft-compare-card"><h3 id="stft-compare-b-title"></h3><p id="stft-compare-b-stats"></p><svg id="stft-compare-b" viewBox="0 0 450 246" role="img" aria-label="Comparison STFT spectrogram"></svg></div>
+    </div>
+    <div class="ss-stft-tradeoff-evidence" id="stft-tradeoff-evidence" hidden>
+     <p id="stft-tradeoff-metrics"></p>
+     <label for="stft-tradeoff-explanation" id="stft-tradeoff-explain-label">Why does it happen?</label>
+     <select id="stft-tradeoff-explanation"><option value="">Choose a reason</option><option value="duration">Changing L changes the observation duration L/fs</option><option value="overlap">Changing overlap changes hop H, not window duration</option><option value="padding">More FFT display bins create new measured information</option></select>
+     <button type="button" id="stft-tradeoff-check">Verify my reasoning</button>
+     <p id="stft-tradeoff-feedback" role="status" aria-live="polite"></p>
     </div>
     <p id="stft-compare-insight" aria-live="polite"></p>
    </section>
@@ -100,6 +115,7 @@
 <script src="./assets/ss-applications-math.js?v=6" defer></script>
 <script src="./assets/ss-app-chirp-stft.js?v=20261205-fft08-guided-v2" defer></script>
 <script src="./assets/ss-fft08-mobile-guided.js?v=20261205-v1" defer></script>
+<script src="./assets/ss-fft08-tradeoff.js?v=20261205-v1" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
 </body></html>
