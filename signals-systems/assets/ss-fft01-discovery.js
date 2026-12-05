@@ -150,7 +150,8 @@ function init(){
  $("fft-reset").addEventListener("click",e=>{
   e.preventDefault();e.stopImmediatePropagation();restoreStepDefaults();
  },true);
- root.querySelector(".ss-fft-controls")?.addEventListener("change",event=>{
+ // Input fires at the actual edit, not on a later textarea blur during a checkbox click.
+ root.querySelector(".ss-fft-controls")?.addEventListener("input",event=>{
   if(!event.isTrusted||event.target?.id==="fft-reset")return;
   observed=false;completed=false;
   window.SSFFTProgress?.invalidate("01");
