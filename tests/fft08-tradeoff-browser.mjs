@@ -9,6 +9,10 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(String(e.message)));
   await page.goto(root+"/signals-systems/applications-chirp-stft.html",{waitUntil:"domcontentloaded"});
   await page.locator("#stft-spectrogram rect[fill^='rgb']").first().waitFor({timeout:20000});
+  if(width<=860){
+   assert.equal(await page.locator("#stft-settings").evaluate(el=>el.open),false);
+   await page.locator("#stft-settings-summary").click();
+  }
   const graph=page.locator("#stft-tradeoff-results");
   assert.equal(await graph.isVisible(),false,"independent prediction gate");
   await page.locator("#stft-tradeoff-prediction").selectOption("time");
