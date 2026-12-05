@@ -8,12 +8,12 @@ const browser=await chromium.launch({headless:true});
 const base=process.env.SS_TEST_BASE||"https://yscho-hgu.github.io/engineering-learning-studio";
 const modules=[
  {id:"01",file:"applications-fft-lab.html",lang:"#ss-fft-language",control:"#fft-preset",plot:"#fft-time-plot",secondary:"#fft-spectrum-plot",check:".fft01-verify",next:".fft01-next",prediction:"#fft01-answer",gated:".ss-fft-graphs"},
- {id:"02",file:"applications-fft-resolution.html",lang:"#fft-r-language",control:"#fft-r-experiment",plot:"#fft-r-time",secondary:"#fft-r-spectrum",check:"#fft-r-challenge-check",prediction:".fft02-choice"},
+ {id:"02",file:"applications-fft-resolution.html",lang:"#fft-r-language",control:".fft02-choice",plot:"#fft-r-time",secondary:"#fft-r-spectrum",check:"#fft-r-challenge-check",prediction:".fft02-choice"},
  {id:"03",file:"applications-dft-fft.html",lang:"#dft-language",control:"#same-n",plot:"#dft-time-plot",secondary:"#dft-spectrum-plot",check:"#dft-evidence-test",prediction:"#dft-evidence-choice",next:"#tab-butterfly"},
  {id:"04",file:"applications-fft-dtmf.html",lang:"#dtmf-language",control:"#dtmf-mode",plot:"#dtmf-wave",secondary:"#dtmf-spectrum",check:"#dtmf-evidence-check",prediction:"#dtmf-prediction",next:"#dtmf-next",gated:"#dtmf-spectrum"},
  {id:"05",file:"applications-fft-sound-fingerprint.html",lang:"#finger-language",control:"#finger-note",plot:"#finger-wave",secondary:"#finger-spectrum",check:"#finger-evidence-check",prediction:"#finger-guess",gated:"#finger-spectrum"},
  {id:"06",file:"applications-fft-upload.html",lang:"#fft-upload-language",control:"#fft-upload-demo",plot:"#fft-upload-wave",secondary:"#fft-upload-spectrum",check:"#fft-upload-verify",prediction:"#fft-upload-unit-choice",next:"#fft-upload-to-spectrum"},
- {id:"07",file:"applications-fft-image.html",lang:"#image-language",control:"#image-preset",plot:"#image-input-canvas",secondary:"#image-spectrum-canvas",check:"#image-check",prediction:"#image-prediction",next:"#image-next",gated:"#image-spectrum-canvas"},
+ {id:"07",file:"applications-fft-image.html",lang:"#image-language",control:"#image-prediction",plot:"#image-input-canvas",secondary:"#image-spectrum-canvas",check:"#image-check",prediction:"#image-prediction",next:"#image-next",gated:"#image-spectrum-canvas"},
  {id:"08",file:"applications-chirp-stft.html",lang:"#stft-language",control:"#stft-prediction",plot:"#stft-quick-evidence",secondary:"#stft-spectrogram",check:"#stft-prediction-check",prediction:"#stft-prediction",next:"#stft-next-concept",gated:"#stft-quick-evidence"}
 ];
 const out=[],failures=[];
@@ -35,7 +35,25 @@ for(const viewport of [{width:390,height:844,lang:"ko",theme:"white-clean"},
    await page.locator(spec.control).first().waitFor({timeout:8000});
    await page.locator(spec.lang).selectOption(viewport.lang);
    await page.locator("[data-els-theme-picker]").selectOption(viewport.theme);
-   await page.waitForTimeout(150);
+   // Reveal measured evidence through the real student gate before comparing distances.
+   if(spec.id==="01"){
+    await page.locator("#fft01-answer").selectOption("1");
+    await page.locator(".fft01-verify").click();
+    await page.locator(".fft01-next").click();
+   }else if(spec.id==="04"){
+    await page.locator("#dtmf-prediction").selectOption("two");
+    await page.locator("#dtmf-prediction-check").click();
+    await page.locator("#dtmf-fft").click();
+   }else if(spec.id==="05"){
+    await page.locator("#finger-guess").selectOption("piano");
+    await page.locator("#finger-guess-check").click();
+   }else if(spec.id==="07"){
+    await page.locator("#image-prediction").selectOption({index:1});
+    await page.locator("#image-begin").click();
+   }else if(spec.id==="08"){
+    await page.locator("#stft-prediction").selectOption("rise");
+   }
+   await page.waitForTimeout(170);
    row.documentHeight=await page.evaluate(()=>document.documentElement.scrollHeight);
    row.overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    row.positions={};
@@ -44,9 +62,9 @@ for(const viewport of [{width:390,height:844,lang:"ko",theme:"white-clean"},
     row.positions[key]=await coord(page,selector);
    }
    const p=row.positions;
-   row.controlToPlot=Math.abs(p.plot.y-p.control.y);
-   row.controlToSecondary=Math.abs(p.secondary.y-p.control.y);
-   row.plotToCheck=Math.abs(p.check.y-p.plot.y);
+   row.controlToPlot=p.plot.visible?Math.abs(p.plot.y-p.control.y):null;
+   row.controlToSecondary=p.secondary.visible?Math.abs(p.secondary.y-p.control.y):null;
+   row.plotToCheck=p.plot.visible?Math.abs(p.check.y-p.plot.y):null;
    row.predictionToCheck=Math.abs(p.check.y-p.prediction.y);
    row.graphInitiallyVisible=spec.gated?await page.locator(spec.gated).first().isVisible():null;
    const mainControls=await page.locator("main button, main select, main input[type=range], main summary").evaluateAll(nodes=>nodes.filter(el=>{
