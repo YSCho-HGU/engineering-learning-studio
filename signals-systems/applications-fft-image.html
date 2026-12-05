@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261124-rowfft1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261124-rowfft1">
-<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261124-rowfft1">
+<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261205-inquiry1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261205-mobile-footer-v1">
@@ -106,7 +106,7 @@
    </div>
    <output id="image-status" class="ss-image-status" role="status" aria-live="polite"></output>
   </aside>
-  <div class="ss-image-results">
+  <div class="ss-image-results" data-awaiting-prediction="true">
    <section class="ss-image-panel ss-image-discovery">
     <div class="ss-image-discovery-heading">
      <div><span class="ss-image-kicker" id="image-step-tag">01 · Discover</span>
@@ -120,6 +120,8 @@
     <span id="image-prediction-kicker">THINK FIRST · BEFORE CHANGING VARIABLES</span>
     <label for="image-prediction" id="image-prediction-question">Which way will the FFT peaks move?</label>
     <select id="image-prediction"><option value="">Choose a prediction</option><option value="a">Option A</option><option value="b">Option B</option></select>
+    <button id="image-begin" type="button" disabled>Begin experiment · Reveal results</button>
+    <p id="image-phase-status" role="status" aria-live="polite">Predict before observing the FFT result.</p>
    </section>
    <section id="image-kernel-bridge" class="ss-image-panel ss-image-kernel-bridge" hidden aria-labelledby="image-kernel-title">
     <div class="ss-image-kernel-bridge-head">
@@ -276,7 +278,7 @@
 <script src="./assets/ss-applications-math.js?v=6" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-rowfft1" defer></script>
 <script src="./assets/ss-image-fft-core.js?v=20261124-rowfft1" defer></script>
-<script src="./assets/ss-image-fft.js?v=20261127-copyqa1" defer></script>
+<script src="./assets/ss-image-fft.js?v=20261205-inquiry1" defer></script>
 <script src="./assets/ss-image-fft-pipeline.js?v=20261124-rowfft2" defer></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
