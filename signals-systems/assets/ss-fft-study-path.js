@@ -215,6 +215,50 @@
   const status=note.querySelector("[data-fft-path-observation-status]");
   if(status)status.textContent=t("Experiment changed: observe the updated result again.","설정이 바뀌었습니다. 새 결과를 다시 관찰하세요.");
  };
+ const reflectionSnapshot=()=>{
+  if(lesson==="algorithm")return {error:$("same-error")?.textContent||""};
+  if(lesson==="fingerprint")return {
+   f0:numeric("finger-note"),harmonicText:$("finger-data")?.textContent||""
+  };
+  if(lesson==="upload"){
+   const stats=Array.from($("fft-upload-stats")?.querySelectorAll(".ss-fft-upload-stat strong")||[],x=>x.textContent.trim());
+   const peak=stats[2]||"",unit=/cycles\/sample/i.test(peak)?"unknown":/hz/i.test(peak)?"hz":"unknown";
+   return {peak,bin:stats[5]||"",unit};
+  }
+  return {};
+ };
+ const feedbackForReflection=(result)=>{
+  const labels={
+   observation:["Observed feature","관찰 대상"],
+   grounded:["Actual numeric evidence","실제 측정값"],
+   relation:["Concept connection","개념 연결"],
+   reason:["Physical interpretation","물리적 해석"]
+  };
+  const hints={
+   algorithm:{
+    observation:["Mention both DFT and FFT.","DFT와 FFT 결과를 모두 언급해 보세요."],
+    grounded:["Include the measured maximum error or explain its near-zero size.","화면에 나타난 최대 오차를 쓰거나 0에 매우 가까움을 설명하세요."],
+    relation:["Explain whether both methods yield the same complex coefficients.","두 방법이 같은 복소 계수를 구하는지 설명하세요."],
+    reason:["Relate the remaining error to finite-precision arithmetic.","남아 있는 작은 오차를 유한 정밀도 계산과 연결하세요."]
+   },
+   fingerprint:{
+    observation:["Identify one harmonic peak or its order h.","고조파 피크나 차수 h 하나를 명시하세요."],
+    grounded:["Quote the displayed f0 or strongest harmonic order.","화면에 표시된 f0 또는 최대 고조파 차수를 인용하세요."],
+    relation:["Connect the harmonic pattern to f0 or pitch.","고조파 분포를 기본주파수 f0 또는 음높이와 연결하세요."],
+    reason:["Explain the role of relative amplitudes in timbre.","고조파의 상대 크기가 음색에 미치는 영향을 설명하세요."]
+   },
+   upload:{
+    observation:["Name the dominant FFT peak or bin.","주요 FFT 피크 또는 Bin을 명시하세요."],
+    grounded:["Include the measured peak value or bin index from this run.","이번 실험의 피크 값 또는 Bin 번호를 인용하세요."],
+    relation:["Relate physical frequency to the known or unknown sampling rate.","물리적 주파수를 표본화 주파수의 유무와 연결하세요."],
+    reason:["State why the shown frequency unit is justified.","표시된 주파수 단위가 타당한 이유를 설명하세요."]
+   }
+  };
+  return result.checks.map(item=>
+   (item.ok?"✓ ":"○ ")+t(...labels[item.id])+
+   (item.ok?"":": "+t(...hints[lesson][item.id]))
+  ).join("\n");
+ };
  const hasNativeResult=()=>{
   const selectors={
    algorithm:["#same-error","#dft-spectrum-plot"],
@@ -327,8 +371,19 @@
    explain.placeholder=t("Which measured value or peak supports your conclusion? Explain why.","어떤 측정값 또는 피크가 결론을 뒷받침하나요? 이유도 적어 보세요.");
    explain.rows=3;explain.value=selection.explanation;
    explain.dataset.fftPathExplanation="";
-   explain.addEventListener("input",()=>{selection.explanation=explain.value;selection.done=false});
+   explain.addEventListener("input",()=>{
+    selection.explanation=explain.value;selection.done=false;
+    const details=note.querySelector("[data-fft-path-reflection-feedback]");
+    if(details){details.textContent="";details.dataset.status=""}
+   });
    note.append(explain);
+   const analysis=create("p","ss-fft-path-feedback");analysis.dataset.fftPathReflectionFeedback="";
+   analysis.setAttribute("role","status");analysis.setAttribute("aria-live","polite");
+   note.append(analysis);
+   note.append(create("p","ss-fft-path-meaning",t(
+    "The checklist compares your writing with this experiment's evidence. It gives formative hints; it does not certify semantic correctness.",
+    "이 점검표는 작성한 설명을 현재 실험 결과와 비교해 보완점을 알려 줍니다. 문장의 의미를 완전하게 자동 채점하거나 학습 성취를 확정하지는 않습니다."
+   )));
   }
   const apply=create("div","ss-fft-path-apply");
   apply.append(create("h3","",t("⑤ Apply / Check · Try a new condition","⑤ 응용·확인 · 다른 조건에도 적용")),
@@ -342,13 +397,26 @@
     feedback.textContent=t("Choose both answers before checking.","예측과 응용 문제에 모두 답해 보세요.");
    }else if(assessmentMode&&!selection.observed){
     feedback.textContent=t("Confirm your observation of a valid native result first.","실제 계산 결과를 관찰한 후 관찰 확인을 눌러 주세요.");
-   }else if(assessmentMode&&selection.explanation.trim().length<20){
-    feedback.textContent=t("Describe one concrete graph or measurement result and why it supports your answer (at least 20 characters).","그래프 또는 측정값 하나와 그것이 답의 근거가 되는 이유를 구체적으로 적어 주세요(20자 이상).");
+   }else if(assessmentMode&&(!window.SSFFTReflection||!window.SSFFTReflection.evaluate)){
+    feedback.textContent=t("Reflection checker unavailable; no completion has been recorded.","설명 점검 기능을 불러오지 못했습니다. 완료로 판정하지 않습니다.");
+   }else if(assessmentMode&&!window.SSFFTReflection.evaluate(lesson,selection.explanation,reflectionSnapshot()).ok){
+    const result=window.SSFFTReflection.evaluate(lesson,selection.explanation,reflectionSnapshot());
+    const details=note.querySelector("[data-fft-path-reflection-feedback]");
+    if(details){details.textContent=feedbackForReflection(result);details.dataset.status="review"}
+    feedback.textContent=t(
+      "Evidence to strengthen: "+result.matched+"/"+result.total+" checks. Revise your explanation using the specific hints above.",
+      "근거 점검: "+result.matched+"/"+result.total+"개 충족. 위 항목별 안내를 참고해 설명을 보완하세요."
+    );
    }else if(selection.touched===0){
     feedback.textContent=t("First change or run one setting and examine the native graph.","먼저 실습을 한 번 조작하거나 실행하고 실제 그래프를 관찰하세요.");
    }else if(!answer("predict")||!answer("apply")){
     feedback.textContent=t("Compare the graph with the equation, then revise your choices.","그래프와 수식의 근거를 비교한 뒤 답을 다시 선택해 보세요.");
    }else{
+    if(assessmentMode){
+     const result=window.SSFFTReflection.evaluate(lesson,selection.explanation,reflectionSnapshot());
+     const details=note.querySelector("[data-fft-path-reflection-feedback]");
+     if(details){details.textContent=feedbackForReflection(result);details.dataset.status="correct"}
+    }
     selection.done=true;feedback.dataset.status="correct";
     feedback.textContent=t("Verified. ","확인했습니다. ")+t(...c.why);
    }
