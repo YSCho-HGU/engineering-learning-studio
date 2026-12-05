@@ -8,6 +8,7 @@ const fmt=(v,d=1)=>Number(v).toFixed(d);
 const modes=global.ELSLanguage;
 const lang=()=>modes?.get?.()||"mixed";
 const tr=(en,ko,short=false)=>lang()==="en"?en:lang()==="ko"?ko:short?en+" · "+ko:en+"\n"+ko;
+const plotLabel=(en,ko)=>lang()==="ko"?ko:lang()==="mixed"?en+" · "+ko:en;
 function fft(re,im){
  const n=re.length;if(!n||(n&(n-1)))throw Error("FFT length must be a power of 2");
  for(let i=1,j=0;i<n;i++){
@@ -109,7 +110,7 @@ function drawTime(a,frame){
  const svg=$("stft-time-plot"),p=graphBase(900,225,{left:58,right:16,top:16,bottom:37}),b=p.top+p.H;
  const x=n=>p.left+n/(a.N-1)*p.W,y=v=>p.top+p.H/2-v*(p.H/2-8);
  const start=a.starts[frame],end=start+a.L-1;
- let markup=axes(p,{xMax:a.duration,yMin:-1,yMax:1,labelX:"Time (s)",labelY:"x[n] (sampled)"});
+ let markup=axes(p,{xMax:a.duration,yMin:-1,yMax:1,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("x[n] (sampled)","x[n] (표본)")});
  markup+='<rect class="ss-stft-window-region" x="'+x(start)+'" y="'+p.top+'" width="'+Math.max(1,x(end)-x(start))+'" height="'+p.H+'"/>';
  markup+='<path class="ss-stft-trace" d="'+linePath(a.samples,x(0),p.top+p.H/2,p.W/(a.N-1),p.H/2-8,Math.max(1,Math.floor(a.N/1600)))+'"/>';
  markup+='<line class="ss-stft-window-edge" x1="'+x(start)+'" y1="'+p.top+'" x2="'+x(start)+'" y2="'+b+'"/>';
@@ -119,7 +120,7 @@ function drawTime(a,frame){
 function drawSpectrum(svgId,bins,fs,size,maxPlot,highlight){
  const svg=$(svgId),p=graphBase(580,260,{left:50,right:18,top:18,bottom:38}),h=p.top+p.H;
  const fmax=fs/2,peak=Math.max(0.01,maxPlot||Math.max(...bins));
- let markup=axes(p,{xMax:fmax,yMax:peak,labelX:"Frequency (Hz)",labelY:"Amplitude"});
+ let markup=axes(p,{xMax:fmax,yMax:peak,labelX:plotLabel("Frequency (Hz)","주파수 (Hz)"),labelY:plotLabel("Amplitude","진폭")});
  let d="";
  for(let k=0;k<bins.length;k++){
   const x=p.left+k/(bins.length-1)*p.W,y=h-clamp(bins[k]/peak,0,1)*p.H;
@@ -132,7 +133,7 @@ function drawSpectrum(svgId,bins,fs,size,maxPlot,highlight){
 function drawMap(a,frame){
  const svg=$("stft-spectrogram"),p=graphBase(900,325,{left:57,right:16,top:18,bottom:38});
  const x=t=>p.left+clamp(t/a.duration,0,1)*p.W,y=f=>p.top+p.H-clamp(f/(a.fs/2),0,1)*p.H;
- let markup=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:"Time (s)",labelY:"Frequency (Hz)"});
+ let markup=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("Frequency (Hz)","주파수 (Hz)")});
  const halfHop=a.hopTime/2;
  for(let i=0;i<a.frameCount;i++){
   const cx=a.centers[i],startX=x(Math.max(0,cx-halfHop)),endX=x(Math.min(a.duration,cx+halfHop));
@@ -147,7 +148,7 @@ function drawMap(a,frame){
  const center=x(a.centers[frame]);
  markup+='<line class="ss-stft-current" x1="'+center+'" y1="'+p.top+'" x2="'+center+'" y2="'+(p.top+p.H)+'" stroke="#ffffff" stroke-width="2"/>';
  // Redraw labels after raster cells so axes stay readable.
- markup+=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:"Time (s)",labelY:"Frequency (Hz)"});
+ markup+=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("Frequency (Hz)","주파수 (Hz)")});
  svg.innerHTML=markup;
 }
 
@@ -158,9 +159,12 @@ function compareAnalyses(opts,kind="window"){
  const common={...opts};
  delete common.samples;
  if(kind==="overlap"){
-  return [analyze({...common,L:128,overlap:0}),analyze({...common,L:128,overlap:75})];
+  return [analyze({...common,L:128,overlap:0,padding:1}),analyze({...common,L:128,overlap:75,padding:1})];
  }
- return [analyze({...common,L:64,overlap:75}),analyze({...common,L:256,overlap:75})];
+ if(kind==="padding"){
+  return [analyze({...common,L:128,overlap:75,padding:1}),analyze({...common,L:128,overlap:75,padding:2})];
+ }
+ return [analyze({...common,L:64,overlap:75,padding:1}),analyze({...common,L:256,overlap:75,padding:1})];
 }
 function comparisonSvg(el,a,sharedMaximum){
  const p=graphBase(450,246,{left:53,right:12,top:13,bottom:33});
@@ -178,12 +182,12 @@ function comparisonSvg(el,a,sharedMaximum){
    chunks.push('<rect x="'+fmt(start,2)+'" y="'+fmt(y(hi),2)+'" width="'+fmt(width,2)+'" height="'+fmt(Math.max(.65,y(lo)-y(hi)+.1),2)+'" fill="'+palette(db)+'"/>');
   }
  }
- chunks.push(axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:"Time (s)",labelY:"Frequency (Hz)"}));
+ chunks.push(axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("Frequency (Hz)","주파수 (Hz)")}));
  el.innerHTML=chunks.join("");
 }
 function comparisonStats(a){
- return tr("L = "+a.L+" · "+fmt(a.windowTime*1000,1)+" ms · bin "+fmt(a.binSpacing,2)+" Hz · H = "+a.H+" · "+a.frameCount+" frames",
- "L = "+a.L+" · "+fmt(a.windowTime*1000,1)+" ms · Bin "+fmt(a.binSpacing,2)+" Hz · H = "+a.H+" · "+a.frameCount+"구간",true);
+ return tr("L="+a.L+" · M="+a.M+" · "+fmt(a.windowTime*1000,1)+" ms · fs/L="+fmt(a.binSpacing,2)+" Hz · fs/M="+fmt(a.displaySpacing,2)+" Hz · H="+a.H+" · "+a.frameCount+" frames",
+ "L="+a.L+" · M="+a.M+" · "+fmt(a.windowTime*1000,1)+" ms · fs/L="+fmt(a.binSpacing,2)+" Hz · fs/M="+fmt(a.displaySpacing,2)+" Hz · H="+a.H+" · "+a.frameCount+"구간",true);
 }
 function renderComparison(){
  if(!analysis)return;
@@ -198,15 +202,21 @@ function renderComparison(){
   const label=i?"b":"a",a=pair[i];
   $("stft-compare-"+label+"-title").textContent=kind==="window"?
    (i?tr("Long window · L = 256","긴 Window · L = 256",true):tr("Short window · L = 64","짧은 Window · L = 64",true)):
+   kind==="padding"?(i?tr("Zero-padded · M = 256","Zero Padding · M = 256",true):tr("Original FFT grid · M = 128","원래 FFT 격자 · M = 128",true)):
    (i?tr("Dense time steps · 75% overlap","촘촘한 시간 간격 · Overlap 75%",true):tr("Nonoverlapping · 0%","겹치지 않는 구간 · 0%",true));
   $("stft-compare-"+label+"-stats").textContent=comparisonStats(a);
   comparisonSvg($("stft-compare-"+label),a,maximum);
  }
- $("stft-compare-insight").textContent=kind==="window"?
-  tr("Same samples and shared color scale: 64 samples give a 125 ms window and 8 Hz original bins; 256 samples give 500 ms and 2 Hz. A longer window improves spectral discrimination but smears rapid time changes. The different frame counts also follow from a 75% overlap.",
-  "동일한 표본과 공통 색상 척도: L=64일 때 창 길이 125ms·원래 Bin 간격 8Hz, L=256일 때 500ms·2Hz입니다. 긴 창은 주파수를 더 잘 구분하지만 빠른 변화의 시간 위치가 퍼집니다. 구간 수도 두 창 모두 75% Overlap을 적용한 결과입니다."):
-  tr("Both analyses have L=128, so each observes 250 ms with 4 Hz original bin spacing. Changing overlap from 0% to 75% changes hop from 128 to 32 samples and gives denser time samples; it does NOT improve the intrinsic frequency resolution. Both panels use one common magnitude dB color scale.",
-  "두 분석 모두 L=128이므로 관측 시간은 250ms, 원래 Bin 간격은 4Hz로 동일합니다. Overlap을 0%에서 75%로 바꾸면 Hop은 128에서 32표본이 되어 시간축의 STFT 결과가 촘촘해지지만 고유 주파수 분해능은 향상되지 않습니다. 두 패널은 공통 Magnitude dB 색상 척도를 사용합니다.");
+ const [left,right]=pair;
+ const metric=v=>fmt(v,2);
+ $("stft-compare-insight").textContent=kind==="padding"?
+  tr("Same L="+left.L+" acquired samples and H="+left.H+" samples per hop. Zero Padding changes M from "+left.M+" to "+right.M+" and fs/M from "+metric(left.displaySpacing)+" Hz to "+metric(right.displaySpacing)+" Hz. Observation "+metric(left.windowTime*1000)+" ms and nominal fs/L="+metric(left.binSpacing)+" Hz remain unchanged. Finer sampling of the same spectrum is not new measured information.",
+  "동일한 관측 표본 L="+left.L+", Hop H="+left.H+"개입니다. Zero Padding은 M="+left.M+"에서 "+right.M+"로, 표시 격자 fs/M은 "+metric(left.displaySpacing)+"Hz에서 "+metric(right.displaySpacing)+"Hz로 바꿉니다. 관측 시간 "+metric(left.windowTime*1000)+"ms와 패딩 전 fs/L="+metric(left.binSpacing)+"Hz는 같습니다. 스펙트럼을 촘촘히 표시해도 새 측정 정보가 생기는 것은 아닙니다."):
+ kind==="window"?
+  tr("Same input samples and shared color scale: L="+left.L+" observes "+metric(left.windowTime*1000)+" ms (fs/L="+metric(left.binSpacing)+" Hz); L="+right.L+" observes "+metric(right.windowTime*1000)+" ms (fs/L="+metric(right.binSpacing)+" Hz). Longer observation can distinguish nearby tones better, but smears rapid time changes. Bin spacing alone does not guarantee true separation.",
+  "동일한 입력과 공통 색상 척도: L="+left.L+"의 창은 "+metric(left.windowTime*1000)+"ms (fs/L="+metric(left.binSpacing)+"Hz), L="+right.L+"의 창은 "+metric(right.windowTime*1000)+"ms (fs/L="+metric(right.binSpacing)+"Hz)를 관측합니다. 긴 창은 가까운 주파수 구분에 유리하지만 빠른 시간 변화를 퍼지게 합니다. Bin 간격만으로 실제 분리를 보장하지는 않습니다."):
+  tr("Both use L="+left.L+", window duration "+metric(left.windowTime*1000)+" ms and fs/L="+metric(left.binSpacing)+" Hz. Overlap changes H from "+left.H+" to "+right.H+", yielding "+left.frameCount+" versus "+right.frameCount+" frames. Intrinsic frequency discrimination does not improve.",
+  "두 경우 모두 L="+left.L+", 창 길이 "+metric(left.windowTime*1000)+"ms, fs/L="+metric(left.binSpacing)+"Hz입니다. Overlap에 따라 H="+left.H+"에서 "+right.H+"로 바뀌며 구간 수는 "+left.frameCount+"개에서 "+right.frameCount+"개가 됩니다. 고유 주파수 구별 능력은 향상되지 않습니다.");
 }
 
 const original={fs:512,duration:2,f0:20,f1:180,L:128,overlap:75,window:"hann",padding:1,shape:"rising"};
@@ -326,7 +336,7 @@ function localization(){
  "stft-eq1-label":["Instantaneous frequency model","순간주파수 모델"],
  "stft-eq2-label":["Short-time Fourier transform (M-point FFT)","단시간 푸리에 변환 (M점 FFT)"],
  "stft-eq3-label":["Time window, original frequency bin spacing, hop","창 시간 길이·원래 주파수 격자·이동 간격"],
- "stft-eq4-label":["Power spectrogram (relative display uses magnitude dB)","Power Spectrogram (화면에는 상대 Magnitude dB 사용)"],
+ "stft-eq4-label":["Relative STFT magnitude (dB), not calibrated power","STFT 상대 크기(dB) · 교정된 전력 스펙트럼 아님"],
  "stft-insight-body":["The full FFT collapses time. STFT repeats FFT on short windows. Smaller L improves localization in time but broadens frequency features; a smaller hop displays more slices, not a longer observation. Zero padding changes the display grid, not the window duration.","전체 FFT는 시간 위치를 구분하지 못합니다. STFT는 짧은 창마다 FFT를 반복합니다. 짧은 L은 시간 위치를 잘 보여주지만 주파수 특징은 넓어집니다. Hop을 줄이면 시간축의 표시 간격만 촘촘해집니다. Zero Padding은 표시 격자를 바꾸지만 창의 시간 길이는 바꾸지 않습니다."],
  "stft-mission-title":["Check · Graph experiment mission","확인 · 그래프 실험 미션"],
  "stft-mission-prompt":["Choose a rising, falling, or step-frequency signal; move the window into the last quarter and compare the local FFT peak with the theoretical frequency.","상승·하강·계단형 주파수 신호를 선택하고 Window를 마지막 1/4 구간으로 옮겨 국소 FFT 피크와 이론 주파수를 비교하세요."],
@@ -335,7 +345,7 @@ function localization(){
  for(const [id,[en,ko]] of Object.entries(items)){const el=$(id);if(el)el.textContent=tr(en,ko,id.startsWith("stft-step")||id.endsWith("-link"))}
  for(const [id,entries] of Object.entries({
   "stft-shape":[["Rising chirp","상승 처프"],["Falling chirp","하강 처프"],["Sudden frequency step","계단형 주파수 변화"]],
-  "stft-compare-kind":[["Short vs long window","짧은 창 vs 긴 창"],["0% vs 75% overlap","Overlap 0% vs 75%"]]
+  "stft-compare-kind":[["Short vs long window","짧은 창 vs 긴 창"],["0% vs 75% overlap","Overlap 0% vs 75%"],["M=L vs M=2L · Zero Padding","M=L vs M=2L · Zero Padding"]]
  })){
   [...$(id).options].forEach((opt,i)=>{opt.textContent=tr(...entries[i],true)});
  }

@@ -1,0 +1,15 @@
+/* FFT08 independent prediction and computed time-frequency comparison */
+.ss-stft-tradeoff-guide,.ss-stft-tradeoff-evidence{display:grid;gap:8px;border:1px solid var(--els-border);background:var(--els-surface-alt);border-radius:10px;padding:12px;margin-top:10px}
+.ss-stft-tradeoff-guide label,.ss-stft-tradeoff-evidence label{font-size:13px;font-weight:750;color:var(--els-ink);line-height:1.5}
+.ss-stft-tradeoff-guide select,.ss-stft-tradeoff-evidence select{width:100%;max-width:100%;min-height:44px;border:1px solid var(--els-border);border-radius:8px;background:var(--els-surface);color:var(--els-ink);padding:8px;font:inherit}
+.ss-stft-tradeoff-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ss-stft-tradeoff-actions button,.ss-stft-tradeoff-evidence button{min-height:44px;border:1px solid var(--els-border);border-radius:8px;padding:9px;background:var(--els-surface);color:var(--els-ink);font-weight:750;cursor:pointer}
+#stft-tradeoff-reveal,#stft-tradeoff-check{border-color:var(--els-link)}
+.ss-stft-tradeoff-guide p,.ss-stft-tradeoff-evidence p{font-size:13px;margin:0;line-height:1.55;white-space:pre-line}
+#stft-tradeoff-metrics{font-variant-numeric:tabular-nums;font-weight:650}
+#stft-tradeoff-feedback[data-result=correct]{border-left:3px solid var(--els-link);padding-left:10px}
+#stft-tradeoff-results[hidden],#stft-tradeoff-evidence[hidden],#stft-compare-insight[hidden]{display:none!important}
+@media(max-width:600px){.ss-stft-tradeoff-actions{grid-template-columns:1fr}}
+
+/* No flash of spectral evidence before an independent prediction. */
+#stft-tradeoff-results[data-awaiting-prediction="true"]{display:none!important}

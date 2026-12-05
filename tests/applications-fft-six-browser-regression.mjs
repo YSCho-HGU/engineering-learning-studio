@@ -238,6 +238,11 @@ try{
    await page.locator("#stft-shape").selectOption("falling");
    await page.locator("#stft-window-type").selectOption("rect");
    await page.locator("#stft-compare-kind").selectOption("overlap");
+   // Respect the new independent prediction gate before inspecting FFT evidence.
+   check(!(await page.locator("#stft-tradeoff-results").isVisible()),"STFT evidence must start hidden until prediction");
+   await page.locator("#stft-tradeoff-prediction").selectOption("same");
+   await page.locator("#stft-tradeoff-reveal").click();
+   check(await page.locator("#stft-tradeoff-results").isVisible(),"STFT comparison must reveal after prediction");
    await svgNonblank(page,"stft-spectrogram");await svgNonblank(page,"stft-compare-a");
    await setRange(page,"stft-frame",await page.locator("#stft-frame").getAttribute("max"));
    await page.locator("#stft-mission-check").click();

@@ -17,6 +17,12 @@ try{
    check(await card.count()===1,"STFT launch link missing");
    await page.goto(base+"/signals-systems/applications-chirp-stft.html",{waitUntil:"domcontentloaded"});
    await page.locator("#stft-spectrogram rect[fill^='rgb']").first().waitFor({timeout:20000});
+   // The redesigned mobile UI deliberately keeps advanced settings collapsed.
+   if(width<=860){
+    check(!(await page.locator("#stft-settings").evaluate(el=>el.open)),"Mobile advanced settings should start collapsed");
+    await page.locator("#stft-settings-summary").click();
+    check(await page.locator("#stft-settings").evaluate(el=>el.open),"Mobile advanced settings must expand on demand");
+   }
    const calculations=await page.evaluate(()=>{
     const api=window.SSChirpSTFT;
     if(!api)return null;

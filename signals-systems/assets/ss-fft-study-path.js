@@ -41,7 +41,7 @@
      tex:fs?String.raw`\nu_k=\frac{k}{${N}},\quad f_k=\frac{k\cdot${fmt(fs)}}{${N}}\ \mathrm{Hz}`:
       String.raw`\nu_k=\frac{k}{${N}}\ \mathrm{cycles/sample}`,
      result:fs?
-      t(`N=${N}; one bin corresponds to ${fmt(fs/N,4)} Hz.`,`N=${N}; Bin 하나의 간격은 ${fmt(fs/N,4)} Hz입니다.`):
+      t(`N=${N}; the unpadded N-point FFT bin interval fs/N is ${fmt(fs/N,4)} Hz.`,`N=${N}; 패딩 전 N점 FFT의 Bin 간격 fs/N은 ${fmt(fs/N,4)} Hz입니다.`):
       t(`N=${N}; normalized bin spacing is ${fmt(1/N,5)} cycles/sample; Hz is unknown.`,
         `N=${N}; 정규화 Bin 간격은 ${fmt(1/N,5)} cycles/sample이며 Hz는 아직 알 수 없습니다.`)
     }:{tex:String.raw`\nu_k=\frac{k}{N}`,result:t("Enter valid samples and calculate.","유효한 표본을 입력한 뒤 계산하세요.")};
@@ -64,8 +64,8 @@
     if(!(fs>0&&N>0))return null;
     return {
      tex:String.raw`T=\frac{${fmt(N)}}{${fmt(fs)}}=${fmt(N/fs,4)}\,\mathrm{s},\quad \Delta f_{\mathrm{grid}}=\frac{${fmt(fs)}}{${fmt(N*pad)}}=${fmt(fs/(N*pad),3)}\,\mathrm{Hz}`,
-     result:t(`Observed-record scale: fs/N=${fmt(fs/N,3)} Hz. Display grid: fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz.`,
-       `관측 구간 기준 주파수 척도: fs/N=${fmt(fs/N,3)} Hz. 표시 격자: fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz.`)
+     result:t(`Observed-record grid fs/N=${fmt(fs/N,3)} Hz; zero-padded display grid fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz. Neither grid spacing alone guarantees resolving two tones.`,
+       `관측 길이 기준 격자 fs/N=${fmt(fs/N,3)} Hz, 패딩 후 표시 격자 fs/(N·${pad})=${fmt(fs/(N*pad),3)} Hz입니다. 어느 격자 간격도 두 주파수의 구별을 단독으로 보장하지 않습니다.`)
     };
    },
    apply:["To improve the ability to separate nearby frequencies at fixed fs, what should you change first?","fs가 고정됐을 때 가까운 두 주파수를 실제로 구별하기 위해 먼저 무엇을 늘려야 할까요?"],
@@ -115,7 +115,7 @@
       `N=${N}; FFT Bin 격자는 ${fmt(fs/N,3)} Hz입니다. DTMF 주파수는 Bin 중심과 정확히 일치하지 않을 수 있습니다.`)};
    },
    apply:["If fs stays fixed but N becomes smaller, what happens to the FFT bin spacing?","fs가 같고 N이 작아지면 FFT Bin 간격은 어떻게 될까요?"],
-   applied:[["It becomes wider, making close peaks harder to separate.","간격이 커져 가까운 피크를 구별하기 어려워집니다."],["It becomes narrower, improving frequency discrimination.","간격이 작아져 분해능이 좋아집니다."]],right:0,
+   applied:[["It becomes wider; with fixed fs, the shorter observation generally makes nearby tones harder to distinguish.","간격이 커지고 관측 시간이 짧아져 가까운 주파수의 구분이 일반적으로 더 어려워집니다."],["It becomes narrower, so the FFT bins are more closely spaced.","간격이 작아져 FFT Bin이 더 촘촘해집니다."]],right:0,
    why:["One row tone and one column tone identify a key. The FFT helps estimate both frequencies; window choice and record length limit how precisely peaks can be located.","행 주파수 하나와 열 주파수 하나를 조합하면 버튼을 알 수 있습니다. FFT는 두 피크를 찾는 도구이며 관측 길이와 윈도가 피크 추정 정확도에 영향을 줍니다."],
    target:"#dtmf-mystery-title",theory:"dtmf"
   },

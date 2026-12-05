@@ -137,7 +137,7 @@ function draw(a,samples){
  if(yMax-yMin<1e-9){yMax+=1;yMin-=1}
  const pad=(yMax-yMin)*.08;yMax+=pad;yMin-=pad;
  const xMax=a.fs===null?samples.length-1:(samples.length-1)/a.fs;
- const g=axes(850,240,{xMax,yMin,yMax,xLabel:a.fs===null?"Sample index n":"Time (s)",yLabel:"x[n]"});
+ const g=axes(850,240,{xMax,yMin,yMax,xLabel:a.fs===null?tr("Sample index n","표본 번호 n"):tr("Time (s)","시간 (s)"),yLabel:"x[n]"});
  const x=i=>g.left+i/Math.max(1,samples.length-1)*g.W,y=v=>g.top+(yMax-v)/(yMax-yMin)*g.H;
  const waveform=[];
  for(let b=0;b<bins;b++){
@@ -147,7 +147,7 @@ function draw(a,samples){
  }
  const start=x(a.start),end=x(a.end-1);
  wave.innerHTML=g.markup+'<rect class="ss-fft-upload-wave-region" x="'+start+'" y="'+g.top+'" width="'+Math.max(1,end-start)+'" height="'+g.H+'"/>'+'<path class="ss-fft-upload-line" d="'+waveform.join(" ")+'"/>';
- const max=Math.max(...a.spectrum,1e-9),p=axes(850,300,{xMax:a.nyquist,yMin:0,yMax:max*1.08,xLabel:a.fs===null?"Normalized frequency (cycles/sample)":"Frequency (Hz)",yLabel:"Amplitude"});
+ const max=Math.max(...a.spectrum,1e-9),p=axes(850,300,{xMax:a.nyquist,yMin:0,yMax:max*1.08,xLabel:a.fs===null?tr("Normalized frequency (cycles/sample)","정규화 주파수 (cycles/sample)"):tr("Frequency (Hz)","주파수 (Hz)"),yLabel:tr("Amplitude","진폭")});
  const path=[];
  for(let k=0;k<a.spectrum.length;k++){
   const px=p.left+k/(a.spectrum.length-1)*p.W,py=p.top+p.H-(a.spectrum[k]/(max*1.08))*p.H;

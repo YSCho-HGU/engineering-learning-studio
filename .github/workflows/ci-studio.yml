@@ -313,6 +313,7 @@ jobs:
           run_case node tests/ss-applications-header-contract.mjs
           run_case node tests/fft-butterfly-invariants.mjs
           run_case node tests/fft-content-invariants.mjs
+          run_case node tests/fft-01-08-formula-axis-contract.mjs
           run_case node tests/image-fft-core-invariants.mjs
           run_case node signals-systems/tests/partb-system-labs.mjs
           run_case node signals-systems/tests/partb-compare-core.mjs
@@ -431,6 +432,8 @@ jobs:
           run_case node tests/applications-fft-visual-standard.mjs
           run_case node tests/ss-fft-foundations-browser.mjs
           run_case node tests/ss-chirp-stft-browser.mjs
+          run_case node tests/fft08-mobile-guided-browser.mjs
+          run_case node tests/fft08-tradeoff-browser.mjs
           run_case node tests/ss-fft-upload-browser.mjs
           run_case node tests/ss-dtmf-decoder-browser.mjs
           run_case node tests/ss-sound-fingerprint-browser.mjs

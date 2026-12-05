@@ -1,0 +1,28 @@
+/* FFT08 mobile-first learning: optional controls and nearby prediction. */
+.ss-stft-controls{display:block}
+#stft-settings[open] .ss-stft-settings-body{display:grid;gap:9px;padding-top:10px}
+#stft-settings-summary{font-size:13px;font-weight:750;cursor:pointer;min-height:44px;padding:10px 2px;color:var(--els-ink)}
+@media(min-width:861px){#stft-settings-summary{display:none}}
+.ss-stft-mobile-start{display:none}
+.ss-stft-guided{display:grid;gap:9px;scroll-margin-top:75px}
+.ss-stft-guided p{margin:0}
+.ss-stft-step-label{font-size:11px!important;font-weight:750;color:var(--els-link)!important}
+.ss-stft-guided label,.ss-stft-quick-controls>span,.ss-stft-map-controls label{font-size:13px;font-weight:700}
+.ss-stft-guided select,.ss-stft-map-controls input{width:100%;min-width:0}
+.ss-stft-guided select{background:var(--els-surface-alt);color:var(--els-ink);border:1px solid var(--els-border);border-radius:8px;min-height:44px;padding:8px}
+.ss-stft-quick-controls{display:grid;gap:7px}
+.ss-stft-quick-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ss-stft-quick-buttons button,#stft-prediction-check{min-height:44px;border-radius:8px;border:1px solid var(--els-border);color:var(--els-ink);background:var(--els-surface-alt);font-weight:750;cursor:pointer;padding:8px}
+#stft-prediction-check{border-color:var(--els-link)}
+#stft-quick-observation{font-size:13px;color:var(--els-ink);font-variant-numeric:tabular-nums}
+#stft-prediction-feedback[data-result=correct]{border-left:3px solid var(--els-link);padding-left:10px}
+.ss-stft-map-controls{display:grid;gap:4px;margin-top:8px}
+#stft-map-frame-value{font-size:12px;color:var(--els-muted);font-variant-numeric:tabular-nums}
+@media(max-width:860px){
+ .ss-stft-mobile-start{display:inline-flex;min-height:44px;align-items:center;padding:10px 12px;margin-top:8px;border:1px solid var(--els-link);border-radius:8px;text-decoration:none;color:var(--els-link);font-weight:750}
+ .ss-stft-controls{padding:8px 12px}
+ #stft-settings:not([open]){min-height:44px}
+ .ss-stft-settings-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ss-stft-settings-body h2,.ss-stft-settings-body>.ss-stft-note,.ss-stft-frame-actions,.ss-stft-reset{grid-column:1/-1}
+}
+@media(max-width:600px){.ss-stft-settings-body{grid-template-columns:1fr}}

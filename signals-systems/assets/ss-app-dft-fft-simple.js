@@ -16,7 +16,7 @@ const dictionaries={
  "same-run":["Calculate","계산하기"],
  "metric-err-label":["Max |DFT − FFT|","최대 |DFT − FFT|"],
  "metric-bin-label":["Dominant frequency","가장 강한 주파수"],
- "metric-grid-label":["Bin spacing Δf","주파수 간격 Δf"],
+ "metric-grid-label":["Bin spacing fs/N","Bin 간격 fs/N"],
  "plot-time-title":["Samples x[n]","표본 신호 x[n]"],
  "plot-spectrum-title":["Amplitude spectrum |X[k]|","진폭 스펙트럼 |X[k]|"],
  "same-discovery":["The FFT gives the same complex DFT coefficients, apart from floating-point rounding. It is a faster algorithm, not a different transform.","FFT는 반올림에 따른 작은 차이를 제외하면 직접 DFT와 동일한 복소수 계수를 구합니다. 다른 변환이 아니라 더 효율적인 알고리즘입니다."],
