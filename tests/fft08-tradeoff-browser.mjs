@@ -71,6 +71,14 @@ try{
   assert.match(windowExplanation,/250\.00 ms/);
   await page.locator("#stft-language").selectOption("ko");
   assert.match(await page.locator("#stft-tradeoff-question").innerText(),/FFT 길이|두 배|격자/);
+  const axesKo=await page.locator("#stft-spectrogram .ss-stft-axis-label").allTextContents();
+  assert.ok(axesKo.some(t=>t.includes("시간"))&&axesKo.some(t=>t.includes("주파수")),"STFT axes must localize in Korean mode");
+  const eq4Ko=await page.locator("#stft-eq4-label").innerText();
+  assert.match(eq4Ko,/상대 크기|dB/);
+  assert.doesNotMatch(eq4Ko,/Power Spectrogram/);
+  await page.locator("#stft-language").selectOption("en");
+  const axesEn=await page.locator("#stft-spectrogram .ss-stft-axis-label").allTextContents();
+  assert.ok(axesEn.some(t=>t.includes("Time"))&&axesEn.some(t=>t.includes("Frequency")),"STFT axes must localize in English mode");
   await page.locator("#stft-tradeoff-reset").click();
   assert.equal(await graph.isVisible(),false);
   const excess=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
