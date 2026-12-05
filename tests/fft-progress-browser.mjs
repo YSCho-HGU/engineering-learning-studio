@@ -26,6 +26,9 @@ try {
   assert.equal(await page.locator('[data-current-status="needs-recheck"]').count(),1,'No current experiment warning');
   assert.equal(await page.locator('[data-level="transfer-confirmed"]').count(),1,'Historical mastery was unexpectedly removed');
   assert.match(await page.locator('#fft-progress-next a').getAttribute('href'),/applications-dft-fft\.html/);
+  await page.evaluate(()=>window.SSFFTProgress.publish({lesson:'03',level:'exploring',evidence:{prediction:true}}));
+  await page.waitForFunction(()=>document.querySelector('#fft-progress-next')?.dataset.recommendation==='continue');
+  assert.equal(await page.locator('[data-level="transfer-confirmed"]').count(),1,'Restart should preserve prior milestone');
   await page.evaluate(()=>window.SSFFTProgress.publish({lesson:'03',level:'transfer-confirmed',evidence:{nativeResult:true,transfer:true}}));
   await page.waitForFunction(()=>document.querySelector('#fft-progress-next')?.dataset.recommendation==='new');
   assert.equal(await page.locator('[data-current-status="needs-recheck"]').count(),0,'Recheck status did not clear after verification');
