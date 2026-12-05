@@ -23,6 +23,7 @@
  };
  const specs={
   samples:{
+   carry:["Start here: what the FFT can tell us from samples, and what it cannot tell us without fs.","출발점: FFT가 표본만으로 알려 주는 정보와 fs가 없을 때 알 수 없는 정보를 구분합니다."],
    name:["01 · FFT from sample data","01 · 표본으로부터 FFT 이해하기"],
    goal:["An FFT extracts frequency patterns from x[n]. Physical Hz requires a known sampling rate.","FFT는 x[n]의 주파수 구조를 찾아냅니다. 실제 Hz를 알려면 표본화 주파수를 알아야 합니다."],
    predict:["If only the sample values are supplied, can an FFT uniquely determine frequency in Hz?","표본값만 있을 때 FFT로 Hz 단위의 실제 주파수를 유일하게 알 수 있을까요?"],
@@ -51,6 +52,7 @@
    target:"#fft-controls-title",theory:"samples"
   },
   resolution:{
+   carry:["From 01: bin spacing needs N and fs. Now separate a longer observation from a denser plotted grid.","01에서 연결: Bin의 주파수 환산에 N과 fs가 필요했습니다. 이제 관측 시간을 늘리는 것과 표시 격자를 촘촘히 하는 것을 구분합니다."],
    name:["02 · Resolution, leakage, zero-padding","02 · 분해능·누설·제로 패딩"],
    goal:["Distinguish the measured record duration from the spacing of displayed FFT samples.","실제 측정 구간의 길이와 FFT 결과가 표시되는 주파수 눈금 간격을 구분합니다."],
    predict:["Does 4× zero-padding add information that makes two close tones physically easier to resolve?","4배 제로 패딩을 하면 관찰 정보가 늘어 가까운 두 주파수를 실제로 더 잘 구분할 수 있을까요?"],
@@ -72,6 +74,7 @@
    target:"#fft-r-controls-title",theory:"resolution"
   },
   algorithm:{
+   carry:["From 01–02: we interpreted X[k]. Now test whether FFT changes those coefficients or only the calculation effort.","01~02에서 연결: X[k]를 해석했습니다. 이제 FFT가 계수를 바꾸는지, 계산 과정만 효율화하는지 검증합니다."],
    name:["03 · DFT vs FFT","03 · DFT와 FFT의 관계"],
    goal:["Verify that FFT is a faster algorithm for exactly the same complex DFT coefficients.","FFT는 다른 변환이 아니라 동일한 복소 DFT 계수를 더 빠르게 계산하는 알고리즘임을 확인합니다."],
    predict:["For identical x[n] and N, should direct DFT and FFT yield different complex X[k]?","동일한 x[n]과 N일 때 직접 DFT와 FFT의 복소수 X[k]는 서로 달라야 할까요?"],
@@ -95,6 +98,7 @@
    target:"#panel-same",theory:"dftfft"
   },
   dtmf:{
+   carry:["From 01–03: find frequency peaks in Hz, then use a two-tone codebook to infer a hidden key.","01~03에서 연결: Hz 단위의 주파수 피크를 찾고, 두 주파수의 조합으로 숨겨진 버튼을 추론합니다."],
    name:["04 · Decode a hidden DTMF key","04 · 숨겨진 DTMF 숫자 해독"],
    goal:["Use two FFT peaks as evidence for a telephone keypad row and column.","FFT의 두 주요 피크를 근거로 전화 버튼의 행과 열을 찾아냅니다."],
    predict:["How many simultaneous tone groups encode one standard DTMF key?","DTMF의 한 숫자 버튼은 동시에 몇 가지 주파수 그룹을 사용하나요?"],
@@ -116,6 +120,7 @@
    target:"#dtmf-mystery-title",theory:"dtmf"
   },
   fingerprint:{
+   carry:["From 04: peaks identified a keypad symbol. Now compare many harmonic peaks at the same f0 to explain timbre.","04에서 연결: 두 피크로 버튼을 알아냈습니다. 이제 같은 기본주파수에서 여러 고조파의 크기를 비교해 음색을 설명합니다."],
    name:["05 · Sound fingerprints","05 · 소리의 주파수 지문"],
    goal:["At a fixed note, compare harmonic amplitudes to explain differences in timbre.","같은 음높이에서 고조파 크기 분포가 달라질 때 음색이 달라지는 이유를 확인합니다."],
    predict:["If the fundamental frequency is unchanged, what can make two sounds have different timbres?","기본주파수가 같아도 두 소리의 음색이 달라지는 이유는 무엇일까요?"],
@@ -135,6 +140,7 @@
    target:"#finger-controls-title",theory:"harmonics"
   },
   upload:{
+   carry:["From 01–05: apply sampling-rate, resolution, FFT, peak, and harmonic reasoning to real data; distinguish evidence from assumptions.","01~05에서 연결: 표본화 주파수·분해능·FFT·피크·고조파 개념을 실제 데이터에 적용하고 관찰과 가정을 구분합니다."],
    name:["06 · Analyze real audio and sensor samples","06 · 실제 오디오·센서 표본 분석"],
    goal:["Identify peaks without inventing a physical sampling rate for data that lack fs.","표본화 주파수가 없는 데이터에 임의의 Hz를 붙이지 않고 주파수 피크를 해석합니다."],
    predict:["A CSV contains only x[n] with no sampling interval. Which frequency axis is justified?","CSV에 x[n]만 있고 표본 시간 정보가 없다면 어떤 주파수 축을 사용할 수 있을까요?"],
@@ -160,6 +166,7 @@
    target:"#fft-upload-controls-title",theory:"realdata"
   },
   image:{
+   carry:["Transfer beyond 1D: a repeating pattern in an image also has frequency, now measured in cycles/pixel.","1차원에서 확장: 이미지의 반복 무늬에도 주파수가 있으며 단위는 cycles/pixel입니다."],
    name:["07 · Discover 2D image frequencies","07 · 이미지의 2D 주파수 발견"],
    goal:["Relate repeating image patterns to symmetric FFT peaks and a reconstructed image.","이미지의 반복 패턴이 대칭적인 FFT 피크와 복원 이미지로 어떻게 연결되는지 알아봅니다."],
    predict:["With image size and stripe direction fixed, what happens to FFT peaks if stripe cycles increase?","이미지 크기와 줄무늬 방향을 고정한 채 반복 횟수를 늘리면 FFT 피크는 어떻게 이동할까요?"],
@@ -263,7 +270,9 @@
   help.className="ss-fft-path-theory";
   help.textContent=t("Need FFT theory? Open the illustrated guide (new tab)","FFT 배경 이론 보기 (새 창)");
   const meta=create("p","ss-fft-path-count");meta.dataset.fftPathInteractions="";
-  header.append(prediction,step,help,meta);
+  const connection=create("p","ss-fft-path-goal",t(...c.carry));
+  connection.dataset.fftPathConnection="";
+  header.append(connection,prediction,step,help,meta);
   note.append(create("h3","ss-fft-path-observe-title",t("③ Observe · Read the actual result","③ 관찰 · 실제 결과 확인")));
   const evidence=create("output","ss-fft-path-evidence");evidence.dataset.fftPathEvidence="";note.append(evidence);
   note.append(create("h3","ss-fft-path-explain-title",t("④ Explain · The equation for these settings","④ 설명 · 현재 설정값을 수식으로 확인")));
