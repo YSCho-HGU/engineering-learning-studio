@@ -32,3 +32,6 @@
 .ss-stft-tradeoff-mini figure{margin:0;min-width:0}
 .ss-stft-tradeoff-mini figcaption{font:700 12px Arial,"Malgun Gothic",sans-serif;color:var(--els-ink);margin-bottom:3px}
 .ss-stft-tradeoff-mini svg{display:block;width:100%;height:auto;border:1px solid var(--els-border);border-radius:6px;background:var(--els-surface)}
+
+/* Keep independent recall: computed evidence stays invisible until prediction. */
+#stft-quick-evidence[hidden],#stft-quick-evidence-help[hidden]{display:none!important}
