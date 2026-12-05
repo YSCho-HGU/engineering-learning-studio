@@ -90,7 +90,7 @@
    concepts.observation=concepts.observation||has(/배음|partial|스펙트럼\s*봉우리|배수\s*성분/);
    concepts.relation=concepts.relation||has(/기음|f[_ ]?0|음정|fundamental|pitch|기본\s*진동수/);
    concepts.reason=concepts.reason||has(/세기\s*비|상대\s*세기|스펙트럼\s*모양|spectral\s*shape|strength\s*pattern/);
-   deny("timbre-independent",has(/(?:harmonic|고조파|배음).{0,55}(?:(?:does\s+not|cannot|never)\s+(?:affect|change|shape).{0,15}(?:timbre|tone\s*color)|(?:timbre|음색).{0,28}(?:unchanged|unaffected|irrelevant|관계없|영향\s*없|변하지\s*않))/i));
+   deny("timbre-independent",has(/(?:harmonic|고조파|배음).{0,55}(?:(?:do(?:es)?\s+not|cannot|never)\s+(?:affect|change|shape).{0,15}(?:timbre|tone\s*color)|(?:timbre|음색).{0,28}(?:unchanged|unaffected|irrelevant|관계없|영향\s*없|변하지\s*않))/i));
    deny("timbre-requires-different-pitch",has(/(?:timbre|음색).{0,40}(?:only\s+if|requires|must).{0,22}(?:pitch|f0|fundamental|음높이|기본\s*주파수)/i));
   }
   if(lesson==="upload"){
