@@ -72,8 +72,11 @@ try{
    await page.waitForFunction(()=>window.SSImageFFTApp.state.kind==="checker"&&window.SSImageFFTApp.result);
    await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-begin").click();
-   await page.locator("#image-preset").selectOption("stripes");
-   await page.locator("#image-preset").selectOption("checker");
+   check(await page.locator("#image-comparison-guide").isVisible(),"Stage 2 quick comparison controls missing");
+   await page.locator('[data-image-pattern="stripes"]').click();
+   check(await page.locator("#image-preset").inputValue()==="stripes","Stage 2 quick pattern button failed");
+   await page.locator('[data-image-pattern="checker"]').click();
+   check(await page.locator("#image-preset").inputValue()==="checker","Stage 2 second pattern button failed");
    await range(page,"#image-cycles",12);
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="correct","Stage 2 checkerboard reasoning");
@@ -85,6 +88,10 @@ try{
    check(await inspector.isVisible(),"3x3 kernel selector should be displayed");
    await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-begin").click();
+   check(await page.locator("#image-filter-guide").isVisible(),"Stage 3 local kernel controls missing");
+   await page.locator('[data-image-kernel="gaussian"]').click();
+   check(await page.locator("#image-kernel-choice").inputValue()==="gaussian","Local kernel control did not sync");
+   await page.locator('[data-image-kernel="box"]').click();
    check(await page.locator("#image-kernel-bridge").isVisible(),"Spatial/FFT comparison bridge missing");
    check(await page.evaluate(()=>document.querySelector("#image-prediction").compareDocumentPosition(document.querySelector("#image-input-canvas"))&Node.DOCUMENT_POSITION_FOLLOWING),"Prediction must appear before input image");
    check(await page.locator("#image-scan-source").isVisible(),"Animated source preview missing");
@@ -201,12 +208,16 @@ try{
    check(await page.locator("#image-kernel-bridge").isHidden(),"Kernel animation leaked into noise stage");
    await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-begin").click();
+   check(await page.locator("#image-denoise-guide").isVisible(),"Stage 4 denoise controls missing");
+   await page.locator("#image-denoise-original").click();
+   check(await page.locator("#image-filter").inputValue()==="none","No-mask comparison action failed");
    await page.locator("#image-noise-hint").click();
    check((await page.locator("#image-noise-hint").textContent()).includes("Hide"),"Noise peak hint did not toggle");
    await page.locator("#image-noise-hint").click();
    let s=await page.evaluate(()=>window.SSImageFFTApp.result);
    const errBefore=s.originalRMSE;
    check(near(s.filteredRMSE,errBefore,1e-7),"Stage 4 should begin with unfiltered interference");
+   check(await page.locator("#image-denoise-observation").isVisible(),"RMSE near stage 4 controls missing");
    const spectrum=page.locator("#image-spectrum-canvas");await spectrum.scrollIntoViewIfNeeded();
    const rect=await spectrum.boundingBox(),N=256;
    await page.mouse.click(rect.x+(N/2+12.5)/N*rect.width,rect.y+(N/2+7.5)/N*rect.height);
@@ -246,6 +257,12 @@ try{
     check(await page.evaluate(()=>document.documentElement.dataset.elsTheme)===theme,"Theme failed "+theme);
    }
    check((await page.locator(".katex-error").count())===0,"Equation formatting broken");
+   if(width===1440){
+    await page.locator('[data-stage="2"]').click();
+    const plots=page.locator(".ss-image-views .ss-image-view canvas");
+    const box=await plots.first().boundingBox();
+    check(box.width>=230,"Stage 2 chart still too small at desktop: "+box.width);
+   }
    const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));
    check(dims.scroll<=dims.width+8,"Horizontal overflow "+JSON.stringify(dims));
    check(errors.length===0,"Page exceptions: "+errors.join(" | "));
