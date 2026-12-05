@@ -76,11 +76,11 @@
    <section class="ss-stft-card" id="stft-map"><h2 id="stft-map-title"></h2><p id="stft-map-help"></p><svg id="stft-spectrogram" viewBox="0 0 900 325" role="img" aria-label="Computed STFT magnitude spectrogram over time and frequency"></svg><div class="ss-stft-map-controls"><label for="stft-map-frame" id="stft-map-frame-label">Select a time frame on this spectrogram</label><input id="stft-map-frame" type="range" min="0" max="28" value="0" step="1"><output id="stft-map-frame-value"></output></div><div class="ss-stft-colorbar"><span id="stft-low-db">−60 dB</span><span class="ss-stft-gradient"></span><span id="stft-high-db">0 dB</span></div><p id="stft-map-note"></p></section>
    <section class="ss-stft-card ss-stft-contrast" id="stft-contrast-section" aria-labelledby="stft-contrast-title">
     <div class="ss-stft-contrast-head"><div><h2 id="stft-contrast-title"></h2><p id="stft-contrast-help"></p></div>
-     <label><span id="stft-compare-label"></span><select id="stft-compare-kind"><option value="window">Short vs long window</option><option value="overlap">0% vs 75% overlap</option></select></label></div>
+     <label><span id="stft-compare-label"></span><select id="stft-compare-kind"><option value="window">Short vs long window</option><option value="overlap">0% vs 75% overlap</option><option value="padding">M=L vs M=2L · Zero Padding</option></select></label></div>
     <div class="ss-stft-tradeoff-guide" id="stft-tradeoff-guide">
      <p class="ss-stft-step-label" id="stft-tradeoff-sequence">01 · Predict → 02 · Compare → 03 · Explain</p>
      <label for="stft-tradeoff-prediction" id="stft-tradeoff-question">Before observing, what changes?</label>
-     <select id="stft-tradeoff-prediction"><option value="">Choose a prediction</option><option value="time">Shorter window locates changes in time better</option><option value="frequency">Shorter window separates nearby frequencies better</option><option value="same">Both settings have the same intrinsic resolution</option></select>
+     <select id="stft-tradeoff-prediction"><option value="">Choose a prediction</option><option value="time">Shorter window locates changes in time better</option><option value="frequency">Shorter window separates nearby frequencies better</option><option value="same">Both settings have the same intrinsic resolution</option><option value="grid">Only FFT display-bin spacing becomes finer</option></select>
      <div class="ss-stft-tradeoff-actions"><button type="button" id="stft-tradeoff-reveal">Reveal comparison</button><button type="button" id="stft-tradeoff-reset">Predict again</button></div>
      <p id="stft-tradeoff-status" role="status" aria-live="polite">The two experiments use the same sampled signal.</p>
     </div>
@@ -91,7 +91,7 @@
     <div class="ss-stft-tradeoff-evidence" id="stft-tradeoff-evidence" hidden>
      <p id="stft-tradeoff-metrics"></p>
      <label for="stft-tradeoff-explanation" id="stft-tradeoff-explain-label">Why does it happen?</label>
-     <select id="stft-tradeoff-explanation"><option value="">Choose a reason</option><option value="duration">Changing L changes the observation duration L/fs</option><option value="overlap">Changing overlap changes hop H, not window duration</option><option value="padding">More FFT display bins create new measured information</option></select>
+     <select id="stft-tradeoff-explanation"><option value="">Choose a reason</option><option value="duration">Changing L changes the observation duration L/fs</option><option value="overlap">Changing overlap changes hop H, not window duration</option><option value="padding">More FFT display bins create new measured information</option><option value="interpolation">Padding samples the same spectrum on a finer frequency grid</option></select>
      <button type="button" id="stft-tradeoff-check">Verify my reasoning</button>
      <p id="stft-tradeoff-feedback" role="status" aria-live="polite"></p>
     </div>
