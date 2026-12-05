@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261124-rowfft1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261124-rowfft1">
-<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261205-stage234-v2">
+<link rel="stylesheet" href="./assets/ss-image-fft.css?v=20261205-stages-localized-1">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261205-mobile-footer-v1">
@@ -146,11 +146,12 @@
    </section>
    <section id="image-denoise-guide" class="ss-image-panel ss-image-denoise-guide" hidden aria-labelledby="image-denoise-title">
     <h2 id="image-denoise-title">Observe the noise, choose its peaks, then compare</h2>
-    <p id="image-denoise-help">Start with the unfiltered image. Find the symmetric bright pair in the FFT, then apply a notch. Compare RMSE against the clean reference.</p>
-    <div class="ss-image-quick-trials"><button type="button" id="image-denoise-original">1 · Original (no mask)</button><button type="button" id="image-denoise-apply">2 · Apply paired notch (±12, ±7)</button></div>
+    <p id="image-denoise-help">Compare the unfiltered image with a paired-notch reconstruction. Select the spectral peak yourself, or use the example button.</p>
+    <div class="ss-image-quick-trials"><button type="button" id="image-denoise-original">No filter</button><button type="button" id="image-denoise-apply">Example notch at (12, 7)</button></div>
     <p id="image-denoise-observation" role="status" aria-live="off"></p>
    </section>
    <section id="image-kernel-bridge" class="ss-image-panel ss-image-kernel-bridge" hidden aria-labelledby="image-kernel-title">
+    <nav class="ss-image-kernel-learning-map" aria-label="Three connected learning tasks"><span id="image-kernel-map-one">01 · Spatial kernel</span><span id="image-kernel-map-two">02 · FFT2 operations</span><span id="image-kernel-map-three">03 · Verify equivalence</span></nav>
     <div class="ss-image-kernel-bridge-head">
       <div>
        <p class="ss-image-kicker" id="image-kernel-kicker">FROM ONE PIXEL TO THE SAME IMAGE</p>
@@ -159,6 +160,7 @@
       </div>
       <span class="ss-image-kernel-counter" id="image-scan-counter" aria-live="off">0 / 25</span>
     </div>
+    <div class="ss-image-kernel-phase"><h3 id="image-kernel-phase-one">01 · Compute pixels with a 3×3 kernel</h3><p id="image-kernel-phase-one-help">Use Next pixel at least three times and compare matching 5×5 output values.</p></div>
     <div class="ss-image-kernel-scan-actions" aria-label="Kernel scan animation controls">
       <button id="image-scan-play" type="button" aria-pressed="false">Play scan</button>
       <button id="image-scan-next" type="button">Next pixel</button>
@@ -195,7 +197,7 @@
         </div>
       </article>
     </div>
-    <details class="ss-image-fft-deep-dive" id="image-fft-deep-dive"><summary id="image-fft-deep-title">Explore the four FFT2 operations · Required for verification</summary>
+    <details class="ss-image-fft-deep-dive" id="image-fft-deep-dive"><summary id="image-fft-deep-title">02 · Follow row FFT, column FFT, ×H, IFFT2 (required)</summary>
     <section class="ss-image-fft-pipeline" id="image-fft-pipeline" aria-labelledby="image-fft-pipeline-title">
       <div class="ss-image-fft-pipeline-head">
         <div>
@@ -242,6 +244,7 @@
       </div>
     </section>
     </details>
+    <div class="ss-image-kernel-phase"><h3 id="image-kernel-phase-three">03 · Verify why the two answers match</h3><p id="image-kernel-phase-three-help">Confirm the same circular boundary rule and numerical error, then use Verify with evidence below.</p></div>
     <div class="ss-image-kernel-conclusion">
       <p id="image-kernel-evidence" class="ss-image-kernel-evidence" aria-live="off"></p>
       <p id="image-kernel-link">The two methods agree when the boundary rule is the same. For a tiny 3×3 kernel, direct spatial filtering may actually be faster than FFT.</p>
@@ -307,7 +310,7 @@
 <script src="./assets/ss-applications-math.js?v=6" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-rowfft1" defer></script>
 <script src="./assets/ss-image-fft-core.js?v=20261124-rowfft1" defer></script>
-<script src="./assets/ss-image-fft.js?v=20261205-stage234-v2" defer></script>
+<script src="./assets/ss-image-fft.js?v=20261205-stages-localized-1" defer></script>
 <script src="./assets/ss-image-fft-pipeline.js?v=20261124-rowfft2" defer></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261127-study-v2"></script>
 </body></html>
