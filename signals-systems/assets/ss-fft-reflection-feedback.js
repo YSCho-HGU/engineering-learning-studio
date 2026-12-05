@@ -40,7 +40,7 @@
   const s=normalize(answer);
   const actual=observation||{};
   const concepts={
-   observation:matches(s,rubric.observation),
+   observation:lesson==="algorithm"?rubric.observation.every(p=>p.test(s)):matches(s,rubric.observation),
    relation:matches(s,rubric.relation),
    reason:matches(s,rubric.reason)
   };
