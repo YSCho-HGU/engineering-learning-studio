@@ -10,7 +10,7 @@ function start(){
  narrow.addEventListener?.("change",adapt);adapt();
  const tr=(en,ko)=>{const m=global.ELSLanguage?.get?.()||"mixed";return m==="en"?en:m==="ko"?ko:en+" · "+ko};
  let firstPeak=null,firstChoice=null;
- function model(){const shape=$("stft-shape").value,f0=Number($("stft-start").value),f1=Number($("stft-end").value),T=Number($("stft-duration").value),fs=Number($("stft-fs").value),L=Number($("stft-window").value),overlap=Number($("stft-overlap").value);return global.SSChirpSTFT?.analyze({shape,f0,f1,duration:T,fs,L,overlap,window:$("stft-window-type").value,padding:Number($("stft-fft-factor").value)})}
+ function model(){try{const shape=$("stft-shape").value,f0=Number($("stft-start").value),f1=Number($("stft-end").value),T=Number($("stft-duration").value),fs=Number($("stft-fs").value),L=Number($("stft-window").value),overlap=Number($("stft-overlap").value);return global.SSChirpSTFT?.analyze({shape,f0,f1,duration:T,fs,L,overlap,window:$("stft-window-type").value,padding:Number($("stft-fft-factor").value)})}catch(_){return null}}
  function sync(){const a=model();if(!a)return;near.max=String(a.frameCount-1);near.value=frame.value;const i=Math.min(a.frameCount-1,Number(frame.value));$("stft-map-frame-value").textContent=(i+1)+" / "+a.frameCount+" · "+a.centers[i].toFixed(3)+" s";$("stft-quick-observation").textContent=tr("Current local peak","현재 국소 FFT 피크")+": "+a.peaks[i].toFixed(1)+" Hz";}
  function move(i){frame.value=String(i);frame.dispatchEvent(new Event("input",{bubbles:true}));sync()}
  near.addEventListener("input",()=>move(Number(near.value)));
