@@ -409,6 +409,7 @@ function check(){
  if(state.stage===4&&(!observations.notch||state.filter!=="notch")){feedback(tr("Select a bright FFT peak and apply its mirrored notch.","밝은 피크를 선택해 대칭 Notch를 적용하세요."),"retry");return;}
  const correct=answer==="a";
  stageVerified=correct;stageLabels();
+ if(!correct){$("image-prediction").disabled=false;$("image-phase-status").textContent=tr("Your original prediction is recorded. Revise your answer using the observed evidence.","처음 예측은 기록되었습니다. 관찰 근거를 바탕으로 답을 수정하세요.");}
  feedback(correct?tr("Your observation supports this conclusion.","관찰 결과가 이 결론을 뒷받침합니다."):tr("Change the conditions and reconsider the result.","조건을 바꿔 결과를 다시 해석하세요."),correct?"correct":"retry");
  $("image-explanation").textContent=correct?tr(...e.explain):"";
 }
