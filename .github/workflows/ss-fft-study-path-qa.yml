@@ -2,6 +2,21 @@ name: Signals & Systems Part C FFT study paths
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'signals-systems/assets/ss-fft-progress*'
+      - 'signals-systems/applications-fft-progress.html'
+      - 'signals-systems/assets/ss-fft-study-path.*'
+      - 'signals-systems/assets/ss-fft01-discovery.js'
+      - 'signals-systems/assets/ss-fft02-discovery.js'
+      - 'signals-systems/assets/ss-dtmf-decoder.js'
+      - 'signals-systems/assets/ss-fft-reflection-feedback.js'
+      - 'signals-systems/applications-fft-*.html'
+      - 'signals-systems/applications-dft-fft.html'
+      - 'tests/ss-fft-learning-*'
+      - 'tests/fft-progress-*'
+      - 'tests/fft-reflection-feedback.mjs'
+      - '.github/workflows/ss-fft-study-path-qa.yml'
   push:
     branches: [main]
     paths:
