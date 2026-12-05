@@ -39,7 +39,8 @@ function restoreStepDefaults(){
  const preset=step===4?"two":"one";
  const fs=step===2?8000:step===3?16000:null;
  sampling(preset,fs);
- observed=false;completed=false;feedback=tr(
+ observed=false;completed=false;
+ window.SSFFTProgress?.invalidate("01");feedback=tr(
   "Default settings restored for this step. Previous answer verification was cleared. Run the experiment again to confirm your observation.",
   "현재 단계의 기본 설정을 복원했습니다. 이전 답변 검증도 초기화했습니다. 실험을 다시 실행하여 확인하세요."
  );
