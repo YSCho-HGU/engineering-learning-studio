@@ -1,0 +1,37 @@
+name: FFT08 P1 live-baseline vs candidate mobile audit
+on:
+  push:
+    branches: [improve/fft08-p1-touch-mixed-density-20261205]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p1-touch-bilingual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 @playwright/test@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Serve candidate
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/fft08-p1-server.log" 2>&1 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break
+            sleep 1
+          done
+      - name: Compare actual mobile geometry and complete discovery journey
+        run: node tests/fft08-p1-before-after.mjs
+      - name: Capture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fft08-p1-mobile-comparison
+          path: qa/fft08-p1/
+          retention-days: 7
+          if-no-files-found: warn
