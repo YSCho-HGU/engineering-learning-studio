@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
 <link rel="stylesheet" href="./assets/ss-four-step-standard.css?v=1">
 <link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1">
-<link rel="stylesheet" href="./assets/ss-chirp-stft.css?v=20261123-picker1">
+<link rel="stylesheet" href="./assets/ss-chirp-stft.css?v=20261205-fft08-mobile-v2">
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1">
 <link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261123-picker1">
@@ -34,9 +34,11 @@
  <section class="ss-stft-intro">
   <p class="ss-stft-eyebrow">PART C · TIME–FREQUENCY ANALYSIS</p>
   <h1 id="stft-title"></h1><p id="stft-intro"></p>
+  <a class="ss-stft-mobile-start" id="stft-mobile-start" href="#stft-quick-start">Start experiment · Observe the change ↓</a>
   </section>
  <div class="ss-stft-layout">
   <aside class="ss-stft-controls" aria-labelledby="stft-controls-title">
+   <details id="stft-settings" open><summary id="stft-settings-summary">Additional settings · signal and analysis</summary><div class="ss-stft-settings-body">
    <h2 id="stft-controls-title"></h2>
    <p class="ss-stft-note" id="stft-controls-help"></p>
    <label><span id="stft-shape-label">Frequency pattern</span><select id="stft-shape"><option value="rising">Rising chirp</option><option value="falling">Falling chirp</option><option value="step">Sudden frequency change</option></select></label>
@@ -51,15 +53,25 @@
    <label><span id="stft-frame-label">Moving window · frame</span><input id="stft-frame" type="range" min="0" max="1" step="1" value="0"><output id="stft-frame-value"></output></label>
    <div class="ss-stft-frame-actions"><button id="stft-prev" type="button"></button><button id="stft-next" type="button"></button></div>
    <button id="stft-reset" type="button" class="ss-stft-reset"></button>
+   </div></details>
   </aside>
   <div class="ss-stft-content">
+   <section class="ss-stft-card ss-stft-guided" id="stft-quick-start">
+    <p class="ss-stft-step-label" id="stft-step-label">PREDICT → CHANGE → OBSERVE → EXPLAIN</p>
+    <h2 id="stft-prediction-title">Predict before moving the window</h2>
+    <p id="stft-prediction-prompt">For a rising chirp, does the local FFT peak rise or fall as the window moves to the right?</p>
+    <label for="stft-prediction" id="stft-prediction-label">My prediction</label>
+    <select id="stft-prediction"><option value="">Choose first</option><option value="rise">Peak moves to higher frequencies</option><option value="fall">Peak moves to lower frequencies</option></select>
+    <div class="ss-stft-quick-controls"><span id="stft-quick-caption">Move the analysis window</span><div class="ss-stft-quick-buttons"><button type="button" data-stft-position="start">Start</button><button type="button" data-stft-position="middle">Middle</button><button type="button" data-stft-position="end">End</button></div></div>
+    <output id="stft-quick-observation" aria-live="polite"></output><button type="button" id="stft-prediction-check">Check my prediction with evidence</button><p id="stft-prediction-feedback" role="status" aria-live="polite"></p>
+   </section>
    <div class="ss-stft-stats" id="stft-stats" aria-live="polite"></div>
    <section class="ss-stft-card" id="stft-signal"><h2 id="stft-time-title"></h2><p id="stft-time-help"></p><svg id="stft-time-plot" viewBox="0 0 900 225" role="img" aria-label="Chirp waveform with highlighted STFT analysis window"></svg></section>
    <div class="ss-stft-pair">
     <section class="ss-stft-card" id="stft-full"><h2 id="stft-global-title"></h2><p id="stft-global-help"></p><svg id="stft-global-plot" viewBox="0 0 580 260" role="img" aria-label="Full-record FFT magnitude spectrum"></svg></section>
     <section class="ss-stft-card" id="stft-local-section"><h2 id="stft-local-title"></h2><p id="stft-local-help"></p><svg id="stft-local-plot" viewBox="0 0 580 260" role="img" aria-label="Windowed short-time FFT magnitude spectrum"></svg></section>
    </div>
-   <section class="ss-stft-card" id="stft-map"><h2 id="stft-map-title"></h2><p id="stft-map-help"></p><svg id="stft-spectrogram" viewBox="0 0 900 325" role="img" aria-label="Computed STFT magnitude spectrogram over time and frequency"></svg><div class="ss-stft-colorbar"><span id="stft-low-db">−60 dB</span><span class="ss-stft-gradient"></span><span id="stft-high-db">0 dB</span></div><p id="stft-map-note"></p></section>
+   <section class="ss-stft-card" id="stft-map"><h2 id="stft-map-title"></h2><p id="stft-map-help"></p><svg id="stft-spectrogram" viewBox="0 0 900 325" role="img" aria-label="Computed STFT magnitude spectrogram over time and frequency"></svg><div class="ss-stft-map-controls"><label for="stft-map-frame" id="stft-map-frame-label">Select a time frame on this spectrogram</label><input id="stft-map-frame" type="range" min="0" max="28" value="0" step="1"><output id="stft-map-frame-value"></output></div><div class="ss-stft-colorbar"><span id="stft-low-db">−60 dB</span><span class="ss-stft-gradient"></span><span id="stft-high-db">0 dB</span></div><p id="stft-map-note"></p></section>
    <section class="ss-stft-card ss-stft-contrast" id="stft-contrast-section" aria-labelledby="stft-contrast-title">
     <div class="ss-stft-contrast-head"><div><h2 id="stft-contrast-title"></h2><p id="stft-contrast-help"></p></div>
      <label><span id="stft-compare-label"></span><select id="stft-compare-kind"><option value="window">Short vs long window</option><option value="overlap">0% vs 75% overlap</option></select></label></div>
@@ -85,7 +97,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script>
 <script src="./assets/ss-math-core.js?v=1" defer></script>
 <script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-app-chirp-stft.js?v=20261127-copyqa1" defer></script>
+<script src="./assets/ss-app-chirp-stft.js?v=20261205-fft08-guided-v2" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261124-image07" defer></script>
 </body></html>
