@@ -241,6 +241,15 @@ function init(){
  // Hide native duplicate mission/quiz; preserve its calculation controls and output.
  root.querySelector(".ss-fft-r-challenge")?.setAttribute("hidden","");
  root.querySelector(".ss-fft-r-quiz")?.setAttribute("hidden","");
+ root.querySelector(".ss-fft-r-controls")?.addEventListener("change",event=>{
+  if(!event.isTrusted)return;
+  window.SSFFTProgress?.invalidate("02");
+  if(phase==="explain"||phase==="complete"||phase==="finished")phase="observe";
+  compared=false;thirdSeen=false;done=false;reflection="";
+  lastFeedback=t("Settings changed. Run the comparison again before verifying the explanation.",
+                 "설정이 변경되었습니다. 설명을 검증하기 전에 비교 실험을 다시 수행하세요.");
+  draw();
+ });
  setVisibility(false);setup(steps[0].baseline);draw();
  window.ELSLanguage?.subscribe?.(()=>{draw()});
 }
