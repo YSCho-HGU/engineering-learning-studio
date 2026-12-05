@@ -115,7 +115,6 @@ jobs:
       - name: Exercise published FFT 01-06 and real learning records
         env:
           SS_TEST_BASE: https://yscho-hgu.github.io/engineering-learning-studio
-          RELEASE_SHA: 4ca7bdc6636d887d2285d97f5bef1c0d962465f0
         run: node tests/fft-live-six-journey.mjs
       - name: Upload screenshots and evidence
         if: always()
