@@ -342,7 +342,7 @@ function localization(){
  for(const [id,[en,ko]] of Object.entries(items)){const el=$(id);if(el)el.textContent=tr(en,ko,id.startsWith("stft-step")||id.endsWith("-link"))}
  for(const [id,entries] of Object.entries({
   "stft-shape":[["Rising chirp","상승 처프"],["Falling chirp","하강 처프"],["Sudden frequency step","계단형 주파수 변화"]],
-  "stft-compare-kind":[["Short vs long window","짧은 창 vs 긴 창"],["0% vs 75% overlap","Overlap 0% vs 75%"]]
+  "stft-compare-kind":[["Short vs long window","짧은 창 vs 긴 창"],["0% vs 75% overlap","Overlap 0% vs 75%"],["M=L vs M=2L · Zero Padding","M=L vs M=2L · Zero Padding"]]
  })){
   [...$(id).options].forEach((opt,i)=>{opt.textContent=tr(...entries[i],true)});
  }
