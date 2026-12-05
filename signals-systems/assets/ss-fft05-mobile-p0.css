@@ -1,0 +1,23 @@
+/* FFT 05 P0 local harmonic evidence, scoped to the sound-fingerprint lesson.
+ * Never display the computed preview before an independently saved hypothesis.
+ */
+#finger-quick-evidence[hidden]{display:none!important}
+.ss-finger-quick-evidence{min-width:0;margin:12px 0 2px;padding:12px;border:1px solid var(--els-border);border-radius:10px;background:var(--els-surface-alt)}
+.ss-finger-quick-evidence h3{margin:0 0 5px;font-size:14px}
+.ss-finger-quick-evidence p{margin:4px 0 7px!important;font-size:12px!important}
+.ss-finger-quick-evidence svg{width:100%;height:auto;max-height:165px;display:block;background:var(--els-surface);border:1px solid var(--els-border);border-radius:8px}
+.ss-finger-quick-bar{fill:var(--els-link)}
+.ss-finger-quick-axis{stroke:var(--els-muted);stroke-width:1;opacity:.75}
+.ss-finger-quick-label{fill:var(--els-ink);font:11px Arial,"Malgun Gothic",sans-serif}
+#finger-quick-evidence-slot:empty{display:none}
+#finger-quick-evidence-slot .ss-c-reason{margin-top:10px}
+#finger-quick-evidence-slot #finger-reveal-btn{display:block;margin-top:8px;width:100%}
+@media(max-width:880px){
+ #finger-main button,#finger-main select,#finger-main input[type="range"],#finger-main summary{
+   box-sizing:border-box!important;min-height:44px!important;touch-action:manipulation
+ }
+ #finger-main input[type="range"]{height:44px!important;padding-block:0!important;cursor:pointer}
+ #finger-main button,#finger-main select{height:auto!important;line-height:1.45!important;padding-block:9px!important}
+ #finger-quick-full{width:100%;min-height:44px}
+ #finger-quick-evidence{scroll-margin-top:84px}
+}
