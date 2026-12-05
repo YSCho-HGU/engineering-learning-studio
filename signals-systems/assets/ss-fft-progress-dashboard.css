@@ -18,3 +18,19 @@
 
 .fft-progress-current-status{padding:9px 11px;margin:8px 0;border-inline-start:3px solid var(--els-link,#187d9a);background:var(--els-surface-alt,var(--els-surface,#fff));color:var(--els-ink,#143347);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .fft-progress-current-status[data-current-status="needs-recheck"]{border-inline-start-color:var(--els-warning,#a86925)}
+
+/* Student-first summary: numbers are evidence counts, never grades. */
+.fft-progress-summary-note{margin:9px 0 0;color:var(--els-muted,#566977);font-size:13px}
+.fft-progress-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fft-progress-metric{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:10px;border:1px solid var(--els-border,#c8d0d5);background:var(--els-surface-alt,var(--els-surface,#fff));min-width:0}
+.fft-progress-metric-value{font-size:clamp(23px,3vw,31px);line-height:1.2;font-variant-numeric:tabular-nums;color:var(--els-ink,#143347)}
+.fft-progress-metric-label{font-size:12px;color:var(--els-muted,#566977);overflow-wrap:anywhere;line-height:1.4}
+.fft-progress-concept{font-size:13px;color:var(--els-ink,#143347);margin:7px 0 3px}
+.fft-progress-current-status{display:flex;flex-direction:column;gap:3px}
+.fft-progress-current-status strong{font-size:13px}
+.fft-progress-current-status span{font-size:13px;line-height:1.55}
+.fft-progress-next[data-recommendation="recheck"]{border-inline-start:3px solid var(--els-warning,#a86925)}
+.fft-progress-next[data-recommendation="new"]{border-inline-start:3px solid var(--els-link,#187d9a)}
+.fft-progress-next[data-recommendation="extend"]{border-inline-start:3px solid var(--els-link,#187d9a)}
+@media(max-width:600px){.fft-progress-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fft-progress-metric{padding:9px 7px}.fft-progress-metric-label{font-size:11px}.fft-progress-row-heading{gap:6px}}
+@media(max-width:360px){.fft-progress-metrics{grid-template-columns:1fr}.fft-progress-metric{flex-direction:row;justify-content:space-between;align-items:center}}
