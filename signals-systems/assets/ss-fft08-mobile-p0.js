@@ -50,6 +50,35 @@ function start(){
    "Measured preview: compare the moving dot with the full waveform and spectrogram below.",
    "실제 계산된 미리보기입니다. 이동하는 점을 아래 전체 파형 및 스펙트로그램과 비교하세요.");
  }
+ function renderMini(){
+  const group=$("stft-tradeoff-mini");if(!group)return;
+  const params={
+   shape:$("stft-shape").value,fs:Number($("stft-fs").value),duration:Number($("stft-duration").value),
+   f0:Number($("stft-start").value),f1:Number($("stft-end").value),L:Number($("stft-window").value),
+   overlap:Number($("stft-overlap").value),window:$("stft-window-type").value,
+   padding:Number($("stft-fft-factor").value)
+  };
+  let results;try{results=global.SSChirpSTFT.compareAnalyses(params,kind.value)}catch(_){return}
+  const stops=[[19,43,85],[36,107,153],[54,182,174],[244,210,107],[241,122,71]];
+  const color=d=>{let scaled=Math.max(0,Math.min(3.999,(d+60)/15)),i=Math.floor(scaled),t=scaled-i;return "rgb("+stops[i].map((v,j)=>Math.round(v+(stops[i+1][j]-v)*t)).join(",")+")"};
+  results.forEach((a,i)=>{
+   const svg=$("stft-tradeoff-mini-"+(i?"b":"a"));if(!svg)return;
+   const cols=Math.min(40,a.frameCount),rows=28,w=150,h=85;let rects="";
+   for(let x=0;x<cols;x++){
+    const fi=Math.min(a.frameCount-1,Math.floor((x+.5)*a.frameCount/cols));
+    for(let y=0;y<rows;y++){
+     const bin=Math.min(a.decibels[fi].length-1,Math.floor((1-(y+.5)/rows)*(a.decibels[fi].length-1)));
+     rects+='<rect x="'+(x*w/cols).toFixed(2)+'" y="'+(y*h/rows).toFixed(2)+'" width="'+(w/cols+.15).toFixed(2)+'" height="'+(h/rows+.15).toFixed(2)+'" fill="'+color(a.decibels[fi][bin])+'"/>';
+    }
+   }
+   svg.innerHTML=rects+'<path d="M0 0 V85 H150" stroke="var(--els-ink)" fill="none" stroke-width="1"/>';
+   $("stft-tradeoff-mini-"+(i?"b":"a")+"-title").textContent=(i?"B":"A")+" · L="+a.L+", M="+a.M+", H="+a.H;
+  });
+ }
+ $("stft-tradeoff-reveal").addEventListener("click",()=>{
+  if($("stft-tradeoff-results").hidden)return;
+  renderMini();
+ });
  function refreshNext(){
   const verified=feedback.dataset.result==="correct";
   const current=kind.value,hasNext=current!=="padding";
