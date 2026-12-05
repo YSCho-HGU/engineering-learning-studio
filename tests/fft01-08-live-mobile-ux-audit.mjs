@@ -26,12 +26,13 @@ for(const viewport of [{width:390,height:844,lang:"ko",theme:"white-clean"},
  {width:430,height:844,lang:"mixed",theme:"neutral-dark"},{width:768,height:900,lang:"en",theme:"warm-neutral"}]){
  for(const spec of modules){
   const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  page.setDefaultTimeout(5000);
   const exceptions=[];page.on("pageerror",error=>exceptions.push(error.message));
   const row={id:spec.id,file:spec.file,...viewport};
   try{
    const res=await page.goto(base+"/signals-systems/"+spec.file,{waitUntil:"domcontentloaded",timeout:50000});
    if(!res?.ok())throw Error("HTTP "+res?.status());
-   await page.locator(spec.control).first().waitFor({timeout:20000});
+   await page.locator(spec.control).first().waitFor({timeout:8000});
    await page.locator(spec.lang).selectOption(viewport.lang);
    await page.locator("[data-els-theme-picker]").selectOption(viewport.theme);
    await page.waitForTimeout(150);
