@@ -44,6 +44,14 @@ session.setItem('els-fft-progress-v1',JSON.stringify({schema:1,records:{
 }}));
 assert.equal(Object.keys(p.get().records).length,0,'Unverified or private imported records must be rejected');
 session.removeItem('els-fft-progress-v1');
+// A valid imported milestone can include unexpected top-level fields: never export them.
+session.setItem('els-fft-progress-v1',JSON.stringify({schema:1,records:{
+ '03':{schema:1,lesson:'03',concept:'dft-fft-equivalence',level:'transfer-confirmed',
+ at:new Date().toISOString(),answer:'do-not-export-this',evidence:{nativeResult:true,transfer:true,measurement:{error:'1e-12'}}}
+}}));
+assert.equal(p.get().records['03'].level,'transfer-confirmed');
+assert.equal('answer' in p.get().records['03'],false,'Unrecognized private fields should not be exported');
+session.removeItem('els-fft-progress-v1');
 const lessons=[
  ['01','assets/ss-fft01-discovery.js'],['02','assets/ss-fft02-discovery.js'],
  ['03','assets/ss-fft-study-path.js'],['04','assets/ss-dtmf-decoder.js'],
