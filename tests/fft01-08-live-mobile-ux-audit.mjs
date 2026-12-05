@@ -36,7 +36,10 @@ for(const viewport of [{width:390,height:844,lang:"ko",theme:"white-clean"},
    await page.locator(spec.lang).selectOption(viewport.lang);
    await page.locator("[data-els-theme-picker]").selectOption(viewport.theme);
    // Reveal measured evidence through the real student gate before comparing distances.
-   if(spec.id==="01"){
+   if(spec.id==="02"){
+    await page.locator(".fft02-choice").selectOption("0");
+    await page.locator(".fft02-primary").first().click();
+   }else if(spec.id==="01"){
     await page.locator("#fft01-answer").selectOption("1");
     await page.locator(".fft01-verify").click();
     await page.locator(".fft01-next").click();
@@ -69,7 +72,7 @@ for(const viewport of [{width:390,height:844,lang:"ko",theme:"white-clean"},
    row.graphInitiallyVisible=spec.gated?await page.locator(spec.gated).first().isVisible():null;
    const mainControls=await page.locator("main button, main select, main input[type=range], main summary").evaluateAll(nodes=>nodes.filter(el=>{
       const r=el.getBoundingClientRect(),s=getComputedStyle(el);
-      return r.width>0&&r.height>0&&s.visibility!=="hidden";
+      return r.width>0&&r.height>0&&s.visibility!=="hidden"&&!(el.closest("details:not([open])")&&el.tagName!=="SUMMARY");
     }).map(el=>{const r=el.getBoundingClientRect();return{id:el.id||el.className?.toString().slice(0,34)||el.tagName,
       tag:el.tagName,h:Math.round(r.height),w:Math.round(r.width)};}));
    row.controlCount=mainControls.length;
