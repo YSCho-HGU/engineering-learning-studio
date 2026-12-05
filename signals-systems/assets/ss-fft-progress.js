@@ -12,7 +12,17 @@ const persistent=()=>{try{return safeStorage("local")?.getItem(CONSENT)==="yes"}
 function validRecord(rec){
  return !!rec&&LESSONS.includes(rec.lesson)&&rec.concept===CONCEPTS[LESSONS.indexOf(rec.lesson)]&&LEVELS.includes(rec.level)&&
  Number.isFinite(Date.parse(rec.at||""))&&rec.schema===1&&typeof rec.evidence==="object"&&rec.evidence!==null&&
- Object.keys(rec.evidence).every(k=>["prediction","nativeResult","reflection","transfer","measurement"].includes(k));
+ Object.keys(rec.evidence).every(k=>["prediction","nativeResult","reflection","transfer","measurement"].includes(k))&&
+ ["prediction","nativeResult","reflection","transfer"].every(k=>rec.evidence[k]===undefined||typeof rec.evidence[k]==="boolean")&&
+ (rec.evidence.measurement===undefined||(
+  rec.evidence.measurement!==null&&typeof rec.evidence.measurement==="object"&&!Array.isArray(rec.evidence.measurement)&&
+  Object.entries(rec.evidence.measurement).every(([k,v])=>
+   ["error","f0","peak","bin","unit","completedStages","criteria"].includes(k)&&
+   (typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)||typeof v==="string"&&v.length<=80)
+  )
+ ))&&
+ (rec.level!=="transfer-confirmed"||(rec.evidence.nativeResult===true&&rec.evidence.transfer===true))&&
+ (rec.level!=="evidence-recorded"||rec.evidence.nativeResult===true);
 }
 function cleanData(raw){
  const result={schema:1,records:{}};
@@ -41,7 +51,7 @@ function publish(input){
   const allowed={};
   for(const [key,v] of Object.entries(input.evidence.measurement)){
    if(["error","f0","peak","bin","unit","completedStages","criteria"].includes(key)&&
-     (typeof v==="number"||typeof v==="boolean"||typeof v==="string"&&v.length<=80))allowed[key]=v;
+     (typeof v==="number"&&Number.isFinite(v)||typeof v==="boolean"||typeof v==="string"&&v.length<=80))allowed[key]=v;
   }
   evidence.measurement=allowed;
  }
@@ -56,10 +66,11 @@ function publish(input){
  save(next);return true;
 }
 function clear(lesson){
+ if(lesson!==undefined&&!LESSONS.includes(lesson))return false;
  const next=get();if(lesson)delete next.records[lesson];else next.records={};
  volatile=next;
  try{safeStorage("session")?.removeItem(KEY);safeStorage("local")?.removeItem(KEY)}catch(_){}
- save(next);
+ save(next);return true;
 }
 function setPersistence(yes){
  const snapshot=get();
