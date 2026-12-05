@@ -12,7 +12,7 @@ const words={
  "image-stage-1":["Patterns","패턴 발견"],"image-stage-2":["Spectrum","스펙트럼"],
  "image-stage-3":["Kernel → FFT","커널 → FFT"],"image-stage-4":["Remove noise","잡음 제거"],
  "image-controls-title":["Change · Observe","조절 · 관찰"],
- "image-controls-help":["Start with Adjustable stripes and change the stripe count. Compare the image with its 2D FFT peaks first; then follow the existing four stages.","먼저 ‘조절 가능한 줄무늬’를 선택하고 줄무늬 개수를 바꾸세요. 원본 영상과 2D FFT 피크의 관계를 관찰한 뒤 기존 네 단계를 진행하세요."],
+ "image-controls-help":["Choose a prediction first, then use nearby experiment buttons. These settings are optional.","먼저 예측한 뒤 실습 옆의 빠른 조작 버튼을 사용하세요. 이 설정은 추가 탐색용입니다."],
  "image-preset-label":["Input pattern","입력 패턴"],"image-cycles-label":["Cycles across image","이미지 내 반복 횟수"],
  "image-angle-label":["Stripe direction (line angle)","줄무늬가 뻗는 방향 (각도)"],
  "image-size-label":["Image resolution","이미지 해상도"],
@@ -24,7 +24,7 @@ const words={
  "image-view-title-1":["01 · Input","01 · 입력 이미지"],"image-view-title-2":["02 · 2D FFT spectrum","02 · 2D FFT 스펙트럼"],
  "image-view-title-3":["03 · Frequency mask","03 · 주파수 마스크"],"image-view-title-4":["04 · IFFT result","04 · IFFT 복원 결과"],
  "image-view-note-1":["Grayscale intensity at pixel coordinates (x,y).","픽셀 좌표 (x,y)의 흑백 밝기 값입니다."],
- "image-view-note-2":["Centered log magnitude; click a peak to remove its conjugate pair.","중심 이동 로그 크기 스펙트럼입니다. 피크를 클릭하면 켤레 주파수 쌍이 제거됩니다."],
+ "image-view-note-2":["Centered log magnitude. Peak selection applies a symmetric notch only in Stage 04.","중심 이동 로그 크기 스펙트럼입니다. Stage 04에서만 피크 선택으로 대칭 Notch를 적용합니다."],
  "image-view-note-3":["Bright passes; dark attenuates. Kernel display shows normalized |H[u,v]|.","밝은 영역은 통과하고 어두운 영역은 감쇠합니다. 커널은 정규화된 |H[u,v]|을 보여줍니다."],
  "image-kernel-title":["Move a 3×3 kernel · Compare two calculations","3×3 커널 이동 · 두 가지 계산 비교"],
  "image-kernel-kicker":["ONE PIXEL AT A TIME → SAME IMAGE","한 픽셀씩 계산 → 동일한 이미지"],
@@ -51,12 +51,19 @@ const words={
  "image-comparison-title":["Smooth stripes vs sharp checkerboard","부드러운 줄무늬와 날카로운 체커보드 비교"],
  "image-comparison-help":["Keep cycles fixed. Compare the two input patterns and count the additional harmonic peaks.","반복 횟수를 고정하고 두 입력 패턴을 비교하며 추가 고조파 피크를 찾아보세요."],
  "image-filter-guide-title":["Compare a 3×3 kernel with FFT filtering","3×3 커널과 FFT 필터 결과 비교"],
- "image-fft-deep-title":["Explore four FFT2 operations · Required before verification","FFT2의 네 연산 직접 확인 · 검증 전 필수"],
+ "image-fft-deep-title":["02 · Row FFT → column FFT → ×H → IFFT2 (required)","02 · 행 FFT → 열 FFT → ×H → IFFT2 확인 (필수)"],
+ "image-kernel-map-one":["01 · Spatial kernel","01 · 공간 커널"],
+ "image-kernel-map-two":["02 · FFT2 operations","02 · FFT2 연산"],
+ "image-kernel-map-three":["03 · Verify equivalence","03 · 동등성 검증"],
+ "image-kernel-phase-one":["01 · Compute three pixels with a 3×3 kernel","01 · 3×3 커널로 픽셀 세 개 계산"],
+ "image-kernel-phase-one-help":["Press Next pixel three times. Compare each spatial sum with the FFT2 value.","다음 픽셀을 세 번 눌러 각 위치의 공간 가중합과 FFT2 값을 비교하세요."],
+ "image-kernel-phase-three":["03 · Verify why both results agree","03 · 두 계산 결과가 일치하는 이유 검증"],
+ "image-kernel-phase-three-help":["Check the maximum difference and circular boundary condition, then verify your answer.","최대 오차와 순환 경계 조건을 확인한 다음 답을 검증하세요."],
  "image-filter-guide-help":["Change only the kernel. Compare spatial pixels and FFT pixels in the matching 5×5 region before exploring the four FFT operations.","커널만 바꾸세요. 같은 5×5 영역의 공간 계산과 FFT 결과를 비교한 다음 FFT의 네 연산을 살펴보세요."],
  "image-denoise-title":["Find the periodic interference and remove it","주기 잡음 성분을 찾아 제거하기"],
- "image-denoise-help":["Compare the original noisy image with the reconstructed image after suppressing a conjugate FFT peak pair.","주기 잡음이 포함된 원본과 켤레 FFT 피크 쌍을 제거한 복원 영상을 비교하세요."],
- "image-denoise-original":["1 · No filter","1 · 필터 없음"],
- "image-denoise-apply":["2 · Reject known peak pair","2 · 알려진 피크 쌍 제거"],
+ "image-denoise-help":["Compare the unfiltered image and the reconstruction. Select a peak yourself, or try the example notch at (12, 7).","필터 적용 전후 영상을 비교하세요. 스펙트럼 피크를 직접 선택하거나 (12, 7) 예시 Notch를 적용하세요."],
+ "image-denoise-original":["No filter","필터 없음"],
+ "image-denoise-apply":["Example notch at (12, 7)","예시 Notch (12, 7) 적용"],
  "image-comparison-observation":["Switch input patterns and compare spectrum peaks.","입력 패턴을 전환하며 스펙트럼 피크를 비교하세요."],
  "image-trial-cycles-label":["Try two stripe counts · same angle","반복 횟수 비교 · 각도 고정"],
  "image-trial-angle-label":["Try three stripe directions · same count","줄무늬 방향 비교 · 반복 횟수 고정"],
@@ -132,6 +139,8 @@ function stageLabels(){
 }
 function sync(){
  $("image-preset").value=state.kind;$("image-size").value=String(state.N);
+ const guide=state.stage===1?["Change stripe direction and count, then compare FFT peaks.","줄무늬 방향과 반복 횟수를 바꾸며 FFT 피크를 비교하세요."]:state.stage===2?["Compare patterns with the nearby buttons; these settings are optional.","옆의 버튼으로 패턴을 비교하세요. 이 설정은 추가 탐색용입니다."]:state.stage===3?["Choose a kernel, inspect three pixels, then follow four FFT operations.","커널을 선택해 픽셀 세 개와 FFT 네 연산을 확인하세요."]:["Choose a peak or example notch, then compare RMSE.","피크나 예시 Notch를 선택해 RMSE를 비교하세요."];
+ set("image-controls-help",...guide);
  for(const [id,value]of [["cycles",state.cycles],["angle",state.angle],["radius",state.radius],["notch-radius",state.notchRadius]])$("image-"+id).value=String(value);
  $("image-filter").value=state.filter;$("image-kernel-choice").value=state.kernel;$("image-spectrum-view").value=state.view;
  $("image-cycles-value").textContent=state.cycles;$("image-angle-value").textContent=state.angle+"°";
@@ -433,9 +442,9 @@ function render(m){
   "IFFT2는 크기와 위상을 포함한 복소 스펙트럼 전체로 복원합니다.");
  showMetrics(m);liveObservation(m);
  $("image-comparison-observation").textContent=tr("Current input: ","현재 입력: ",true)+tr(state.kind==="checker"?"Checkerboard":state.kind==="stripes"?"Smooth stripes":"Other pattern",state.kind==="checker"?"체커보드":state.kind==="stripes"?"줄무늬":"다른 패턴",true)+". "+tr("Compare the spectrum before drawing a conclusion.","스펙트럼을 비교한 뒤 결론을 내려 보세요.");
- $("image-denoise-observation").textContent=m.originalRMSE===null?"":tr("RMSE vs clean image: ","깨끗한 영상 대비 RMSE: ",true)+m.originalRMSE.toFixed(3)+" → "+m.filteredRMSE.toFixed(3);
+ $("image-denoise-observation").textContent=m.originalRMSE===null?"":tr("RMSE (noisy → result): ","RMSE (잡음 포함 → 결과): ",true)+m.originalRMSE.toFixed(3)+" → "+m.filteredRMSE.toFixed(3)+" · "+tr("Current notch: ","현재 Notch: ",true)+(state.filter==="notch"?"("+state.notchU+", "+state.notchV+")":tr("none","없음",true));
  if(state.stage===1&&state.kind==="stripes"){
-  $("image-orientation-measured").textContent=tr("Measured strongest non-DC peak: ","측정한 가장 강한 비-DC 피크: ",true)+"("+m.peak.u+", "+m.peak.v+") · "+tr("At 45°, energy can spread across neighboring bins (spectral leakage).","45°에서는 에너지가 주변 Bin으로 퍼질 수 있습니다(스펙트럼 누설).");
+  $("image-orientation-measured").textContent=tr("Measured strongest non-DC peak: ","측정한 가장 강한 비-DC 피크: ",true)+"("+m.peak.u+", "+m.peak.v+")"+(state.angle===45?" · "+tr("Diagonal patterns can produce spectral leakage.","대각선 패턴에서는 스펙트럼 누설이 발생할 수 있습니다."):"");
  }
  W.dispatchEvent(new CustomEvent("ss:image-fft-render",{detail:{model:m}}));
 }
