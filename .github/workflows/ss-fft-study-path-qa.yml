@@ -17,11 +17,19 @@ on:
       - 'signals-systems/applications-fft-image.html'
       - 'signals-systems/assets/ss-fft-study-path.js'
       - 'signals-systems/assets/ss-fft-reflection-feedback.js'
+      - 'signals-systems/assets/ss-fft-progress.js'
+      - 'signals-systems/assets/ss-fft-progress-dashboard.js'
+      - 'signals-systems/assets/ss-fft-progress-dashboard.css'
+      - 'signals-systems/applications-fft-progress.html'
+      - 'signals-systems/assets/ss-fft01-discovery.js'
+      - 'signals-systems/assets/ss-fft02-discovery.js'
+      - 'signals-systems/assets/ss-dtmf-decoder.js'
       - 'signals-systems/assets/ss-fft-study-path.css'
       - 'signals-systems/assets/ss-fft-theory-guide.js'
       - 'signals-systems/assets/ss-fft-theory-guide.css'
       - 'tests/ss-fft-learning-contract.mjs'
       - 'tests/fft-reflection-feedback.mjs'
+      - 'tests/fft-progress-contract.mjs'
       - 'tests/ss-fft-learning-browser.mjs'
 
 permissions:
@@ -40,6 +48,7 @@ jobs:
         run: |
           node tests/ss-fft-learning-contract.mjs
           node tests/fft-reflection-feedback.mjs
+          node tests/fft-progress-contract.mjs
 
   chromium:
     runs-on: ubuntu-latest
