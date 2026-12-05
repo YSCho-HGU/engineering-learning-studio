@@ -65,6 +65,41 @@ try{
    const first=await page.evaluate(()=>({peak:window.SSRealFFT.analysis.peakFreq,points:document.querySelectorAll("#fft-upload-spectrum path").length}));
    assert(near(first.peak,64,1e-5)&&first.points===1,"CSV first segment spectrum wrong "+JSON.stringify(first));
    assert(await page.locator("#fft-upload-peaks .ss-fft-upload-peak").count()>0,"Top peaks table missing");
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"Segment evidence must start hidden");
+   assert(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").count()===1,"Waveform must show segment B outline");
+   const overlayEnd=Number(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").getAttribute("x"));
+   assert(overlayEnd>400,"Segment B should initially be near the later part of the waveform");
+   await page.locator("#fft-upload-segment-run").click();
+   assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Prediction is required");
+   await page.locator("#fft-upload-segment-predict").selectOption("same");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-results").isVisible(),"Independent second FFT not revealed");
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="retry","Incorrect prediction must not be scored correct");
+   const compare=await page.evaluate(()=>({a:document.querySelector("#fft-upload-segment-a-value").textContent,
+    b:document.querySelector("#fft-upload-segment-b-value").textContent,
+    linesA:document.querySelectorAll("#fft-upload-segment-a-plot path.ss-fft-upload-line").length,
+    linesB:document.querySelectorAll("#fft-upload-segment-b-plot path.ss-fft-upload-line").length,
+    delta:document.querySelector("#fft-upload-segment-delta").textContent}));
+   assert(compare.a.includes("64.00 Hz")&&compare.b.includes("96.00 Hz")&&compare.linesA===1&&compare.linesB===1,
+     "Two real FFTs must preserve A=64Hz and B=96Hz "+JSON.stringify(compare));
+   await page.locator("#fft-upload-segment-reason").selectOption("always");
+   await page.locator("#fft-upload-segment-check").click();
+   assert(await page.locator("#fft-upload-segment-conclusion").getAttribute("data-result")==="retry","Incorrect interpretation accepted");
+   await page.locator("#fft-upload-segment-reason").selectOption("time");
+   await page.locator("#fft-upload-segment-check").click();
+   assert(await page.locator("#fft-upload-segment-conclusion").getAttribute("data-result")==="correct","Correct interval reasoning rejected");
+   await page.locator("#fft-upload-segment-predict").selectOption("different");
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"New prediction should hide old comparison");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Correct prediction rejected");
+   await page.locator("#fft-upload-segment-b").evaluate(el=>{el.value="0";el.dispatchEvent(new Event("input",{bubbles:true}))});
+   const overlayStart=Number(await page.locator("#fft-upload-wave rect.ss-fft-upload-wave-region-b").getAttribute("x"));
+   assert(overlayStart<overlayEnd-200,"Segment B outline did not follow slider");
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"Moving B must invalidate old evidence");
+   await page.locator("#fft-upload-segment-run").click();
+   assert((await page.locator("#fft-upload-segment-feedback").innerText()).length>0,"Overlapping segments should be rejected");
+   await page.locator("#fft-upload-segment-b").evaluate(el=>{el.value="1000";el.dispatchEvent(new Event("input",{bubbles:true}))});
+
    assert(await page.locator("#fft-upload-column-row").isVisible(),"Multi-column sensor chooser not shown");
    await page.locator("#fft-upload-to-spectrum").click();
    assert(await page.locator("#fft-upload-step2").evaluate(el=>document.activeElement===el),"FFT navigation should focus its heading");
@@ -181,6 +216,23 @@ try{
    assert(await page.locator("#fft-upload-theory").isVisible(),"Known fs interpretation did not unlock math");
    const math=await page.evaluate(()=>window.SSMathCore?.auditVisible?.());
    assert(math?.total>=2&&math.errors===0&&math.missing===0,"FFT upload KaTeX error "+JSON.stringify(math));
+   await page.locator("#fft-upload-segment-demo").click();
+   assert(await page.locator("#fft-upload-segment-results").isHidden(),"New demo must conceal old result");
+   await page.locator("#fft-upload-segment-predict").selectOption("different");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Built-in changing-frequency demo should demonstrate different peaks");
+   const intervalDemo=await page.evaluate(()=>({a:document.querySelector("#fft-upload-segment-a-value").textContent,
+     b:document.querySelector("#fft-upload-segment-b-value").textContent}));
+   assert(intervalDemo.a.includes("64.00 Hz")&&intervalDemo.b.includes("96.00 Hz"),"Changing-frequency demo FFT mismatch "+JSON.stringify(intervalDemo));
+   await page.locator("#fft-upload-fs").fill("0");
+   await page.locator("#fft-upload-segment-predict").selectOption("different");
+   await page.locator("#fft-upload-segment-run").click();
+   const normalizedIntervals=await page.locator("#fft-upload-segment-delta").innerText();
+   assert(normalizedIntervals.includes("cycles/sample")&&!normalizedIntervals.includes("Hz"),"Unknown fs must not invent physical frequency");
+   await page.locator("#fft-upload-demo").click();
+   await page.locator("#fft-upload-segment-predict").selectOption("same");
+   await page.locator("#fft-upload-segment-run").click();
+   assert(await page.locator("#fft-upload-segment-feedback").getAttribute("data-result")==="correct","Stationary dominant tone should permit matching FFT peaks");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=8,"Horizontal page overflow "+width);
    if(width===1366){
     const retired=await page.locator("#ss-presentation-toggle").count();

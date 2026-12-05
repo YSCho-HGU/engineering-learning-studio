@@ -265,6 +265,92 @@ function verifyInterpretation(){
  $("fft-upload-theory").hidden=!correct;
  if(correct)global.SSMathCore?.renderNow?.();
 }
+
+let segmentSignature=null;
+function resetSegmentComparison({clearPrediction=false}={}){
+ if(clearPrediction)$("fft-upload-segment-predict").value="";
+ $("fft-upload-segment-results").hidden=true;
+ $("fft-upload-segment-feedback").textContent="";
+ delete $("fft-upload-segment-feedback").dataset.result;
+ $("fft-upload-segment-conclusion").textContent="";
+ delete $("fft-upload-segment-conclusion").dataset.result;
+ $("fft-upload-segment-reason").value="";
+}
+function updateSegmentOverlay(){
+ const svg=$("fft-upload-wave");
+ svg.querySelectorAll(".ss-fft-upload-wave-region-b,.ss-fft-upload-wave-label-b").forEach(el=>el.remove());
+ if(!source||!analysis)return;
+ const maxStart=Math.max(0,source.samples.length-analysis.N);
+ const bStart=Math.round(Number($("fft-upload-segment-b").value)/1000*maxStart);
+ const width=850-57-15,lo=57+bStart/Math.max(1,source.samples.length-1)*width;
+ const hi=57+(bStart+analysis.N-1)/Math.max(1,source.samples.length-1)*width;
+ const ns="http://www.w3.org/2000/svg",rect=document.createElementNS(ns,"rect"),label=document.createElementNS(ns,"text");
+ for(const [k,v]of Object.entries({class:"ss-fft-upload-wave-region-b",x:lo,y:16,width:Math.max(1,hi-lo),height:240-16-38}))rect.setAttribute(k,String(v));
+ label.setAttribute("class","ss-fft-upload-wave-label-b");label.setAttribute("x",String(lo+4));label.setAttribute("y","29");label.textContent="B";
+ svg.append(rect,label);
+}
+function updateSegmentPosition(){
+ if(!source||!analysis){$("fft-upload-segment-b-pos").textContent="";return}
+ const b=Math.round(Number($("fft-upload-segment-b").value)/1000*Math.max(0,source.samples.length-analysis.N));
+ $("fft-upload-segment-b-pos").textContent=tr("Start sample ","시작 표본 ")+b;
+ updateSegmentOverlay();
+}
+function segmentPlot(svgId,a,maxAmplitude){
+ const svg=$(svgId),p=axes(520,220,{xMax:a.nyquist,yMin:0,yMax:maxAmplitude*1.08,
+  xLabel:a.fs===null?"cycles/sample":"Hz",yLabel:tr("Magnitude","크기")});
+ const path=[];
+ for(let k=0;k<a.spectrum.length;k++){
+  const x=p.left+k/(a.spectrum.length-1)*p.W,y=p.top+p.H-a.spectrum[k]/(maxAmplitude*1.08)*p.H;
+  path.push((k?"L":"M")+fmt(x,2)+" "+fmt(y,2));
+ }
+ const px=p.left+a.peakBin/(a.spectrum.length-1)*p.W;
+ const py=p.top+p.H-a.peakAmplitude/(maxAmplitude*1.08)*p.H;
+ svg.innerHTML=p.markup+'<path class="ss-fft-upload-line" d="'+path.join(" ")+'"/><circle cx="'+fmt(px,2)+'" cy="'+fmt(py,2)+'" r="4" fill="var(--els-link)"/>';
+}
+function compareSegments(){
+ const feedback=$("fft-upload-segment-feedback"),prediction=$("fft-upload-segment-predict").value;
+ if(!analysis||!source){feedback.textContent=tr("Load a sample file or a demo first.","먼저 예제 또는 데이터 파일을 불러오세요.");return}
+ if(!prediction){feedback.textContent=tr("Predict first, before viewing the comparison.","비교 결과를 보기 전에 먼저 예측하세요.");return}
+ const a=analysis,N=a.N,maximum=source.samples.length-N;
+ if(maximum<N){feedback.textContent=tr("Two nonoverlapping segments need at least 2N samples. Choose a shorter N or longer signal.","겹치지 않는 두 구간을 비교하려면 표본이 2N개 이상 필요합니다. N을 줄이거나 더 긴 데이터를 선택하세요.");return}
+ const bPosition=Number($("fft-upload-segment-b").value)/1000;
+ const b=analyze(source.samples,{N,fs:a.fs,window:a.window,position:bPosition});
+ if(Math.abs(b.start-a.start)<N){
+  feedback.textContent=tr("A and B overlap. Move the B slider until the selected N-sample regions do not overlap.","A와 B의 분석 구간이 겹칩니다. B 위치를 조절하여 두 N-표본 구간이 겹치지 않게 하세요.");
+  return;
+ }
+ const largest=Math.max(1e-9,...a.spectrum,...b.spectrum);
+ segmentPlot("fft-upload-segment-a-plot",a,largest);
+ segmentPlot("fft-upload-segment-b-plot",b,largest);
+ const describe=(x,label)=>label+" · n = "+x.start+"–"+(x.end-1)+" · k = "+x.peakBin+" · "+fmt(x.peakFreq,x.fs===null?5:2)+" "+x.freqUnit;
+ $("fft-upload-segment-a-value").textContent=describe(a,"A");
+ $("fft-upload-segment-b-value").textContent=describe(b,"B");
+ $("fft-upload-segment-a-title").textContent=tr("Segment A · Current selection","구간 A · 현재 선택");
+ $("fft-upload-segment-b-title").textContent=tr("Segment B · Comparison selection","구간 B · 비교 구간");
+ const changed=Math.abs(b.peakBin-a.peakBin)>1;
+ const delta=Math.abs(b.peakFreq-a.peakFreq);
+ $("fft-upload-segment-delta").textContent=tr("Peak-bin difference: ","최대 피크 Bin 차이: ")+Math.abs(b.peakBin-a.peakBin)+
+  " · |Δf| = "+fmt(delta,a.fs===null?5:2)+" "+a.freqUnit;
+ const correct=prediction===(changed?"different":"same");
+ feedback.dataset.result=correct?"correct":"retry";
+ feedback.textContent=(correct?tr("Your prediction matches the observed dominant bins. ","예측이 최대 피크 Bin 관측 결과와 일치합니다. "):
+ tr("Compare the dominant bins again. ","최대 피크 Bin을 다시 비교하세요. "))+
+ tr("Both plots share the same N, fs, Window and amplitude scale; only the sample interval changes.",
+ "두 그래프는 N·fs·Window·진폭 축이 같고, 관측 구간만 다릅니다.");
+ $("fft-upload-segment-results").hidden=false;
+ $("fft-upload-segment-conclusion").textContent="";
+ delete $("fft-upload-segment-conclusion").dataset.result;
+ $("fft-upload-segment-reason").value="";
+ if(global.matchMedia?.("(max-width: 900px)").matches)$("fft-upload-segment-results").scrollIntoView({block:"start"});
+}
+function checkSegmentReason(){
+ const feedback=$("fft-upload-segment-conclusion"),choice=$("fft-upload-segment-reason").value;
+ if($("fft-upload-segment-results").hidden)return;
+ feedback.dataset.result=choice==="time"?"correct":"retry";
+ feedback.textContent=!choice?tr("Choose an explanation before checking.","먼저 설명을 선택하세요."):
+ choice==="time"?tr("Correct. A single FFT only summarizes its selected time interval. Changing the interval can change the spectrum when the signal changes over time. A stationary signal may yield similar spectra. This is not an STFT.","맞습니다. 한 번의 FFT는 선택한 시간 구간만 요약합니다. 신호가 시간에 따라 변하면 구간별 스펙트럼도 달라질 수 있습니다. 정상 신호라면 비슷할 수도 있으며, 이 비교는 STFT가 아닙니다."):
+ tr("N, fs and Window were held fixed. Think about which samples were used by each FFT.","N·fs·Window는 동일하게 유지했습니다. 각 FFT에서 실제로 사용한 표본을 생각하세요.");
+}
 function refresh({preserveInterpretation=false}={}){
  if(!source)return;
  const N=Number($("fft-upload-n").value),fs=currentRate(),position=Number($("fft-upload-location").value)/1000;
@@ -297,16 +383,18 @@ function refresh({preserveInterpretation=false}={}){
   const signature=[sourceRevision,N,analysis.fs===null?"unknown":analysis.fs,analysis.start,analysis.window].join("|");
   if(!preserveInterpretation&&interpretationSignature!==signature)resetInterpretation();
   interpretationSignature=signature;
+  if(segmentSignature!==signature){resetSegmentComparison({clearPrediction:true});segmentSignature=signature}
+  updateSegmentPosition();
   $("fft-upload-status").textContent=tr("Ready · processed locally in your browser","준비 완료 · 브라우저 내부에서만 처리");
  }catch(error){
-  analysis=null;$("fft-upload-status").textContent=tr("Cannot analyze: ","분석 불가: ")+String(error.message);
+  analysis=null;resetSegmentComparison();segmentSignature=null;$("fft-upload-status").textContent=tr("Cannot analyze: ","분석 불가: ")+String(error.message);
   $("fft-upload-spectrum").replaceChildren();$("fft-upload-stats").replaceChildren();$("fft-upload-peaks").replaceChildren();$("fft-upload-harmonic-result").replaceChildren();$("fft-upload-harmonic-table").replaceChildren();
  }
 }
 function loadSource({samples,fs=null,name="",kind="sensor",metadata=""}){
  if(samples.length<256)throw Error("At least 256 samples are required");
  if(!samples.every(Number.isFinite))throw Error("Data contains non-finite values");
- source={samples,fs,name,kind,metadata};sourceRevision++;interpretationSignature=null;
+ source={samples,fs,name,kind,metadata};sourceRevision++;interpretationSignature=null;segmentSignature=null;
  $("fft-upload-harmonic-mode").value="auto";$("fft-upload-manual-f0").value="";
  $("fft-upload-fs").value="";
  $("fft-upload-meta").textContent=name+" · "+samples.length+" "+tr("samples","표본")+(fs?" · fs = "+fmt(fs,2)+" Hz":" · fs = ?")+(metadata?" · "+metadata:"");
@@ -350,6 +438,19 @@ async function ingest(file){
   }finally{await ctx.close()}
  }
 }
+function segmentDemo(){
+ csvText=null;csvFileName="";$("fft-upload-column-row").hidden=true;
+ const fs=512,length=4096;
+ const samples=Float64Array.from({length},(_,n)=>{
+  const frequency=n<length/2?64:96;
+  return .75*Math.sin(PI2*frequency*n/fs);
+ });
+ loadSource({samples,fs,name:tr("Two-interval mystery signal","두 구간 비밀 신호"),kind:"demo",
+  metadata:tr("Two consecutive intervals; discover their frequencies from FFT","연속된 두 구간 · FFT로 주파수를 직접 발견하세요")});
+ $("fft-upload-segment-b").value="1000";
+ resetSegmentComparison({clearPrediction:true});updateSegmentPosition();
+ if(global.matchMedia?.("(max-width: 900px)").matches)moveToStep("fft-upload-segments");
+}
 function demo(){
  csvText=null;csvFileName="";$("fft-upload-column-row").hidden=true;
  const fs=512,N=4096;
@@ -364,6 +465,7 @@ function localize(){
  "fft-upload-file-label":["Audio or sensor file","오디오 또는 센서 파일"],
  "fft-upload-file-help":["Audio: WAV, MP3, OGG and browser-supported codecs. Sensor: CSV/TXT with one value column or time,value columns. Maximum 25 MB. Local only.","오디오: WAV·MP3·OGG 등 브라우저 지원 코덱. 센서: 값 한 열 또는 time,value CSV/TXT. 최대 25 MB. 브라우저에서만 처리."],
  "fft-upload-demo":["Load example signal","예제 신호 사용"],
+ "fft-upload-segment-demo":["Demo · Compare two time intervals","예제 · 두 시간 구간 비교"],
  "fft-upload-harmonic-demo":["Demo: strongest peak ≠ f₀","예제: 최대 피크 ≠ 기본주파수"],
  "fft-upload-harmonics-title":["Fundamental vs Harmonics · Investigate","기본주파수와 고조파 · 비교 분석"],
  "fft-upload-harmonics-help":["A harmonic series has components near f₀, 2f₀, 3f₀… Compare the detected candidate with the strongest spectral peak.","고조파 계열은 f₀, 2f₀, 3f₀… 근처에 성분이 나타납니다. 추정된 f₀ 후보와 최대 크기 피크를 비교하세요."],
@@ -382,10 +484,24 @@ function localize(){
  "fft-upload-to-controls":["Change sample or settings","데이터·설정 변경"],
  "fft-upload-to-spectrum":["Next · Inspect FFT","다음 · FFT 확인"],
  "fft-upload-to-interpret":["Next · Check my interpretation","다음 · 해석 검증"],
- "fft-upload-wave-help":["The shaded region contains the selected N samples used for the FFT.","음영 영역은 FFT에 사용되는 N개 표본 구간입니다."],
+ "fft-upload-wave-help":["The shaded region is A (current FFT); the dashed outline is B (comparison). Both contain N samples.","음영 영역 A는 현재 FFT 구간이고, 점선 영역 B는 비교 구간입니다. 두 구간은 각각 N개 표본입니다."],
  "fft-upload-step2":["3 · FFT magnitude spectrum","3 · FFT 크기 스펙트럼"],
  "fft-upload-peaks-title":["Strong peaks (not necessarily the fundamental)","주요 피크 (반드시 기본주파수는 아님)"],
- "fft-upload-step3":["4 · Explain the spectrum","4 · 스펙트럼 해석"],
+ "fft-upload-segments-title":["4 · Discover · Does changing the time interval change its FFT?","4 · 발견 · 분석 구간이 달라지면 FFT도 달라질까요?"],
+ "fft-upload-segments-guide":["Choose segment B while A remains the current shaded region. Predict whether their strongest FFT bins will match. Use the same N, fs and Window; compare two nonoverlapping intervals. A changed spectrum is possible, not guaranteed.","A는 현재 음영 구간입니다. B의 위치를 정한 뒤 두 구간의 최대 FFT 피크 Bin이 같을지 예측하세요. N·fs·Window는 같게 유지하고 겹치지 않는 구간을 비교합니다. FFT가 반드시 달라지는 것은 아닙니다."],
+ "fft-upload-segment-b-label":["Move segment B within the same recording","같은 데이터에서 구간 B 이동"],
+ "fft-upload-segment-predict-label":["Prediction · Will the dominant FFT bins match (within one bin)?","예측 · 최대 FFT 피크 Bin이 같을까요? (±1 Bin 허용)"],
+ "fft-upload-segment-predict-empty":["Select before comparing","비교 전에 선택하세요"],
+ "fft-upload-segment-predict-same":["Same or neighboring bin","같거나 인접한 Bin"],
+ "fft-upload-segment-predict-different":["Different by more than one bin","1 Bin보다 크게 다름"],
+ "fft-upload-segment-run":["Compare the two actual FFTs","실제 두 FFT 비교"],
+ "fft-upload-segment-reason-label":["What can this comparison tell us?","두 결과에서 무엇을 알 수 있나요?"],
+ "fft-upload-segment-reason-empty":["Choose an explanation","설명 선택"],
+ "fft-upload-segment-reason-time":["FFT depends on which samples are selected","FFT는 선택한 표본 구간에 따라 달라질 수 있다"],
+ "fft-upload-segment-reason-algorithm":["FFT algorithm changes with the interval","구간에 따라 FFT 알고리즘이 바뀐다"],
+ "fft-upload-segment-reason-always":["Every interval must have different peaks","모든 구간의 피크는 반드시 달라야 한다"],
+ "fft-upload-segment-check":["Check my conclusion","결론 확인"],
+ "fft-upload-step3":["5 · Explain the spectrum","5 · 스펙트럼 해석"],
  "fft-upload-question":["Apply · Calculate this peak from k, N and fs","응용 · k, N과 fs로 현재 피크 계산하기"],
  "fft-upload-answer":["Show calculation for this peak","현재 피크의 계산 확인"],
  "fft-upload-interpret-guide":["Think first · Use the current FFT and its sampling information. Answer both questions to unlock the explanation.","먼저 생각하기 · 현재 FFT와 샘플링 정보를 이용하여 두 질문에 답하면 원리 설명이 열립니다."],
@@ -423,6 +539,7 @@ function init(){
  $("fft-upload-to-spectrum").addEventListener("click",()=>{if(!analysis){$("fft-upload-status").textContent=tr("Load a signal first.","먼저 신호를 불러오세요.");moveToStep("fft-upload-controls-panel");return}moveToStep("fft-upload-spectrum-panel")});
  $("fft-upload-to-interpret").addEventListener("click",()=>moveToStep("fft-upload-interpret"));
  $("fft-upload-harmonic-demo").addEventListener("click",harmonicDemo);
+ $("fft-upload-segment-demo").addEventListener("click",segmentDemo);
  $("fft-upload-harmonic-mode").addEventListener("change",renderHarmonics);
  $("fft-upload-manual-f0").addEventListener("input",renderHarmonics);
  $("fft-upload-column").addEventListener("change",useCsvColumn);
@@ -441,6 +558,11 @@ function init(){
   $("fft-upload-fs").value="";$("fft-upload-n").value=source.samples.length>=1024?"1024":String(2**Math.floor(Math.log2(source.samples.length)));
   $("fft-upload-window").value="hann";$("fft-upload-location").value="0";$("fft-upload-harmonic-mode").value="auto";$("fft-upload-manual-f0").value="";refresh();
  });
+ $("fft-upload-segment-b").addEventListener("input",()=>{resetSegmentComparison({clearPrediction:true});updateSegmentPosition()});
+ $("fft-upload-segment-predict").addEventListener("change",resetSegmentComparison);
+ $("fft-upload-segment-run").addEventListener("click",compareSegments);
+ $("fft-upload-segment-check").addEventListener("click",checkSegmentReason);
+ $("fft-upload-segment-reason").addEventListener("change",()=>{$("fft-upload-segment-conclusion").textContent=""});
  $("fft-upload-verify").addEventListener("click",verifyInterpretation);
  $("fft-upload-answer").addEventListener("click",()=>{
   $("fft-upload-feedback").textContent=!analysis?tr("Load samples first.","먼저 표본을 불러오세요."):
