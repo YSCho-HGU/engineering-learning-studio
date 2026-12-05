@@ -103,7 +103,7 @@ function labels(){
  const speedNames=[["Slow","느림"],["Normal","보통"],["Fast","빠름"]];
  [...$("image-scan-speed").options].forEach((o,i)=>o.textContent=tr(...speedNames[i],true));
  if(scan.timer!==null)$("image-scan-play").textContent=tr("Pause scan","일시정지");
- $("image-input-canvas").setAttribute("aria-label",tr("Input image. In Kernel stage use arrows to move the inspected pixel, Enter to inspect.","입력 이미지입니다. 커널 단계에서 방향키로 선택 위치를 이동하고 Enter로 픽셀을 관찰합니다."));
+ $("image-input-canvas").setAttribute("aria-label",state.stage===3?tr("Use arrow keys to move the selected kernel pixel. Enter to inspect.","방향키로 커널을 적용할 픽셀을 이동하고 Enter로 관찰합니다."):tr("Grayscale input image. The cyan s arrow follows stripes, the amber f arrow shows the perpendicular frequency direction.","흑백 입력 이미지입니다. 청록색 s는 줄무늬 방향, 주황색 f는 수직 주파수 방향입니다."));
  $("image-scan-source").setAttribute("aria-label",tr("Click this preview to choose a new kernel scan region, or move using arrow keys.","이 미리보기를 클릭해 커널 이동 구간을 선택하거나 방향키로 이동하세요."));
  stageLabels();sync();if(result)render(result);
 }
@@ -140,7 +140,10 @@ function sync(){
  $("image-orientation-period").textContent=tr("Normal spacing: ","수직 방향 간격: ",true)+(state.N/state.cycles).toFixed(1)+" px";
  $("image-kernel-panel").hidden=state.stage!==3;
  $("image-kernel-bridge").hidden=state.stage!==3||state.filter!=="kernel";
- $("image-noise-hint").hidden=state.stage!==4||state.kind!=="noise";
+ $("image-noise-hint").hidden=state.stage!==4||state.kind!=="noise"||!experimentRevealed;
+ const imageCanvas=$("image-input-canvas"),spectrumCanvas=$("image-spectrum-canvas");
+ imageCanvas.setAttribute("role",state.stage===3?"button":"img");imageCanvas.tabIndex=state.stage===3?0:-1;
+ spectrumCanvas.setAttribute("role",state.stage===4&&experimentRevealed?"button":"img");spectrumCanvas.tabIndex=state.stage===4&&experimentRevealed?0:-1;
  $("image-noise-hint").textContent=noiseHint?tr("Hide noise-peak clue","잡음 피크 힌트 숨기기"):tr("Need a hint? Highlight the noise peaks","힌트: 잡음 피크 위치 표시");
  $("image-radius-field").hidden=!["low","high"].includes(state.filter);
  $("image-notch-radius-field").hidden=state.filter!=="notch";
@@ -449,6 +452,7 @@ function check(){
  $("image-explanation").textContent=correct?tr(...e.explain):"";
 }
 function selectPeak(u,v){
+ if(state.stage!==4||!experimentRevealed)return;
  const N=state.N;
  if(Math.hypot(u,v)<3){$("image-status").textContent=tr("Select an isolated peak, not the DC center.","DC 중심이 아닌 밝은 피크를 선택하세요.");return;}
  state.notchU=clamp(u,-N/2,N/2-1);state.notchV=clamp(v,-N/2,N/2-1);state.filter="notch";interactions++;recordObservation("notch");
