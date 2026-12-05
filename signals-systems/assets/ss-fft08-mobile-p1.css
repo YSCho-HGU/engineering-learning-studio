@@ -1,0 +1,47 @@
+/* FFT08 P1: effective touch geometry and compact bilingual mobile reading flow.
+   Keep native select/range semantics, graph sizing and educational content intact. */
+@media(max-width:860px){
+ /* Unified site CSS currently reduces many controls to 40 CSS px despite earlier min-height rules. */
+ #stft-main button,
+ #stft-main select,
+ #stft-main input[type="range"],
+ #stft-settings-summary,
+ #stft-mobile-start {
+   box-sizing:border-box!important;
+   min-height:44px!important;
+   touch-action:manipulation;
+ }
+ #stft-main button,#stft-main select {
+   height:auto!important;
+   padding-block:9px!important;
+   line-height:1.45!important;
+ }
+ /* Native range thumb/track remain native but the pointer/drag rectangle is now 44px high. */
+ #stft-main input[type="range"] {
+   display:block;
+   height:44px!important;
+   padding-block:0!important;
+   cursor:pointer;
+ }
+ #stft-main input[type="range"]:focus-visible,
+ #stft-main button:focus-visible,
+ #stft-main select:focus-visible {
+   outline:3px solid var(--els-link)!important;
+   outline-offset:2px;
+ }
+ /* Keep the density gain limited to descriptive text and local card spacing. */
+ html[data-els-language="mixed"] #stft-main .ss-stft-intro {padding-block:11px}
+ html[data-els-language="mixed"] #stft-main .ss-stft-content{gap:8px}
+ html[data-els-language="mixed"] #stft-main .ss-stft-card{padding:10px}
+ html[data-els-language="mixed"] #stft-main .ss-stft-card h2{margin-bottom:3px;line-height:1.3}
+ html[data-els-language="mixed"] #stft-main .ss-stft-card p{
+   line-height:1.45;
+   margin-top:3px;
+   margin-bottom:6px;
+ }
+ html[data-els-language="mixed"] #stft-main .ss-stft-quick-evidence strong{line-height:1.3}
+ html[data-els-language="mixed"] #stft-main #stft-tradeoff-status,
+ html[data-els-language="mixed"] #stft-main #stft-tradeoff-feedback {
+   line-height:1.4;
+ }
+}
