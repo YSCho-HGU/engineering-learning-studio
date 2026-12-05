@@ -51,6 +51,7 @@ const words={
  "image-comparison-title":["Smooth stripes vs sharp checkerboard","부드러운 줄무늬와 날카로운 체커보드 비교"],
  "image-comparison-help":["Keep cycles fixed. Compare the two input patterns and count the additional harmonic peaks.","반복 횟수를 고정하고 두 입력 패턴을 비교하며 추가 고조파 피크를 찾아보세요."],
  "image-filter-guide-title":["Compare a 3×3 kernel with FFT filtering","3×3 커널과 FFT 필터 결과 비교"],
+ "image-fft-deep-title":["Explore four FFT2 operations · Required before verification","FFT2의 네 연산 직접 확인 · 검증 전 필수"],
  "image-filter-guide-help":["Change only the kernel. Compare spatial pixels and FFT pixels in the matching 5×5 region before exploring the four FFT operations.","커널만 바꾸세요. 같은 5×5 영역의 공간 계산과 FFT 결과를 비교한 다음 FFT의 네 연산을 살펴보세요."],
  "image-denoise-title":["Find the periodic interference and remove it","주기 잡음 성분을 찾아 제거하기"],
  "image-denoise-help":["Compare the original noisy image with the reconstructed image after suppressing a conjugate FFT peak pair.","주기 잡음이 포함된 원본과 켤레 FFT 피크 쌍을 제거한 복원 영상을 비교하세요."],
