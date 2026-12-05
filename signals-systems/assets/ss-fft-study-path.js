@@ -419,6 +419,17 @@
      if(details){details.textContent=feedbackForReflection(result);details.dataset.status="correct"}
     }
     selection.done=true;feedback.dataset.status="correct";
+    if(assessmentMode){
+     const summary=reflectionSnapshot();
+     const measurements=lesson==="algorithm"?{error:String(summary.error||"").slice(0,80)}:
+      lesson==="fingerprint"?{f0:Number(summary.f0)||0}:
+      {peak:String(summary.peak||"").slice(0,80),bin:String(summary.bin||"").slice(0,80),unit:String(summary.unit||"").slice(0,30)};
+     window.SSFFTProgress?.publish({
+      lesson:lesson==="algorithm"?"03":lesson==="fingerprint"?"05":"06",
+      level:"transfer-confirmed",
+      evidence:{prediction:true,nativeResult:true,reflection:true,transfer:true,measurement:measurements}
+     });
+    }
     feedback.textContent=t("Verified. ","확인했습니다. ")+t(...c.why);
    }
   });
