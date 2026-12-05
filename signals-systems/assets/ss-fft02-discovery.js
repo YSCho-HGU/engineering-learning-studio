@@ -79,6 +79,7 @@ function restoreStageDefaults(){
  // experimental values that are no longer active.
  setup(spec.baseline);
  compared=false;thirdSeen=false;done=false;reflection="";
+ window.SSFFTProgress?.invalidate("02");
  if(phase==="explain"||phase==="complete"||phase==="finished")phase="observe";
  lastFeedback=t(
   "Default settings restored for this discovery. Previous comparisons were cleared; rerun the experiment to create new evidence.",

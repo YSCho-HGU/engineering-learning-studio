@@ -25,7 +25,7 @@ function render(){
  document.querySelectorAll("[data-fft-progress-en][data-fft-progress-ko]").forEach(node=>{
   node.textContent=t(node.dataset.fftProgressEn,node.dataset.fftProgressKo);
  });
- const all=P.get().records;
+ const snapshot=P.get(),all=snapshot.records,active=snapshot.current||{};
  const container=$("fft-progress-lessons");container.replaceChildren();
  const count=lessons.filter(item=>all[item[0]]?.level==="transfer-confirmed").length;
  $("fft-progress-summary").textContent=t(
@@ -43,6 +43,19 @@ function render(){
    rec?t("Last recorded: ","마지막 기록: ")+new Date(rec.at).toLocaleString():
    t("No verified learning evidence has been recorded for this module.","이 모듈에서 검증된 학습 기록이 아직 없습니다."));
   row.append(explain);
+  const present=active[item[0]];
+  if(present?.status==="needs-recheck"){
+   const warning=el("p","fft-progress-current-status",
+    t("Current experiment: settings or data changed. Re-run and verify this result; the past achievement above is preserved.",
+      "현재 실험: 설정·데이터가 변경되었습니다. 새 결과를 다시 검증하세요. 위의 과거 학습 성취 기록은 유지됩니다."));
+   warning.dataset.currentStatus="needs-recheck";
+   row.append(warning);
+  }else if(present?.status==="exploring"&&rec?.level==="transfer-confirmed"){
+   const progress=el("p","fft-progress-current-status",
+    t("Current experiment: exploring again. The previously verified activity remains recorded.",
+      "현재 실험: 새로운 탐구를 진행 중입니다. 이전 과제의 검증 기록은 유지됩니다."));
+   progress.dataset.currentStatus="exploring";row.append(progress);
+  }
   if(rec){
    const details=el("details","fft-progress-evidence");
    details.append(el("summary","",t("Why this status?","이 상태의 근거")));

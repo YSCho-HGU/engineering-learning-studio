@@ -15,6 +15,7 @@ on:
       - 'signals-systems/applications-dft-fft.html'
       - 'tests/ss-fft-learning-*'
       - 'tests/fft-progress-*'
+      - 'tests/fft-current-attempt-browser.mjs'
       - 'tests/fft-live-six-journey.mjs'
       - 'tests/fft-reflection-feedback.mjs'
       - '.github/workflows/ss-fft-study-path-qa.yml'
@@ -88,6 +89,7 @@ jobs:
           sleep 1
           node tests/ss-fft-learning-browser.mjs
           node tests/fft-progress-browser.mjs
+          node tests/fft-current-attempt-browser.mjs
       - name: Preserve report and failed-case screenshots
         if: always()
         uses: actions/upload-artifact@v4

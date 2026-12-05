@@ -15,3 +15,6 @@
 .fft-progress-controls label{display:inline-flex;align-items:center;gap:7px;min-height:40px}
 .fft-progress-main :is(a,button,input,summary):focus-visible{outline:3px solid var(--els-link,#187d9a);outline-offset:3px}
 @media(max-width:600px){.fft-progress-main{padding:14px 12px 48px}.fft-progress-panel{padding:13px}.fft-progress-row-heading{align-items:start}}
+
+.fft-progress-current-status{padding:9px 11px;margin:8px 0;border-inline-start:3px solid var(--els-link,#187d9a);background:var(--els-surface-alt,var(--els-surface,#fff));color:var(--els-ink,#143347);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.fft-progress-current-status[data-current-status="needs-recheck"]{border-inline-start-color:var(--els-warning,#a86925)}

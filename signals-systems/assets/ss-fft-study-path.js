@@ -209,6 +209,7 @@
  const selection={predict:"",apply:"",touched:0,observed:false,explanation:"",done:false};
  const assessmentMode=["algorithm","fingerprint","upload"].includes(lesson);
  const resetEvidence=()=>{
+  if(assessmentMode)window.SSFFTProgress?.invalidate(lesson==="algorithm"?"03":lesson==="fingerprint"?"05":"06");
   selection.observed=false;selection.done=false;
   const feedback=note.querySelector(".ss-fft-path-feedback");
   if(feedback){feedback.textContent="";feedback.dataset.status=""}
