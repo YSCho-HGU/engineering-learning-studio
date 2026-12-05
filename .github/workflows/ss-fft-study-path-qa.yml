@@ -16,10 +16,12 @@ on:
       - 'signals-systems/applications-fft-upload.html'
       - 'signals-systems/applications-fft-image.html'
       - 'signals-systems/assets/ss-fft-study-path.js'
+      - 'signals-systems/assets/ss-fft-reflection-feedback.js'
       - 'signals-systems/assets/ss-fft-study-path.css'
       - 'signals-systems/assets/ss-fft-theory-guide.js'
       - 'signals-systems/assets/ss-fft-theory-guide.css'
       - 'tests/ss-fft-learning-contract.mjs'
+      - 'tests/fft-reflection-feedback.mjs'
       - 'tests/ss-fft-learning-browser.mjs'
 
 permissions:
@@ -35,7 +37,9 @@ jobs:
         with:
           node-version: '22'
       - name: Verify 7 FFT lessons, theoretical background and numerical examples
-        run: node tests/ss-fft-learning-contract.mjs
+        run: |
+          node tests/ss-fft-learning-contract.mjs
+          node tests/fft-reflection-feedback.mjs
 
   chromium:
     runs-on: ubuntu-latest
