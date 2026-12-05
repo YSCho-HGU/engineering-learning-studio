@@ -307,3 +307,11 @@ main.ss-image-root .ss-image-view h3{
  .ss-image-layout{gap:8px}
  .ss-image-steps{margin-bottom:8px}
 }
+
+/* Jump past shared navigation and settings to the single prediction gate on mobile. */
+.ss-image-mobile-start{display:none}
+@media(max-width:860px){
+ .ss-image-mobile-start{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:9px 13px;border:1px solid var(--els-link);border-radius:8px;background:var(--els-surface-alt);color:var(--els-link);font-size:13px;font-weight:750;text-decoration:none}
+ .ss-image-mobile-start:focus-visible{outline:3px solid var(--els-focus);outline-offset:2px}
+ #image-start{scroll-margin-top:70px}
+}
