@@ -139,8 +139,20 @@ try{
     if(lesson.act.select)await page.locator(lesson.act.select).selectOption(lesson.act.value);
     await page.waitForFunction(()=>window.SSFFTStudyPath?.getState().touched>0,null,{timeout:10000});
     await transfer.selectOption('0');
-    await page.locator('#ss-fft-path-bridge .ss-fft-path-check').click();
-    await page.waitForFunction(()=>document.querySelector('#ss-fft-path-bridge .ss-fft-path-feedback')?.dataset.status==='correct',null,{timeout:9000});
+    if(['algorithm','fingerprint','upload'].includes(lesson.key)){
+     const check=page.locator('#ss-fft-path-bridge .ss-fft-path-apply').last().locator('.ss-fft-path-check');
+     await check.click();
+     assert.notEqual(await page.locator('#ss-fft-path-bridge .ss-fft-path-apply').last().locator('.ss-fft-path-feedback').getAttribute('data-status'),'correct',
+      'A control click alone must not verify the lesson');
+     const observed=page.locator('#ss-fft-path-bridge [data-fft-path-observation-status]');
+     await observed.locator('..').locator('button').click();
+     assert.match(await observed.innerText(),/Observation recorded|관찰을 기록/,'Native evidence observation was not confirmed');
+     await page.locator('[data-fft-path-explanation]').fill('The observed graph and measured FFT frequencies support this answer because the recorded evidence matches the predicted change.');
+     await check.click();
+    }else{
+     await page.locator('#ss-fft-path-bridge .ss-fft-path-check').click();
+    }
+    await page.waitForFunction(()=>document.querySelector('#ss-fft-path-bridge .ss-fft-path-apply:last-child .ss-fft-path-feedback')?.dataset.status==='correct',null,{timeout:9000});
     await page.waitForTimeout(150);
     const text=(await page.locator('#ss-fft-path-top').innerText())+'\n'+(await page.locator('#ss-fft-path-bridge').innerText());
     if(language==='en')assert.doesNotMatch(text,/[가-힣]/,'Korean leaked into English lesson');
