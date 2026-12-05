@@ -8,6 +8,7 @@ const fmt=(v,d=1)=>Number(v).toFixed(d);
 const modes=global.ELSLanguage;
 const lang=()=>modes?.get?.()||"mixed";
 const tr=(en,ko,short=false)=>lang()==="en"?en:lang()==="ko"?ko:short?en+" · "+ko:en+"\n"+ko;
+const plotLabel=(en,ko)=>lang()==="ko"?ko:lang()==="mixed"?en+" · "+ko:en;
 function fft(re,im){
  const n=re.length;if(!n||(n&(n-1)))throw Error("FFT length must be a power of 2");
  for(let i=1,j=0;i<n;i++){
@@ -109,7 +110,7 @@ function drawTime(a,frame){
  const svg=$("stft-time-plot"),p=graphBase(900,225,{left:58,right:16,top:16,bottom:37}),b=p.top+p.H;
  const x=n=>p.left+n/(a.N-1)*p.W,y=v=>p.top+p.H/2-v*(p.H/2-8);
  const start=a.starts[frame],end=start+a.L-1;
- let markup=axes(p,{xMax:a.duration,yMin:-1,yMax:1,labelX:"Time (s)",labelY:"x[n] (sampled)"});
+ let markup=axes(p,{xMax:a.duration,yMin:-1,yMax:1,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("x[n] (sampled)","x[n] (표본)")});
  markup+='<rect class="ss-stft-window-region" x="'+x(start)+'" y="'+p.top+'" width="'+Math.max(1,x(end)-x(start))+'" height="'+p.H+'"/>';
  markup+='<path class="ss-stft-trace" d="'+linePath(a.samples,x(0),p.top+p.H/2,p.W/(a.N-1),p.H/2-8,Math.max(1,Math.floor(a.N/1600)))+'"/>';
  markup+='<line class="ss-stft-window-edge" x1="'+x(start)+'" y1="'+p.top+'" x2="'+x(start)+'" y2="'+b+'"/>';
@@ -119,7 +120,7 @@ function drawTime(a,frame){
 function drawSpectrum(svgId,bins,fs,size,maxPlot,highlight){
  const svg=$(svgId),p=graphBase(580,260,{left:50,right:18,top:18,bottom:38}),h=p.top+p.H;
  const fmax=fs/2,peak=Math.max(0.01,maxPlot||Math.max(...bins));
- let markup=axes(p,{xMax:fmax,yMax:peak,labelX:"Frequency (Hz)",labelY:"Amplitude"});
+ let markup=axes(p,{xMax:fmax,yMax:peak,labelX:plotLabel("Frequency (Hz)","주파수 (Hz)"),labelY:plotLabel("Amplitude","진폭")});
  let d="";
  for(let k=0;k<bins.length;k++){
   const x=p.left+k/(bins.length-1)*p.W,y=h-clamp(bins[k]/peak,0,1)*p.H;
@@ -132,7 +133,7 @@ function drawSpectrum(svgId,bins,fs,size,maxPlot,highlight){
 function drawMap(a,frame){
  const svg=$("stft-spectrogram"),p=graphBase(900,325,{left:57,right:16,top:18,bottom:38});
  const x=t=>p.left+clamp(t/a.duration,0,1)*p.W,y=f=>p.top+p.H-clamp(f/(a.fs/2),0,1)*p.H;
- let markup=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:"Time (s)",labelY:"Frequency (Hz)"});
+ let markup=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("Frequency (Hz)","주파수 (Hz)")});
  const halfHop=a.hopTime/2;
  for(let i=0;i<a.frameCount;i++){
   const cx=a.centers[i],startX=x(Math.max(0,cx-halfHop)),endX=x(Math.min(a.duration,cx+halfHop));
@@ -147,7 +148,7 @@ function drawMap(a,frame){
  const center=x(a.centers[frame]);
  markup+='<line class="ss-stft-current" x1="'+center+'" y1="'+p.top+'" x2="'+center+'" y2="'+(p.top+p.H)+'" stroke="#ffffff" stroke-width="2"/>';
  // Redraw labels after raster cells so axes stay readable.
- markup+=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:"Time (s)",labelY:"Frequency (Hz)"});
+ markup+=axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("Frequency (Hz)","주파수 (Hz)")});
  svg.innerHTML=markup;
 }
 
@@ -181,7 +182,7 @@ function comparisonSvg(el,a,sharedMaximum){
    chunks.push('<rect x="'+fmt(start,2)+'" y="'+fmt(y(hi),2)+'" width="'+fmt(width,2)+'" height="'+fmt(Math.max(.65,y(lo)-y(hi)+.1),2)+'" fill="'+palette(db)+'"/>');
   }
  }
- chunks.push(axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:"Time (s)",labelY:"Frequency (Hz)"}));
+ chunks.push(axes(p,{xMax:a.duration,yMax:a.fs/2,labelX:plotLabel("Time (s)","시간 (s)"),labelY:plotLabel("Frequency (Hz)","주파수 (Hz)")}));
  el.innerHTML=chunks.join("");
 }
 function comparisonStats(a){
@@ -335,7 +336,7 @@ function localization(){
  "stft-eq1-label":["Instantaneous frequency model","순간주파수 모델"],
  "stft-eq2-label":["Short-time Fourier transform (M-point FFT)","단시간 푸리에 변환 (M점 FFT)"],
  "stft-eq3-label":["Time window, original frequency bin spacing, hop","창 시간 길이·원래 주파수 격자·이동 간격"],
- "stft-eq4-label":["Power spectrogram (relative display uses magnitude dB)","Power Spectrogram (화면에는 상대 Magnitude dB 사용)"],
+ "stft-eq4-label":["Relative STFT magnitude (dB), not calibrated power","STFT 상대 크기(dB) · 교정된 전력 스펙트럼 아님"],
  "stft-insight-body":["The full FFT collapses time. STFT repeats FFT on short windows. Smaller L improves localization in time but broadens frequency features; a smaller hop displays more slices, not a longer observation. Zero padding changes the display grid, not the window duration.","전체 FFT는 시간 위치를 구분하지 못합니다. STFT는 짧은 창마다 FFT를 반복합니다. 짧은 L은 시간 위치를 잘 보여주지만 주파수 특징은 넓어집니다. Hop을 줄이면 시간축의 표시 간격만 촘촘해집니다. Zero Padding은 표시 격자를 바꾸지만 창의 시간 길이는 바꾸지 않습니다."],
  "stft-mission-title":["Check · Graph experiment mission","확인 · 그래프 실험 미션"],
  "stft-mission-prompt":["Choose a rising, falling, or step-frequency signal; move the window into the last quarter and compare the local FFT peak with the theoretical frequency.","상승·하강·계단형 주파수 신호를 선택하고 Window를 마지막 1/4 구간으로 옮겨 국소 FFT 피크와 이론 주파수를 비교하세요."],
