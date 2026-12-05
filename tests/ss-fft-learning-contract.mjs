@@ -48,7 +48,8 @@ let contentChecks=0;
 for(const [id,page,observedId] of ids){
  const body=file(page),c=entries[id];
  assert.ok(body.includes('data-fft-path-lesson="'+id+'"'),page+' chapter binding');
- assert.ok(body.includes('ss-fft-study-path.js?v=20261127-study-v2'),page+' missing JS');
+ assert.match(body,/ss-fft-study-path\.js\?v=(?:20261127-study-v2|20261205-evidence-v1)/,page+' missing JS');
+ if(['algorithm','fingerprint','upload'].includes(id))assert.ok(body.includes('ss-fft-reflection-feedback.js?v=20261205-v1'),page+' missing reflection rubric');
  assert.ok(body.includes('ss-fft-study-path.css?v=20261127-study-v2'),page+' missing CSS');
  assert.ok(body.includes('id="'+observedId+'"'),page+' native evidence missing');
  assert.ok(c.predict.length===2&&c.change.length===2&&c.goal.length===2);
