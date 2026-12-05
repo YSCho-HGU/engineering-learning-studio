@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./assets/ss-responsive-unified.css?v=1"><link rel="stylesheet" href="./assets/ss-plot-typography.css?v=1">
 <link rel="stylesheet" href="./assets/ss-app-fft-path.css?v=20261205-dashboard-v1">
 <link rel="stylesheet" href="./assets/ss-app-fft-visual-standard.css?v=20261123-v1">
+<link rel="stylesheet" href="./assets/ss-fft06-mobile-p0.css?v=20261206-p0">
 <link rel="stylesheet" href="../assets/els-course-header.css?v=direct-final-20261124"><link rel="stylesheet" href="./assets/ss-fft-study-path.css?v=20261205-mobile-footer-v1">
 </head>
 <body><header class="ss-common-header" aria-label="Engineering Learning Studio navigation">
@@ -30,6 +31,7 @@
 <label id="fft-upload-column-row" hidden><span id="fft-upload-column-label"></span><select id="fft-upload-column"></select></label>
 <button type="button" id="fft-upload-demo"></button><button type="button" id="fft-upload-harmonic-demo"></button><button type="button" id="fft-upload-segment-demo"></button>
 <output id="fft-upload-status" role="status" aria-live="polite"></output>
+<div id="fft06-quick-evidence" class="ss-fft06-quick-evidence" hidden aria-live="off"><strong id="fft06-quick-title"></strong><svg id="fft06-quick-fft" viewBox="0 0 340 136" role="img" aria-label="Measured FFT spectrum of the currently selected data"></svg><div id="fft06-quick-stats" class="ss-fft06-quick-stats"></div><p id="fft06-quick-note"></p><button id="fft06-open-full" type="button"></button></div>
 <div class="ss-fft-upload-meta" id="fft-upload-meta"></div>
 <label><span id="fft-upload-fs-label"></span><input id="fft-upload-fs" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="0 = unknown"></label>
 <p class="ss-fft-upload-help" id="fft-upload-fs-help"></p>
@@ -66,7 +68,8 @@
 </div>
 <p id="fft-upload-segment-feedback" role="status" aria-live="polite"></p>
 <div id="fft-upload-segment-results" hidden>
-<div class="ss-fft-segments-plots">
+<div id="fft06-segment-quick" class="ss-fft06-segment-quick"><strong id="fft06-segment-quick-title"></strong><div class="ss-fft06-segment-minis"><figure><figcaption>A</figcaption><svg id="fft06-segment-mini-a" viewBox="0 0 520 220" role="img" aria-label="Computed FFT of segment A"></svg></figure><figure><figcaption>B</figcaption><svg id="fft06-segment-mini-b" viewBox="0 0 520 220" role="img" aria-label="Computed FFT of segment B"></svg></figure></div><p id="fft06-segment-quick-info"></p><div id="fft06-reason-slot"></div><button id="fft06-open-segment-detail" type="button"></button></div>
+<div class="ss-fft-segments-plots" id="fft06-segment-details">
 <div class="ss-fft-segment-plot"><h3 id="fft-upload-segment-a-title"></h3><svg id="fft-upload-segment-a-plot" viewBox="0 0 520 220" role="img" aria-label="Segment A FFT"></svg><p id="fft-upload-segment-a-value"></p></div>
 <div class="ss-fft-segment-plot"><h3 id="fft-upload-segment-b-title"></h3><svg id="fft-upload-segment-b-plot" viewBox="0 0 520 220" role="img" aria-label="Segment B FFT"></svg><p id="fft-upload-segment-b-value"></p></div>
 </div>
@@ -100,7 +103,7 @@
 <script src="./assets/ss-common-header.js?v=els-course-v3-20261124" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script>
 <script src="./assets/ss-math-core.js?v=1" defer></script><script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-fft-harmonics.js?v=1" defer></script><script src="./assets/ss-fft-upload.js?v=20261205-segments5" defer></script>
+<script src="./assets/ss-fft-harmonics.js?v=1" defer></script><script src="./assets/ss-fft-upload.js?v=20261205-segments5" defer></script><script src="./assets/ss-fft06-mobile-p0.js?v=20261206-p0" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script><script src="./assets/ss-app-fft-path.js?v=20261205-dashboard-v1" defer></script>
 <script defer src="./assets/ss-fft-reflection-feedback.js?v=20261205-v1"></script>
 <script defer src="./assets/ss-fft-study-path.js?v=20261205-current2"></script>
