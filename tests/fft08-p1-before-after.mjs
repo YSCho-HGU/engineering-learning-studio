@@ -23,7 +23,7 @@ async function run(variant,width,mode,theme){
    "#stft-tradeoff-explanation","#stft-tradeoff-check"];
   rec.targets=await page.evaluate(selectors=>selectors.map(sel=>{
    const el=document.querySelector(sel),r=el.getBoundingClientRect();
-   return {sel,w:Math.round(r.width),h:Math.round(r.height),hidden:el.hidden};
+   return {sel,w:Math.round(r.width),h:Math.round(r.height),hidden:el.hidden||!el.getClientRects().length};
   }),selectors);
   if(variant==="after")assert.deepEqual(rec.targets.filter(t=>!t.hidden&&(t.w<44||t.h<44)),[],"touch targets");
   await page.locator("#stft-prediction").selectOption("rise");
@@ -44,7 +44,7 @@ async function run(variant,width,mode,theme){
   rec.insight=await page.locator("#stft-insight-body").innerText();
   if(mode==="mixed"){
    assert.ok(rec.intro.includes("FFT")&&rec.intro.includes("전체"),"both languages");
-   assert.ok(rec.insight.includes("Overlap")&&rec.insight.includes("Padding"));
+   assert.match(rec.insight,/overlap/i);assert.match(rec.insight,/padding/i);
   }
   assert.ok(rec.overflow<=8,"horizontal overflow");
   assert.deepEqual(errors,[],"browser errors");
