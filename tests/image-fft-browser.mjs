@@ -40,8 +40,10 @@ try{
    const canvases=["image-input-canvas","image-spectrum-canvas","image-mask-canvas","image-output-canvas"];
    for(const id of canvases){
     const c=page.locator("#"+id);
-    check(await c.isVisible(),"Missing canvas "+id);
-    const rect=await c.boundingBox();check(rect.width>150&&rect.height>150,"Canvas unreadable "+id);
+    check(await c.count()===1,"Missing canvas "+id);
+    check((await c.boundingBox())?.width>150,"Canvas too narrow "+id);
+    check((await c.boundingBox())?.height>150,"Canvas too short "+id);
+    check(await c.isVisible()===(id==="image-input-canvas"),"Prediction gate visibility mismatch for "+id);
    }
    const initial=await page.evaluate(()=>window.SSImageFFTApp.result);
    check(initial.peak.u===0&&Math.abs(initial.peak.v)===8,"Horizontal stripes FFT peaks incorrect");
@@ -51,6 +53,7 @@ try{
    await page.locator("#image-prediction").selectOption("a");
    await page.locator("#image-begin").click();
    check((await page.locator(".ss-image-results").getAttribute("data-awaiting-prediction"))==="false","Experiment should reveal FFT evidence");
+   for(const id of canvases)check(await page.locator("#"+id).isVisible(),"Reveal did not show "+id);
    check(await page.locator("#image-orientation-guide").isVisible(),"Direction controls should appear after reveal");
    await page.locator('[data-image-cycles="4"]').click();
    check(await page.locator("#image-cycles").inputValue()==="4","Inline cycle and original control out of sync");
