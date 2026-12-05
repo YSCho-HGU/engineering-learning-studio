@@ -151,6 +151,9 @@ try{
      const observed=page.locator('#ss-fft-path-bridge [data-fft-path-observation-status]');
      await observed.locator('..').locator('button').click();
      assert.match(await observed.innerText(),/Observation recorded|관찰을 기록/,'Native evidence observation was not confirmed');
+     await check.click();
+     assert.notEqual(await page.locator('#ss-fft-path-bridge .ss-fft-path-apply').last().locator('.ss-fft-path-feedback').getAttribute('data-status'),'correct',
+      'Observation alone must not verify a student explanation');
      await page.locator('[data-fft-path-explanation]').fill('The observed graph and measured FFT frequencies support this answer because the recorded evidence matches the predicted change.');
      await check.click();
     }else{
