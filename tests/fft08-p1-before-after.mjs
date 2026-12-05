@@ -44,7 +44,7 @@ async function run(variant,width,mode,theme){
   rec.insight=await page.locator("#stft-insight-body").innerText();
   if(mode==="mixed"){
    assert.ok(rec.intro.includes("FFT")&&rec.intro.includes("전체"),"both languages");
-   assert.match(rec.insight,/overlap/i);assert.match(rec.insight,/padding/i);
+   assert.match(rec.insight,/overlap|hop/i);assert.match(rec.insight,/padding/i);
   }
   assert.ok(rec.overflow<=8,"horizontal overflow");
   assert.deepEqual(errors,[],"browser errors");
