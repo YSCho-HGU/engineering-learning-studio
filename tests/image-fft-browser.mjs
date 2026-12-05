@@ -168,6 +168,8 @@ try{
    check(Math.abs(pair[0]-pair[1])<1e-9,"Spatial and FFT current pixel mismatch");
    await page.locator("#image-check").click();
    check((await page.locator("#image-feedback").getAttribute("data-result"))==="retry","Must explore row/column FFT process before conclusion");
+   check(await page.locator("#image-fft-deep-dive").isVisible(),"FFT2 deep dive disclosure missing");
+   await page.locator("#image-fft-deep-dive summary").click();
    check(await page.locator("#image-fft-pipeline").isVisible(),"Step-by-step FFT2 process missing");
    check(await page.locator("#image-fft-left").isVisible()&&await page.locator("#image-fft-right").isVisible(),"Actual FFT intermediate canvases missing");
    check(await page.evaluate(()=>window.SSImageFFTPipeline?.details.fullError<1e-8),"Row→column spectrum disagrees with FFT2");
