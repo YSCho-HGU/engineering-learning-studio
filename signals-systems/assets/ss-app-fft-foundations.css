@@ -142,3 +142,13 @@ a{color:var(--els-link)}
  .ss-fft-graph-card{scroll-margin-top:78px}
  .ss-fft-svg{max-height:270px}
 }
+
+/* Read the spectrum before the optional time plot on mobile. */
+@media(max-width:860px){
+ .ss-fft-results > .ss-fft-graphs{display:contents}
+ .ss-fft-results > .ss-fft-graphs > .ss-fft-graph-card:nth-child(2){order:2;width:100%}
+ .ss-fft-results > .ss-fft-interpret{order:3}
+ .ss-fft-results > .ss-fft-graphs > .ss-fft-graph-card:nth-child(1){order:4;width:100%}
+ .ss-fft-results > .ss-fft-theory{order:5}
+ .ss-fft-results > .ss-fft-card:not(.ss-fft-theory):not(.ss-fft-interpret){order:6}
+}
