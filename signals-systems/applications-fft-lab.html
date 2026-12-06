@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/els-header-controls.css?v=mobile-return-v2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
 <link rel="stylesheet" href="./assets/ss-formula-standard.css?v=3">
-<link rel="stylesheet" href="./assets/ss-app-fft-foundations.css?v=20261123-picker1">
+<link rel="stylesheet" href="./assets/ss-app-fft-foundations.css?v=20261206-p0">
 <link rel="stylesheet" href="./assets/ss-applications-math.css?v=3">
 <link rel="stylesheet" href="./assets/ss-four-step-standard.css?v=1">
 <link rel="stylesheet" href="./assets/ss-fft-lab-standard.css?v=1">
@@ -81,10 +81,13 @@
      <option value="custom">Custom samples</option>
     </select>
    </label>
-   <label class="ss-fft-field" for="fft-samples"><span id="fft-samples-label"></span>
-    <textarea id="fft-samples" spellcheck="false" rows="5" aria-describedby="fft-format"></textarea>
-   </label>
-   <p id="fft-format" class="ss-fft-hint"></p>
+   <details class="ss-fft-samples-details" id="fft-samples-details">
+    <summary id="fft-samples-toggle">View or edit sample values · 표본값 보기/편집</summary>
+    <label class="ss-fft-field" for="fft-samples"><span id="fft-samples-label"></span>
+     <textarea id="fft-samples" spellcheck="false" rows="5" aria-describedby="fft-format"></textarea>
+    </label>
+    <p id="fft-format" class="ss-fft-hint"></p>
+   </details>
    <label class="ss-fft-check"><input type="checkbox" id="fft-known"><span id="fft-known-label"></span></label>
    <label class="ss-fft-field" for="fft-fs"><span id="fft-fs-label"></span>
     <input id="fft-fs" type="number" min="0.001" max="1000000" step="any" value="8000" disabled>
@@ -137,7 +140,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" defer></script>
 <script src="./assets/ss-math-core.js?v=1" defer></script>
 <script src="./assets/ss-applications-math.js?v=6" defer></script>
-<script src="./assets/ss-app-fft-foundations.js?v=20261127-copyqa1" defer></script>
+<script src="./assets/ss-app-fft-foundations.js?v=20261206-p0" defer></script>
 <script src="../assets/els-header-controls.js?v=mobile-return-v2" defer></script>
 <script src="./assets/ss-app-fft-path.js?v=20261205-dashboard-v1" defer></script>
 <script defer src="./assets/ss-fft01-discovery.js?v=20261205-current2"></script>
