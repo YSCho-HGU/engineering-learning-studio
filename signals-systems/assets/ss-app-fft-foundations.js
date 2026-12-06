@@ -259,6 +259,7 @@ function localize(){
   $(id).textContent=i(...labels[key]);
  }
  document.documentElement.lang=language()==="ko"?"ko":"en";
+ $("fft-samples-toggle").textContent=i("View or edit sample values","표본값 보기 또는 편집",true);
  renderCheckpoint();renderPractice();
 }
 function show(result){
@@ -296,9 +297,21 @@ function compute(){
  }
 }
 function selectPreset(key){
- if(key==="custom")return;
+ if(key==="custom"){
+  $("fft-samples-details").open=true;
+  $("fft-samples").focus({preventScroll:true});
+  return;
+ }
+ $("fft-samples-details").open=false;
  $("fft-samples").value=sampleArray(key).map(v=>fmt(v,7)).join(", ");
  compute();
+}
+function goToSpectrum(){
+ if(!window.matchMedia("(max-width: 860px)").matches)return;
+ $("fft-spectrum-title").closest(".ss-fft-graph-card").scrollIntoView({
+  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",
+  block:"start"
+ });
 }
 function init(){
  global.ELSLanguage?.bindSelect?.("#ss-fft-language");
@@ -307,7 +320,7 @@ function init(){
  $("fft-samples").addEventListener("input",()=>{$("fft-preset").value="custom"});
  $("fft-known").addEventListener("change",()=>{$("fft-fs").disabled=!$("fft-known").checked;compute();renderCheckpoint()});
  $("fft-fs").addEventListener("change",compute);
- $("fft-run").addEventListener("click",compute);
+ $("fft-run").addEventListener("click",()=>{compute();if($("fft-error").hidden)goToSpectrum()});
  $("fft-checkpoint-answer").addEventListener("change",e=>{savedAnswer=e.target.value;$("fft-checkpoint-feedback").textContent=""});
  $("fft-checkpoint-check").addEventListener("click",gradeCheckpoint);
  $("fft-practice-task").addEventListener("change",e=>{practiceStage=e.target.value;practiceVerified=false;renderPractice()});

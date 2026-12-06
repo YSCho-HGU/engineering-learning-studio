@@ -99,6 +99,8 @@ try{
    check((await page.locator("#fft-metrics").innerText()).includes("Hz"),"samples: Hz units not shown with sampling rate");
    await page.locator("#fft-preset").selectOption("two");
    await svgNonblank(page,"fft-spectrum-plot");
+   await page.locator("#fft-samples-details summary").click();
+   check(await page.locator("#fft-samples").isVisible(),"samples: custom editor did not open");
    await page.locator("#fft-samples").fill("1, 2, xyz");await page.locator("#fft-run").click();
    check(await page.locator("#fft-error").isVisible(),"samples: invalid data not rejected");
    await page.locator("#fft-reset").click();
